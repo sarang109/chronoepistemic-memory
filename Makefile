@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: setup test lint scenarios pilot pdf
+.PHONY: setup test lint scenarios pilot
 
 setup:
 	python3 -m venv .venv
@@ -17,6 +17,3 @@ scenarios:
 
 pilot:
 	$(PY) experiments/pilot_simulation.py --seeds 5 --entities 150
-
-pdf:
-	$(PY) tools/build_pdf.py

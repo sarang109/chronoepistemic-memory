@@ -1,7 +1,7 @@
-"""Render BLUEPRINT.md to BLUEPRINT.html and BLUEPRINT.pdf with no third-party
+"""Render a Markdown file to HTML and PDF next to it, with no third-party
 Python packages: a small Markdown subset converter + headless Chrome.
 
-Usage: python3 tools/build_pdf.py [input.md]
+Usage: python3 tools/build_pdf.py input.md
 """
 import html
 import os
@@ -9,7 +9,6 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -157,7 +156,9 @@ def convert(md: str) -> str:
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "BLUEPRINT.md")
+    if len(sys.argv) != 2:
+        sys.exit("usage: python3 tools/build_pdf.py input.md")
+    src = sys.argv[1]
     base = os.path.splitext(src)[0]
     md = open(src, encoding="utf-8").read()
     title = re.search(r"^#\s+(.*)$", md, re.M).group(1)

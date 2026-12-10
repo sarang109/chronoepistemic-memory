@@ -1,4 +1,4 @@
-"""Closed forms from the blueprint, as functions that can be tested and plotted."""
+"""Closed forms of the theory results, as functions that can be tested and plotted."""
 from __future__ import annotations
 
 import math

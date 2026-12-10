@@ -1,8 +1,7 @@
-# Chronoepistemic Memory: research workspace
+# Chronoepistemic Memory
 
 Research and implementation workspace for **Survival-weighted Justification Revision (SJR)**: how AI agents should remember, forget and reconsider facts when the world changes.
 
-- **Blueprint:** [BLUEPRINT.md](BLUEPRINT.md) (source) · [BLUEPRINT.pdf](BLUEPRINT.pdf) (rendered)
 - **Reference library:** `cem/`. Pure Python 3.10+, with no third-party dependencies.
 - **Pilot experiment:** `experiments/pilot_simulation.py` writes `results/pilot_results.{md,json}`.
 - **Worked scenarios:** `examples/scenarios.py` writes `results/scenario_traces.txt`.
@@ -28,12 +27,6 @@ Run the full pilot (about 45 s):
 python3 experiments/pilot_simulation.py --seeds 5 --entities 150
 ```
 
-Rebuild the PDF after editing the blueprint (needs Google Chrome):
-
-```bash
-python3 tools/build_pdf.py
-```
-
 ## Using the library
 
 ```python
@@ -49,13 +42,3 @@ m.to_verify(t=400, cost_error=20, cost_verify=1)  # what to re-check before acti
 m.erase(o.obs_id, t=401)                      # derivative erasure: the plan goes too
 print(m.render_context(t=10))                 # epistemic status rendered for the LLM prompt
 ```
-
-## Next implementation steps
-
-See BLUEPRINT.md §12 for the 12-week roadmap. In order:
-
-1. A service layer with the Postgres schema in §8.2.
-2. LLM extraction and canonicalisation (§8.3).
-3. Real-world hazard data from Wikidata and package registries (§9.3).
-4. Public benchmarks (§9.2).
-5. A shadow production study (§9.4).

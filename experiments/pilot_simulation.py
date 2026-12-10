@@ -2,7 +2,7 @@
 
 The world is synthetic on purpose: ground truth for *every* slot at *every*
 time is known, which no public benchmark provides for silent staleness.  It is a
-sanity/mechanism check, not evidence of real-world gains (see blueprint §9).
+sanity/mechanism check, not evidence of real-world gains.
 
 Usage:  python3 experiments/pilot_simulation.py [--seeds 5] [--entities 120]
 Writes: results/pilot_results.json and results/pilot_results.md

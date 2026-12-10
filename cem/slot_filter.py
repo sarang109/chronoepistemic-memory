@@ -16,7 +16,7 @@ the yes/no question "is X = v?" correctly with probability rho_s, so the
 likelihood of the denial is 1 - rho_s if X = v and rho_s otherwise.
 
 This single model contains the two most common production heuristics as limits
-(see Theorem 1 in the blueprint):
+(Theorem 1):
   * rho -> 1            : last-write-wins (supersession)
   * lam = 0, rho fixed  : reliability-weighted majority vote (static Bayes)
 
