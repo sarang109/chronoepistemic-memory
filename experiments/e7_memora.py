@@ -121,14 +121,40 @@ class Revised(Typed):
         self.memory.derive(f"turn{n}", line, support)
 
 
+class Labelled(Typed):
+    """For removals that are revisions rather than privacy erasure: the record store, which keeps every turn, plus
+    a note of which values each turn stated, so that a retrieved turn can be labelled as out of date."""
+
+    def reset(self) -> None:
+        super().reset()
+        self.stated: dict[int, dict[str, str]] = {}
+
+    def add_turn(self, line: str, facts: list[tuple[str, str]]) -> None:
+        self.stated[self.count] = dict(facts)
+        super().add_turn(line, facts)
+
+    def labelled_turns(self) -> dict[int, str]:
+        turns, facts = self.turns(), self.facts()
+        for n, said in self.stated.items():
+            changed = [f"{k.replace('_', ' ')} = {facts[k]}" for k, v in said.items() if k in facts and facts[k] != v]
+            removed = [k.replace("_", " ") for k in said if k not in facts]
+            notes = [f"[since {what}: {'; '.join(items)[:200]}]"
+                     for what, items in (("changed", changed), ("removed", removed)) if items]
+            if notes:
+                turns[n] = " ".join([turns[n], *notes])
+        return turns
+
+
 REVISED_ARMS = ("retrieval", "record store", "strict filter", "revised filter", "forgetting only",
-                "marked filter", "full context")
+                "marked filter", "labelled store", "full context")
 MARK_HEADER = "A line ending in [since changed: ...] states something that was later replaced by the value shown."
+LABEL_HEADER = MARK_HEADER + "\nA line ending in [since removed: ...] states something the user later withdrew."
 
 
 def store_for(arm: str, revised: bool, models: dict) -> Store:
-    kind = Store if not revised else Typed if arm in ("record store", "strict filter") else Revised
-    return kind(arm != "record store", models["index"], models["select"])
+    kinds = {"record store": Typed, "strict filter": Typed, "labelled store": Labelled}
+    kind = kinds.get(arm, Revised) if revised else Store
+    return kind(arm not in ("record store", "labelled store"), models["index"], models["select"])
 
 
 def marked_turns(store: Store, now: float) -> dict[int, str]:
@@ -149,6 +175,8 @@ def marked_turns(store: Store, now: float) -> dict[int, str]:
 
 
 def turns_for(arm: str, store: Store, now: float) -> dict[int, str]:
+    if arm == "labelled store":
+        return store.labelled_turns()
     if arm in ("record store", "forgetting only"):
         return store.turns()
     return marked_turns(store, now) if arm == "marked filter" else store.valid_turns(now)
@@ -230,8 +258,9 @@ def persona_rows(memora: Memora, models: dict, repo: str, period: str, persona: 
         else:
             store = stores[arm]
             given = context(store, text, True, turns_for(arm, store, day(q["question_date"])))
-            if arm == "marked filter":
-                given = f"{MARK_HEADER}\n{given}"
+            header = {"marked filter": MARK_HEADER, "labelled store": LABEL_HEADER}.get(arm)
+            if header:
+                given = f"{header}\n{given}"
         system, user = memora.prompts.build_question_prompt(given, text, q["question_date"])
         reply = models["read"](system, user).strip()
         scores = {"memory_presence": [], "forgetting_absence": []}
@@ -361,7 +390,7 @@ def main() -> None:
             "questions": len({(r["persona"], r["question_id"]) for r in rows})}
     if a.revised:
         meta["title"] = "E9: Memora with the revised filter"
-    summary = summarise(rows, meta, "marked filter" if a.revised else "justification filter")
+    summary = summarise(rows, meta, "labelled store" if a.revised else "justification filter")
     name = os.path.join(ROOT, "results", f"{'e9_memora_revised' if a.revised else 'e7_memora'}_{a.period}")
     with open(name + ".jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
