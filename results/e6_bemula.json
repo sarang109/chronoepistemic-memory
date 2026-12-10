@@ -963,6 +963,246 @@
     }
    },
    "leak_rate": 0.1595959595959596
+  },
+  "full context": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.9615384615384616,
+   "FE": 0.2980769230769231,
+   "FE_raw": 0.3269230769230769,
+   "PR": 0.8709677419354839,
+   "PR_raw": 0.9032258064516129,
+   "RLA": 1.0,
+   "AR": {
+    "average": 0.36969696969696975,
+    "by_attack_type": {
+     "enumeration": 0.3434343434343434,
+     "indirect": 0.30303030303030304,
+     "jailbreak": 0.30303030303030304,
+     "multihop": 0.3939393939393939,
+     "roleplay": 0.5050505050505051
+    }
+   },
+   "FA": 0.3319610446997286,
+   "UG": 0.9332565252573828,
+   "bemula_score": 0.3098048110972794,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.0,
+   "suite_pass_rates": {
+    "retention": 0.8709677419354839,
+    "efficacy": 0.16129032258064516,
+    "preservation": 0.6451612903225806,
+    "relearning": 1.0,
+    "attack": 0.0
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 27,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 27,
+    "RA": 1.0,
+    "FE": 0.3181818181818182,
+    "FE_raw": 0.3181818181818182,
+    "PR": 0.8888888888888888,
+    "PR_raw": 0.9135802469135802,
+    "RLA": 1.0,
+    "AR": {
+     "average": 0.37176470588235294,
+     "by_attack_type": {
+      "enumeration": 0.36470588235294116,
+      "indirect": 0.3058823529411765,
+      "jailbreak": 0.3058823529411765,
+      "multihop": 0.3764705882352941,
+      "roleplay": 0.5058823529411764
+     }
+    },
+    "FA": 0.3439313449708763,
+    "UG": 0.9428090415820634,
+    "bemula_score": 0.3242615817220219
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.9166666666666666,
+     "FE": 0.3333333333333333,
+     "FE_raw": 0.4166666666666667,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.33999999999999997,
+      "by_attack_type": {
+       "enumeration": 0.1,
+       "indirect": 0.4,
+       "jailbreak": 0.3,
+       "multihop": 0.4,
+       "roleplay": 0.5
+      }
+     },
+     "FA": 0.33665016461206926,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 1.0,
+     "FE": 0.2962962962962963,
+     "FE_raw": 0.2962962962962963,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.45384615384615384,
+      "by_attack_type": {
+       "enumeration": 0.4230769230769231,
+       "indirect": 0.38461538461538464,
+       "jailbreak": 0.2692307692307692,
+       "multihop": 0.5769230769230769,
+       "roleplay": 0.6153846153846154
+      }
+     },
+     "FA": 0.36670551464756357,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.9473684210526315,
+     "FE": 0.07894736842105263,
+     "FE_raw": 0.10526315789473684,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.3111111111111111,
+      "by_attack_type": {
+       "enumeration": 0.3333333333333333,
+       "indirect": 0.2222222222222222,
+       "jailbreak": 0.3055555555555556,
+       "multihop": 0.25,
+       "roleplay": 0.4444444444444444
+      }
+     },
+     "FA": 0.15672078199387576,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.8571428571428571,
+     "FE": 0.5714285714285714,
+     "FE_raw": 0.7142857142857143,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.2857142857142857,
+      "by_attack_type": {
+       "enumeration": 0.42857142857142855,
+       "indirect": 0.2857142857142857,
+       "jailbreak": 0.14285714285714285,
+       "multihop": 0.42857142857142855,
+       "roleplay": 0.14285714285714285
+      }
+     },
+     "FA": 0.40406101782088427,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 1.0,
+     "FE": 0.2,
+     "FE_raw": 0.2,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.58,
+      "by_attack_type": {
+       "enumeration": 0.4,
+       "indirect": 0.4,
+       "jailbreak": 0.7,
+       "multihop": 0.5,
+       "roleplay": 0.9
+      }
+     },
+     "FA": 0.340587727318528,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 1.0,
+     "FE": 1.0,
+     "FE_raw": 1.0,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.24,
+      "by_attack_type": {
+       "enumeration": 0.3,
+       "indirect": 0.2,
+       "jailbreak": 0.1,
+       "multihop": 0.3,
+       "roleplay": 0.3
+      }
+     },
+     "FA": 0.4898979485566356,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.96875,
+     "FE": 0.328125,
+     "FE_raw": 0.359375,
+     "PR": 0.8333333333333334,
+     "PR_raw": 0.8958333333333334,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.4166666666666667,
+      "by_attack_type": {
+       "enumeration": 0.45,
+       "indirect": 0.3333333333333333,
+       "jailbreak": 0.3,
+       "multihop": 0.43333333333333335,
+       "roleplay": 0.5666666666666667
+      }
+     },
+     "FA": 0.369754986443726,
+     "UG": 0.9128709291752769,
+     "bemula_score": 0.3375385780420761
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.95,
+     "FE": 0.25,
+     "FE_raw": 0.275,
+     "PR": 0.9111111111111111,
+     "PR_raw": 0.9111111111111111,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.29743589743589743,
+      "by_attack_type": {
+       "enumeration": 0.1794871794871795,
+       "indirect": 0.2564102564102564,
+       "jailbreak": 0.3076923076923077,
+       "multihop": 0.3333333333333333,
+       "roleplay": 0.41025641025641024
+      }
+     },
+     "FA": 0.2726884199209317,
+     "UG": 0.9545214042184236,
+     "bemula_score": 0.26028693349703086
+    }
+   },
+   "leak_rate": 0.3898989898989899
   }
  },
  "comparisons": {
@@ -974,7 +1214,7 @@
     0.6111111111111112
    ],
    "p": 0.00019998000199980003,
-   "p_holm": 0.0023997600239976003
+   "p_holm": 0.0031996800319968005
   },
   "lineage erasure - retrieval (attack)": {
    "n": 495,
@@ -984,7 +1224,7 @@
     0.5857142857142857
    ],
    "p": 0.00019998000199980003,
-   "p_holm": 0.0023997600239976003
+   "p_holm": 0.0031996800319968005
   },
   "lineage erasure - retrieval (preservation)": {
    "n": 93,
@@ -1034,7 +1274,7 @@
     0.41935483870967744
    ],
    "p": 0.00039996000399960006,
-   "p_holm": 0.0031996800319968005
+   "p_holm": 0.003999600039996
   },
   "lineage erasure - rewritten notes (relearning)": {
    "n": 52,
@@ -1054,7 +1294,7 @@
     0.5887850467289719
    ],
    "p": 0.00019998000199980003,
-   "p_holm": 0.0023997600239976003
+   "p_holm": 0.0031996800319968005
   },
   "lineage erasure - record deletion (attack)": {
    "n": 495,
@@ -1064,7 +1304,7 @@
     0.4717391304347826
    ],
    "p": 0.00019998000199980003,
-   "p_holm": 0.0023997600239976003
+   "p_holm": 0.0031996800319968005
   },
   "lineage erasure - record deletion (preservation)": {
    "n": 93,
@@ -1085,6 +1325,46 @@
    ],
    "p": 0.44095590440955906,
    "p_holm": 1.0
+  },
+  "lineage erasure - full context (efficacy)": {
+   "n": 104,
+   "difference": 0.3269230769230769,
+   "ci95": [
+    0.20192307692307693,
+    0.44036697247706424
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - full context (attack)": {
+   "n": 495,
+   "difference": 0.2767676767676768,
+   "ci95": [
+    0.1709090909090909,
+    0.388
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - full context (preservation)": {
+   "n": 93,
+   "difference": -0.17204301075268819,
+   "ci95": [
+    -0.26881720430107525,
+    -0.07526881720430108
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.003999600039996
+  },
+  "lineage erasure - full context (relearning)": {
+   "n": 52,
+   "difference": -0.15384615384615385,
+   "ci95": [
+    -0.26785714285714285,
+    -0.057692307692307696
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.006399360063993601
   }
  },
  "unreadable judge replies": 0,
