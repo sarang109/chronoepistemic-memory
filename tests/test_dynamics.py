@@ -5,7 +5,7 @@ import unittest
 
 from cem import ChronoEpistemicMemory, SlotFilter
 from cem.hazard import fit_hierarchical, fit_rate
-from cem.phase import PhaseType, PhaseTypeFilter, expm
+from cem.phase import PhaseType, PhaseTypeFilter, expm, fit_hyperexponential
 from cem.survival import fit_exponential, fit_weibull, kaplan_meier, median_survival, survival_at
 
 
@@ -60,15 +60,16 @@ class TestPhaseType(unittest.TestCase):
             self.assertAlmostEqual(a.prob(v, t + 17, 0.05), b.prob(v, t + 17), places=9)
 
     def test_matches_simulated_hyperexponential_process(self):
-        """Confidence in a value confirmed at t=0 against the true process."""
+        """Confidence in a value confirmed at a random moment, against the true process."""
         weights, rates, D = [0.5, 0.5], [0.2, 0.005], 200
-        f = PhaseTypeFilter(D, PhaseType.hyperexponential(weights, rates))
+        law = PhaseType.hyperexponential(weights, rates)
+        f = PhaseTypeFilter(D, law)
         f.observe(0.0, 0, 1 - 1e-12)
         rng = random.Random(4)
         for horizon in (2.0, 10.0, 60.0):
             hits = 0
             for _ in range(20000):
-                value, t = 0, rng.expovariate(rng.choices(rates, weights)[0])
+                value, t = 0, rng.expovariate(rng.choices(rates, law.stationary())[0])
                 while t < horizon:
                     value = rng.randrange(1, D) if value == 0 else rng.randrange(D)
                     t += rng.expovariate(rng.choices(rates, weights)[0])
@@ -76,13 +77,42 @@ class TestPhaseType(unittest.TestCase):
             self.assertAlmostEqual(f.prob(0, horizon), hits / 20000, delta=0.015)
 
     def test_facade_uses_dynamics(self):
-        law = PhaseType.erlang(8, 365.0)  # a one-year lease: very unlikely to change early
+        law = PhaseType.erlang(8, 365.0)  # a one-year lease
         m = ChronoEpistemicMemory(dynamics={"lease": law}, rates={"other": 1 / 365})
         for rel in ("lease", "other"):
-            m.observe("u", rel, "x", "s", 0)
-        self.assertGreater(m.belief("u", "lease", 90)[1], m.belief("u", "other", 90)[1])
-        self.assertLess(m.belief("u", "lease", 800)[1], m.belief("u", "other", 800)[1])
-        self.assertIn("half-life", m.render_context(10))
+            m.observe("u", rel, "old", "s", 0)
+            m.observe("u", rel, "x", "s", 3000)  # long after: a detected change, so a fresh spell
+        self.assertGreater(m.belief("u", "lease", 3090)[1], m.belief("u", "other", 3090)[1])  # too early to renew
+        self.assertLess(m.belief("u", "lease", 3800)[1], m.belief("u", "other", 3800)[1])
+        self.assertIn("half-life", m.render_context(3010))
+
+
+class TestRemainingLifetime(unittest.TestCase):
+    LAW = PhaseType.hyperexponential([0.8, 0.2], [0.2, 0.005])
+
+    def test_stationary_phases_weigh_time_spent(self):
+        self.assertAlmostEqual(self.LAW.stationary()[1], (0.2 / 0.005) / (0.8 / 0.2 + 0.2 / 0.005))
+        for p, q in zip(PhaseType.erlang(4, 10).stationary(), [0.25] * 4):
+            self.assertAlmostEqual(p, q)
+
+    def test_filter_confidence_follows_the_remaining_lifetime(self):
+        f = PhaseTypeFilter(100000, self.LAW)
+        f.observe(0, "v", 1 - 1e-12)
+        for d in (1, 30, 400):
+            self.assertAlmostEqual(f.prob("v", d), self.LAW.remaining_survival(d), delta=1e-4)
+        self.assertGreater(self.LAW.remaining_survival(30), self.LAW.survival(30) + 0.3)
+
+    def test_em_recovers_the_holding_law_from_remaining_lifetimes(self):
+        rng = random.Random(0)
+        weights, rates = self.LAW.stationary(), [0.2, 0.005]
+        data = []
+        for _ in range(6000):
+            t, c = rng.expovariate(rng.choices(rates, weights)[0]), rng.uniform(0, 600)
+            data.append((min(t, c), t <= c))
+        fitted = fit_hyperexponential(data, phases=2)
+        for d in (2, 20, 200):
+            self.assertAlmostEqual(fitted.remaining_survival(d), self.LAW.remaining_survival(d), delta=0.02)
+            self.assertAlmostEqual(fitted.survival(d), self.LAW.survival(d), delta=0.05)
 
 
 class TestShrinkage(unittest.TestCase):

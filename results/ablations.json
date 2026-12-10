@@ -91,7 +91,7 @@
  },
  "age_dependence_brier": {
   "memoryless filter": 0.21644116108212041,
-  "phase-type filter": 0.1990276179156644
+  "phase-type filter": 0.19609404605153521
  },
  "leakage_by_lineage_completeness": {
   "0.0": 1.0,
