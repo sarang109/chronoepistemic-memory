@@ -22,10 +22,17 @@ class Pipeline:
         self.extractor = extractor or RuleExtractor()
         self.resolver = resolver or Resolver()
         self.min_confidence = min_confidence
-        for o in memory.ledger:  # keep names stable across restarts
-            if not o.erased and isinstance(o.value, str):
-                self.resolver.add_alias(o.value, o.value)
+        for name in self._stored_names():  # keep names stable across restarts
+            self.resolver.learn(name)
         self.rejected: list[tuple[Candidate, str]] = []
+        memory.erase_listeners.append(self._purge)
+
+    def _stored_names(self) -> set[str]:
+        return {o.value for o in self.memory.ledger if not o.erased and isinstance(o.value, str)}
+
+    def _purge(self, _receipt) -> None:
+        self.resolver.retain(self._stored_names())
+        self.rejected.clear()  # rejected candidates quote the text they came from
 
     def admit(self, c: Candidate, source: str) -> str | None:
         """Why a candidate may not be stored, or None if it may."""

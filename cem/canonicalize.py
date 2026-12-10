@@ -20,6 +20,7 @@ class Resolver:
                  confirm: Callable[[str, str], bool] | None = None):
         self.auto, self.ask, self.confirm = auto, ask, confirm
         self._canonical: dict[str, str] = {}  # folded surface form -> canonical name
+        self._learned: set[str] = set()       # names that came from stored data, not configuration
 
     def add_alias(self, alias: str, canonical: str) -> None:
         self._canonical.setdefault(fold(canonical), canonical)
@@ -27,6 +28,16 @@ class Resolver:
 
     def forget(self, canonical: str) -> None:
         self._canonical = {k: v for k, v in self._canonical.items() if v != canonical}
+        self._learned.discard(canonical)
+
+    def learn(self, name: str) -> None:
+        self._learned.add(name)
+        self.add_alias(name, name)
+
+    def retain(self, live: set[str]) -> None:
+        """Drop names learned from data that is no longer stored."""
+        for name in self._learned - live:
+            self.forget(name)
 
     def resolve(self, name: str) -> str:
         key = fold(name)
@@ -42,4 +53,5 @@ class Resolver:
                 return candidate
         display = re.sub(r"\s+", " ", str(name).strip().strip(".,;:!?\"'"))
         self._canonical[key] = display
+        self._learned.add(display)
         return display
