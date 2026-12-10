@@ -1,0 +1,36 @@
+"""Online source-reliability estimation (Dawid-Skene-lite).
+
+A report is scored against the filter's belief only when that belief was
+already confident (MAP prob >= gate) *before* seeing the report, which avoids a
+source grading itself.  Beta(a, b) prior keeps estimates sane for rare sources.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+
+
+class SourceReliability:
+    def __init__(self, prior_a: float = 8.0, prior_b: float = 2.0, gate: float = 0.9,
+                 floor: float = 0.05, ceil: float = 0.995):
+        self.a0, self.b0, self.gate = prior_a, prior_b, gate
+        self.floor, self.ceil = floor, ceil
+        self.agree = defaultdict(float)
+        self.total = defaultdict(float)
+        self.fixed = {}
+
+    def fix(self, source: str, rho: float) -> None:
+        """Pin a reliability (e.g. a verified tool API or an explicit user correction)."""
+        self.fixed[source] = rho
+
+    def rho(self, source: str) -> float:
+        if source in self.fixed:
+            return self.fixed[source]
+        r = (self.a0 + self.agree[source]) / (self.a0 + self.b0 + self.total[source])
+        return min(max(r, self.floor), self.ceil)
+
+    def score(self, source: str, reported, map_value, map_prob: float) -> None:
+        if map_value is None or map_prob < self.gate:
+            return
+        self.total[source] += 1
+        if reported == map_value:
+            self.agree[source] += 1

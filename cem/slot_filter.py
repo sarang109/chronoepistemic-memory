@@ -1,0 +1,104 @@
+"""Exact Bayesian forward filter for one memory slot (subject, relation).
+
+Generative model (the "slot process"):
+  * The true value X(t) of a slot takes values in a domain of size D (D may be
+    very large; unseen values are tracked as one symmetric residual).
+  * X(t) is a continuous-time Markov jump process: at rate `lam` the value jumps
+    to a uniformly random *different* value.  1/lam is the mean validity time of
+    a fact of this relation class ("half-life" = ln2/lam).  The prediction step
+    uses the exact transition law of this chain (see `_decay`).
+  * A source s reports value v with reliability rho_s:
+        P(report = v | X = v) = rho_s
+        P(report = v | X = u != v) = (1 - rho_s) / (D - 1)
+
+This single model contains the two most common production heuristics as limits
+(see Theorem 1 in the blueprint):
+  * rho -> 1            : last-write-wins (supersession)
+  * lam = 0, rho fixed  : reliability-weighted majority vote (static Bayes)
+
+The representation is sparse: only values that were ever observed are stored;
+all never-observed values are exchangeable and share the residual mass `r`.
+"""
+from __future__ import annotations
+
+import math
+from typing import Dict, Optional, Tuple
+
+
+class SlotFilter:
+    __slots__ = ("D", "p", "r", "t")
+
+    def __init__(self, domain_size: int = 1000):
+        if domain_size < 2:
+            raise ValueError("domain_size must be >= 2")
+        self.D = domain_size
+        self.p: Dict[object, float] = {}
+        self.r = 1.0 / domain_size  # mass of EACH never-observed value
+        self.t: Optional[float] = None
+
+    # ------------------------------------------------------------------ time
+    def _decay(self, dt: float, lam: float) -> Tuple[float, float]:
+        """Exact transition of the uniform-jump CTMC over a gap dt:
+            P(X(t+dt) = v) = 1/D + (P(X(t) = v) - 1/D) * exp(-lam * D/(D-1) * dt)
+        written as  a * p + c * (1 - p)  with  c = (1 - A)/D,  a = A + c.
+        (Includes paths that leave v and later return; -> exp(-lam*dt) as D -> inf.)"""
+        A = math.exp(-lam * self.D / (self.D - 1) * dt)
+        c = (1.0 - A) / self.D
+        return A + c, c
+
+    def advance(self, t: float, lam: float) -> None:
+        """Propagate the belief forward to time t (prediction step)."""
+        if self.t is None:
+            self.t = t
+            return
+        dt = t - self.t
+        if dt < 0:
+            raise ValueError("observations must arrive in time order; replay the slot instead")
+        if dt > 0:
+            a, c = self._decay(dt, lam)
+            for v, pv in self.p.items():
+                self.p[v] = a * pv + c * (1.0 - pv)
+            self.r = a * self.r + c * (1.0 - self.r)
+            self.t = t
+
+    # ----------------------------------------------------------- observation
+    def predictive(self, v, rho: float) -> float:
+        pv = self.p.get(v, self.r)
+        return rho * pv + (1.0 - rho) / (self.D - 1) * (1.0 - pv)
+
+    def observe(self, t: float, v, rho: float, lam: float) -> float:
+        """Condition on a report; returns its predictive probability (for
+        marginal-likelihood fitting of lam and rho)."""
+        self.advance(t, lam)
+        if v not in self.p:
+            self.p[v] = self.r
+        lik = self.predictive(v, rho)
+        w = (1.0 - rho) / (self.D - 1)
+        for u in self.p:
+            self.p[u] *= rho if u == v else w
+        self.r *= w
+        z = sum(self.p.values()) + self.r * (self.D - len(self.p))
+        for u in self.p:
+            self.p[u] /= z
+        self.r /= z
+        return lik
+
+    # ----------------------------------------------------------------- query
+    def prob(self, v, t: Optional[float] = None, lam: float = 0.0) -> float:
+        """P(X(t) = v | reports so far), without mutating the filter."""
+        pv = self.p.get(v, self.r)
+        if t is None or self.t is None or t <= self.t:
+            return pv
+        a, c = self._decay(t - self.t, lam)
+        return a * pv + c * (1.0 - pv)
+
+    def map(self, t: Optional[float] = None, lam: float = 0.0):
+        """Most probable value at time t and its probability (None if nothing seen)."""
+        if not self.p:
+            return None, self.prob(None, t, lam)
+        v = max(self.p, key=self.p.get)
+        return v, self.prob(v, t, lam)
+
+    def distribution(self, t: Optional[float] = None, lam: float = 0.0, top: int = 5):
+        items = sorted(self.p, key=self.p.get, reverse=True)[:top]
+        return [(v, self.prob(v, t, lam)) for v in items]
