@@ -40,7 +40,7 @@ _RULES = [
     ("team", r"(?i:\bi(?:'m| am)\s+(?:now\s+)?(?:on|in)\s+the\s+)" + _NAME + r"(?i:\s+team)"),
     ("job_title", r"(?i:\bi(?:'m| am)\s+(?:now\s+)?(?:a|an|the)\s+)([\w \-]{3,40}?)(?i:\s+at\s+)"),
     ("current_project", r"(?i:\bi(?:'m| am)\s+(?:now\s+)?working\s+on\s+(?:the\s+)?)" + _NAME),
-    ("travel_location", r"(?i:\bi(?:'m| am)\s+(?:travell?ing|flying|visiting)\s+(?:to\s+)?)" + _NAME),
+    ("travel_location", r"(?i:\bi(?:'m| am)\s+(?:(?:travell?ing|flying)\s+to|visiting)\s+)" + _NAME),
     ("dietary_preference", r"(?i:\bi(?:'m| am)\s+(?:now\s+)?(vegan|vegetarian|pescatarian|low-carb|gluten-free)\b)"),
     ("test_runner", r"(?i:\b(?:we|the repo|this project)\s+(?:now\s+)?(?:use|uses|switched to|migrated to)\s+)"
                     r"(?i:(jest|vitest|pytest|mocha|rspec|unittest))\b"),

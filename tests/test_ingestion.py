@@ -27,6 +27,12 @@ class TestRuleExtractor(unittest.TestCase):
         self.assertEqual(one("If I moved to Paris I'd learn French.")[:1], [("home_city", "Paris", "hypothetical")])
         self.assertEqual(one("Sam said you moved to Denver."), [("home_city", "Denver", "reported_by_other")])
 
+    def test_an_airline_is_not_a_destination(self):
+        rules = RuleExtractor()
+        self.assertEqual(rules.extract("I'm flying Spirit Airlines."), [])
+        self.assertEqual(rules.extract("I'm flying to Porto.")[0].value, "Porto")
+        self.assertEqual(rules.extract("I am visiting Kyoto.")[0].value, "Kyoto")
+
     def test_questions_are_not_facts(self):
         self.assertEqual(one("Do I live in Seattle?"), [])
 
