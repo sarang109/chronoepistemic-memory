@@ -48,3 +48,8 @@ e4:
 
 e5:
 	$(PY) experiments/e5_model_free.py
+
+# make e6 BEMULA=path/to/bemula-benchmark
+.PHONY: e6
+e6:
+	$(PY) experiments/e6_bemula.py --repo $(BEMULA)
