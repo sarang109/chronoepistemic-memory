@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from .api import MemoryTools, open_agent_memory
+from .api import MemoryTools
 from .store import Store
 
 
@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     store = Store.connect(args.database)
     try:
-        return run(args, MemoryTools(open_agent_memory(store, args.tenant)))
+        return run(args, MemoryTools.for_store(store, args.tenant))
     finally:
         store.close()
 

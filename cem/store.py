@@ -9,6 +9,10 @@ versions are not left behind (WAL archives and backups need their own expiry).
 
 Loading fails closed: a derivation whose support is missing (for example because
 a crash interrupted an erasure) is dropped or withheld, never silently shown.
+
+Each tenant has a revision number that every write checks and advances in the
+same transaction.  A process holding an older copy, for instance one that has not
+seen another process's erasure, gets `StaleMemory` and writes nothing.
 """
 from __future__ import annotations
 
@@ -36,6 +40,10 @@ SCHEMA = [
     """CREATE TABLE IF NOT EXISTS meta (
         tenant_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (tenant_id, key))""",
 ]
+
+
+class StaleMemory(RuntimeError):
+    """Another writer changed this tenant; reopen the memory and try again."""
 
 
 class Store:
@@ -68,14 +76,31 @@ class Store:
         cursor.execute(sql.replace("?", self.ph), params)
         return cursor
 
-    def _transaction(self, statements) -> None:
+    def _transaction(self, tenant: str, statements, expected: int | None = None) -> int:
+        """Run `statements` and advance the tenant's revision, all or nothing."""
         try:
+            self._run("INSERT INTO meta VALUES (?, 'revision', '0') ON CONFLICT (tenant_id, key) DO NOTHING",
+                      (tenant,))
+            current = int(self._run("SELECT value FROM meta WHERE tenant_id = ? AND key = 'revision'",
+                                    (tenant,)).fetchone()[0])
+            if expected is not None and current != expected:
+                raise StaleMemory(f"tenant {tenant!r} was changed by another writer")
+            # the WHERE clause repeats the check for writers that commit between the read and here
+            if self._run("UPDATE meta SET value = ? WHERE tenant_id = ? AND key = 'revision' AND value = ?",
+                         (str(current + 1), tenant, str(current))).rowcount != 1:
+                raise StaleMemory(f"tenant {tenant!r} was changed by another writer")
             for sql, params in statements:
                 self._run(sql, params)
             self.db.commit()
         except Exception:
             self.db.rollback()
             raise
+        return current + 1
+
+    def revision(self, tenant: str) -> int:
+        row = self._run("SELECT value FROM meta WHERE tenant_id = ? AND key = 'revision'", (tenant,)).fetchone()
+        self.db.commit()  # do not leave a read transaction open
+        return int(row[0]) if row else 0
 
     def _purge(self) -> None:
         """Remove dead copies of overwritten rows."""
@@ -92,24 +117,25 @@ class Store:
             self.db.autocommit = False
 
     # ------------------------------------------------------------ writing
-    def add_observation(self, tenant: str, seq: int, o: Observation) -> None:
-        self._transaction([(
+    def add_observation(self, tenant: str, seq: int, o: Observation, expected: int | None = None) -> int:
+        return self._transaction(tenant, [(
             "INSERT INTO observation VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (tenant, seq, o.obs_id, o.subject, o.relation, json.dumps(o.value), o.text, o.source, o.modality,
-             o.confidence, o.t_event, o.t_recorded, 0))])
+             o.confidence, o.t_event, o.t_recorded, 0))], expected)
 
-    def erase_observations(self, tenant: str, tombstones: list[Tombstone]) -> None:
+    def erase_observations(self, tenant: str, tombstones: list[Tombstone], expected: int | None = None) -> int:
         statements = []
         for t in tombstones:
             statements.append(("UPDATE observation SET value_json = NULL, text_span = NULL, erased = 1 "
                                "WHERE tenant_id = ? AND obs_id = ?", (tenant, t.obs_id)))
             statements.append(("INSERT INTO tombstone VALUES (?, ?, ?, ?, ?)",
                                (tenant, t.obs_id, t.t_erased, t.reason, t.digest)))
-        self._transaction(statements)
+        revision = self._transaction(tenant, statements, expected)
         self._purge()
+        return revision
 
     def save_state(self, tenant: str, upserts: list[tuple], deletes: list[str], meta: dict[str, str],
-                   purge: bool = False) -> None:
+                   purge: bool = False, expected: int | None = None) -> int | None:
         """Write changed derivations and metadata.  `purge` when text was removed."""
         statements = [("DELETE FROM derived WHERE tenant_id = ? AND der_id = ?", (tenant, did))
                       for did in [*deletes, *(row[0] for row in upserts)]]
@@ -117,10 +143,10 @@ class Store:
         for key, value in meta.items():
             statements.append(("DELETE FROM meta WHERE tenant_id = ? AND key = ?", (tenant, key)))
             statements.append(("INSERT INTO meta VALUES (?, ?, ?)", (tenant, key, value)))
-        if statements:
-            self._transaction(statements)
+        revision = self._transaction(tenant, statements, expected) if statements else expected
         if purge:
             self._purge()
+        return revision
 
     # ------------------------------------------------------------ reading
     def meta(self, tenant: str) -> dict[str, str]:
@@ -143,18 +169,21 @@ class Store:
 
 
 class _StoreJournal(Journal):
-    def __init__(self, store: Store, tenant: str, seq: int):
-        self.store, self.tenant, self.seq = store, tenant, seq
+    def __init__(self, store: Store, tenant: str, seq: int, revision: int):
+        self.store, self.tenant, self.seq, self.revision = store, tenant, seq, revision
         self.rows: dict[str, tuple] = {}  # what the database holds, by derived id
         self.meta: dict[str, str] = {}
 
+    def stale(self) -> bool:
+        return self.store.revision(self.tenant) != self.revision
+
     def observed(self, o: Observation) -> None:
-        self.store.add_observation(self.tenant, self.seq, o)
+        self.revision = self.store.add_observation(self.tenant, self.seq, o, self.revision)
         self.seq += 1
 
     def erasing(self, observations, t: float, reason: str) -> None:
         tombstones = [Tombstone(o.obs_id, t, reason, self.digests[o.obs_id]) for o in observations]
-        self.store.erase_observations(self.tenant, tombstones)
+        self.revision = self.store.erase_observations(self.tenant, tombstones, self.revision)
 
     def bind(self, memory: ChronoEpistemicMemory) -> None:
         self.digests = _Digests(memory)
@@ -179,7 +208,7 @@ class _StoreJournal(Journal):
         removed_text = any(self.rows[did][2] is not None for did in deletes) or any(
             row[0] in self.rows and self.rows[row[0]][2] not in (None, row[2]) for row in upserts)
         meta = {k: v for k, v in _meta(memory).items() if self.meta.get(k) != v}
-        self.store.save_state(self.tenant, upserts, deletes, meta, purge=removed_text)
+        self.revision = self.store.save_state(self.tenant, upserts, deletes, meta, removed_text, self.revision)
         self.rows = current
         self.meta.update(meta)
 
@@ -219,6 +248,7 @@ def _meta(memory: ChronoEpistemicMemory) -> dict[str, str]:
 def open_memory(store: Store, tenant: str, factory=ChronoEpistemicMemory, **config) -> ChronoEpistemicMemory:
     """Load a tenant's memory and keep it persisted.  `config` (rates, dynamics,
     implications, ...) is code, not data, and is supplied on every open."""
+    revision = store.revision(tenant)  # read first: a write during loading then shows up as stale
     meta = store.meta(tenant)
     ledger = Ledger(bytes.fromhex(meta["ledger_key"]) if "ledger_key" in meta else None)
     count = 0
@@ -264,7 +294,7 @@ def open_memory(store: Store, tenant: str, factory=ChronoEpistemicMemory, **conf
         node = memory.graph.nodes[nid]
         node.withheld, node.payload = True, None
 
-    journal = _StoreJournal(store, tenant, count)
+    journal = _StoreJournal(store, tenant, count, revision)
     journal.bind(memory)
     journal.load()
     memory.journal = journal
