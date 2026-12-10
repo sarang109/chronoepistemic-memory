@@ -103,6 +103,18 @@ class Ledger:
     def slots(self) -> Iterator[Slot]:
         return iter(self._by_slot)
 
+    def discard(self, oid: str) -> None:
+        """Roll back an append that could not be persisted (not a form of erasure)."""
+        o = self._obs.pop(oid)
+        self._by_slot[o.slot].remove(oid)
+
+    def restore(self, o: Observation, tombstone: Tombstone | None = None) -> None:
+        """Re-insert a persisted record in its original transaction order."""
+        self._obs[o.obs_id] = o
+        self._by_slot.setdefault(o.slot, []).append(o.obs_id)
+        if tombstone:
+            self.tombstones[o.obs_id] = tombstone
+
     def supports(self, slot: Slot, value) -> bool:
         """Does any live observation of the slot still mention `value`?"""
         return any(o.value == value for o in self.slot_history(slot))

@@ -64,6 +64,18 @@ class ErasureReceipt:
         return node_id in self.erased
 
 
+class Journal:
+    """Persistence hooks.  The default keeps everything in process memory."""
+
+    def observed(self, o: Observation) -> None: ...
+
+    def erasing(self, observations: list[Observation], t: float, reason: str) -> None:
+        """Called before any in-memory change, with the ledger already tombstoned."""
+
+    def changed(self, memory: ChronoEpistemicMemory) -> None:
+        """Derivations or learned parameters changed."""
+
+
 class ChronoEpistemicMemory:
     def __init__(self, domain_size: int = 1000, default_rate: float = 1 / 180,
                  rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4,
@@ -95,6 +107,7 @@ class ChronoEpistemicMemory:
         self._applied: dict[Slot, list[tuple[float, float, Observation | None, float]]] = defaultdict(list)
         self._said: dict[tuple, float] = {}  # (slot, source, value, modality) -> last valid time
         self._now = 0.0
+        self.journal = Journal()
         for o in self.ledger:
             self._anchor(o)
         self._replay()
@@ -243,6 +256,11 @@ class ChronoEpistemicMemory:
         recorded = max(t, self._now) if recorded_at is None else recorded_at
         o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text,
                                confidence=confidence)
+        try:
+            self.journal.observed(o)
+        except Exception:
+            self.ledger.discard(o.obs_id)
+            raise
         self._anchor(o)
         self._apply(o)
         return o
@@ -251,6 +269,7 @@ class ChronoEpistemicMemory:
         """Retroactive re-scoring, e.g. after a source is found to be poisoned."""
         self.reliability.fix(source, rho)
         self._replay()
+        self.journal.changed(self)
 
     def replay(self) -> None:
         """Recompute all derived state from the ledger (after a configuration change)."""
@@ -297,6 +316,7 @@ class ChronoEpistemicMemory:
             self._props[pid] = prop
         self.graph.add_derived(f"der:{did}", js, payload=statement)
         self.rules[did] = rule
+        self.journal.changed(self)
 
     def feedback(self, did: str, valid: bool, t: float | None = None) -> None:
         """Record whether a derived belief turned out to be right."""
@@ -307,12 +327,14 @@ class ChronoEpistemicMemory:
         t = self._now if t is None else t
         confidence = self.graph.joint(premises, lambda k: self.prop_conf(k, t), self._exclusive_group)
         self.derivation.record(self.rules.get(did, "default"), did, confidence, valid)
+        self.journal.changed(self)
 
     def rematerialise(self, did: str, statement: str) -> None:
         """Replace the content of a withheld derived belief with text produced
         from its surviving justifications only."""
         node = self.graph.nodes[f"der:{did}"]
         node.payload, node.withheld = statement, False
+        self.journal.changed(self)
 
     def statement(self, did: str) -> str | None:
         node = self.graph.nodes.get(f"der:{did}")
@@ -437,10 +459,13 @@ class ChronoEpistemicMemory:
         receipt = ErasureReceipt(live, t, reason)
         if not live:
             return receipt
+        targets = []
         for obs_id in live:
             o = self.ledger.get(obs_id)
-            slot, value = o.slot, o.value
+            targets.append((obs_id, o.slot, o.value))
             self.ledger.erase(obs_id, t, reason)
+        self.journal.erasing([self.ledger.get(i) for i in live], t, reason)  # destroy content first
+        for obs_id, slot, value in targets:
             receipt.erased += self.graph.erase(f"obs:{obs_id}")
             # If no other live report mentions the value, the proposition itself
             # is erased content: remove it and everything that rests only on it.
@@ -458,6 +483,7 @@ class ChronoEpistemicMemory:
             self._replay()
         self._rematerialise_withheld()
         receipt.withheld = [k for k, n in self.graph.nodes.items() if n.withheld]
+        self.journal.changed(self)
         for listener in self.erase_listeners:
             listener(receipt)
         return receipt
@@ -501,6 +527,7 @@ class ChronoEpistemicMemory:
             self.rates[rel] = fit_rate(by_rel[rel], self.D, prior=self.rate_priors.get(rel))
             self.fitted.add(rel)
         self._replay()
+        self.journal.changed(self)
         return dict(self.rates)
 
     def to_verify(self, t: float, cost_error: float, cost_verify: float) -> list[tuple[Slot, object, float]]:
