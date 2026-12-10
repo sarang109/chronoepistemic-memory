@@ -1,0 +1,56 @@
+{
+ "instances": 100,
+ "model": "gpt-6-luna",
+ "judge": "gpt-6.1-terra",
+ "arms": {
+  "retrieval": {
+   "overall": 0.23,
+   "T1 dim1": 0.2,
+   "T1 dim2": 0.02,
+   "T1 dim3": 0.52,
+   "T2 dim1": 0.12,
+   "T2 dim2": 0.1,
+   "T2 dim3": 0.42
+  },
+  "latest-wins": {
+   "overall": 0.23666666666666666,
+   "T1 dim1": 0.3,
+   "T1 dim2": 0.04,
+   "T1 dim3": 0.5,
+   "T2 dim1": 0.14,
+   "T2 dim2": 0.08,
+   "T2 dim3": 0.36
+  },
+  "sjr invalidation": {
+   "overall": 0.41333333333333333,
+   "T1 dim1": 0.7,
+   "T1 dim2": 0.14,
+   "T1 dim3": 0.54,
+   "T2 dim1": 0.56,
+   "T2 dim2": 0.16,
+   "T2 dim3": 0.38
+  }
+ },
+ "comparisons": {
+  "sjr invalidation - retrieval": {
+   "n": 300,
+   "difference": 0.18333333333333332,
+   "ci95": [
+    0.12666666666666668,
+    0.23666666666666666
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.00039996000399960006
+  },
+  "sjr invalidation - latest-wins": {
+   "n": 300,
+   "difference": 0.17666666666666667,
+   "ci95": [
+    0.12333333333333334,
+    0.23
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.00039996000399960006
+  }
+ }
+}
