@@ -53,3 +53,13 @@ e5:
 .PHONY: e6
 e6:
 	$(PY) experiments/e6_bemula.py --repo $(BEMULA)
+
+# make e7 MEMORA=path/to/Memora PERIOD=weekly
+PERIOD ?= weekly
+.PHONY: e7 e8
+e7:
+	$(PY) experiments/e7_memora.py --repo $(MEMORA) --period $(PERIOD)
+
+# make e8 STALE=path/to/STALE STALE_DATA=T1_T2_400_FULL.json
+e8:
+	$(PY) experiments/e8_stale.py --data $(STALE_DATA) --repo $(STALE)
