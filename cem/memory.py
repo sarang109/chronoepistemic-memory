@@ -25,12 +25,12 @@ from .justification import JustificationGraph
 from .ledger import Ledger, Observation, Slot
 from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
-from .reliability import SourceReliability
+from .reliability import DerivationReliability, SourceReliability
 from .slot_filter import SlotFilter
 from .structured import NumericFilter, NumericLaw, SetFilter, SetLaw
 
 Premise = tuple[str, str, object]  # (subject, relation, value)
-Justification = tuple[Sequence[object], Sequence[str], float]  # (premises, lineage_ids, q)
+Justification = tuple[Sequence[object], Sequence[str], "float | None"]  # (premises, lineage_ids, q)
 Rematerialiser = Callable[[str, list[str]], "str | None"]  # (derived_id, surviving premises) -> text
 
 EVIDENTIAL = ("assert", "negate", "reported_by_other", "inferred")  # modalities that condition a slot
@@ -78,6 +78,8 @@ class ChronoEpistemicMemory:
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
+        self.derivation = DerivationReliability()
+        self.rules: dict[str, str] = {}  # derived id -> kind of inference that produced it
         self.filters: dict[Slot, SlotFilter] = {}
         self.graph = JustificationGraph(hi=hi, lo=lo)
         self.rematerialiser = rematerialiser
@@ -183,17 +185,20 @@ class ChronoEpistemicMemory:
         self._replay()
 
     # -------------------------------------------------------------- derive
-    def derive(self, did: str, statement: str, justifications: Sequence[Justification]) -> None:
+    def derive(self, did: str, statement: str, justifications: Sequence[Justification],
+               rule: str = "default") -> None:
         """justifications: [(premises, lineage_ids, q)].  A premise is a slot
         proposition (subject, relation, value) or the id of another derived
         belief ("der:x"); lineage lists what the deriving model actually read.
-        A derivation that cites nothing, or cites something unknown, is refused."""
+        A derivation that cites nothing, or cites something unknown, is refused.
+        With q=None the reliability learned for `rule` is used."""
         if not justifications:
             raise ValueError("cite-or-don't-write: a derived belief must cite its support")
         js, new_props = [], {}
         for premises, lineage, q in justifications:
             if not premises and not lineage:
                 raise ValueError("cite-or-don't-write: a derived belief must cite its support")
+            q = self.derivation.q(rule) if q is None else q
             if not 0 < q <= 1:
                 raise ValueError("inference reliability q must be in (0, 1]")
             ids = []
@@ -219,6 +224,17 @@ class ChronoEpistemicMemory:
             self.graph.add_base(pid, 0.0)
             self._props[pid] = prop
         self.graph.add_derived(f"der:{did}", js, payload=statement)
+        self.rules[did] = rule
+
+    def feedback(self, did: str, valid: bool, t: float | None = None) -> None:
+        """Record whether a derived belief turned out to be right."""
+        node = self.graph.nodes[f"der:{did}"]
+        if len(node.justifications) != 1:
+            return  # the outcome cannot be attributed to one inference step
+        premises = [p for p in node.justifications[0][0] if not p.startswith("obs:")]
+        t = self._now if t is None else t
+        confidence = self.graph.joint(premises, lambda k: self.prop_conf(k, t), self._exclusive_group)
+        self.derivation.record(self.rules.get(did, "default"), did, confidence, valid)
 
     def rematerialise(self, did: str, statement: str) -> None:
         """Replace the content of a withheld derived belief with text produced
@@ -271,12 +287,61 @@ class ChronoEpistemicMemory:
         t = self._now if t is None else t
         return 0.0 if f is None else f.prob(freeze(value), t, self.rate(relation))
 
-    def derived(self, did: str, t: float | None = None) -> float:
-        nid = f"der:{did}"
-        if nid not in self.graph.nodes:
-            return 0.0
+    def _exclusive_group(self, pid: str) -> str:
+        """Values of one categorical slot exclude each other; set members and
+        numeric ranges do not."""
+        if pid in self._props:
+            s, r, _ = self._props[pid]
+            if not isinstance(self.dynamics.get(r), (SetLaw, NumericLaw)):
+                return f"slot:{s}|{r}"
+        return pid
+
+    def node_id(self, belief) -> str | None:
+        """Graph id of a derived id ("badge" or "der:badge") or of a premise tuple."""
+        if isinstance(belief, str):
+            nid = belief if belief.startswith(("der:", "prop:")) else f"der:{belief}"
+        else:
+            nid = prop_id(belief[0], belief[1], freeze(belief[2]))
+        return nid if nid in self.graph.nodes else None
+
+    def validity(self, beliefs: Sequence[object], t: float | None = None,
+                 assume: Sequence[str] = ()) -> float:
+        """Joint probability that every belief holds at time t, with shared and
+        mutually exclusive support handled exactly.  `assume` lists proposition
+        ids to take as true (used to price a verification)."""
         t = self._now if t is None else t
-        return self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
+        ids, free = [], 1.0
+        for b in beliefs:
+            nid = self.node_id(b)
+            if nid is not None:
+                ids.append(nid)
+            elif isinstance(b, str):
+                return 0.0
+            else:  # a proposition no derivation has cited yet
+                free *= self.prop_conf_of(b[0], b[1], b[2], t)
+        assumed = set(assume)
+        taken = {self._exclusive_group(p): p for p in assumed}
+
+        def conf(k: str) -> float:
+            if k in assumed:
+                return 1.0
+            return 0.0 if self._exclusive_group(k) in taken else self.prop_conf(k, t)
+
+        return free * self.graph.joint(ids, conf, self._exclusive_group)
+
+    def support(self, beliefs: Sequence[object]) -> dict[str, Premise]:
+        """Every slot proposition that the beliefs rest on."""
+        out, stack = {}, [n for n in (self.node_id(b) for b in beliefs) if n]
+        while stack:
+            k = stack.pop()
+            if k in self._props:
+                out[k] = self._props[k]
+            for prem, _ in self.graph.nodes[k].justifications:
+                stack.extend(prem)
+        return out
+
+    def derived(self, did: str, t: float | None = None) -> float:
+        return self.validity([f"der:{did}"], t)
 
     def history(self, subject: str, relation: str, as_of: float | None = None) -> list[Observation]:
         return self.ledger.slot_history((subject, relation), as_of)
@@ -312,6 +377,9 @@ class ChronoEpistemicMemory:
                 receipt.erased += self.graph.erase(pid)
         for gone in receipt.erased:
             self._props.pop(gone, None)
+            if gone.startswith("der:"):
+                self.derivation.forget(gone[len("der:"):])
+                self.rules.pop(gone[len("der:"):], None)
         if self.fitted:
             self.refit_rates(self.fitted)  # fitted rates must not remember the erased report
         else:
@@ -389,7 +457,7 @@ class ChronoEpistemicMemory:
                          f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():
             if nid.startswith("der:") and not n.withheld:
-                c = self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
+                c = self.validity([nid], t)
                 if c >= min_conf:
                     lines.append(f"- (derived) {n.payload}  [p={c:.2f}]")
         return "\n".join(lines)

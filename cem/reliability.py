@@ -44,3 +44,40 @@ class SourceReliability:
         if map_value is None or map_prob < self.gate:
             return
         self.record(source, (reported == map_value) != negated)
+
+
+class DerivationReliability:
+    """Learn q for each kind of inference from later checks of its conclusions.
+
+    A conclusion drawn from premises of joint confidence c is valid with
+    probability q*c, so q is the MAP estimate over (c, outcome) pairs under a
+    Beta prior.  Outcomes are keyed by derived id so erasure can remove them."""
+
+    def __init__(self, prior_a: float = 9.0, prior_b: float = 1.0):
+        self.a, self.b = prior_a, prior_b
+        self.outcomes: dict[str, list[tuple[str, float, bool]]] = {}  # rule -> [(did, c, valid)]
+
+    def record(self, rule: str, did: str, premise_confidence: float, valid: bool) -> None:
+        self.outcomes.setdefault(rule, []).append((did, min(max(premise_confidence, 0.0), 1.0), valid))
+
+    def forget(self, did: str) -> None:
+        for rule, rows in self.outcomes.items():
+            self.outcomes[rule] = [row for row in rows if row[0] != did]
+
+    def q(self, rule: str) -> float:
+        rows = self.outcomes.get(rule, [])
+
+        def score(q: float) -> float:  # derivative of the log posterior, decreasing in q
+            total = (self.a - 1) / q - (self.b - 1) / (1 - q)
+            for _, c, valid in rows:
+                if c > 0:
+                    total += 1 / q if valid else -c / (1 - q * c)
+            return total
+
+        lo, hi = 1e-6, 1 - 1e-9
+        if score(hi) >= 0:
+            return hi
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if score(mid) > 0 else (lo, mid)
+        return (lo + hi) / 2

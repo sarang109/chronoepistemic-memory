@@ -89,11 +89,15 @@ class JustificationGraph:
             miss *= 1.0 - s
         return 1.0 - miss
 
-    def evaluate(self, nid: str, base_conf: Callable[[str], float]) -> float:
+    def evaluate(self, nid: str, base_conf: Callable[[str], float],
+                 fixed: dict[str, float] | None = None) -> float:
         """Lazy, time-indexed evaluation: base confidences supplied by caller
         (e.g. slot filters advanced to query time).  Memoised per call and
-        iterative, so arbitrarily long derivation chains are safe."""
-        memo: dict[str, float] = {}
+        iterative, so arbitrarily long derivation chains are safe.
+
+        This treats every citation as independent, which is exact when no node
+        is cited twice; use `joint` when support is shared."""
+        memo: dict[str, float] = dict(fixed or {})
         stack = [nid]
         while stack:
             k = stack[-1]
@@ -112,6 +116,70 @@ class JustificationGraph:
             memo[k] = self._eval(n, memo.__getitem__)
             stack.pop()
         return memo[nid]
+
+    def joint(self, nids: Iterable[str], base_conf: Callable[[str], float],
+              group_of: Callable[[str], str] | None = None, max_worlds: int = 4096) -> float:
+        """P(every node in `nids` holds) under possible-world semantics.
+
+        Each base node is an event, each justification fires independently with
+        probability q, and base nodes with the same `group_of` key are mutually
+        exclusive (two values of one slot).  Only variables cited more than once
+        are enumerated; the rest of the graph is then a tree, where the product
+        formula is exact (Theorem 11).  Falls back to the independence
+        approximation if more than `max_worlds` combinations would be needed."""
+        roots = list(nids)
+        group_of = group_of or (lambda k: k)
+        scope, cited, stack = set(), {}, list(roots)
+        for r in roots:
+            cited[r] = cited.get(r, 0) + 1
+        while stack:
+            k = stack.pop()
+            if k in scope:
+                continue
+            scope.add(k)
+            for prem, _ in self.nodes[k].justifications:
+                for p in prem:
+                    cited[p] = cited.get(p, 0) + 1
+                    stack.append(p)
+        groups: dict[str, list[str]] = {}
+        for k in scope:
+            if self.nodes[k].base and not k.startswith("obs:"):  # observation anchors are certain
+                groups.setdefault(group_of(k), []).append(k)
+        slots = [sorted(m) for m in groups.values() if len(m) > 1 or cited[m[0]] > 1]
+        shared = sorted((k for k in scope if not self.nodes[k].base and cited[k] > 1),
+                        key=lambda k: self.nodes[k].rank)
+        worlds = 1
+        for members in slots:
+            worlds *= len(members) + 1
+        worlds *= 2 ** len(shared)
+
+        def product(fixed):
+            out = 1.0
+            for r in roots:
+                out *= fixed[r] if r in fixed else self.evaluate(r, base_conf, fixed)
+            return out
+
+        if worlds > max_worlds:
+            return product({})
+        base = {k: base_conf(k) for members in slots for k in members}
+
+        def walk(i: int, fixed: dict[str, float]) -> float:
+            if i < len(slots):
+                members = slots[i]
+                total = sum(base[k] for k in members)
+                scale = 1.0 / total if total > 1.0 else 1.0
+                outcomes = [(base[k] * scale, k) for k in members]
+                outcomes.append((max(0.0, 1.0 - total), None))
+                return sum(w * walk(i + 1, {**fixed, **{k: float(k == true) for k in members}})
+                           for w, true in outcomes if w > 0)
+            j = i - len(slots)
+            if j < len(shared):
+                k = shared[j]
+                p = self.evaluate(k, base_conf, fixed)
+                return sum(w * walk(i + 1, {**fixed, k: v}) for w, v in ((p, 1.0), (1.0 - p, 0.0)) if w > 0)
+            return product(fixed)
+
+        return walk(0, {})
 
     def _relabel(self, n: Node) -> None:
         old = n.label
