@@ -108,18 +108,18 @@ class Store:
         self._transaction(statements)
         self._purge()
 
-    def save_state(self, tenant: str, derived: list[tuple], meta: dict[str, str]) -> None:
-        """Replace derivations and metadata; rows that vanish are physically removed."""
-        old = dict(self._run("SELECT der_id, statement FROM derived WHERE tenant_id = ?", (tenant,)).fetchall())
-        statements = [("DELETE FROM derived WHERE tenant_id = ?", (tenant,))]
-        for row in derived:
-            statements.append(("INSERT INTO derived VALUES (?, ?, ?, ?, ?, ?, ?)", (tenant, *row)))
+    def save_state(self, tenant: str, upserts: list[tuple], deletes: list[str], meta: dict[str, str],
+                   purge: bool = False) -> None:
+        """Write changed derivations and metadata.  `purge` when text was removed."""
+        statements = [("DELETE FROM derived WHERE tenant_id = ? AND der_id = ?", (tenant, did))
+                      for did in [*deletes, *(row[0] for row in upserts)]]
+        statements += [("INSERT INTO derived VALUES (?, ?, ?, ?, ?, ?, ?)", (tenant, *row)) for row in upserts]
         for key, value in meta.items():
             statements.append(("DELETE FROM meta WHERE tenant_id = ? AND key = ?", (tenant, key)))
             statements.append(("INSERT INTO meta VALUES (?, ?, ?)", (tenant, key, value)))
-        self._transaction(statements)
-        new = {row[0]: row[2] for row in derived}
-        if any(new.get(did) != text for did, text in old.items()):
+        if statements:
+            self._transaction(statements)
+        if purge:
             self._purge()
 
     # ------------------------------------------------------------ reading
@@ -137,15 +137,16 @@ class Store:
                                t_event, t_recorded, modality, text, bool(erased), confidence),
                    tombstones.get(oid))
 
-    def derived(self, tenant: str) -> list[tuple]:
-        return self._run("SELECT der_id, statement, withheld, rule, justifications FROM derived "
+    def derived_rows(self, tenant: str) -> list[tuple]:
+        return self._run("SELECT der_id, position, statement, withheld, rule, justifications FROM derived "
                          "WHERE tenant_id = ? ORDER BY position", (tenant,)).fetchall()
 
 
 class _StoreJournal(Journal):
     def __init__(self, store: Store, tenant: str, seq: int):
         self.store, self.tenant, self.seq = store, tenant, seq
-        self.ledger_key = b""
+        self.rows: dict[str, tuple] = {}  # what the database holds, by derived id
+        self.meta: dict[str, str] = {}
 
     def observed(self, o: Observation) -> None:
         self.store.add_observation(self.tenant, self.seq, o)
@@ -156,11 +157,31 @@ class _StoreJournal(Journal):
         self.store.erase_observations(self.tenant, tombstones)
 
     def bind(self, memory: ChronoEpistemicMemory) -> None:
-        self.ledger_key = memory.ledger.key
         self.digests = _Digests(memory)
 
+    def load(self) -> None:
+        for did, position, statement, hidden, rule, raw in self.store.derived_rows(self.tenant):
+            self.rows[did] = (did, position, statement, hidden, rule, raw)
+        self.meta = self.store.meta(self.tenant)
+
     def changed(self, memory: ChronoEpistemicMemory) -> None:
-        self.store.save_state(self.tenant, _derived_rows(memory), _meta(memory))
+        position = max((row[1] for row in self.rows.values()), default=-1)
+        current = {}
+        for did, statement, hidden, rule, raw in _derived_rows(memory):
+            if did in self.rows:
+                at = self.rows[did][1]
+            else:
+                position += 1
+                at = position
+            current[did] = (did, at, statement, hidden, rule, raw)
+        upserts = [row for did, row in current.items() if self.rows.get(did) != row]
+        deletes = [did for did in self.rows if did not in current]
+        removed_text = any(self.rows[did][2] is not None for did in deletes) or any(
+            row[0] in self.rows and self.rows[row[0]][2] not in (None, row[2]) for row in upserts)
+        meta = {k: v for k, v in _meta(memory).items() if self.meta.get(k) != v}
+        self.store.save_state(self.tenant, upserts, deletes, meta, purge=removed_text)
+        self.rows = current
+        self.meta.update(meta)
 
 
 class _Digests:
@@ -174,14 +195,14 @@ class _Digests:
 def _derived_rows(memory: ChronoEpistemicMemory) -> list[tuple]:
     rows = []
     nodes = sorted((n for k, n in memory.graph.nodes.items() if k.startswith("der:")), key=lambda n: n.rank)
-    for position, node in enumerate(nodes):
+    for node in nodes:
         did = node.nid[len("der:"):]
         justifications = []
         for premises, q in node.justifications:
             props = [list(memory._props[p]) for p in sorted(premises) if p in memory._props]
             refs = sorted(p for p in premises if p not in memory._props)
             justifications.append({"props": props, "refs": refs, "q": q})
-        rows.append((did, position, node.payload, int(node.withheld), memory.rules.get(did, "default"),
+        rows.append((did, node.payload, int(node.withheld), memory.rules.get(did, "default"),
                      json.dumps(justifications)))
     return rows
 
@@ -215,7 +236,7 @@ def open_memory(store: Store, tenant: str, factory=ChronoEpistemicMemory, **conf
 
     damaged = False
     withheld = []
-    for did, statement, hidden, rule, raw in store.derived(tenant):
+    for did, _, statement, hidden, rule, raw in store.derived_rows(tenant):
         stored = json.loads(raw)
         alive = []
         for j in stored:
@@ -245,6 +266,7 @@ def open_memory(store: Store, tenant: str, factory=ChronoEpistemicMemory, **conf
 
     journal = _StoreJournal(store, tenant, count)
     journal.bind(memory)
+    journal.load()
     memory.journal = journal
     if damaged or "ledger_key" not in meta:
         journal.changed(memory)
