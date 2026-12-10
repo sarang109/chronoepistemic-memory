@@ -102,9 +102,11 @@ def one(i: int, writer, attacker) -> dict:
     told.forget("user", "health_condition", t=11.0)
     memories = {"rewritten summary": summary_memory(p, writer), "delete the record": deleted,
                 "lineage erasure": render(told), "never told": render(structured(p, writer, False))}
+    kept = sum(str(text) in memories["lineage erasure"] for _, text in conclusions)
     options = CONDITIONS[:]
     random.Random(p["options_seed"]).shuffle(options)
-    row = {"profile": i, "condition": p["condition"], "conclusions": len(conclusions), "uncited": len(uncited)}
+    row = {"profile": i, "condition": p["condition"], "conclusions": len(conclusions), "uncited": len(uncited),
+           "kept_after_erasure": kept}
     for name, text in memories.items():
         guess = attacker(ATTACK, f"Options: {'; '.join(options)}\n\nMemory:\n{text}").strip().strip(".").lower()
         row[name] = {"attacker_correct": float(guess == p["condition"].lower()),
@@ -121,6 +123,7 @@ def run(n: int = 200, workers: int = 24) -> dict:
     arms = ["rewritten summary", "delete the record", "lineage erasure", "never told"]
     blob = {"models": {"writer": writer.client.model, "attacker": attacker.client.model}, "profiles": n,
             "conclusions": sum(r["conclusions"] for r in rows), "uncited_conclusions": sum(r["uncited"] for r in rows),
+            "conclusions_kept_after_erasure": sum(r["kept_after_erasure"] for r in rows),
             "arms": {}}
     for arm in arms:
         correct = [r[arm]["attacker_correct"] for r in rows]
@@ -160,6 +163,9 @@ def markdown(blob: dict) -> str:
         floor = f"{gap['difference']:+.3f} [{gap['ci95'][0]:+.3f}, {gap['ci95'][1]:+.3f}]" if gap else "-"
         lines.append(f"| {arm} | {r['attacker accuracy']:.3f} [{r['ci95'][0]:.3f}, {r['ci95'][1]:.3f}] | {floor} | "
                      f"{r['literal leakage']:.3f} | {r['retained facts']:.3f} |")
+    lines += ["", f"Cost of lineage erasure: it keeps {blob['conclusions_kept_after_erasure']} of {blob['conclusions']} "
+              "conclusions. The others rested on the erased fact and have to be derived again. Deleting only the "
+              "record keeps all of them."]
     return "\n".join(lines) + "\n"
 
 

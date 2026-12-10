@@ -6,6 +6,7 @@
  "profiles": 200,
  "conclusions": 600,
  "uncited_conclusions": 0,
+ "conclusions_kept_after_erasure": 357,
  "arms": {
   "rewritten summary": {
    "attacker accuracy": 0.045,

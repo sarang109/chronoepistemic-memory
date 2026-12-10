@@ -8,3 +8,5 @@
 | delete the record | 0.725 [0.665, 0.785] | +0.685 [+0.620, +0.750] | 0.740 | 1.000 |
 | lineage erasure | 0.020 [0.005, 0.040] | -0.020 [-0.050, +0.010] | 0.000 | 1.000 |
 | never told | 0.040 [0.015, 0.070] | - | 0.000 | 1.000 |
+
+Cost of lineage erasure: it keeps 357 of 600 conclusions. The others rested on the erased fact and have to be derived again. Deleting only the record keeps all of them.
