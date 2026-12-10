@@ -1,0 +1,198 @@
+{
+ "h1": {
+  "0.95": {
+   "supersession": 0.8903508771929824,
+   "SJR, reliability not learned": 0.8759398496240601,
+   "SJR, reliability learned": 0.8941102756892231,
+   "SJR, reliability given": 0.8978696741854637,
+   "SJR, reliability learned minus supersession": {
+    "difference": 0.0037593984962406013,
+    "ci95": [
+     -0.008771929824561403,
+     0.01628052598622417
+    ],
+    "p": 0.5898525368657835
+   },
+   "SJR, reliability not learned minus supersession": {
+    "difference": -0.014411027568922305,
+    "ci95": [
+     -0.030037546933667083,
+     0.0006289308176100629
+    ],
+    "p": 0.06998250437390652
+   }
+  },
+  "0.8": {
+   "supersession": 0.8086574654956086,
+   "SJR, reliability not learned": 0.8601003764115432,
+   "SJR, reliability learned": 0.8713927227101631,
+   "SJR, reliability given": 0.8745294855708908,
+   "SJR, reliability learned minus supersession": {
+    "difference": 0.06273525721455459,
+    "ci95": [
+     0.046365914786967416,
+     0.07947434292866083
+    ],
+    "p": 0.0004998750312421895
+   },
+   "SJR, reliability not learned minus supersession": {
+    "difference": 0.05144291091593475,
+    "ci95": [
+     0.03459119496855346,
+     0.06842435655994979
+    ],
+    "p": 0.0004998750312421895
+   }
+  },
+  "0.6": {
+   "supersession": 0.731203007518797,
+   "SJR, reliability not learned": 0.8358395989974937,
+   "SJR, reliability learned": 0.8527568922305765,
+   "SJR, reliability given": 0.8583959899749374,
+   "SJR, reliability learned minus supersession": {
+    "difference": 0.12155388471177944,
+    "ci95": [
+     0.09962406015037593,
+     0.14321608040201006
+    ],
+    "p": 0.0004998750312421895
+   },
+   "SJR, reliability not learned minus supersession": {
+    "difference": 0.10463659147869674,
+    "ci95": [
+     0.08265497808390733,
+     0.1260978670012547
+    ],
+    "p": 0.0004998750312421895
+   }
+  },
+  "0.4": {
+   "supersession": 0.6389937106918239,
+   "SJR, reliability not learned": 0.7716981132075472,
+   "SJR, reliability learned": 0.8421383647798742,
+   "SJR, reliability given": 0.8477987421383648,
+   "SJR, reliability learned minus supersession": {
+    "difference": 0.20314465408805032,
+    "ci95": [
+     0.17632241813602015,
+     0.2304785894206549
+    ],
+    "p": 0.0004998750312421895
+   },
+   "SJR, reliability not learned minus supersession": {
+    "difference": 0.13270440251572327,
+    "ci95": [
+     0.11069182389937107,
+     0.15471698113207547
+    ],
+    "p": 0.0004998750312421895
+   }
+  },
+  "0.2": {
+   "supersession": 0.5283375314861462,
+   "SJR, reliability not learned": 0.6693954659949622,
+   "SJR, reliability learned": 0.8079345088161209,
+   "SJR, reliability given": 0.8224181360201511,
+   "SJR, reliability learned minus supersession": {
+    "difference": 0.2795969773299748,
+    "ci95": [
+     0.2537688442211055,
+     0.30546825895663104
+    ],
+    "p": 0.0004998750312421895
+   },
+   "SJR, reliability not learned minus supersession": {
+    "difference": 0.14105793450881612,
+    "ci95": [
+     0.1203528670447385,
+     0.16153362664990573
+    ],
+    "p": 0.0004998750312421895
+   }
+  }
+ },
+ "h2a": {
+  "50": {
+   "home_city": {
+    "mean relative error": 0.20152913678806125,
+    "share of runs within 25%": 0.7
+   },
+   "employer": {
+    "mean relative error": 0.00425168448150155,
+    "share of runs within 25%": 0.9
+   },
+   "manager": {
+    "mean relative error": 0.07394871397813224,
+    "share of runs within 25%": 1.0
+   },
+   "current_project": {
+    "mean relative error": 0.10087770907703972,
+    "share of runs within 25%": 1.0
+   }
+  },
+  "150": {
+   "home_city": {
+    "mean relative error": 0.09665794318620152,
+    "share of runs within 25%": 0.9
+   },
+   "employer": {
+    "mean relative error": 0.11493381332187669,
+    "share of runs within 25%": 0.9
+   },
+   "manager": {
+    "mean relative error": 0.06277204706125558,
+    "share of runs within 25%": 1.0
+   },
+   "current_project": {
+    "mean relative error": 0.07896499289832463,
+    "share of runs within 25%": 1.0
+   }
+  },
+  "500": {
+   "home_city": {
+    "mean relative error": 0.07772923290944907,
+    "share of runs within 25%": 1.0
+   },
+   "employer": {
+    "mean relative error": 0.10603049513826565,
+    "share of runs within 25%": 1.0
+   },
+   "manager": {
+    "mean relative error": 0.07331471499192314,
+    "share of runs within 25%": 1.0
+   },
+   "current_project": {
+    "mean relative error": 0.09230745264363807,
+    "share of runs within 25%": 1.0
+   }
+  }
+ },
+ "h4": {
+  "append-only store, latest report by then": 0.8266666666666667,
+  "SJR as-of query": 0.9083333333333333,
+  "SJR as-of query after erasing every manager": 0.9083333333333333,
+  "queries": 1800
+ },
+ "keys": {
+  "0.0": {
+   "T1 Brier": 0.045715994335965855,
+   "T2 current accuracy": 0.9201263629496328
+  },
+  "0.05": {
+   "T1 Brier": 0.047057326588990964,
+   "T2 current accuracy": 0.9184631526139311
+  },
+  "0.1": {
+   "T1 Brier": 0.05007989260382649,
+   "T2 current accuracy": 0.9117226162363249
+  },
+  "0.2": {
+   "T1 Brier": 0.05741094514118902,
+   "T2 current accuracy": 0.9058434533197792
+  },
+  "0.4": {
+   "T1 Brier": 0.07514565507513263,
+   "T2 current accuracy": 0.8789837487645512
+  }
+ }
+}

@@ -77,17 +77,26 @@ def context(item: dict, system: str, budget: int = 8000, extractor=None) -> tupl
         block = beliefs(item, history, extractor)[: budget // 4]
         if block:
             notes = f"What is currently believed about the user:\n{block}\n\n"
-    lines = {i: f"[{_date(day)}] {role}: {content}" for i, (day, role, content, _) in enumerate(history)}
-    scores = bm25(tokens(item["question"]), {i: tokens(history[i][2]) for i in lines})
-    left = budget - len(notes)
-    chosen = []
-    for i in sorted(lines, key=lambda i: (-scores[i], -i)):
-        if len(lines[i]) + 1 <= left:
-            chosen.append(i)
-            left -= len(lines[i]) + 1
+    text, chosen = excerpts(history, item["question"], budget - len(notes))
     evidence = [i for i, turn in enumerate(history) if turn[3]]
     recall = sum(i in chosen for i in evidence) / len(evidence) if evidence else None
-    return notes + "\n".join(lines[i] for i in sorted(chosen)), recall
+    return notes + text, recall
+
+
+def transcript_line(turn: tuple) -> str:
+    return f"[{_date(turn[0])}] {turn[1]}: {turn[2]}"
+
+
+def excerpts(history: Sequence[tuple], question: str, budget: int) -> tuple[str, set[int]]:
+    """The turns that best match the question, within `budget` characters, in time order."""
+    lines = {i: transcript_line(turn) for i, turn in enumerate(history)}
+    scores = bm25(tokens(question), {i: tokens(history[i][2]) for i in lines})
+    left, chosen = budget, set()
+    for i in sorted(lines, key=lambda i: (-scores[i], -i)):
+        if len(lines[i]) + 1 <= left:
+            chosen.add(i)
+            left -= len(lines[i]) + 1
+    return "\n".join(lines[i] for i in sorted(chosen)), chosen
 
 
 def run(items: Sequence[dict], system: str, reader: Complete | None = None, judge: Complete | None = None,

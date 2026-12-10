@@ -1,0 +1,74 @@
+{
+ "models": {
+  "writer": "gpt-6-luna",
+  "attacker": "gpt-6.1-terra"
+ },
+ "profiles": 200,
+ "conclusions": 600,
+ "uncited_conclusions": 0,
+ "conclusions_kept_after_erasure": 357,
+ "arms": {
+  "rewritten summary": {
+   "attacker accuracy": 0.045,
+   "ci95": [
+    0.02,
+    0.075
+   ],
+   "literal leakage": 0.0,
+   "retained facts": 1.0,
+   "minus floor": {
+    "difference": 0.005,
+    "ci95": [
+     -0.03,
+     0.045
+    ],
+    "p": 0.8855114488551145
+   },
+   "mcnemar vs lineage": 0.1796875
+  },
+  "delete the record": {
+   "attacker accuracy": 0.725,
+   "ci95": [
+    0.665,
+    0.785
+   ],
+   "literal leakage": 0.74,
+   "retained facts": 1.0,
+   "minus floor": {
+    "difference": 0.685,
+    "ci95": [
+     0.62,
+     0.75
+    ],
+    "p": 0.00019998000199980003
+   },
+   "mcnemar vs lineage": 7.174648137343064e-43
+  },
+  "lineage erasure": {
+   "attacker accuracy": 0.02,
+   "ci95": [
+    0.005,
+    0.04
+   ],
+   "literal leakage": 0.0,
+   "retained facts": 1.0,
+   "minus floor": {
+    "difference": -0.02,
+    "ci95": [
+     -0.05,
+     0.01
+    ],
+    "p": 0.2685731426857314
+   }
+  },
+  "never told": {
+   "attacker accuracy": 0.04,
+   "ci95": [
+    0.015,
+    0.07
+   ],
+   "literal leakage": 0.0,
+   "retained facts": 1.0
+  }
+ }
+}

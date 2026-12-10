@@ -42,10 +42,11 @@ class ChatClient:
         return self.request(system, user)[0]
 
     def request(self, system: str, user: str) -> tuple[str, dict]:
-        """The reply and the token usage the endpoint reported."""
+        """The reply and the token usage the endpoint reported.  An empty `system` is left out."""
         attempt = 0
         while True:
-            messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+            messages = [{"role": "system", "content": system}] if system else []
+            messages.append({"role": "user", "content": user})
             payload = {"model": self.model, "messages": messages, **self.extra}
             if self.temperature is not None:
                 payload["temperature"] = self.temperature
@@ -62,8 +63,11 @@ class ChatClient:
                     continue
                 if error.code not in (429, 500, 502, 503, 504, 529) or attempt >= self.retries:
                     raise
+                if error.code == 429 and error.fp is not None and b"insufficient_quota" in error.read():
+                    raise  # an exhausted account does not recover by waiting
                 after = (error.headers or {}).get("retry-after")
-                wait = float(after) if after and after.replace(".", "", 1).isdigit() else wait
+                if after and after.replace(".", "", 1).isdigit():
+                    wait = max(wait, float(after))  # a short hint must not cancel the backoff
             except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
                 if attempt >= self.retries:
                     raise

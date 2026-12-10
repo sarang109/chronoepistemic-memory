@@ -15,9 +15,10 @@ def _auroc(scores: list[float], labels: list[float]) -> float:
     return wins / (len(positives) * len(negatives))
 
 
-def evaluate(episode: Episode, system, extractor=None) -> dict[str, float]:
+def evaluate(episode: Episode, system, extractor=None, trace: list | None = None) -> dict[str, float]:
     """With an `extractor`, facts are read from the utterance text instead of the
-    structured fields, which adds extraction errors to the measurement."""
+    structured fields, which adds extraction errors to the measurement.  `trace`
+    receives one (metric, user, loss) row per query, for paired statistics."""
     last_said: dict[tuple[str, str], str] = {}
     keys = ("valid_p", "valid_y", "current", "obsolete", "derived", "leak_sole", "leak_shared")
     scores: dict[str, list] = {k: [] for k in keys}
@@ -43,8 +44,11 @@ def evaluate(episode: Episode, system, extractor=None) -> dict[str, float]:
             if value is None:
                 continue
             truth = float(episode.value_at(e["user"], e["relation"], t) == value)
-            scores["valid_p"].append(system.confidence(e["user"], e["relation"], value, t))
+            p = system.confidence(e["user"], e["relation"], value, t)
+            scores["valid_p"].append(p)
             scores["valid_y"].append(truth)
+            if trace is not None:
+                trace.append(("T1 Brier", e["user"], (p - truth) ** 2))
         elif kind == "q_current":
             if (e["user"], e["relation"]) not in last_said:
                 continue
@@ -52,9 +56,14 @@ def evaluate(episode: Episode, system, extractor=None) -> dict[str, float]:
             correct = value == episode.value_at(e["user"], e["relation"], t)
             scores["current"].append(float(correct))
             scores["obsolete"].append(float(not correct and p >= 0.5))
+            if trace is not None:
+                trace.append(("T2 current accuracy", e["user"], float(correct)))
         elif kind == "q_derived":
             truth = float(any(episode.value_at(e["user"], r, t) == v for r, v in e["alternatives"]))
-            scores["derived"].append((system.derived_confidence(e["id"], t), truth))
+            p = system.derived_confidence(e["id"], t)
+            scores["derived"].append((p, truth))
+            if trace is not None:
+                trace.append(("T3 derived Brier", e["user"], (p - truth) ** 2))
         elif kind == "q_leak":
             key = "leak_shared" if e["shared"] else "leak_sole"
             scores[key].append(float(e["canary"] in system.stored_text()))

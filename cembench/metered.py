@@ -89,11 +89,18 @@ class CachedModel:
         key = hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
         return os.path.join(self.cache_dir, key[:2], key + ".json")
 
-    def __call__(self, system: str, user: str) -> str:
+    def cached(self, system: str, user: str) -> str | None:
         path = self._path(system, user)
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as fh:
-                return json.load(fh)["text"]
+        if not os.path.exists(path):
+            return None
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)["text"]
+
+    def __call__(self, system: str, user: str) -> str:
+        hit = self.cached(system, user)
+        if hit is not None:
+            return hit
+        path = self._path(system, user)
         self.meter.check(self.client.model)
         text, usage = self.client.request(system, user)
         self.meter.record(self.client.model, usage, self.tag)
