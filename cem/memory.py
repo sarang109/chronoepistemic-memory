@@ -31,7 +31,7 @@ Premise = tuple[str, str, object]  # (subject, relation, value)
 Justification = tuple[Sequence[object], Sequence[str], float]  # (premises, lineage_ids, q)
 Rematerialiser = Callable[[str, list[str]], "str | None"]  # (derived_id, surviving premises) -> text
 
-ASSERTIVE = ("assert", "reported_by_other", "inferred")
+EVIDENTIAL = ("assert", "negate", "reported_by_other", "inferred")  # modalities that condition a slot
 
 
 def freeze(value):
@@ -51,7 +51,7 @@ def prop_id(subject: str, relation: str, value) -> str:
 
 @dataclass
 class ErasureReceipt:
-    obs_id: str
+    obs_ids: list[str]
     t: float
     reason: str
     erased: list[str] = field(default_factory=list)    # graph node ids removed
@@ -106,11 +106,12 @@ class ChronoEpistemicMemory:
             self.filters.pop(slot, None)
 
     def _condition(self, f: SlotFilter, o: Observation) -> None:
-        f.observe(o.t_event, o.value, self.reliability.rho(o.source), self.rate(o.relation))
+        f.observe(o.t_event, o.value, self.reliability.rho(o.source), self.rate(o.relation),
+                  negated=o.modality == "negate")
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
-        if o.erased or o.modality not in ASSERTIVE:
+        if o.erased or o.modality not in EVIDENTIAL:
             return  # plans and hypotheticals are provenance only
         slot = o.slot
         self._applied[slot].append(o)
@@ -121,7 +122,7 @@ class ChronoEpistemicMemory:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
         v, pv = f.map(o.t_event, self.rate(o.relation))
-        self.reliability.score(o.source, o.value, v, pv)
+        self.reliability.score(o.source, o.value, v, pv, negated=o.modality == "negate")
         self._condition(f, o)
 
     def _replay(self) -> None:
@@ -220,7 +221,7 @@ class ChronoEpistemicMemory:
         using only reports recorded by `known_at`?"""
         f = SlotFilter(self.D)
         for o in self.ledger.slot_history((subject, relation), as_of=known_at):
-            if o.modality in ASSERTIVE and o.t_event <= valid_at:
+            if o.modality in EVIDENTIAL and o.t_event <= valid_at:
                 self._condition(f, o)
         return (None, 0.0) if f.t is None else f.map(valid_at, self.rate(relation))
 
@@ -230,6 +231,12 @@ class ChronoEpistemicMemory:
         s, r, v = self._props[pid]
         f = self.filters.get((s, r))
         return 0.0 if f is None else f.prob(v, t, self.rate(r))
+
+    def prop_conf_of(self, subject: str, relation: str, value, t: float | None = None) -> float:
+        """P(slot = value) at time t."""
+        f = self.filters.get((subject, relation))
+        t = self._now if t is None else t
+        return 0.0 if f is None else f.prob(freeze(value), t, self.rate(relation))
 
     def derived(self, did: str, t: float | None = None) -> float:
         nid = f"der:{did}"
@@ -243,18 +250,33 @@ class ChronoEpistemicMemory:
 
     # -------------------------------------------------------------- forget
     def erase(self, obs_id: str, t: float, reason: str = "user_request") -> ErasureReceipt:
-        o = self.ledger.get(obs_id)
-        receipt = ErasureReceipt(obs_id, t, reason)
-        if o.erased:
+        return self._erase([obs_id], t, reason)
+
+    def forget(self, subject: str, relation: str | None = None, value=None, *, t: float | None = None,
+               reason: str = "user_request") -> ErasureReceipt:
+        """Selector-based erasure: "forget my diagnosis" means every report of
+        the slot (or of one value, or of a whole subject), not a single record."""
+        value = freeze(value)
+        ids = [o.obs_id for o in self.ledger
+               if not o.erased and o.subject == subject
+               and (relation is None or o.relation == relation) and (value is None or o.value == value)]
+        return self._erase(ids, self._now if t is None else t, reason)
+
+    def _erase(self, obs_ids: list[str], t: float, reason: str) -> ErasureReceipt:
+        live = [i for i in obs_ids if not self.ledger.get(i).erased]
+        receipt = ErasureReceipt(live, t, reason)
+        if not live:
             return receipt
-        slot, value = o.slot, o.value
-        self.ledger.erase(obs_id, t, reason)
-        receipt.erased = self.graph.erase(f"obs:{obs_id}")
-        # If no other live report mentions the value, the proposition itself is
-        # erased content: remove it and everything that rests only on it.
-        pid = prop_id(slot[0], slot[1], value)
-        if pid in self._props and not self.ledger.supports(slot, value):
-            receipt.erased += self.graph.erase(pid)
+        for obs_id in live:
+            o = self.ledger.get(obs_id)
+            slot, value = o.slot, o.value
+            self.ledger.erase(obs_id, t, reason)
+            receipt.erased += self.graph.erase(f"obs:{obs_id}")
+            # If no other live report mentions the value, the proposition itself
+            # is erased content: remove it and everything that rests only on it.
+            pid = prop_id(slot[0], slot[1], value)
+            if pid in self._props and not self.ledger.supports(slot, value):
+                receipt.erased += self.graph.erase(pid)
         for gone in receipt.erased:
             self._props.pop(gone, None)
         if self.fitted:
@@ -282,8 +304,8 @@ class ChronoEpistemicMemory:
         """Per relation, the report sequences used to fit change rates."""
         by_rel = defaultdict(list)
         for slot in self.ledger.slots():
-            seq = [(o.t_event, o.value, self.reliability.rho(o.source))
-                   for o in self.ledger.slot_history(slot) if o.modality in ASSERTIVE]
+            seq = [(o.t_event, o.value, self.reliability.rho(o.source), o.modality == "negate")
+                   for o in self.ledger.slot_history(slot) if o.modality in EVIDENTIAL]
             if seq:
                 by_rel[slot[1]].append(seq)
         return by_rel
