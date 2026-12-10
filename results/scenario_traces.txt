@@ -25,6 +25,8 @@ history kept for 'what did we use before?': [(0, 'jest'), (31, 'vitest')]
 ==============================================================================
 S3  Governed erasure: 'forget what I told you about my diagnosis'
 ==============================================================================
-erased: ['obs:o1', 'der:clinic']
+erased: ['obs:o1', 'der:clinic', 'prop:(condition value)']
+withheld until re-materialised: ['der:menu']
 surviving derived: ['der:menu'] | menu now justified only by diet: 0.76
-condition belief after erasure: (None, 0.001) | tombstones: ['o1']
+re-materialised from the surviving premise ["user.diet = 'low-carb'"] -> Suggest low-carb restaurants
+condition belief after erasure: (None, 0.0) | tombstones: ['o1']
