@@ -7,13 +7,15 @@ For each source of real validity intervals:
     time-aware ones.
 
 Usage:
-  python3 experiments/real_hazards.py [--cache .cache] [--repo PATH ...] [--offline]
+  python3 experiments/real_hazards.py                      # reproduce from data/real_spells.json.gz
+  python3 experiments/real_hazards.py --refresh [--repo PATH ...] [--offline]
 Writes: results/real_hazards.{json,md}.  Downloads are cached.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import json
 import math
 import os
@@ -43,6 +45,19 @@ def cached(cache: str, name: str, producer, offline: bool):
     with open(path, "w") as fh:
         json.dump(data, fh)
     return data
+
+
+def save_snapshot(path: str, sources: dict[str, list], retrieved: str) -> None:
+    """The exact spells a result was computed from (public facts only)."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with gzip.GzipFile(path, "wb", mtime=0) as fh:
+        fh.write(json.dumps({"retrieved": retrieved, "sources": sources}, separators=(",", ":")).encode())
+
+
+def load_snapshot(path: str) -> tuple[str, dict[str, list]]:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        blob = json.load(fh)
+    return blob["retrieved"], {name: [tuple(r) for r in rows] for name, rows in blob["sources"].items()}
 
 
 def load_sources(a) -> dict[str, list]:
@@ -178,9 +193,16 @@ def main() -> None:
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"))
     ap.add_argument("--repo", action="append", default=[], help="local git repository with a package.json")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--snapshot", default=os.path.join(ROOT, "data", "real_spells.json.gz"))
+    ap.add_argument("--refresh", action="store_true", help="fetch again and overwrite the snapshot")
     a = ap.parse_args()
-    blob = {"retrieved": dt.date.today().isoformat(), "sources": {}}
-    for name, rows in load_sources(a).items():
+    if os.path.exists(a.snapshot) and not a.refresh:
+        retrieved, sources = load_snapshot(a.snapshot)
+    else:
+        retrieved, sources = dt.date.today().isoformat(), load_sources(a)
+        save_snapshot(a.snapshot, sources, retrieved)
+    blob = {"retrieved": retrieved, "sources": {}}
+    for name, rows in sources.items():
         if sum(r[3] for r in rows) < 30:
             continue
         blob["sources"][name] = {"fit": describe(rows), "held_out": evaluate(rows)}
