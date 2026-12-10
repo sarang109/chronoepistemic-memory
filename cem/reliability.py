@@ -18,8 +18,15 @@ class SourceReliability:
         self.total = defaultdict(float)
         self.fixed = {}
 
+    def reset(self) -> None:
+        """Forget learned counts (pinned values are configuration and stay)."""
+        self.agree.clear()
+        self.total.clear()
+
     def fix(self, source: str, rho: float) -> None:
         """Pin a reliability (e.g. a verified tool API or an explicit user correction)."""
+        if not 0.0 <= rho <= 1.0:
+            raise ValueError("reliability must be in [0, 1]")
         self.fixed[source] = rho
 
     def rho(self, source: str) -> float:

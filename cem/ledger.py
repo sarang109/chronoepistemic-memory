@@ -9,7 +9,9 @@ to derived beliefs by the justification graph.
 from __future__ import annotations
 
 import hashlib
-import itertools
+import hmac
+import math
+import secrets
 from collections.abc import Iterator
 from dataclasses import dataclass
 
@@ -41,31 +43,49 @@ class Tombstone:
     obs_id: str
     t_erased: float
     reason: str
-    digest: str  # salted hash for audit; reveals nothing about content
+    digest: str  # keyed MAC for audit; useless for guessing the content without the ledger key
 
 
 class Ledger:
-    def __init__(self, salt: str = "cem"):
-        self._obs: dict[str, Observation] = {}
+    """`key` protects tombstone digests.  A fixed, public salt would let anyone
+    recover a low-entropy value (a diagnosis, a city) by trying candidates, so a
+    random per-ledger key is drawn unless the caller supplies one."""
+
+    def __init__(self, key: bytes | None = None):
+        self._obs: dict[str, Observation] = {}       # insertion order = transaction order
         self._by_slot: dict[Slot, list[str]] = {}
         self.tombstones: dict[str, Tombstone] = {}
-        self._ids = itertools.count(1)
-        self._salt = salt
+        self.key = key or secrets.token_bytes(32)
+        self._next = 1
 
     def append(self, subject: str, relation: str, value, source: str, t_event: float,
                t_recorded: float | None = None, modality: str = "assert",
                text: str | None = None, obs_id: str | None = None) -> Observation:
         if modality not in MODALITIES:
             raise ValueError(f"unknown modality {modality}")
-        oid = obs_id or f"o{next(self._ids)}"
-        o = Observation(oid, subject, relation, value, source, t_event,
-                        t_event if t_recorded is None else t_recorded, modality, text)
-        self._obs[oid] = o
-        self._by_slot.setdefault(o.slot, []).append(oid)
+        t_recorded = t_event if t_recorded is None else t_recorded
+        if not (math.isfinite(t_event) and math.isfinite(t_recorded)):
+            raise ValueError("observation times must be finite")
+        if obs_id is None:
+            while f"o{self._next}" in self._obs:
+                self._next += 1
+            obs_id = f"o{self._next}"
+        elif obs_id in self._obs:
+            raise KeyError(f"duplicate observation id {obs_id}")
+        o = Observation(obs_id, subject, relation, value, source, t_event, t_recorded, modality, text)
+        self._obs[obs_id] = o
+        self._by_slot.setdefault(o.slot, []).append(obs_id)
         return o
 
     def get(self, oid: str) -> Observation:
         return self._obs[oid]
+
+    def __len__(self) -> int:
+        return len(self._obs)
+
+    def __iter__(self) -> Iterator[Observation]:
+        """Every observation, erased or not, in the order it was recorded."""
+        return iter(self._obs.values())
 
     def slot_history(self, slot: Slot, as_of: float | None = None) -> list[Observation]:
         """Live observations of a slot ordered by event time; `as_of` gives the
@@ -78,9 +98,17 @@ class Ledger:
     def slots(self) -> Iterator[Slot]:
         return iter(self._by_slot)
 
+    def supports(self, slot: Slot, value) -> bool:
+        """Does any live observation of the slot still mention `value`?"""
+        return any(o.value == value for o in self.slot_history(slot))
+
+    def digest(self, oid: str, value) -> str:
+        return hmac.new(self.key, f"{oid}|{value!r}".encode(), hashlib.sha256).hexdigest()
+
     def erase(self, oid: str, t: float, reason: str = "user_request") -> Observation:
         o = self._obs[oid]
-        digest = hashlib.sha256(f"{self._salt}|{oid}|{o.value}".encode()).hexdigest()[:16]
+        if o.erased:
+            return o
+        self.tombstones[oid] = Tombstone(oid, t, reason, self.digest(oid, o.value))
         o.value, o.text, o.erased = None, None, True
-        self.tombstones[oid] = Tombstone(oid, t, reason, digest)
         return o
