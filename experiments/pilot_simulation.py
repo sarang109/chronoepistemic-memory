@@ -109,7 +109,7 @@ class RecencyDecay(LWW):
     HALF = 30.0
     def slot(self, slot, t):
         score = defaultdict(float)
-        for (tt, v, src, _) in self.L.live(slot):
+        for (tt, v, _src, _) in self.L.live(slot):
             score[v] += 0.8 * 0.5 ** ((t - tt) / self.HALF)
         if not score:
             return None, 0.0
@@ -118,7 +118,7 @@ class RecencyDecay(LWW):
         return v, score[v] / z
     def prop(self, slot, v, t):
         score = defaultdict(float)
-        for (tt, vv, src, _) in self.L.live(slot):
+        for (tt, vv, _src, _) in self.L.live(slot):
             score[vv] += 0.5 ** ((t - tt) / self.HALF)
         z = sum(score.values())
         return score[v] / z if z else 0.0
@@ -180,8 +180,7 @@ def auroc(scores, labels):
     neg = [s for s, l in zip(scores, labels) if not l]
     if not pos or not neg:
         return float("nan")
-    allv = sorted(set(scores))
-    ranks, i = {}, 1
+    ranks = {}
     srt = sorted(scores)
     j = 0
     while j < len(srt):
@@ -224,7 +223,6 @@ def run(seed, n_ent, noise):
                FilterSystem(L, "fixed", "SJR, fixed prior hazard (ablation)"),
                FilterSystem(L, "learned", "SJR, learned hazard (proposed)"),
                FilterSystem(L, "oracle", "SJR, oracle hazard+reliability (upper bound)")]
-    cascade = {s.name: s.name != LWW.name for s in systems}  # LWW reported both ways below
     M = {s.name: defaultdict(list) for s in systems}
     M["Supersession + binary cascade"] = defaultdict(list)
     derived = []        # dict(props=[(slot,v)], lineage={oid}, alive=True)

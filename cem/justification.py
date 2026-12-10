@@ -18,8 +18,8 @@ uses it; a derived node that loses all justifications is erased in turn
 from __future__ import annotations
 
 import heapq
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from typing import Callable, Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
 IN, OUT = "IN", "OUT"
 
@@ -30,8 +30,8 @@ class Node:
     rank: int
     base: bool
     conf: float = 0.0
-    justifications: List[Tuple[FrozenSet[str], float]] = field(default_factory=list)
-    label: Optional[str] = None
+    justifications: list[tuple[frozenset[str], float]] = field(default_factory=list)
+    label: str | None = None
     uncertain: bool = False
     payload: object = None
 
@@ -41,8 +41,8 @@ class JustificationGraph:
         if not 0 <= lo < hi <= 1:
             raise ValueError("need 0 <= lo < hi <= 1")
         self.hi, self.lo = hi, lo
-        self.nodes: Dict[str, Node] = {}
-        self.children: Dict[str, Set[str]] = {}
+        self.nodes: dict[str, Node] = {}
+        self.children: dict[str, set[str]] = {}
         self._rank = 0
         self.label_flips = 0
 
@@ -61,7 +61,7 @@ class JustificationGraph:
         n.conf = conf
         self._relabel(n)
 
-    def add_derived(self, nid: str, justifications: Iterable[Tuple[Iterable[str], float]], payload=None) -> None:
+    def add_derived(self, nid: str, justifications: Iterable[tuple[Iterable[str], float]], payload=None) -> None:
         js = [(frozenset(p), q) for p, q in justifications]
         for prem, _ in js:
             missing = [p for p in prem if p not in self.nodes]
@@ -77,7 +77,7 @@ class JustificationGraph:
         self._relabel(n)
 
     # ---------------------------------------------------------- evaluation
-    def _eval(self, n: Node, conf_of: Optional[Callable[[str], float]] = None) -> float:
+    def _eval(self, n: Node, conf_of: Callable[[str], float] | None = None) -> float:
         get = conf_of or (lambda k: self.nodes[k].conf)
         miss = 1.0
         for prem, q in n.justifications:
@@ -90,7 +90,7 @@ class JustificationGraph:
     def evaluate(self, nid: str, base_conf: Callable[[str], float]) -> float:
         """Lazy, time-indexed evaluation: base confidences supplied by caller
         (e.g. slot filters advanced to query time).  Memoised per call."""
-        memo: Dict[str, float] = {}
+        memo: dict[str, float] = {}
 
         def rec(k: str) -> float:
             if k in memo:
@@ -116,7 +116,7 @@ class JustificationGraph:
             self.label_flips += 1
 
     # --------------------------------------------------------- propagation
-    def set_base(self, nid: str, conf: float, eps: float = 0.0) -> List[str]:
+    def set_base(self, nid: str, conf: float, eps: float = 0.0) -> list[str]:
         n = self.nodes[nid]
         if not n.base:
             raise ValueError("only base nodes take direct confidence")
@@ -124,11 +124,11 @@ class JustificationGraph:
         self._relabel(n)
         return self.propagate([nid], eps)
 
-    def propagate(self, changed: Iterable[str], eps: float = 0.0) -> List[str]:
+    def propagate(self, changed: Iterable[str], eps: float = 0.0) -> list[str]:
         """Incremental re-evaluation of descendants in topological (rank) order.
         With eps = 0 the result equals full recomputation (Theorem 5)."""
-        heap: List[Tuple[int, str]] = []
-        seen: Set[str] = set()
+        heap: list[tuple[int, str]] = []
+        seen: set[str] = set()
         for c in changed:
             for ch in self.children.get(c, ()):
                 if ch not in seen:
@@ -159,11 +159,11 @@ class JustificationGraph:
                 self._relabel(n)
 
     # ------------------------------------------------------------- erasure
-    def erase(self, nid: str) -> List[str]:
+    def erase(self, nid: str) -> list[str]:
         """Governed erasure with taint cascade. Returns every erased node id."""
-        erased: List[str] = []
+        erased: list[str] = []
         stack = [nid]
-        dirty: Set[str] = set()
+        dirty: set[str] = set()
         while stack:
             k = stack.pop()
             if k not in self.nodes:
@@ -191,8 +191,8 @@ class JustificationGraph:
         self.propagate([d for d in dirty if d in self.nodes])
         return erased
 
-    def ancestors(self, nid: str) -> Set[str]:
-        out: Set[str] = set()
+    def ancestors(self, nid: str) -> set[str]:
+        out: set[str] = set()
         stack = [nid]
         while stack:
             n = self.nodes[stack.pop()]
