@@ -107,6 +107,13 @@ class PhaseTypeFilter:
         self.p = {v: sum(m) for v, m in self._m.items()}
         self.r = sum(self._r)
 
+    def shock(self, t: float, q: float, lam: float = 0.0) -> None:
+        self.advance(t)
+        fresh = [q * a / self.D for a in self.law.alpha]
+        self._m = {v: [(1 - q) * x + y for x, y in zip(m, fresh)] for v, m in self._m.items()}
+        self._r = [(1 - q) * x + y for x, y in zip(self._r, fresh)]
+        self._sync()
+
     def advance(self, t: float, lam: float = 0.0) -> None:
         if self.t is None:
             self.t = t
