@@ -271,12 +271,61 @@ class ChronoEpistemicMemory:
         t = self._now if t is None else t
         return 0.0 if f is None else f.prob(freeze(value), t, self.rate(relation))
 
-    def derived(self, did: str, t: float | None = None) -> float:
-        nid = f"der:{did}"
-        if nid not in self.graph.nodes:
-            return 0.0
+    def _exclusive_group(self, pid: str) -> str:
+        """Values of one categorical slot exclude each other; set members and
+        numeric ranges do not."""
+        if pid in self._props:
+            s, r, _ = self._props[pid]
+            if not isinstance(self.dynamics.get(r), (SetLaw, NumericLaw)):
+                return f"slot:{s}|{r}"
+        return pid
+
+    def node_id(self, belief) -> str | None:
+        """Graph id of a derived id ("badge" or "der:badge") or of a premise tuple."""
+        if isinstance(belief, str):
+            nid = belief if belief.startswith(("der:", "prop:")) else f"der:{belief}"
+        else:
+            nid = prop_id(belief[0], belief[1], freeze(belief[2]))
+        return nid if nid in self.graph.nodes else None
+
+    def validity(self, beliefs: Sequence[object], t: float | None = None,
+                 assume: Sequence[str] = ()) -> float:
+        """Joint probability that every belief holds at time t, with shared and
+        mutually exclusive support handled exactly.  `assume` lists proposition
+        ids to take as true (used to price a verification)."""
         t = self._now if t is None else t
-        return self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
+        ids, free = [], 1.0
+        for b in beliefs:
+            nid = self.node_id(b)
+            if nid is not None:
+                ids.append(nid)
+            elif isinstance(b, str):
+                return 0.0
+            else:  # a proposition no derivation has cited yet
+                free *= self.prop_conf_of(b[0], b[1], b[2], t)
+        assumed = set(assume)
+        taken = {self._exclusive_group(p): p for p in assumed}
+
+        def conf(k: str) -> float:
+            if k in assumed:
+                return 1.0
+            return 0.0 if self._exclusive_group(k) in taken else self.prop_conf(k, t)
+
+        return free * self.graph.joint(ids, conf, self._exclusive_group)
+
+    def support(self, beliefs: Sequence[object]) -> dict[str, Premise]:
+        """Every slot proposition that the beliefs rest on."""
+        out, stack = {}, [n for n in (self.node_id(b) for b in beliefs) if n]
+        while stack:
+            k = stack.pop()
+            if k in self._props:
+                out[k] = self._props[k]
+            for prem, _ in self.graph.nodes[k].justifications:
+                stack.extend(prem)
+        return out
+
+    def derived(self, did: str, t: float | None = None) -> float:
+        return self.validity([f"der:{did}"], t)
 
     def history(self, subject: str, relation: str, as_of: float | None = None) -> list[Observation]:
         return self.ledger.slot_history((subject, relation), as_of)
@@ -389,7 +438,7 @@ class ChronoEpistemicMemory:
                          f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():
             if nid.startswith("der:") and not n.withheld:
-                c = self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
+                c = self.validity([nid], t)
                 if c >= min_conf:
                     lines.append(f"- (derived) {n.payload}  [p={c:.2f}]")
         return "\n".join(lines)
