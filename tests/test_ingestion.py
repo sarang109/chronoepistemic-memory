@@ -1,7 +1,9 @@
 """Extraction contract, canonicalisation, admission and implicit invalidation."""
+import io
 import json
 import os
 import unittest
+import urllib.error
 from unittest import mock
 
 from cem.canonicalize import Resolver
@@ -54,6 +56,24 @@ class TestModelExtractor(unittest.TestCase):
         self.assertEqual([(c.relation, c.confidence) for c in got], [("custom:shoe_size", 0.5)])
         self.assertEqual(parse_candidates("no json here", ""), [])
         self.assertEqual(parse_candidates("[not json]", ""), [])
+
+
+class TestChatClient(unittest.TestCase):
+    def test_drops_a_refused_temperature(self):
+        sent = []
+
+        def urlopen(request, timeout):
+            body = json.loads(request.data)
+            sent.append("temperature" in body)
+            if "temperature" in body:
+                raise urllib.error.HTTPError(request.full_url, 400, "bad request", None,
+                                             io.BytesIO(b'{"error": "temperature is not supported"}'))
+            return io.BytesIO(b'{"choices": [{"message": {"content": "ok"}}]}')
+
+        client = ChatClient("https://example.test/v1", "key", "model")
+        with mock.patch("urllib.request.urlopen", urlopen):
+            self.assertEqual((client("s", "u"), client("s", "u")), ("ok", "ok"))
+        self.assertEqual(sent, [True, False, False])
 
 
 class TestCanonicalisation(unittest.TestCase):

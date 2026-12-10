@@ -24,6 +24,7 @@ class ChatClient:
             raise ValueError("refusing to send an API key over a non-https connection")
         self.url = base_url.rstrip("/") + "/chat/completions"
         self._key, self.model, self.timeout, self.retries = api_key, model, timeout, retries
+        self.temperature: float | None = 0  # dropped for good if the model refuses it
 
     @classmethod
     def from_env(cls) -> ChatClient:
@@ -33,17 +34,22 @@ class ChatClient:
         return cls(os.environ["CEM_LLM_BASE_URL"], os.environ["CEM_LLM_API_KEY"], os.environ["CEM_LLM_MODEL"])
 
     def __call__(self, system: str, user: str) -> str:
-        body = json.dumps({"model": self.model, "temperature": 0,
-                           "messages": [{"role": "system", "content": system},
-                                        {"role": "user", "content": user}]}).encode()
-        request = urllib.request.Request(self.url, body, {
-            "Content-Type": "application/json", "Authorization": f"Bearer {self._key}"})
-        for attempt in range(self.retries + 1):
+        attempt = 0
+        while True:
+            payload = {"model": self.model, "messages": [{"role": "system", "content": system},
+                                                         {"role": "user", "content": user}]}
+            if self.temperature is not None:
+                payload["temperature"] = self.temperature
+            request = urllib.request.Request(self.url, json.dumps(payload).encode(), {
+                "Content-Type": "application/json", "Authorization": f"Bearer {self._key}"})
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     return json.load(response)["choices"][0]["message"]["content"]
             except urllib.error.HTTPError as error:
-                if error.code not in (429, 500, 502, 503, 504) or attempt == self.retries:
+                if error.code == 400 and "temperature" in payload and b"temperature" in error.read():
+                    self.temperature = None  # some models only accept their default
+                    continue
+                if error.code not in (429, 500, 502, 503, 504, 529) or attempt == self.retries:
                     raise
                 time.sleep(2 ** attempt)
-        raise AssertionError("unreachable")
+                attempt += 1
