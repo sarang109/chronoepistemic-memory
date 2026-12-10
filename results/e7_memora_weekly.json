@@ -1,0 +1,94 @@
+{
+ "period": "weekly",
+ "personas": 10,
+ "model": "gpt-6-luna",
+ "questions": 150,
+ "arms": {
+  "retrieval": {
+   "FAMA": 0.5845192585192586,
+   "FAMA remembering": 0.5816053946053946,
+   "FAMA reasoning": 0.6533333333333333,
+   "FAMA recommending": 0.5186190476190476,
+   "recalled": 0.6555323590814196,
+   "obsolete kept out": 0.76171875
+  },
+  "record store": {
+   "FAMA": 0.6234263329263329,
+   "FAMA remembering": 0.6053266178266178,
+   "FAMA reasoning": 0.7,
+   "FAMA recommending": 0.564952380952381,
+   "recalled": 0.6764091858037579,
+   "obsolete kept out": 0.8046875
+  },
+  "justification filter": {
+   "FAMA": 0.4638784733784734,
+   "FAMA remembering": 0.39315922965922967,
+   "FAMA reasoning": 0.44666666666666666,
+   "FAMA recommending": 0.5518095238095239,
+   "recalled": 0.48851774530271397,
+   "obsolete kept out": 0.87109375
+  }
+ },
+ "comparisons": {
+  "justification filter - retrieval (FAMA)": {
+   "n": 150,
+   "difference": -0.12064078514078515,
+   "ci95": [
+    -0.15025511525511526,
+    -0.0914045214045214
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0011998800119988001
+  },
+  "justification filter - retrieval (obsolete kept out)": {
+   "n": 98,
+   "difference": 0.08180272108843538,
+   "ci95": [
+    0.02989690721649485,
+    0.13198653198653199
+   ],
+   "p": 0.0037996200379962005,
+   "p_holm": 0.007599240075992401
+  },
+  "justification filter - retrieval (recalled)": {
+   "n": 150,
+   "difference": -0.13551851851851854,
+   "ci95": [
+    -0.1625185185185185,
+    -0.10911111111111112
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0011998800119988001
+  },
+  "justification filter - record store (FAMA)": {
+   "n": 150,
+   "difference": -0.15954785954785955,
+   "ci95": [
+    -0.19082051282051282,
+    -0.128494375994376
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0011998800119988001
+  },
+  "justification filter - record store (obsolete kept out)": {
+   "n": 98,
+   "difference": 0.036394557823129246,
+   "ci95": [
+    -0.01657986111111111,
+    0.08622448979591836
+   ],
+   "p": 0.17498250174982502,
+   "p_holm": 0.17498250174982502
+  },
+  "justification filter - record store (recalled)": {
+   "n": 150,
+   "difference": -0.16737037037037036,
+   "ci95": [
+    -0.19429629629629627,
+    -0.13837037037037037
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0011998800119988001
+  }
+ }
+}

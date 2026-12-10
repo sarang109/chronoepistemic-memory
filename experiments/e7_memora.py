@@ -199,18 +199,65 @@ def markdown(s: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def diagnose(repo: str, period: str, models: dict) -> dict:
+    """Run after the E7 result, to explain it: which turns the justification filter loses.  Cached replies only."""
+    def cached(model):
+        def call(system, user):
+            hit = model.cached(system, user)
+            if hit is None:
+                raise RuntimeError("run the experiment first: the diagnosis does not call a model")
+            return hit
+        return call
+
+    out = {"turns": 0, "destroyed by a deletion": 0, "dropped as no longer valid": 0,
+           "dropped: value reworded": 0, "dropped: value changed": 0, "dropped: other": 0}
+    for persona in sorted(os.listdir(os.path.join(repo, "data", period))):
+        sessions, questions = load(repo, period, persona)
+        store = Store(True, cached(models["index"]), cached(models["select"]))
+        for session in sessions:
+            store.today = day(session["date"])
+            store.session(lines_of(session))
+        held, facts = store.turns(), store.facts()
+        valid = store.valid_turns(day(questions[0]["question_date"]))
+        total = sum(len(s["conversation"]) for s in sessions)
+        out["turns"] += total
+        out["destroyed by a deletion"] += total - len(held)
+        out["dropped as no longer valid"] += len(held) - len(valid)
+        for n in set(held) - set(valid):
+            reason = "other"
+            for premises, _ in store.memory.graph.nodes[f"der:turn{n}"].justifications:
+                for premise in premises:
+                    if premise not in store.memory._props:
+                        continue
+                    _, key, value = store.memory._props[premise]
+                    newest = facts.get(key)
+                    if newest is None or newest == value:
+                        continue
+                    a, b = set(e6.tokens(str(value))), set(e6.tokens(newest))
+                    reason = "value reworded" if len(a & b) >= 0.5 * max(1, len(a | b)) else "value changed"
+            out[f"dropped: {reason}"] += 1
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True, help="clone of geniesinc/Memora")
     ap.add_argument("--period", default="weekly", choices=("weekly", "monthly", "quarterly"))
     ap.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--diagnose", action="store_true", help="explain the justification filter's losses")
     a = ap.parse_args()
 
     memora = Memora(a.repo)
     meter = modelling.meter()
     models = {name: modelling.model(f"e7 {name}", effort="low", shared=meter)
               for name in ("index", "select", "read", "judge")}
+    if a.diagnose:
+        found = diagnose(a.repo, a.period, models)
+        with open(os.path.join(ROOT, "results", f"e7_memora_{a.period}_diagnosis.json"), "w") as fh:
+            json.dump(found, fh, indent=1)
+        print(json.dumps(found, indent=1))
+        return
     personas = sorted(os.listdir(os.path.join(a.repo, "data", a.period)))
     runs = parallel(lambda p: persona_rows(memora, models, a.repo, a.period, p, a.arms), personas, a.workers)
     rows = [r for run in runs for r in run]
