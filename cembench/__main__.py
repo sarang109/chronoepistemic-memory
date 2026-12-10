@@ -1,4 +1,4 @@
-"""python -m cembench run|generate
+"""python -m cembench run|generate|longmemeval
 
 `run` scores the built-in systems; `generate` writes an episode as JSON for use
 by other memory systems.  The model-arbitration baseline runs only with
@@ -12,8 +12,10 @@ import os
 import statistics
 import sys
 
+from cem.extraction import ModelExtractor
 from cem.llm import ChatClient
 
+from . import longmemeval
 from .evaluate import evaluate
 from .generate import Config, generate
 from .systems import SJR, BinaryCascade, ExpiringMemory, ModelArbitration, SJRAgeDependent, Supersession
@@ -72,7 +74,26 @@ def main(argv=None) -> int:
     r.add_argument("--shapes", type=float, nargs="+", default=[1.0, 0.5])
     r.add_argument("--model", action="store_true", help="add the model-arbitration baseline (needs an API key)")
     r.add_argument("--out", default=os.path.join(ROOT, "results", "chronorevise"))
+    p = sub.add_parser("longmemeval", help="run a LongMemEval file (download it separately)")
+    p.add_argument("--data", required=True)
+    p.add_argument("--system", choices=longmemeval.SYSTEMS, default="sjr")
+    p.add_argument("--budget", type=int, default=8000, help="context size in characters")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--model", action="store_true", help="answer and judge with a model (needs an API key)")
+    p.add_argument("--model-extraction", action="store_true", help="also extract facts with the model")
+    p.add_argument("--hypotheses", help="write answers as JSON lines for the benchmark's judge")
     a = ap.parse_args(argv)
+    if a.command == "longmemeval":
+        client = ChatClient.from_env() if a.model or a.model_extraction else None
+        items = longmemeval.load(a.data)[: a.limit]
+        extractor = ModelExtractor(client) if a.model_extraction else None
+        summary, hypotheses = longmemeval.run(items, a.system, client if a.model else None,
+                                              client if a.model else None, a.budget, extractor)
+        print(json.dumps(summary, indent=1))
+        if a.hypotheses:
+            with open(a.hypotheses, "w") as fh:
+                fh.writelines(json.dumps(h) + "\n" for h in hypotheses)
+        return 0
     if a.command == "generate":
         episode = generate(Config(users=a.users, seed=a.seed, shape=a.shape))
         with open(a.out, "w") as fh:
