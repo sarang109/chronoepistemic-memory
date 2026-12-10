@@ -121,12 +121,37 @@ class Revised(Typed):
         self.memory.derive(f"turn{n}", line, support)
 
 
-REVISED_ARMS = ("retrieval", "record store", "strict filter", "revised filter", "full context")
+REVISED_ARMS = ("retrieval", "record store", "strict filter", "revised filter", "forgetting only",
+                "marked filter", "full context")
+MARK_HEADER = "A line ending in [since changed: ...] states something that was later replaced by the value shown."
 
 
 def store_for(arm: str, revised: bool, models: dict) -> Store:
-    kind = Store if not revised else Revised if arm == "revised filter" else Typed
+    kind = Store if not revised else Typed if arm in ("record store", "strict filter") else Revised
     return kind(arm != "record store", models["index"], models["select"])
+
+
+def marked_turns(store: Store, now: float) -> dict[int, str]:
+    """Every turn that survived forgetting.  One the filter would drop is kept and labelled with what replaced it."""
+    turns, facts, valid = store.turns(), store.facts(), store.valid_turns(now)
+    for n in set(turns) - set(valid):
+        newer = {}
+        for premises, _ in store.memory.graph.nodes[f"der:turn{n}"].justifications:
+            for premise in premises:
+                if premise in store.memory._props:
+                    _, key, value = store.memory._props[premise]
+                    if facts.get(key, value) != value:
+                        newer[key] = facts[key]
+        if newer:
+            note = "; ".join(f"{k.replace('_', ' ')} = {v}" for k, v in newer.items())
+            turns[n] = f"{turns[n]} [since changed: {note[:200]}]"
+    return turns
+
+
+def turns_for(arm: str, store: Store, now: float) -> dict[int, str]:
+    if arm in ("record store", "forgetting only"):
+        return store.turns()
+    return marked_turns(store, now) if arm == "marked filter" else store.valid_turns(now)
 
 
 def lines_of(session: dict) -> list[str]:
@@ -204,8 +229,9 @@ def persona_rows(memora: Memora, models: dict, repo: str, period: str, persona: 
             given = e6.excerpts(plain, text, e6.BUDGET)
         else:
             store = stores[arm]
-            turns = store.turns() if arm == "record store" else store.valid_turns(day(q["question_date"]))
-            given = context(store, text, True, turns)
+            given = context(store, text, True, turns_for(arm, store, day(q["question_date"])))
+            if arm == "marked filter":
+                given = f"{MARK_HEADER}\n{given}"
         system, user = memora.prompts.build_question_prompt(given, text, q["question_date"])
         reply = models["read"](system, user).strip()
         scores = {"memory_presence": [], "forgetting_absence": []}
@@ -335,7 +361,7 @@ def main() -> None:
             "questions": len({(r["persona"], r["question_id"]) for r in rows})}
     if a.revised:
         meta["title"] = "E9: Memora with the revised filter"
-    summary = summarise(rows, meta, "revised filter" if a.revised else "justification filter")
+    summary = summarise(rows, meta, "marked filter" if a.revised else "justification filter")
     name = os.path.join(ROOT, "results", f"{'e9_memora_revised' if a.revised else 'e7_memora'}_{a.period}")
     with open(name + ".jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)

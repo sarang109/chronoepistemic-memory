@@ -111,6 +111,23 @@ class TestRevisedFilter(unittest.TestCase):
         revised.memory.forget("user", "gym_day", t=739002.0)
         self.assertNotIn(self.FIRST[1], revised.valid_turns(739002.0).values())
 
+    def test_a_replaced_turn_is_labelled_rather_than_dropped_but_a_forgotten_one_is_gone(self):
+        replies = iter([
+            '{"facts": [{"key": "gym_day", "value": "Monday", "turns": [0], "kind": "state", "changed": true}, '
+            '{"key": "diet", "value": "vegan", "turns": [1], "kind": "state", "changed": true}]}',
+            '{"facts": [{"key": "gym_day", "value": "Friday", "turns": [0], "kind": "state", "changed": true}], '
+            '"requests": [1]}'])
+        store = e7.Revised(True, lambda s, u: next(replies), lambda s, u: '{"forget": ["diet"]}')
+        first = ["[d1] user: Gym on Monday.", "[d1] user: I am vegan."]
+        second = ["[d2] user: Gym moved to Friday.", "[d2] user: Forget my diet."]
+        for today, lines in ((739000.0, first), (739001.0, second)):
+            store.today = today
+            store.session(lines)
+        marked = e7.turns_for("marked filter", store, 739002.0)
+        self.assertEqual(sorted(marked.values()), sorted([first[0] + " [since changed: gym day = Friday]", second[0]]))
+        self.assertIn(first[0], e7.turns_for("forgetting only", store, 739002.0).values())
+        self.assertNotIn(first[0], e7.turns_for("revised filter", store, 739002.0).values())
+
 
 if __name__ == "__main__":
     unittest.main()
