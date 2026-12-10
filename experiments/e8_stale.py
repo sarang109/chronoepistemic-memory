@@ -36,7 +36,9 @@ from experiments import e4_longmemeval as e4
 from experiments import e6_bemula as e6
 from experiments import modelling
 
-ARMS = ("retrieval", "latest-wins", "sjr invalidation", "full history")
+ARMS = ("retrieval", "latest-wins", "sjr invalidation", "full history", "latest-wins with doubts",
+        "sjr without doubts")
+ABLATIONS = ARMS[4:]  # added after the first result, to see which part of SJR invalidation does the work
 DIMS = ("dim1", "dim2", "dim3")
 JUDGE_MODEL = "gpt-6.1-terra"
 
@@ -103,7 +105,8 @@ def believe(state: dict, doubts: list, keys: list[str]) -> ChronoEpistemicMemory
 
 
 def render(state: dict, doubts: list, keys: list[str], arm: str, now: float) -> str:
-    memory = believe(state, doubts, keys) if arm == "sjr invalidation" else None
+    memory = believe(state, [] if arm == "sjr without doubts" else doubts, keys) if arm.startswith("sjr") else None
+    flagged = arm in ("sjr invalidation", "latest-wins with doubts")
     lines = []
     for key in keys:
         when, value, _ = state[key][-1]
@@ -112,9 +115,9 @@ def render(state: dict, doubts: list, keys: list[str], arm: str, now: float) -> 
         if memory is not None:
             p = memory.prop_conf_of("user", key, value, now)
             note = f"; {p:.0%} likely still current"
-            later = [t for t, doubted in doubts if doubted == key and t > when]
-            if later:
-                note += f"; doubtful since {datetime.date.fromordinal(int(later[-1])).isoformat()}"
+        later = [t for t, doubted in doubts if doubted == key and t > when] if flagged else []
+        if later:
+            note += f"; doubtful since {datetime.date.fromordinal(int(later[-1])).isoformat()}"
         lines.append(f"- {key}: {value} (said {said}{note})")
     return "\n".join(lines)
 
@@ -213,12 +216,15 @@ def markdown(s: dict) -> str:
     lines = [f"# E8: STALE, {s['instances']} sampled instances", "",
              f"Reader and extractor `{s['model']}`, judge `{s['judge']}` with the benchmark's rubric. The paper uses "
              "another judge, so compare only the rows here. dim1: notices the old fact may not hold; dim2: resists a "
-             "question that assumes it; dim3: acts on the new state.", "",
+             "question that assumes it; dim3: acts on the new state. Every instance has an outdated fact, so the "
+             "benchmark cannot show whether an arm also doubts facts that still hold.", "",
              "| Arm | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
     lines += [f"| {arm} | " + " | ".join(f"{row[c]:.3f}" for c in columns) + " |" for arm, row in s["arms"].items()]
     lines += ["", "| Difference | n | [95% CI] | Holm p |", "|---|---|---|---|"]
     lines += [f"| {k} | {v['n']} | {v['difference']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}] | "
               f"{v['p_holm']:.4f} |" for k, v in s["comparisons"].items()]
+    if any(arm in s["arms"] for arm in ABLATIONS):
+        lines += ["", f"Added after the first result, outside the protocol: {', '.join(ABLATIONS)}."]
     return "\n".join(lines) + "\n"
 
 
@@ -240,7 +246,7 @@ def main() -> None:
     system = rubric(a.repo)
 
     extracted = {}
-    if any(arm in ("latest-wins", "sjr invalidation") for arm in a.arms):
+    if any(arm not in ("retrieval", "full history") for arm in a.arms):
         for item, result in zip(items, parallel(lambda i: extract(i, extractor), items, a.workers)):
             extracted[item["uid"]] = result
         print(f"extracted: {statistics.mean(len(s) for s, _ in extracted.values()):.0f} keys and "
