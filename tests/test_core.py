@@ -1,4 +1,4 @@
-"""Executable checks of the blueprint's formal claims (run: python3 -m unittest -v)."""
+"""Executable checks of the formal claims (run: python3 -m unittest -v)."""
 import math
 import os
 import random
