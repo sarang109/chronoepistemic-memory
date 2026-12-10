@@ -69,7 +69,8 @@ class ChronoEpistemicMemory:
                  rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4,
                  ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None,
                  dynamics: dict[str, PhaseType | SetLaw | NumericLaw] | None = None,
-                 rate_priors: dict[str, tuple[float, float]] | None = None):
+                 rate_priors: dict[str, tuple[float, float]] | None = None,
+                 implications: dict[str, Sequence[tuple[str, float]]] | None = None):
         self.D = domain_size
         self.default_rate = default_rate
         self.prior_rates: dict[str, float] = dict(rates or {})
@@ -87,7 +88,9 @@ class ChronoEpistemicMemory:
         self.rematerialiser = rematerialiser
         self.erase_listeners: list[Callable[[ErasureReceipt], None]] = []  # purge indexes, caches, ...
         self._props: dict[str, Premise] = {}
-        self._applied: dict[Slot, list[Observation]] = defaultdict(list)
+        self.implications = dict(implications or {})  # relation -> [(dependent relation, q)]
+        # per slot: (valid time, recorded time, observation or None, shock probability)
+        self._applied: dict[Slot, list[tuple[float, float, Observation | None, float]]] = defaultdict(list)
         self._now = 0.0
         for o in self.ledger:
             self._anchor(o)
@@ -132,17 +135,25 @@ class ChronoEpistemicMemory:
         if not o.erased:
             self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
 
+    def effective_rho(self, o: Observation) -> float:
+        """Source reliability discounted towards chance by extraction confidence."""
+        chance = 1.0 / self.D
+        return chance + (self.reliability.rho(o.source) - chance) * o.confidence
+
     def _rebuild(self, slot: Slot) -> None:
         f = self.new_filter(slot[1])
-        for o in sorted(self._applied[slot], key=lambda x: (x.t_event, x.t_recorded)):
-            self._condition(f, o)
+        for t, _, o, q in sorted(self._applied[slot], key=lambda x: (x[0], x[1])):
+            if o is None:
+                f.shock(t, q, self.rate(slot[1]))
+            else:
+                self._condition(f, o)
         if self._applied[slot]:
             self.filters[slot] = f
         else:
             self.filters.pop(slot, None)
 
     def _condition(self, f: SlotFilter, o: Observation) -> None:
-        f.observe(o.t_event, o.value, self.reliability.rho(o.source), self.rate(o.relation),
+        f.observe(o.t_event, o.value, self.effective_rho(o), self.rate(o.relation),
                   negated=o.modality == "negate")
 
     def _apply(self, o: Observation) -> None:
@@ -150,17 +161,35 @@ class ChronoEpistemicMemory:
         if o.erased or o.modality not in EVIDENTIAL:
             return  # plans and hypotheticals are provenance only
         slot = o.slot
-        self._applied[slot].append(o)
+        self._applied[slot].append((o.t_event, o.t_recorded, o, 0.0))
         f = self.filters.get(slot)
         if f is None:
             f = self.filters[slot] = self.new_filter(o.relation)
         if f.t is not None and o.t_event < f.t:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
+        before = f.map(o.t_event, self.rate(o.relation))[0]
         agreed = f.grade(o.value, o.t_event, self.rate(o.relation), self.reliability.gate)
         if agreed is not None:
             self.reliability.record(o.source, agreed != (o.modality == "negate"))
         self._condition(f, o)
+        if o.relation in self.implications and before is not None \
+                and f.map(o.t_event, self.rate(o.relation))[0] != before:
+            self._imply(o)
+
+    def _imply(self, trigger: Observation) -> None:
+        """Implicit invalidation: the trigger's value changed, so dependent slots
+        of the same subject have probably changed too."""
+        for relation, q in self.implications[trigger.relation]:
+            slot = (trigger.subject, relation)
+            f = self.filters.get(slot)
+            if f is None or not hasattr(f, "shock"):
+                continue
+            self._applied[slot].append((trigger.t_event, trigger.t_recorded, None, q))
+            if f.t is not None and trigger.t_event < f.t:
+                self._rebuild(slot)
+            else:
+                f.shock(trigger.t_event, q, self.rate(relation))
 
     def _replay(self) -> None:
         self.reliability.reset()
@@ -169,14 +198,21 @@ class ChronoEpistemicMemory:
         for o in self.ledger:
             self._apply(o)
 
+    def last_evidence(self, subject: str, relation: str) -> float | None:
+        """Valid time of the newest report that conditioned the slot (implied
+        shocks move the filter's clock but are not evidence about the slot)."""
+        times = [t for t, _, o, _ in self._applied.get((subject, relation), ()) if o is not None]
+        return max(times, default=None)
+
     # ----------------------------------------------------------- remember
     def observe(self, subject: str, relation: str, value, source: str, t: float,
                 modality: str = "assert", text: str | None = None,
-                recorded_at: float | None = None) -> Observation:
+                recorded_at: float | None = None, confidence: float = 1.0) -> Observation:
         """`t` is valid time; `recorded_at` is when the agent learned it (default:
         the latest time seen, so late reports stay bitemporally correct)."""
         recorded = max(t, self._now) if recorded_at is None else recorded_at
-        o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text)
+        o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text,
+                               confidence=confidence)
         self._anchor(o)
         self._apply(o)
         return o
@@ -407,7 +443,7 @@ class ChronoEpistemicMemory:
         """Per relation, the report sequences used to fit change rates."""
         by_rel = defaultdict(list)
         for slot in self.ledger.slots():
-            seq = [(o.t_event, o.value, self.reliability.rho(o.source), o.modality == "negate")
+            seq = [(o.t_event, o.value, self.effective_rho(o), o.modality == "negate")
                    for o in self.ledger.slot_history(slot) if o.modality in EVIDENTIAL]
             if seq:
                 by_rel[slot[1]].append(seq)
@@ -454,7 +490,8 @@ class ChronoEpistemicMemory:
             v, p = f.map(t, self.rate(r))
             if v is None or p < min_conf or not math.isfinite(p):
                 continue
-            age = t - f.t if f.t is not None else 0.0
+            last = self.last_evidence(s, r)
+            age = t - last if last is not None else 0.0
             lines.append(f"- {s}.{r} = {v!r}  [p={p:.2f}; last evidence {age:.0f}d ago; "
                          f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():

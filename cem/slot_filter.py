@@ -64,6 +64,14 @@ class SlotFilter:
             self.r = a * self.r + c * (1.0 - self.r)
             self.t = t
 
+    def shock(self, t: float, q: float, lam: float = 0.0) -> None:
+        """An event elsewhere that changes this slot with probability q (a new
+        employer probably means a new manager): mix towards uniform."""
+        self.advance(t, lam)
+        for v in self.p:
+            self.p[v] = (1.0 - q) * self.p[v] + q / self.D
+        self.r = (1.0 - q) * self.r + q / self.D
+
     # ----------------------------------------------------------- observation
     def predictive(self, v, rho: float, negated: bool = False) -> float:
         pv = self.p.get(v, self.r)

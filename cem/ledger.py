@@ -32,6 +32,7 @@ class Observation:
     modality: str = "assert"
     text: str | None = None
     erased: bool = False
+    confidence: float = 1.0  # how sure the extractor is that the source said this
 
     @property
     def slot(self) -> Slot:
@@ -60,10 +61,12 @@ class Ledger:
 
     def append(self, subject: str, relation: str, value, source: str, t_event: float,
                t_recorded: float | None = None, modality: str = "assert",
-               text: str | None = None, obs_id: str | None = None) -> Observation:
+               text: str | None = None, obs_id: str | None = None, confidence: float = 1.0) -> Observation:
         if modality not in MODALITIES:
             raise ValueError(f"unknown modality {modality}")
         t_recorded = t_event if t_recorded is None else t_recorded
+        if not 0.0 < confidence <= 1.0:
+            raise ValueError("extraction confidence must be in (0, 1]")
         if not (math.isfinite(t_event) and math.isfinite(t_recorded)):
             raise ValueError("observation times must be finite")
         if obs_id is None:
@@ -72,7 +75,8 @@ class Ledger:
             obs_id = f"o{self._next}"
         elif obs_id in self._obs:
             raise KeyError(f"duplicate observation id {obs_id}")
-        o = Observation(obs_id, subject, relation, value, source, t_event, t_recorded, modality, text)
+        o = Observation(obs_id, subject, relation, value, source, t_event, t_recorded, modality, text,
+                        confidence=confidence)
         self._obs[obs_id] = o
         self._by_slot.setdefault(o.slot, []).append(obs_id)
         return o
