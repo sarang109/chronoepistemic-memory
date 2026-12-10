@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronoepistemic-memory"
+version = "0.2.0"
+description = "Survival-weighted Justification Revision: calibrated, governable memory for persistent agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+service = ["fastapi>=0.110", "uvicorn>=0.29"]
+postgres = ["psycopg[binary]>=3.1"]
+figures = ["matplotlib>=3.8"]
+dev = ["ruff>=0.6", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["cem*", "cembench*", "datasources*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E702", "E741", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "E501", "E731", "B007"]
+"experiments/*" = ["E402", "E501"]
+"examples/*" = ["E402", "E501"]
+"tools/*" = ["E501"]
