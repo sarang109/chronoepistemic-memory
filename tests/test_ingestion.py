@@ -84,7 +84,8 @@ class TestPipeline(unittest.TestCase):
         p.ingest("I just started at Fabrikam.", "u", 10)
         self.assertLess(m.prop_conf_of("user", "manager", "Dana", 10), 0.1 * before)
         self.assertAlmostEqual(m.prop_conf_of("user", "home_city", "Oslo", 10), city)
-        self.assertIn("last evidence 10d ago", m.render_context(10).split("user.manager")[1].split("\n")[0])
+        self.assertEqual(m.last_evidence("user", "manager"), 0)  # a shock is not evidence about the slot
+        self.assertIn("last evidence 10d ago", m.render_context(10, min_conf=0.0))
 
     def test_erasing_the_trigger_removes_its_implication(self):
         m = agent_memory()
