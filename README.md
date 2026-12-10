@@ -143,7 +143,7 @@ A stronger model told the true rates ties SJR on staleness error and is about 6 
 
 Lineage erasure and a careful model rewrite both reach the floor; this test does not separate them. Lineage erasure's price: 40% of the derived conclusions rested on the fact and have to be derived again.
 
-**Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then.
+**Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then (both see the same reports; SJR's rates are estimated from the whole history).
 
 **Simulation.** `cembench` generates timelines with known truth ([results](results/chronorevise.md)). It favours SJR by construction, since the simulated world resembles the model's assumptions, so read it as a check of behaviour rather than evidence about production.
 
