@@ -35,9 +35,9 @@ class SourceReliability:
         r = (self.a0 + self.agree[source]) / (self.a0 + self.b0 + self.total[source])
         return min(max(r, self.floor), self.ceil)
 
-    def score(self, source: str, reported, map_value, map_prob: float) -> None:
+    def score(self, source: str, reported, map_value, map_prob: float, negated: bool = False) -> None:
         if map_value is None or map_prob < self.gate:
             return
         self.total[source] += 1
-        if reported == map_value:
+        if (reported == map_value) != negated:
             self.agree[source] += 1

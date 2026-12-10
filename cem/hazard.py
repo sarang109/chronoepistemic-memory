@@ -14,15 +14,15 @@ from collections.abc import Iterable, Sequence
 
 from .slot_filter import SlotFilter
 
-Report = tuple[float, object, float]  # (time, value, reliability)
+Report = tuple  # (time, value, reliability[, negated])
 
 
 def log_marginal_likelihood(sequences: Iterable[Sequence[Report]], lam: float, domain_size: int) -> float:
     ll = 0.0
     for seq in sequences:
         f = SlotFilter(domain_size)
-        for t, v, rho in seq:
-            ll += math.log(max(f.observe(t, v, rho, lam), 1e-300))
+        for t, v, rho, *negated in seq:
+            ll += math.log(max(f.observe(t, v, rho, lam, *negated), 1e-300))
     return ll
 
 
