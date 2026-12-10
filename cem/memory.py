@@ -12,9 +12,8 @@ in BLUEPRINT.md section 8.2) without touching the maths.
 """
 from __future__ import annotations
 
-import math
 from collections import defaultdict
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from collections.abc import Iterable, Sequence
 
 from .hazard import fit_rate, half_life
 from .justification import JustificationGraph
@@ -23,7 +22,7 @@ from .policy import reverification_horizon, should_verify
 from .reliability import SourceReliability
 from .slot_filter import SlotFilter
 
-Premise = Tuple[str, str, object]  # (subject, relation, value)
+Premise = tuple[str, str, object]  # (subject, relation, value)
 
 
 def prop_id(subject: str, relation: str, value) -> str:
@@ -32,15 +31,15 @@ def prop_id(subject: str, relation: str, value) -> str:
 
 class ChronoEpistemicMemory:
     def __init__(self, domain_size: int = 1000, default_rate: float = 1 / 180,
-                 rates: Optional[Dict[str, float]] = None, hi: float = 0.6, lo: float = 0.4):
+                 rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4):
         self.D = domain_size
         self.default_rate = default_rate
-        self.rates: Dict[str, float] = dict(rates or {})
+        self.rates: dict[str, float] = dict(rates or {})
         self.ledger = Ledger()
         self.reliability = SourceReliability()
-        self.filters: Dict[Slot, SlotFilter] = {}
+        self.filters: dict[Slot, SlotFilter] = {}
         self.graph = JustificationGraph(hi=hi, lo=lo)
-        self._props: Dict[str, Premise] = {}
+        self._props: dict[str, Premise] = {}
         self._now = 0.0
 
     # ------------------------------------------------------------ helpers
@@ -57,7 +56,7 @@ class ChronoEpistemicMemory:
 
     # ----------------------------------------------------------- remember
     def observe(self, subject: str, relation: str, value, source: str, t: float,
-                modality: str = "assert", text: Optional[str] = None) -> Observation:
+                modality: str = "assert", text: str | None = None) -> Observation:
         o = self.ledger.append(subject, relation, value, source, t, modality=modality, text=text)
         self._now = max(self._now, t)
         self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
@@ -75,7 +74,7 @@ class ChronoEpistemicMemory:
 
     # -------------------------------------------------------------- derive
     def derive(self, did: str, statement: str,
-               justifications: Sequence[Tuple[Sequence[Premise], Sequence[str], float]]) -> None:
+               justifications: Sequence[tuple[Sequence[Premise], Sequence[str], float]]) -> None:
         """justifications: [(premises, lineage_obs_ids, q)].  Premises are slot
         propositions; lineage lists the observations the deriving model actually
         read.  A derivation that cites nothing is refused."""
@@ -95,7 +94,7 @@ class ChronoEpistemicMemory:
         self.graph.add_derived(f"der:{did}", js, payload=statement)
 
     # -------------------------------------------------------------- recall
-    def belief(self, subject: str, relation: str, t: Optional[float] = None):
+    def belief(self, subject: str, relation: str, t: float | None = None):
         f = self.filters.get((subject, relation))
         if f is None:
             return None, 0.0
@@ -108,15 +107,15 @@ class ChronoEpistemicMemory:
         f = self.filters.get((s, r))
         return 0.0 if f is None else f.prob(v, t, self.rate(r))
 
-    def derived(self, did: str, t: Optional[float] = None) -> float:
+    def derived(self, did: str, t: float | None = None) -> float:
         t = self._now if t is None else t
         return self.graph.evaluate(f"der:{did}", lambda k: self.prop_conf(k, t))
 
-    def history(self, subject: str, relation: str, as_of: Optional[float] = None) -> List[Observation]:
+    def history(self, subject: str, relation: str, as_of: float | None = None) -> list[Observation]:
         return self.ledger.slot_history((subject, relation), as_of)
 
     # -------------------------------------------------------------- forget
-    def erase(self, obs_id: str, t: float, reason: str = "user_request") -> List[str]:
+    def erase(self, obs_id: str, t: float, reason: str = "user_request") -> list[str]:
         o = self.ledger.get(obs_id)
         slot = o.slot
         self.ledger.erase(obs_id, t, reason)
@@ -125,7 +124,7 @@ class ChronoEpistemicMemory:
         return gone
 
     # ---------------------------------------------------------- reconsider
-    def refit_rates(self, relations: Optional[Iterable[str]] = None) -> Dict[str, float]:
+    def refit_rates(self, relations: Iterable[str] | None = None) -> dict[str, float]:
         by_rel = defaultdict(list)
         for slot in self.ledger.slots():
             seq = [(o.t_event, o.value, self.reliability.rho(o.source))
@@ -138,7 +137,7 @@ class ChronoEpistemicMemory:
             self._rebuild(slot)
         return dict(self.rates)
 
-    def to_verify(self, t: float, cost_error: float, cost_verify: float) -> List[Tuple[Slot, object, float]]:
+    def to_verify(self, t: float, cost_error: float, cost_verify: float) -> list[tuple[Slot, object, float]]:
         out = []
         for slot, f in self.filters.items():
             v, p = f.map(t, self.rate(slot[1]))
@@ -150,7 +149,7 @@ class ChronoEpistemicMemory:
         return reverification_horizon(p0, self.rate(relation), cost_error, cost_verify)
 
     # ------------------------------------------------------------- explain
-    def render_context(self, t: Optional[float] = None, min_conf: float = 0.05) -> str:
+    def render_context(self, t: float | None = None, min_conf: float = 0.05) -> str:
         """Epistemic rendering for the LLM prompt: value + confidence + age +
         status, so the model can hedge or ask instead of asserting stale facts."""
         t = self._now if t is None else t
@@ -160,7 +159,12 @@ class ChronoEpistemicMemory:
             if v is None or p < min_conf:
                 continue
             age = t - f.t if f.t is not None else 0.0
-            status = "current" if p >= self.graph.hi else ("uncertain: re-verify before relying" if p > self.graph.lo else "probably outdated")
+            if p >= self.graph.hi:
+                status = "current"
+            elif p > self.graph.lo:
+                status = "uncertain: re-verify before relying"
+            else:
+                status = "probably outdated"
             lines.append(f"- {s}.{r} = {v!r}  [p={p:.2f}; last evidence {age:.0f}d ago; "
                          f"half-life {half_life(self.rate(r)):.0f}d; {status}]")
         for nid, n in self.graph.nodes.items():

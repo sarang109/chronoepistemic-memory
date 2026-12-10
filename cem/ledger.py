@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import itertools
-from dataclasses import dataclass, field
-from typing import Dict, Iterator, List, Optional, Tuple
+from collections.abc import Iterator
+from dataclasses import dataclass
 
-Slot = Tuple[str, str]  # (subject, relation)
+Slot = tuple[str, str]  # (subject, relation)
 
 MODALITIES = ("assert", "negate", "plan", "hypothetical", "reported_by_other", "inferred")
 
@@ -28,7 +28,7 @@ class Observation:
     t_event: float          # when the fact was true / stated (valid time)
     t_recorded: float       # when the agent learned it (transaction time)
     modality: str = "assert"
-    text: Optional[str] = None
+    text: str | None = None
     erased: bool = False
 
     @property
@@ -46,15 +46,15 @@ class Tombstone:
 
 class Ledger:
     def __init__(self, salt: str = "cem"):
-        self._obs: Dict[str, Observation] = {}
-        self._by_slot: Dict[Slot, List[str]] = {}
-        self.tombstones: Dict[str, Tombstone] = {}
+        self._obs: dict[str, Observation] = {}
+        self._by_slot: dict[Slot, list[str]] = {}
+        self.tombstones: dict[str, Tombstone] = {}
         self._ids = itertools.count(1)
         self._salt = salt
 
     def append(self, subject: str, relation: str, value, source: str, t_event: float,
-               t_recorded: Optional[float] = None, modality: str = "assert",
-               text: Optional[str] = None, obs_id: Optional[str] = None) -> Observation:
+               t_recorded: float | None = None, modality: str = "assert",
+               text: str | None = None, obs_id: str | None = None) -> Observation:
         if modality not in MODALITIES:
             raise ValueError(f"unknown modality {modality}")
         oid = obs_id or f"o{next(self._ids)}"
@@ -67,7 +67,7 @@ class Ledger:
     def get(self, oid: str) -> Observation:
         return self._obs[oid]
 
-    def slot_history(self, slot: Slot, as_of: Optional[float] = None) -> List[Observation]:
+    def slot_history(self, slot: Slot, as_of: float | None = None) -> list[Observation]:
         """Live observations of a slot ordered by event time; `as_of` gives the
         ledger as it was known at transaction time `as_of` (bitemporal query)."""
         out = [self._obs[i] for i in self._by_slot.get(slot, []) if not self._obs[i].erased]

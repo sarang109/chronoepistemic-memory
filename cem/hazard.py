@@ -10,11 +10,11 @@ ledger are themselves the training signal (self-supervised hazard learning).
 from __future__ import annotations
 
 import math
-from typing import Callable, Iterable, List, Sequence, Tuple
+from collections.abc import Iterable, Sequence
 
 from .slot_filter import SlotFilter
 
-Report = Tuple[float, object, float]  # (time, value, reliability)
+Report = tuple[float, object, float]  # (time, value, reliability)
 
 
 def log_marginal_likelihood(sequences: Iterable[Sequence[Report]], lam: float, domain_size: int) -> float:
@@ -26,13 +26,15 @@ def log_marginal_likelihood(sequences: Iterable[Sequence[Report]], lam: float, d
     return ll
 
 
-def fit_rate(sequences: List[Sequence[Report]], domain_size: int,
+def fit_rate(sequences: list[Sequence[Report]], domain_size: int,
              lo: float = 1.0 / 5000, hi: float = 2.0, grid: int = 15, refine: int = 12) -> float:
     """Type-II ML estimate of the change rate of one relation class."""
     if not sequences or sum(len(s) for s in sequences) < 3:
         return math.sqrt(lo * hi)
     xs = [math.log(lo) + i * (math.log(hi) - math.log(lo)) / (grid - 1) for i in range(grid)]
-    f: Callable[[float], float] = lambda x: log_marginal_likelihood(sequences, math.exp(x), domain_size)
+    def f(x: float) -> float:
+        return log_marginal_likelihood(sequences, math.exp(x), domain_size)
+
     vals = [f(x) for x in xs]
     i = max(range(grid), key=vals.__getitem__)
     a, b = xs[max(i - 1, 0)], xs[min(i + 1, grid - 1)]

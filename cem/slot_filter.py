@@ -22,7 +22,6 @@ all never-observed values are exchangeable and share the residual mass `r`.
 from __future__ import annotations
 
 import math
-from typing import Dict, Optional, Tuple
 
 
 class SlotFilter:
@@ -32,12 +31,12 @@ class SlotFilter:
         if domain_size < 2:
             raise ValueError("domain_size must be >= 2")
         self.D = domain_size
-        self.p: Dict[object, float] = {}
+        self.p: dict[object, float] = {}
         self.r = 1.0 / domain_size  # mass of EACH never-observed value
-        self.t: Optional[float] = None
+        self.t: float | None = None
 
     # ------------------------------------------------------------------ time
-    def _decay(self, dt: float, lam: float) -> Tuple[float, float]:
+    def _decay(self, dt: float, lam: float) -> tuple[float, float]:
         """Exact transition of the uniform-jump CTMC over a gap dt:
             P(X(t+dt) = v) = 1/D + (P(X(t) = v) - 1/D) * exp(-lam * D/(D-1) * dt)
         written as  a * p + c * (1 - p)  with  c = (1 - A)/D,  a = A + c.
@@ -84,7 +83,7 @@ class SlotFilter:
         return lik
 
     # ----------------------------------------------------------------- query
-    def prob(self, v, t: Optional[float] = None, lam: float = 0.0) -> float:
+    def prob(self, v, t: float | None = None, lam: float = 0.0) -> float:
         """P(X(t) = v | reports so far), without mutating the filter."""
         pv = self.p.get(v, self.r)
         if t is None or self.t is None or t <= self.t:
@@ -92,13 +91,13 @@ class SlotFilter:
         a, c = self._decay(t - self.t, lam)
         return a * pv + c * (1.0 - pv)
 
-    def map(self, t: Optional[float] = None, lam: float = 0.0):
+    def map(self, t: float | None = None, lam: float = 0.0):
         """Most probable value at time t and its probability (None if nothing seen)."""
         if not self.p:
             return None, self.prob(None, t, lam)
         v = max(self.p, key=self.p.get)
         return v, self.prob(v, t, lam)
 
-    def distribution(self, t: Optional[float] = None, lam: float = 0.0, top: int = 5):
+    def distribution(self, t: float | None = None, lam: float = 0.0, top: int = 5):
         items = sorted(self.p, key=self.p.get, reverse=True)[:top]
         return [(v, self.prob(v, t, lam)) for v in items]
