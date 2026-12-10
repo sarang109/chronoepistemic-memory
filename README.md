@@ -200,7 +200,7 @@ We then tried to repair it on the same questions, so what follows is exploration
 | Destroy on request, no validity filter | 0.556 | 55% | 86% |
 | Record store with out-of-date turns labelled | 0.616 | 65% | 86% |
 
-The loss comes from destroying text on request: Memora's removals are mostly edits to lists and plans, and the turns that carried the removed item carried others too. Lineage erasure is for privacy requests, not for ordinary revision. Labelling instead of destroying ties the record store and does not beat it, so we did not run the larger monthly set. **We claim no gain on Memora.**
+The loss comes from destroying text on request. Our reading, not tested, is that many of Memora's removals are edits to lists and plans, so the destroyed turns also carried items that still held. That suggests keeping lineage erasure for privacy requests and handling ordinary revision without destroying anything. Labelling instead of destroying ties the record store and does not beat it, so we did not run the larger monthly set. **We claim no gain on Memora.**
 
 **Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then (both see the same reports; SJR's rates are estimated from the whole history).
 

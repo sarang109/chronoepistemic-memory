@@ -391,7 +391,10 @@ def main() -> None:
         print(json.dumps(found, indent=1))
         return
     personas = sorted(os.listdir(os.path.join(a.repo, "data", a.period)))
-    arms = a.arms or [arm for arm in (REVISED_ARMS if a.revised else ARMS) if arm != "full context" or not a.revised]
+    known = REVISED_ARMS if a.revised else ARMS
+    if wrong := sorted(set(a.arms or ()) - set(known)):
+        ap.error(f"{', '.join(wrong)}: {'not an arm of' if a.revised else 'needs'} --revised")
+    arms = a.arms or [arm for arm in known if arm != "full context" or not a.revised]
     runs = parallel(lambda p: persona_rows(memora, models, a.repo, a.period, p, arms, revised=a.revised),
                     personas, a.workers)
     rows = [r for run in runs for r in run]
