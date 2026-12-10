@@ -191,6 +191,17 @@ Memora weekly, 150 questions on remembering what is current and dropping what is
 
 The justification filter **failed** here. It dropped a turn whenever a fact it stated had a new value, and Memora's histories are full of dated events (another coffee bought, not a changed price) and rewordings, so much that was still true was thrown away ([diagnosis](results/e7_memora_weekly_diagnosis.json)). Our runs include the user's turns: at the commit used, the benchmark's model evaluator keeps turns labelled `user` while the data labels them `user_agent`.
 
+We then tried to repair it on the same questions, so what follows is exploration, not evidence ([full table](results/e9_memora_revised_weekly.md)):
+
+| Variant | FAMA | Recalled | Obsolete kept out |
+|---|---|---|---|
+| Record store | 0.623 | 70% | 81% |
+| Filter, telling states from events | 0.540 | 54% | 88% |
+| Destroy on request, no validity filter | 0.556 | 55% | 86% |
+| Record store with out-of-date turns labelled | 0.616 | 65% | 86% |
+
+The loss comes from destroying text on request: Memora's removals are mostly edits to lists and plans, and the turns that carried the removed item carried others too. Lineage erasure is for privacy requests, not for ordinary revision. Labelling instead of destroying ties the record store and does not beat it, so we did not run the larger monthly set. **We claim no gain on Memora.**
+
 **Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then (both see the same reports; SJR's rates are estimated from the whole history).
 
 **Simulation.** `cembench` generates timelines with known truth ([results](results/chronorevise.md)). It favours SJR by construction, since the simulated world resembles the model's assumptions, so read it as a check of behaviour rather than evidence about production.

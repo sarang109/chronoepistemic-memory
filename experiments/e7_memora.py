@@ -8,6 +8,14 @@
 
 The two fact arms share one extraction.  They differ only in which turns can still be retrieved.
 
+--revised runs the follow-up variants (E9), which share a second extraction that tells states from events:
+
+  strict filter          the justification filter on that extraction
+  revised filter         a turn stays while any value it states still holds
+  forgetting only        no validity filter; requests still destroy the turns that carried what was forgotten
+  marked filter          as forgetting only, with replaced turns labelled
+  labelled store         the record store, with replaced and removed turns labelled
+
   python experiments/e7_memora.py --repo path/to/Memora
 
 The released model evaluator keeps only turns whose speaker is "ai_agent" or "user", while the data calls
@@ -313,6 +321,7 @@ def markdown(s: dict) -> str:
              f"Reader, extractor and judge `{s['model']}`, with the benchmark's answer prompt, judge prompt and FAMA "
              "formula. One judge instead of three, so compare only the rows here. User turns, which the released "
              "model evaluator drops, are included.", "",
+             *([s["note"], ""] if "note" in s else []),
              "| Arm | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
     lines += [f"| {arm} | " + " | ".join(f"{row[c]:.3f}" for c in columns) + " |" for arm, row in s["arms"].items()]
     lines += ["", "Intervals resample personas.", "", "| Difference | n | [95% CI] | Holm p |", "|---|---|---|---|"]
@@ -366,7 +375,7 @@ def main() -> None:
     ap.add_argument("--repo", required=True, help="clone of geniesinc/Memora")
     ap.add_argument("--period", default="weekly", choices=("weekly", "monthly", "quarterly"))
     ap.add_argument("--arms", nargs="+", choices=sorted({*ARMS, *REVISED_ARMS}))
-    ap.add_argument("--revised", action="store_true", help="E9: states and events, kept while any value holds")
+    ap.add_argument("--revised", action="store_true", help="E9: follow-up variants of the stores")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--diagnose", action="store_true", help="explain the justification filter's losses")
     a = ap.parse_args()
@@ -389,7 +398,10 @@ def main() -> None:
     meta = {"period": a.period, "personas": len(personas), "model": models["read"].client.model,
             "questions": len({(r["persona"], r["question_id"]) for r in rows})}
     if a.revised:
-        meta["title"] = "E9: Memora with the revised filter"
+        meta["title"] = "E9: Memora, follow-up variants"
+        if a.period == "weekly":
+            meta["note"] = ("Development data: every variant here was designed after seeing the E7 result on these "
+                            "same questions, so none of these numbers confirms anything.")
     summary = summarise(rows, meta, "labelled store" if a.revised else "justification filter")
     name = os.path.join(ROOT, "results", f"{'e9_memora_revised' if a.revised else 'e7_memora'}_{a.period}")
     with open(name + ".jsonl", "w") as fh:
