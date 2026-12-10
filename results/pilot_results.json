@@ -251,6 +251,56 @@
      0.007456724835137586
     ]
    },
+   "Supersession + learned expiry (TTL)": {
+    "slot_accuracy": [
+     0.7505003384338165,
+     0.009253402973473027
+    ],
+    "slot_brier": [
+     0.15941197378543845,
+     0.0029801269387045365
+    ],
+    "slot_ece": [
+     0.056806855589447126,
+     0.012634240177309013
+    ],
+    "slot_auroc": [
+     0.7600891202015735,
+     0.009566199662749394
+    ],
+    "decision_cost": [
+     0.9771522305574396,
+     0.00940554779689612
+    ],
+    "silent_stale_flag_rate": [
+     0.9939369651402439,
+     0.007872991582369319
+    ],
+    "fresh_false_flag_rate": [
+     0.9630390380481845,
+     0.01844960395134403
+    ],
+    "silent_share": [
+     0.12635676280973526,
+     0.005577407898555136
+    ],
+    "derived_accuracy": [
+     0.9481111111111111,
+     0.00681093891390084
+    ],
+    "derived_brier": [
+     0.03863211368916219,
+     0.003214075185135013
+    ],
+    "derived_stale_kept_rate": [
+     0.008222222222222223,
+     0.0024969116726938035
+    ],
+    "derived_auroc": [
+     0.8773518581830103,
+     0.011195032207811074
+    ]
+   },
    "SJR, oracle hazard+reliability (upper bound)": {
     "slot_accuracy": [
      0.812955272689877,
@@ -358,18 +408,14 @@
    "location": 0.09163073475289127,
    "preference": 0.0004902833490391257
   },
-  "leakage": {
-   "with_lineage_cascade": 0.0,
-   "without_lineage": 1.0,
-   "erasures_with_dependents": 45.4
-  },
   "us_per_observe": {
-   "Supersession (last-write-wins)": 0.1763758597593953,
-   "Recency-decay scoring (heuristic)": 0.13242730227435365,
-   "Reliability-weighted Bayes, no time (lam=0)": 4.640688371581501,
-   "SJR, fixed prior hazard (ablation)": 4.465005583726679,
-   "SJR, learned hazard (proposed)": 4.410799302804442,
-   "SJR, oracle hazard+reliability (upper bound)": 4.299091769786342
+   "Supersession (last-write-wins)": 0.14039720289186322,
+   "Recency-decay scoring (heuristic)": 0.13045243963629466,
+   "Reliability-weighted Bayes, no time (lam=0)": 4.836402763870474,
+   "SJR, fixed prior hazard (ablation)": 4.615707850835011,
+   "SJR, learned hazard (proposed)": 4.564250786477034,
+   "Supersession + learned expiry (TTL)": 0.1262371373998061,
+   "SJR, oracle hazard+reliability (upper bound)": 4.463393523940528
   },
   "counts": {
    "observations": 41076,
@@ -629,6 +675,56 @@
      0.005882167436176633
     ]
    },
+   "Supersession + learned expiry (TTL)": {
+    "slot_accuracy": [
+     0.7468904031760435,
+     0.007724752903580077
+    ],
+    "slot_brier": [
+     0.16150776210632142,
+     0.002711996241806367
+    ],
+    "slot_ece": [
+     0.06125153379448459,
+     0.006485338482681563
+    ],
+    "slot_auroc": [
+     0.7624202534217733,
+     0.010065014199923799
+    ],
+    "decision_cost": [
+     0.999624765478424,
+     0.0008390498977485376
+    ],
+    "silent_stale_flag_rate": [
+     1.0,
+     0.0
+    ],
+    "fresh_false_flag_rate": [
+     0.999571472298745,
+     0.0009582170702478258
+    ],
+    "silent_share": [
+     0.1261820251861634,
+     0.0028850870086583194
+    ],
+    "derived_accuracy": [
+     0.9475555555555556,
+     0.006193883880963888
+    ],
+    "derived_brier": [
+     0.03942547165185089,
+     0.005068478251880617
+    ],
+    "derived_stale_kept_rate": [
+     0.008555555555555556,
+     0.004931631338038255
+    ],
+    "derived_auroc": [
+     0.8678362688372615,
+     0.016735011922554017
+    ]
+   },
    "SJR, oracle hazard+reliability (upper bound)": {
     "slot_accuracy": [
      0.8105128511641625,
@@ -736,18 +832,14 @@
    "location": 0.0860396243427238,
    "preference": 0.0004607966023072348
   },
-  "leakage": {
-   "with_lineage_cascade": 0.0,
-   "without_lineage": 1.0,
-   "erasures_with_dependents": 45.6
-  },
   "us_per_observe": {
-   "Supersession (last-write-wins)": 0.1446539288668202,
-   "Recency-decay scoring (heuristic)": 0.13214726910879354,
-   "Reliability-weighted Bayes, no time (lam=0)": 4.457724152626978,
-   "SJR, fixed prior hazard (ablation)": 4.291850407817494,
-   "SJR, learned hazard (proposed)": 4.244297624579699,
-   "SJR, oracle hazard+reliability (upper bound)": 4.12291848544402
+   "Supersession (last-write-wins)": 0.14290991160215194,
+   "Recency-decay scoring (heuristic)": 0.1303235498874091,
+   "Reliability-weighted Bayes, no time (lam=0)": 4.600215633703343,
+   "SJR, fixed prior hazard (ablation)": 4.4300515606769935,
+   "SJR, learned hazard (proposed)": 4.379654369264495,
+   "Supersession + learned expiry (TTL)": 0.12519074886075793,
+   "SJR, oracle hazard+reliability (upper bound)": 4.2737020014926514
   },
   "counts": {
    "observations": 41079.8,

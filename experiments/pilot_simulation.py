@@ -124,11 +124,34 @@ class RecencyDecay(LWW):
         return score[v] / z if z else 0.0
 
 
+class LearnedTTL(LWW):
+    """The strongest simple competitor: keep the newest value, and let its
+    confidence expire at the change rate SJR learned from the same ledger."""
+    name = "Supersession + learned expiry (TTL)"
+
+    def __init__(self, L, learned):
+        super().__init__(L)
+        self.learned = learned
+
+    def slot(self, slot, t):
+        live = self.L.live(slot)
+        if not live:
+            return None, 0.0
+        tt, v, src, _ = live[-1]
+        return v, self.learned.rel.rho(src) * math.exp(-self.learned.rates[slot[1]] * (t - tt))
+
+    def prop(self, slot, v, t):
+        value, p = self.slot(slot, t)
+        return p if value == v else 0.0
+
+
 class FilterSystem:
     """Slot-process filter; mode = 'static' (lam=0), 'fixed', 'learned', 'oracle'."""
-    def __init__(self, L, mode, name):
-        self.L, self.mode, self.name = L, mode, name
+    def __init__(self, L, mode, name, domain=D, learn_reliability=True):
+        self.L, self.mode, self.name, self.D = L, mode, name, domain
         self.rel = SourceReliability()
+        if not learn_reliability:
+            self.rel.record = lambda source, agreed: None
         if mode == "oracle":
             for s, (r, _) in SOURCES.items():
                 self.rel.fix(s, r)
@@ -137,13 +160,13 @@ class FilterSystem:
         self.f = {}
 
     def _rebuild(self, slot):
-        f = SlotFilter(D)
+        f = SlotFilter(self.D)
         for (t, v, src, _) in self.L.live(slot):
             f.observe(t, v, self.rel.rho(src), self.rates[slot[1]])
         self.f[slot] = f
 
     def observe(self, slot, v, src, t):
-        f = self.f.setdefault(slot, SlotFilter(D))
+        f = self.f.setdefault(slot, SlotFilter(self.D))
         lam = self.rates[slot[1]]
         mv, mp = f.map(t, lam)
         self.rel.score(src, v, mv, mp)
@@ -161,7 +184,7 @@ class FilterSystem:
             if seq:
                 by_rel[slot[1]].append(seq)
         for r, seqs in by_rel.items():
-            self.rates[r] = fit_rate(seqs, D, grid=13, refine=8)
+            self.rates[r] = fit_rate(seqs, self.D, grid=13, refine=8)
         for slot in list(self.f):
             self._rebuild(slot)
 
@@ -202,7 +225,18 @@ def ece(conf, correct, bins=10):
     return tot
 
 
-def run(seed, n_ent, noise):
+def default_systems(L):
+    learned = FilterSystem(L, "learned", "SJR, learned hazard (proposed)")
+    return [LWW(L), RecencyDecay(L),
+            FilterSystem(L, "static", "Reliability-weighted Bayes, no time (lam=0)"),
+            FilterSystem(L, "fixed", "SJR, fixed prior hazard (ablation)"),
+            learned, LearnedTTL(L, learned),
+            FilterSystem(L, "oracle", "SJR, oracle hazard+reliability (upper bound)")]
+
+
+def run(seed, n_ent, noise, make_systems=default_systems, key_error=0.0, cost_error=C_ERR):
+    """`key_error` is the probability that a report is filed under the wrong
+    entity, which stands in for canonicalisation mistakes."""
     rng = random.Random(seed)
     truth, events = build_world(rng, n_ent, noise)
     slots = list(truth)
@@ -218,22 +252,20 @@ def run(seed, n_ent, noise):
     events.sort(key=lambda x: (x[0], x[1]))
 
     L = Ledger()
-    systems = [LWW(L), RecencyDecay(L),
-               FilterSystem(L, "static", "Reliability-weighted Bayes, no time (lam=0)"),
-               FilterSystem(L, "fixed", "SJR, fixed prior hazard (ablation)"),
-               FilterSystem(L, "learned", "SJR, learned hazard (proposed)"),
-               FilterSystem(L, "oracle", "SJR, oracle hazard+reliability (upper bound)")]
+    systems = make_systems(L)
     M = {s.name: defaultdict(list) for s in systems}
-    M["Supersession + binary cascade"] = defaultdict(list)
+    if LWW.name in M:
+        M["Supersession + binary cascade"] = defaultdict(list)
     derived = []        # dict(props=[(slot,v)], lineage={oid}, alive=True)
     obs_owner = {}      # oid -> slot
     last_obs_time = {}
-    leak = {"lineage": [0, 0], "no_lineage": [0, 0]}
     timing = defaultdict(float)
 
     for (t, _, kind, payload) in events:
         if kind == "obs":
             slot, v, src, oid = payload
+            if key_error and rng.random() < key_error:
+                slot = (f"e{rng.randrange(n_ent)}", slot[1])
             L.by_slot[slot].append((t, v, src, oid))
             obs_owner[oid] = slot
             last_obs_time[slot] = t
@@ -259,11 +291,8 @@ def run(seed, n_ent, noise):
             L.erased.add(oid)
             for s in systems:
                 s.erase(obs_owner[oid])
-            deps = [d for d in derived if d["alive"] and oid in d["lineage"]]
-            if deps:
-                leak["no_lineage"][0] += 1; leak["no_lineage"][1] += 1   # derived memory survives
-                leak["lineage"][1] += 1                                    # SJR cascade removes all deps
-                for d in deps:
+            for d in derived:  # derived memories that read the erased report are removed
+                if oid in d["lineage"]:
                     d["alive"] = False
         elif kind == "q_slot":
             slot = payload
@@ -277,12 +306,9 @@ def run(seed, n_ent, noise):
                 m = M[s.name]
                 m["acc"].append(ok); m["conf"].append(p)
                 m["brier"].append((p - ok) ** 2)
-                m["cost"].append(C_VER if (1 - p) * C_ERR > C_VER else C_ERR * (1 - ok))
-                (m["silent_conf"] if silent else m["fresh_conf"]).append(p)
-                if silent:
-                    m["silent_flag"].append(float((1 - p) * C_ERR > C_VER))
-                else:
-                    m["fresh_flag"].append(float((1 - p) * C_ERR > C_VER))
+                verify = (1 - p) * cost_error > C_VER
+                m["cost"].append(C_VER if verify else cost_error * (1 - ok))
+                m["silent_flag" if silent else "fresh_flag"].append(float(verify))
         elif kind == "q_der":
             alive = [d for d in derived if d["alive"]]
             if not alive:
@@ -295,8 +321,9 @@ def run(seed, n_ent, noise):
                 for sl, v in d["props"]:
                     p *= s.prop(sl, v, t)
                 preds[s.name] = p
-            preds["Supersession + binary cascade"] = preds[LWW.name]
-            preds[LWW.name] = 1.0                       # stored derived memory is never revisited
+            if LWW.name in preds:
+                preds["Supersession + binary cascade"] = preds[LWW.name]
+                preds[LWW.name] = 1.0                   # stored derived memory is never revisited
             for name, p in preds.items():
                 m = M[name]
                 m["d_acc"].append(float((p >= 0.5) == bool(gt)))
@@ -321,12 +348,11 @@ def run(seed, n_ent, noise):
         r["derived_stale_kept_rate"] = statistics.mean(m["d_stale_kept"])
         r["derived_auroc"] = auroc(m["d_conf"], m["d_gt"])
         out[name] = r
-    out["Supersession + binary cascade"].update({k: out[LWW.name][k] for k in out[LWW.name] if k.startswith(("slot", "decision", "silent", "fresh"))})
-    learned = next(s for s in systems if getattr(s, "mode", "") == "learned")
-    out["_learned_rates"] = {r: learned.rates[r] for r in RELATIONS}
-    out["_leakage"] = {"with_lineage_cascade": leak["lineage"][0] / max(leak["lineage"][1], 1),
-                       "without_lineage": leak["no_lineage"][0] / max(leak["no_lineage"][1], 1),
-                       "erasures_with_dependents": leak["lineage"][1]}
+    if LWW.name in out:
+        out["Supersession + binary cascade"].update(
+            {k: out[LWW.name][k] for k in out[LWW.name] if k.startswith(("slot", "decision", "silent", "fresh"))})
+    learned = next((s for s in systems if getattr(s, "mode", "") == "learned"), None)
+    out["_learned_rates"] = {r: learned.rates[r] for r in RELATIONS} if learned else {}
     n_obs = sum(1 for e in events if e[2] == "obs")
     out["_us_per_observe"] = {k: 1e6 * v / n_obs for k, v in timing.items()}
     out["_counts"] = {"observations": n_obs, "derived_written": len(derived), "slots": len(slots)}
@@ -342,10 +368,9 @@ def agg(runs):
             xs = [r[n][metric] for r in runs if not math.isnan(r[n][metric])]
             table[n][metric] = (statistics.mean(xs), statistics.stdev(xs) if len(xs) > 1 else 0.0)
     rates = {r: statistics.mean(x["_learned_rates"][r] for x in runs) for r in RELATIONS}
-    leak = {k: statistics.mean(x["_leakage"][k] for x in runs) for k in runs[0]["_leakage"]}
     us = {k: statistics.mean(x["_us_per_observe"][k] for x in runs) for k in runs[0]["_us_per_observe"]}
     counts = {k: statistics.mean(x["_counts"][k] for x in runs) for k in runs[0]["_counts"]}
-    return table, rates, leak, us, counts
+    return table, rates, us, counts
 
 
 def fmt(ms):
@@ -360,13 +385,13 @@ def main():
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     report, blob = [], {}
     order = ["Supersession (last-write-wins)", "Supersession + binary cascade", "Recency-decay scoring (heuristic)",
-             "Reliability-weighted Bayes, no time (lam=0)", "SJR, fixed prior hazard (ablation)",
+             "Reliability-weighted Bayes, no time (lam=0)", LearnedTTL.name, "SJR, fixed prior hazard (ablation)",
              "SJR, learned hazard (proposed)", "SJR, oracle hazard+reliability (upper bound)"]
     for noise in ("random", "stale"):
         t0 = time.time()
         runs = [run(1000 + s, a.entities, noise) for s in range(a.seeds)]
-        table, rates, leak, us, counts = agg(runs)
-        blob[noise] = {"table": table, "learned_rates": rates, "leakage": leak, "us_per_observe": us, "counts": counts}
+        table, rates, us, counts = agg(runs)
+        blob[noise] = {"table": table, "learned_rates": rates, "us_per_observe": us, "counts": counts}
         report.append(f"\n### Condition: noise = `{noise}`  ({a.seeds} seeds, {a.entities} entities, "
                       f"{counts['observations']:.0f} reports, {counts['derived_written']:.0f} derived memories per seed; "
                       f"{time.time() - t0:.0f}s)\n")
@@ -386,9 +411,6 @@ def main():
         report.append("|---|---|---|---|---|")
         for rel, (lam, _) in RELATIONS.items():
             report.append(f"| {rel} | {lam:.5f} | {rates[rel]:.5f} | {math.log(2)/lam:.0f} | {math.log(2)/rates[rel]:.0f} |")
-        report.append(f"\nDerivative-erasure leakage (fraction of erasures whose dependent derived memories stayed retrievable): "
-                      f"without lineage = {leak['without_lineage']:.2f}; SJR lineage cascade = {leak['with_lineage_cascade']:.2f} "
-                      f"({leak['erasures_with_dependents']:.0f} such erasures per seed).")
         report.append("\nMean write-path cost (µs per report, pure Python): " +
                       ", ".join(f"{k}: {v:.1f}" for k, v in us.items()))
     with open(os.path.join(ROOT, "results", "pilot_results.json"), "w") as fh:
