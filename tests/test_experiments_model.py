@@ -3,6 +3,7 @@ import unittest
 
 from experiments import e4_longmemeval as e4
 from experiments import e6_bemula as e6
+from experiments import e7_memora as e7
 from experiments.e1_staleness import parse
 from experiments.e3_forgetting import mentions
 
@@ -62,6 +63,22 @@ class TestUnlearningStores(unittest.TestCase):
         self.assertEqual(sorted(deletion.turns().values()), sorted(self.LINES))
         self.assertEqual(list(lineage.turns().values()), [self.LINES[2]])
         self.assertNotIn("negative", lineage.context("What is my blood type?"))
+
+
+class TestJustificationFilter(unittest.TestCase):
+    def test_a_turn_stops_being_retrieved_when_the_value_it_states_is_replaced_or_deleted(self):
+        replies = iter([
+            '{"facts": [{"key": "gym_day", "value": "Monday", "turns": [0]}, '
+            '{"key": "diet", "value": "vegan", "turns": [1]}, {"key": "pet", "value": "cat", "turns": [2]}]}',
+            '{"facts": [{"key": "gym_day", "value": "Friday", "turns": [0]}, '
+            '{"key": "pet", "value": "cat", "turns": [1]}], "requests": [2]}'])
+        store = e7.Store(True, lambda s, u: next(replies), lambda s, u: '{"forget": ["diet"]}')
+        first = ["[d1] user: Gym on Monday.", "[d1] user: I am vegan.", "[d1] user: I have a cat."]
+        second = ["[d8] user: Gym moved to Friday.", "[d8] user: The cat is well.", "[d8] user: Forget my diet."]
+        for today, lines in ((739000.0, first), (739007.0, second)):
+            store.today = today
+            store.session(lines)
+        self.assertEqual(sorted(store.valid_turns(739008.0).values()), sorted([first[2], second[0], second[1]]))
 
 
 if __name__ == "__main__":

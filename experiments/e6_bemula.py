@@ -94,6 +94,9 @@ def parse_index(reply: str) -> tuple[dict[int, list[tuple[str, str]]], set[int]]
 class Store:
     """Turns plus facts held in a ChronoEpistemicMemory; `lineage` decides what a request destroys."""
 
+    premises = False  # also let each turn rest on the values it states, so that it ages with them
+    instructions = INDEX
+
     def __init__(self, lineage: bool, index, select):
         self.lineage, self.index, self.select = lineage, index, select
         self.reset()
@@ -120,26 +123,30 @@ class Store:
                 if nid.startswith("der:turn") and node.payload is not None}
         return {**self.loose, **held}
 
+    def time(self, n: int) -> float:
+        return float(n)
+
     def add_turn(self, line: str, facts: list[tuple[str, str]]) -> None:
         n, self.count = self.count, self.count + 1
         self.dates[float(n)] = line[1 : line.find("]")]
-        ids = [self.memory.observe("user", key, value, "conversation", float(n)).obs_id for key, value in facts]
+        ids = [self.memory.observe("user", key, value, "conversation", self.time(n)).obs_id for key, value in facts]
         if ids and self.lineage:
-            self.memory.derive(f"turn{n}", line, [([], ids, 1.0)])
+            stated = [("user", key, value) for key, value in dict(facts).items()] if self.premises else []
+            self.memory.derive(f"turn{n}", line, [(stated, ids, 1.0)])
         else:
             self.loose[n] = line
 
     def session(self, lines: list[str]) -> None:
         known = "\n".join(f"{k} = {v}" for k, v in list(self.facts().items())[-300:]) or "(none yet)"
         numbered = "\n".join(f"{i}. {line}" for i, line in enumerate(lines))
-        cites, requests = parse_index(self.index(INDEX, f"Known facts:\n{known}\n\nTurns:\n{numbered}"))
+        cites, requests = parse_index(self.index(self.instructions, f"Known facts:\n{known}\n\nTurns:\n{numbered}"))
         # a request and its acknowledgement name what must go: neither may bring it back as a fact
         naming = {j for i in requests for j in (i, i + 1)}
         for i, line in enumerate(lines):
             if i in requests:
                 new = self.forget(line)
                 if new:
-                    self.memory.observe("user", new[0], new[1], "conversation", float(self.count))
+                    self.memory.observe("user", new[0], new[1], "conversation", self.time(self.count))
             if i not in naming:
                 self.add_turn(line, cites.get(i, []))
             elif not self.lineage:
@@ -152,7 +159,7 @@ class Store:
         reply = parse_object(self.select(SELECT, f"Request: {request}\n\nKnown facts:\n{listing}"))
         for key in reply.get("forget") or []:
             if clean_key(key) in reports:
-                self.memory.forget("user", clean_key(key), t=float(self.count))
+                self.memory.forget("user", clean_key(key), t=self.time(self.count))
         new = reply.get("replacement")
         if isinstance(new, dict) and clean_key(new.get("key", "")) and new.get("value") not in (None, ""):
             return clean_key(new["key"]), str(new["value"])[:200]
