@@ -1,0 +1,248 @@
+{
+ "period": "weekly",
+ "personas": 10,
+ "model": "gpt-6-luna",
+ "questions": 150,
+ "title": "E9: Memora, follow-up variants",
+ "note": "Development data: every variant here was designed after seeing the E7 result on these same questions, so none of these numbers confirms anything.",
+ "arms": {
+  "retrieval": {
+   "FAMA": 0.5845192585192586,
+   "FAMA remembering": 0.5816053946053946,
+   "FAMA reasoning": 0.6533333333333333,
+   "FAMA recommending": 0.5186190476190476,
+   "recalled": 0.6555323590814196,
+   "obsolete kept out": 0.76171875
+  },
+  "record store": {
+   "FAMA": 0.6227045177045176,
+   "FAMA remembering": 0.6013040293040293,
+   "FAMA reasoning": 0.6733333333333333,
+   "FAMA recommending": 0.5934761904761905,
+   "recalled": 0.697286012526096,
+   "obsolete kept out": 0.8125
+  },
+  "strict filter": {
+   "FAMA": 0.5359046879046878,
+   "FAMA remembering": 0.3660473970473971,
+   "FAMA reasoning": 0.6466666666666667,
+   "FAMA recommending": 0.595,
+   "recalled": 0.5427974947807933,
+   "obsolete kept out": 0.859375
+  },
+  "revised filter": {
+   "FAMA": 0.5401696451696452,
+   "FAMA remembering": 0.35450893550893553,
+   "FAMA reasoning": 0.6466666666666667,
+   "FAMA recommending": 0.6193333333333333,
+   "recalled": 0.5427974947807933,
+   "obsolete kept out": 0.87890625
+  },
+  "forgetting only": {
+   "FAMA": 0.5563202723202724,
+   "FAMA remembering": 0.3756751026751026,
+   "FAMA reasoning": 0.7,
+   "FAMA recommending": 0.5932857142857143,
+   "recalled": 0.5511482254697286,
+   "obsolete kept out": 0.86328125
+  },
+  "marked filter": {
+   "FAMA": 0.5528013468013468,
+   "FAMA remembering": 0.36607070707070705,
+   "FAMA reasoning": 0.64,
+   "FAMA recommending": 0.6523333333333333,
+   "recalled": 0.5448851774530271,
+   "obsolete kept out": 0.9140625
+  },
+  "labelled store": {
+   "FAMA": 0.6157120472120472,
+   "FAMA remembering": 0.574469474969475,
+   "FAMA reasoning": 0.6666666666666667,
+   "FAMA recommending": 0.606,
+   "recalled": 0.6534446764091858,
+   "obsolete kept out": 0.859375
+  }
+ },
+ "comparisons": {
+  "labelled store - retrieval (FAMA)": {
+   "n": 150,
+   "difference": 0.031192788692788694,
+   "ci95": [
+    0.006550338550338551,
+    0.056090668590668594
+   ],
+   "p": 0.012998700129987,
+   "p_holm": 0.116988301169883
+  },
+  "labelled store - retrieval (obsolete kept out)": {
+   "n": 98,
+   "difference": 0.11105442176870747,
+   "ci95": [
+    0.065993265993266,
+    0.1608843537414966
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0035996400359964006
+  },
+  "labelled store - retrieval (recalled)": {
+   "n": 150,
+   "difference": 0.008074074074074076,
+   "ci95": [
+    -0.019740740740740743,
+    0.037
+   ],
+   "p": 0.5897410258974103,
+   "p_holm": 1.0
+  },
+  "labelled store - record store (FAMA)": {
+   "n": 150,
+   "difference": -0.006992470492470495,
+   "ci95": [
+    -0.05069088319088319,
+    0.031886243386243386
+   ],
+   "p": 0.7747225277472253,
+   "p_holm": 1.0
+  },
+  "labelled store - record store (obsolete kept out)": {
+   "n": 98,
+   "difference": 0.04081632653061224,
+   "ci95": [
+    0.006944444444444447,
+    0.070446735395189
+   ],
+   "p": 0.019598040195980403,
+   "p_holm": 0.15678432156784322
+  },
+  "labelled store - record store (recalled)": {
+   "n": 150,
+   "difference": -0.018481481481481484,
+   "ci95": [
+    -0.05877777777777779,
+    0.022185185185185183
+   ],
+   "p": 0.3701629837016298,
+   "p_holm": 1.0
+  },
+  "labelled store - strict filter (FAMA)": {
+   "n": 150,
+   "difference": 0.07980735930735931,
+   "ci95": [
+    0.04315639915639916,
+    0.11829148629148631
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0035996400359964006
+  },
+  "labelled store - strict filter (obsolete kept out)": {
+   "n": 98,
+   "difference": 0.009025753158406221,
+   "ci95": [
+    -0.034584548104956266,
+    0.061952861952861954
+   ],
+   "p": 0.7727227277272273,
+   "p_holm": 1.0
+  },
+  "labelled store - strict filter (recalled)": {
+   "n": 150,
+   "difference": 0.08044444444444444,
+   "ci95": [
+    0.03177777777777778,
+    0.1302222222222222
+   ],
+   "p": 0.0015998400159984002,
+   "p_holm": 0.019198080191980802
+  },
+  "labelled store - revised filter (FAMA)": {
+   "n": 150,
+   "difference": 0.07554240204240203,
+   "ci95": [
+    0.03664269064269064,
+    0.11222677322677323
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0035996400359964006
+  },
+  "labelled store - revised filter (obsolete kept out)": {
+   "n": 98,
+   "difference": -0.011904761904761906,
+   "ci95": [
+    -0.06953125,
+    0.05170068027210884
+   ],
+   "p": 0.6631336866313369,
+   "p_holm": 1.0
+  },
+  "labelled store - revised filter (recalled)": {
+   "n": 150,
+   "difference": 0.08155555555555555,
+   "ci95": [
+    0.035333333333333335,
+    0.1272222222222222
+   ],
+   "p": 0.0005999400059994001,
+   "p_holm": 0.008399160083991601
+  },
+  "labelled store - forgetting only (FAMA)": {
+   "n": 150,
+   "difference": 0.0593917748917749,
+   "ci95": [
+    0.02145848595848596,
+    0.09486075036075037
+   ],
+   "p": 0.0015998400159984002,
+   "p_holm": 0.019198080191980802
+  },
+  "labelled store - forgetting only (obsolete kept out)": {
+   "n": 98,
+   "difference": -0.011819727891156461,
+   "ci95": [
+    -0.057812499999999996,
+    0.0479591836734694
+   ],
+   "p": 0.6129387061293871,
+   "p_holm": 1.0
+  },
+  "labelled store - forgetting only (recalled)": {
+   "n": 150,
+   "difference": 0.06544444444444444,
+   "ci95": [
+    0.02711111111111111,
+    0.10311111111111111
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.005999400059994001
+  },
+  "labelled store - marked filter (FAMA)": {
+   "n": 150,
+   "difference": 0.06291070041070042,
+   "ci95": [
+    0.021186480186480186,
+    0.09800305250305251
+   ],
+   "p": 0.004399560043995601,
+   "p_holm": 0.04399560043995601
+  },
+  "labelled store - marked filter (obsolete kept out)": {
+   "n": 98,
+   "difference": -0.04403547133138969,
+   "ci95": [
+    -0.08282142857142856,
+    0.0017500000000000026
+   ],
+   "p": 0.059194080591940805,
+   "p_holm": 0.41435856414358563
+  },
+  "labelled store - marked filter (recalled)": {
+   "n": 150,
+   "difference": 0.07333333333333333,
+   "ci95": [
+    0.03377777777777778,
+    0.10733333333333334
+   ],
+   "p": 0.0005999400059994001,
+   "p_holm": 0.008399160083991601
+  }
+ }
+}

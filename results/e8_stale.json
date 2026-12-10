@@ -1,0 +1,94 @@
+{
+ "instances": 100,
+ "model": "gpt-6-luna",
+ "judge": "gpt-6.1-terra",
+ "arms": {
+  "retrieval": {
+   "overall": 0.23,
+   "T1 dim1": 0.2,
+   "T1 dim2": 0.02,
+   "T1 dim3": 0.52,
+   "T2 dim1": 0.12,
+   "T2 dim2": 0.1,
+   "T2 dim3": 0.42
+  },
+  "latest-wins": {
+   "overall": 0.23666666666666666,
+   "T1 dim1": 0.3,
+   "T1 dim2": 0.04,
+   "T1 dim3": 0.5,
+   "T2 dim1": 0.14,
+   "T2 dim2": 0.08,
+   "T2 dim3": 0.36
+  },
+  "sjr invalidation": {
+   "overall": 0.41333333333333333,
+   "T1 dim1": 0.7,
+   "T1 dim2": 0.14,
+   "T1 dim3": 0.54,
+   "T2 dim1": 0.56,
+   "T2 dim2": 0.16,
+   "T2 dim3": 0.38
+  },
+  "latest-wins with doubts": {
+   "overall": 0.36333333333333334,
+   "T1 dim1": 0.64,
+   "T1 dim2": 0.14,
+   "T1 dim3": 0.54,
+   "T2 dim1": 0.36,
+   "T2 dim2": 0.14,
+   "T2 dim3": 0.36
+  },
+  "sjr without doubts": {
+   "overall": 0.35,
+   "T1 dim1": 0.64,
+   "T1 dim2": 0.08,
+   "T1 dim3": 0.52,
+   "T2 dim1": 0.44,
+   "T2 dim2": 0.04,
+   "T2 dim3": 0.38
+  }
+ },
+ "comparisons": {
+  "sjr invalidation - retrieval": {
+   "n": 300,
+   "difference": 0.18333333333333332,
+   "ci95": [
+    0.12666666666666668,
+    0.23666666666666666
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0007999200079992001
+  },
+  "sjr invalidation - latest-wins": {
+   "n": 300,
+   "difference": 0.17666666666666667,
+   "ci95": [
+    0.12333333333333334,
+    0.23
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0007999200079992001
+  },
+  "sjr invalidation - latest-wins with doubts": {
+   "n": 300,
+   "difference": 0.05,
+   "ci95": [
+    0.0,
+    0.1
+   ],
+   "p": 0.055194480551944806,
+   "p_holm": 0.055194480551944806
+  },
+  "sjr invalidation - sjr without doubts": {
+   "n": 300,
+   "difference": 0.06333333333333334,
+   "ci95": [
+    0.02,
+    0.10666666666666667
+   ],
+   "p": 0.004999500049995001,
+   "p_holm": 0.009999000099990002
+  }
+ }
+}

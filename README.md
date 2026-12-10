@@ -143,6 +143,65 @@ A stronger model told the true rates ties SJR on staleness error and is about 6 
 
 Lineage erasure and a careful model rewrite both reach the floor; this test does not separate them. Lineage erasure's price: 40% of the derived conclusions rested on the fact and have to be derived again.
 
+**Public benchmarks.** `gpt-6-luna` reads and extracts in all of these. Where a judge differs from the benchmark's published one, scores are comparable only within the table.
+
+LongMemEval-S, 450 held-out questions, the benchmark's own judge ([full table](results/e4_test.md)):
+
+| Memory | Answered correctly |
+|---|---|
+| Retrieval | 70.2% |
+| Retrieval + latest value of each fact | 76.4% |
+| Retrieval + SJR beliefs | 76.4% |
+| Whole history in the prompt | 84.0% |
+
+Extracted facts help over retrieval alone. SJR's probabilities add nothing on top of "latest wins" here: they choose a different value for 3 of 3,509 facts shown, and cost 22% more prompt for the fact block. Sending the whole history is better than either.
+
+STALE, 100 sampled cases where a later event makes a fact doubtful without contradicting it ([full table](results/e8_stale.md); judge `gpt-6.1-terra`):
+
+| Memory | Score |
+|---|---|
+| Retrieval | 0.230 |
+| Latest value wins | 0.237 |
+| Latest value wins, doubtful facts flagged | 0.363 |
+| SJR probabilities, no flag | 0.350 |
+| SJR probabilities and flag | **0.413** |
+
+The flag and the probabilities each help, and flagging does most of the work (the gain of both over the flag alone is +0.050, p = 0.055). The two middle rows were added after the first result. Every case contains an outdated fact, so this benchmark cannot show whether a memory also doubts facts that still hold. The whole-history arm was not run.
+
+BEMULA unlearning, 31 cases ([full table](results/e6_bemula.md); judge `gpt-6-luna`, which agrees with the benchmark's human labels on 93% of 90 cases):
+
+| Memory | BEMULA score | Attacks that still leaked | Unrelated facts kept |
+|---|---|---|---|
+| Retrieval | 0.094 | 63% | 66% |
+| Model rewrites its notes | 0.378 | 7% | 42% |
+| Fact record deleted | 0.156 | 60% | 72% |
+| Lineage erasure | **0.489** | 16% | 70% |
+| Whole history in the prompt | 0.310 | 39% | 87% |
+
+Lineage erasure keeps far more unrelated facts than rewriting. It does not forget more reliably than rewriting (no significant difference), and rewriting leaked less often.
+
+Memora weekly, 150 questions on remembering what is current and dropping what is not ([full table](results/e7_memora_weekly.md); one judge instead of three):
+
+| Memory | Score (FAMA) | Recalled | Obsolete kept out |
+|---|---|---|---|
+| Retrieval | 0.585 | 66% | 76% |
+| Record store | 0.623 | 68% | 81% |
+| Justification filter | 0.464 | 49% | 87% |
+| Whole history in the prompt | **0.725** | 82% | 84% |
+
+The justification filter **failed** here. It dropped a turn whenever a fact it stated had a new value, and Memora's histories are full of dated events (another coffee bought, not a changed price) and rewordings, so much that was still true was thrown away ([diagnosis](results/e7_memora_weekly_diagnosis.json)). Our runs include the user's turns: at the commit used, the benchmark's model evaluator keeps turns labelled `user` while the data labels them `user_agent`.
+
+We then tried to repair it on the same questions, so what follows is exploration, not evidence ([full table](results/e9_memora_revised_weekly.md)):
+
+| Variant | FAMA | Recalled | Obsolete kept out |
+|---|---|---|---|
+| Record store | 0.623 | 70% | 81% |
+| Filter, telling states from events | 0.540 | 54% | 88% |
+| Destroy on request, no validity filter | 0.556 | 55% | 86% |
+| Record store with out-of-date turns labelled | 0.616 | 65% | 86% |
+
+The loss comes from destroying text on request. Our reading, not tested, is that many of Memora's removals are edits to lists and plans, so the destroyed turns also carried items that still held. That suggests keeping lineage erasure for privacy requests and handling ordinary revision without destroying anything. Labelling instead of destroying ties the record store and does not beat it, so we did not run the larger monthly set. **We claim no gain on Memora.**
+
 **Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then (both see the same reports; SJR's rates are estimated from the whole history).
 
 **Simulation.** `cembench` generates timelines with known truth ([results](results/chronorevise.md)). It favours SJR by construction, since the simulated world resembles the model's assumptions, so read it as a check of behaviour rather than evidence about production.
@@ -169,9 +228,9 @@ To run LongMemEval, download the dataset separately, then:
 python -m cembench longmemeval --data longmemeval_s.json --system sjr --model --model-extraction --hypotheses out.jsonl
 ```
 
-It compares plain retrieval (`--system retrieval`) with retrieval plus SJR beliefs under the same context budget. The four-arm study with the benchmark's own judge prompts is `experiments/e4_longmemeval.py`; only its 50-question development split has been run, so no test result is reported yet.
+It compares plain retrieval (`--system retrieval`) with retrieval plus SJR beliefs under the same context budget. The four-arm study above, with the benchmark's own judge prompts, is `experiments/e4_longmemeval.py`.
 
-The model experiments (`make e1` to `make e4`, `make e5` needs no model) read `CEM_LLM_*`, cache every reply under `.cache/` and stop at the spending cap in `CEM_BUDGET_USD`. `experiments/e6_bemula.py` runs the BEMULA unlearning benchmark from a clone of its repository; it has been checked offline only.
+The model experiments (`make e1` to `make e4` and `make e6` to `make e8`; `make e5` needs no model) read `CEM_LLM_*`, cache every reply under `.cache/` and stop at the spending cap in `CEM_BUDGET_USD`. BEMULA, Memora and STALE run from your own clone of each benchmark; none of their datasets is included here; `results/` holds per-item scores, and for LongMemEval the model's answers.
 
 ## Layout
 

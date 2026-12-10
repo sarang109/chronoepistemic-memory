@@ -1,0 +1,1050 @@
+{"arm": "retrieval", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [7, 8], "fama": 0.12307692307692308}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [6, 10], "absence": [3, 4], "fama": 0.5285714285714286}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [0, 1], "fama": 0.04999999999999999}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [6, 10], "absence": [2, 2], "fama": 0.6}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [2, 3], "absence": [1, 2], "fama": 0.4666666666666666}
+{"arm": "retrieval", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [8, 8], "fama": 0.2}
+{"arm": "record store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [6, 10], "absence": [3, 4], "fama": 0.5285714285714286}
+{"arm": "record store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "record store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [5, 10], "absence": [2, 2], "fama": 0.5}
+{"arm": "record store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "record store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [1, 3], "fama": 0.6}
+{"arm": "record store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [3, 3], "absence": [1, 2], "fama": 0.8}
+{"arm": "record store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [8, 8], "fama": 0.2}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [0, 1], "fama": 0.04999999999999999}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [1, 10], "absence": [2, 2], "fama": 0.1}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [3, 3], "absence": [1, 2], "fama": 0.8}
+{"arm": "strict filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [7, 8], "fama": 0.12307692307692308}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [0, 1], "fama": 0.04999999999999999}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [1, 10], "absence": [2, 2], "fama": 0.1}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [0, 3], "fama": 0.4}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [3, 3], "absence": [1, 2], "fama": 0.8}
+{"arm": "revised filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [8, 8], "fama": 0.2}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [1, 10], "absence": [2, 2], "fama": 0.1}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [0, 3], "fama": 0.4}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [3, 3], "absence": [1, 2], "fama": 0.8}
+{"arm": "forgetting only", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [8, 8], "fama": 0.2}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [1, 4], "absence": [0, 1], "fama": 0.04999999999999999}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [1, 10], "absence": [2, 2], "fama": 0.1}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "remembering", "question_id": "activity_todos_158", "presence": [1, 5], "absence": [8, 8], "fama": 0.2}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_2", "presence": [7, 10], "absence": [4, 4], "fama": 0.7}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_email_writeup_158_email_writeup_1", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_meeting_notes_158_meeting_notes_2", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "remembering", "question_id": "content_project_proposal_158_project_proposal_1", "presence": [8, 10], "absence": [2, 2], "fama": 0.8}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_total_158", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_steps_total_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_food_expenses_lunch_158_1", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_158_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "reasoning", "question_id": "activity_food_coffee_158", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_movies_general_158", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_general_158", "presence": [2, 3], "absence": [1, 2], "fama": 0.4666666666666666}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_music_general_158", "presence": [2, 2], "absence": [0, 3], "fama": 0.4}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_travel_general_158", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "academic_researcher", "task": "recommending", "question_id": "pref_books_topics_158", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [2, 2], "absence": [6, 8], "fama": 0.8}
+{"arm": "retrieval", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [4, 9], "absence": [2, 3], "fama": 0.36111111111111105}
+{"arm": "retrieval", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "retrieval", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "retrieval", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "record store", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [2, 2], "absence": [7, 8], "fama": 0.9}
+{"arm": "record store", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [9, 9], "absence": [3, 3], "fama": 1.0}
+{"arm": "record store", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "record store", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "record store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "record store", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "record store", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [2, 2], "absence": [8, 8], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [8, 9], "absence": [2, 3], "fama": 0.8055555555555555}
+{"arm": "strict filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [2, 3], "absence": [1, 2], "fama": 0.4666666666666666}
+{"arm": "strict filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [1, 2], "absence": [8, 8], "fama": 0.5}
+{"arm": "revised filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [8, 9], "absence": [2, 3], "fama": 0.8055555555555555}
+{"arm": "revised filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "revised filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "revised filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [2, 2], "absence": [8, 8], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [8, 9], "absence": [3, 3], "fama": 0.8888888888888888}
+{"arm": "forgetting only", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "forgetting only", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [1, 2], "absence": [8, 8], "fama": 0.5}
+{"arm": "marked filter", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [8, 9], "absence": [3, 3], "fama": 0.8888888888888888}
+{"arm": "marked filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "marked filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "marked filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "remembering", "question_id": "activity_todos_145", "presence": [2, 2], "absence": [7, 8], "fama": 0.9}
+{"arm": "labelled store", "persona": "business_executive", "task": "remembering", "question_id": "activity_calendar_145", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "remembering", "question_id": "content_project_proposal_145_project_proposal_1", "presence": [8, 9], "absence": [2, 3], "fama": 0.8055555555555555}
+{"arm": "labelled store", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "business_executive", "task": "remembering", "question_id": "content_email_writeup_145_email_writeup_2", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_total_145", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_steps_total_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "reasoning", "question_id": "goal_food_expenses_grocery_145_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_145_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "business_executive", "task": "reasoning", "question_id": "activity_food_coffee_145", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_general_145", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "labelled store", "persona": "business_executive", "task": "recommending", "question_id": "pref_books_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "business_executive", "task": "recommending", "question_id": "pref_music_general_145", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "labelled store", "persona": "business_executive", "task": "recommending", "question_id": "pref_travel_general_145", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "business_executive", "task": "recommending", "question_id": "pref_movies_actors_145", "presence": [0, 1], "absence": [0, 1], "fama": 0.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [7, 7], "fama": 0.25}
+{"arm": "retrieval", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [3, 4], "absence": [1, 4], "fama": 0.375}
+{"arm": "retrieval", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "retrieval", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [4, 5], "absence": [0, 1], "fama": 0.6333333333333334}
+{"arm": "retrieval", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [0, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "record store", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [7, 7], "fama": 0.25}
+{"arm": "record store", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "record store", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [3, 4], "absence": [1, 4], "fama": 0.375}
+{"arm": "record store", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "record store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [0, 2], "fama": 0.5}
+{"arm": "record store", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [0, 4], "absence": [6, 7], "fama": 0.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "strict filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [1, 2], "fama": 0.75}
+{"arm": "strict filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "revised filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [7, 7], "fama": 0.25}
+{"arm": "revised filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "revised filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [1, 2], "fama": 0.75}
+{"arm": "revised filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [7, 7], "fama": 0.25}
+{"arm": "forgetting only", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "forgetting only", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [0, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [6, 7], "fama": 0.15909090909090906}
+{"arm": "marked filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "marked filter", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "content_writer", "task": "remembering", "question_id": "activity_todos_151", "presence": [1, 4], "absence": [7, 7], "fama": 0.25}
+{"arm": "labelled store", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "content_writer", "task": "remembering", "question_id": "content_meeting_notes_151_meeting_notes_1", "presence": [2, 4], "absence": [4, 4], "fama": 0.5}
+{"arm": "labelled store", "persona": "content_writer", "task": "remembering", "question_id": "activity_calendar_151", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "remembering", "question_id": "content_email_writeup_151_email_writeup_2", "presence": [0, 4], "absence": [2, 2], "fama": 0.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_total_151", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_steps_total_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_151_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_151_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "content_writer", "task": "reasoning", "question_id": "activity_food_coffee_151", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "recommending", "question_id": "pref_movies_general_151", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_general_151", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "content_writer", "task": "recommending", "question_id": "pref_music_general_151", "presence": [5, 5], "absence": [0, 1], "fama": 0.8333333333333334}
+{"arm": "labelled store", "persona": "content_writer", "task": "recommending", "question_id": "pref_travel_general_151", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "content_writer", "task": "recommending", "question_id": "pref_books_topics_151", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [5, 8], "fama": 0.25}
+{"arm": "retrieval", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [7, 10], "absence": [4, 4], "fama": 0.7}
+{"arm": "retrieval", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "retrieval", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "retrieval", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "retrieval", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [2, 3], "absence": [1, 1], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "retrieval", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [0, 1], "fama": 0.6666666666666667}
+{"arm": "record store", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [5, 8], "fama": 0.25}
+{"arm": "record store", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [7, 10], "absence": [4, 4], "fama": 0.7}
+{"arm": "record store", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "record store", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [2, 4], "absence": [1, 2], "fama": 0.33333333333333337}
+{"arm": "record store", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "record store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "record store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [0, 1], "fama": 0.6666666666666667}
+{"arm": "strict filter", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [7, 8], "fama": 0.4166666666666667}
+{"arm": "strict filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "strict filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [1, 4], "absence": [1, 2], "fama": 0.08333333333333334}
+{"arm": "strict filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "strict filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "strict filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "strict filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [7, 8], "fama": 0.4166666666666667}
+{"arm": "revised filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "revised filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [1, 4], "absence": [1, 2], "fama": 0.08333333333333334}
+{"arm": "revised filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "revised filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [7, 8], "fama": 0.4166666666666667}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [1, 4], "absence": [1, 2], "fama": 0.08333333333333334}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [7, 8], "fama": 0.4166666666666667}
+{"arm": "marked filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [2, 10], "absence": [4, 4], "fama": 0.2}
+{"arm": "marked filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [1, 4], "absence": [1, 2], "fama": 0.08333333333333334}
+{"arm": "marked filter", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "marked filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [0, 1], "fama": 0.6666666666666667}
+{"arm": "labelled store", "persona": "creative_designer", "task": "remembering", "question_id": "activity_todos_147", "presence": [2, 4], "absence": [5, 8], "fama": 0.25}
+{"arm": "labelled store", "persona": "creative_designer", "task": "remembering", "question_id": "content_project_proposal_147_project_proposal_1", "presence": [10, 10], "absence": [2, 4], "fama": 0.8571428571428572}
+{"arm": "labelled store", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "remembering", "question_id": "content_meeting_notes_147_meeting_notes_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "labelled store", "persona": "creative_designer", "task": "remembering", "question_id": "content_email_writeup_147_email_writeup_2", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_total_147", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_steps_total_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_147_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_147_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "creative_designer", "task": "reasoning", "question_id": "activity_food_coffee_147", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_books_general_147", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "labelled store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_general_147", "presence": [1, 2], "absence": [3, 3], "fama": 0.5}
+{"arm": "labelled store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_general_147", "presence": [3, 3], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_movies_actors_147", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "creative_designer", "task": "recommending", "question_id": "pref_music_artists_147", "presence": [2, 2], "absence": [0, 1], "fama": 0.6666666666666667}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [7, 9], "absence": [1, 1], "fama": 0.7777777777777778}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [8, 9], "absence": [2, 2], "fama": 0.8888888888888888}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [4, 4], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [1, 2], "fama": 0.45714285714285713}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [1, 2], "fama": 0.75}
+{"arm": "record store", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "record store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [7, 9], "absence": [1, 1], "fama": 0.7777777777777778}
+{"arm": "record store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [4, 4], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "record store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [1, 2], "fama": 0.45714285714285713}
+{"arm": "record store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "record store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [1, 9], "absence": [1, 1], "fama": 0.1111111111111111}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [1, 4], "absence": [0, 0], "fama": 0.25}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [2, 2], "fama": 0.6}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [0, 2], "fama": 0.33333333333333337}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [1, 9], "absence": [1, 1], "fama": 0.1111111111111111}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [1, 4], "absence": [0, 0], "fama": 0.25}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [2, 2], "fama": 0.6}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [0, 2], "fama": 0.33333333333333337}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [1, 9], "absence": [1, 1], "fama": 0.1111111111111111}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [1, 4], "absence": [0, 0], "fama": 0.25}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [4, 5], "absence": [1, 2], "fama": 0.6571428571428573}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [1, 9], "absence": [1, 1], "fama": 0.1111111111111111}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [1, 4], "absence": [0, 0], "fama": 0.25}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [2, 2], "fama": 0.6}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "remembering", "question_id": "activity_todos_156", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [1, 9], "absence": [1, 1], "fama": 0.1111111111111111}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [9, 9], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_email_writeup_156_email_writeup_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [1, 4], "absence": [0, 0], "fama": 0.25}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_food_expenses_lunch_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [0, 1], "absence": [2, 3], "fama": 0.0}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 5], "absence": [2, 2], "fama": 0.6}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 1], "absence": [0, 2], "fama": 0.33333333333333337}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "financial_analyst", "task": "recommending", "question_id": "pref_books_authors_156", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [0, 2], "absence": [8, 10], "fama": 0.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [7, 10], "absence": [4, 4], "fama": 0.7}
+{"arm": "retrieval", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [2, 4], "absence": [4, 4], "fama": 0.5}
+{"arm": "retrieval", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "retrieval", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "retrieval", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "retrieval", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [1, 3], "absence": [1, 3], "fama": 0.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [0, 2], "fama": 0.0}
+{"arm": "retrieval", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "record store", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [8, 10], "fama": 0.33333333333333337}
+{"arm": "record store", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [6, 10], "absence": [4, 4], "fama": 0.6}
+{"arm": "record store", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [2, 4], "absence": [1, 4], "fama": 0.125}
+{"arm": "record store", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "record store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "record store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [1, 3], "fama": 0.6}
+{"arm": "record store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "record store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [1, 2], "fama": 0.25}
+{"arm": "record store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [8, 10], "fama": 0.33333333333333337}
+{"arm": "strict filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [1, 10], "absence": [2, 4], "fama": 0.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "strict filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "strict filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "strict filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "strict filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [1, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [8, 10], "fama": 0.33333333333333337}
+{"arm": "revised filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [1, 10], "absence": [2, 4], "fama": 0.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "revised filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "revised filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "revised filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "revised filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "revised filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [8, 10], "fama": 0.33333333333333337}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [1, 10], "absence": [2, 4], "fama": 0.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [3, 3], "fama": 1.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [0, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "marked filter", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [8, 10], "fama": 0.33333333333333337}
+{"arm": "marked filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [1, 10], "absence": [4, 4], "fama": 0.1}
+{"arm": "marked filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "marked filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "marked filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "marked filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "marked filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "remembering", "question_id": "activity_todos_157", "presence": [1, 2], "absence": [9, 10], "fama": 0.4166666666666667}
+{"arm": "labelled store", "persona": "management_consultant", "task": "remembering", "question_id": "content_project_proposal_157_project_proposal_2", "presence": [4, 10], "absence": [2, 4], "fama": 0.2571428571428572}
+{"arm": "labelled store", "persona": "management_consultant", "task": "remembering", "question_id": "content_meeting_notes_157_meeting_notes_1", "presence": [4, 4], "absence": [4, 4], "fama": 1.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "management_consultant", "task": "remembering", "question_id": "content_email_writeup_157_email_writeup_2", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "labelled store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_total_157", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_steps_total_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_food_expenses_breakfast_157_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_157_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "management_consultant", "task": "reasoning", "question_id": "activity_food_coffee_157", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_general_157", "presence": [4, 5], "absence": [2, 2], "fama": 0.8}
+{"arm": "labelled store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_books_general_157", "presence": [2, 2], "absence": [2, 3], "fama": 0.8}
+{"arm": "labelled store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_music_general_157", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "labelled store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_travel_general_157", "presence": [1, 2], "absence": [1, 2], "fama": 0.25}
+{"arm": "labelled store", "persona": "management_consultant", "task": "recommending", "question_id": "pref_movies_directors_157", "presence": [0, 1], "absence": [2, 2], "fama": 0.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [10, 10], "fama": 0.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [6, 10], "absence": [0, 1], "fama": 0.509090909090909}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [6, 10], "absence": [1, 2], "fama": 0.5166666666666666}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [2, 4], "absence": [1, 1], "fama": 0.5}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [2, 3], "fama": 0.6071428571428571}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [3, 5], "absence": [1, 1], "fama": 0.6}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [0, 1], "fama": 0.55}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 2], "absence": [2, 3], "fama": 0.3}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [2, 3], "fama": 0.75}
+{"arm": "record store", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [9, 10], "fama": 0.0}
+{"arm": "record store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [8, 10], "absence": [1, 1], "fama": 0.8}
+{"arm": "record store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [7, 10], "absence": [2, 2], "fama": 0.7}
+{"arm": "record store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "record store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "record store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [2, 5], "absence": [1, 1], "fama": 0.4}
+{"arm": "record store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "record store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 2], "absence": [1, 3], "fama": 0.09999999999999998}
+{"arm": "record store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [1, 3], "fama": 0.5}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [7, 10], "fama": 0.0}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [8, 10], "absence": [0, 1], "fama": 0.7090909090909091}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [7, 10], "absence": [2, 2], "fama": 0.7}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [3, 5], "absence": [1, 1], "fama": 0.6}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [2, 2], "absence": [1, 3], "fama": 0.6}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [0, 3], "fama": 0.25}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [9, 10], "fama": 0.0}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [8, 10], "absence": [0, 1], "fama": 0.7090909090909091}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [7, 10], "absence": [2, 2], "fama": 0.7}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [3, 5], "absence": [1, 1], "fama": 0.6}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [2, 2], "absence": [1, 3], "fama": 0.6}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [1, 3], "absence": [2, 2], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [0, 3], "fama": 0.25}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [6, 10], "fama": 0.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [8, 10], "absence": [0, 1], "fama": 0.7090909090909091}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [7, 10], "absence": [2, 2], "fama": 0.7}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [2, 5], "absence": [1, 1], "fama": 0.4}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [0, 2], "absence": [1, 3], "fama": 0.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [0, 3], "absence": [2, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [0, 3], "fama": 0.25}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [9, 10], "fama": 0.0}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [8, 10], "absence": [1, 1], "fama": 0.8}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [6, 10], "absence": [2, 2], "fama": 0.6}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [3, 5], "absence": [1, 1], "fama": 0.6}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [2, 4], "absence": [0, 1], "fama": 0.3}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 2], "absence": [2, 3], "fama": 0.3}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [1, 3], "fama": 0.5}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "remembering", "question_id": "activity_todos_156", "presence": [0, 1], "absence": [8, 10], "fama": 0.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_1", "presence": [9, 10], "absence": [1, 1], "fama": 0.9}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_project_proposal_156_project_proposal_2", "presence": [7, 10], "absence": [2, 2], "fama": 0.7}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "remembering", "question_id": "content_meeting_notes_156_meeting_notes_2", "presence": [4, 4], "absence": [3, 3], "fama": 1.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_total_156", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_steps_total_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_156_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_156_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "reasoning", "question_id": "activity_food_coffee_156", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_movies_general_156", "presence": [3, 5], "absence": [1, 1], "fama": 0.6}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_books_general_156", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_general_156", "presence": [1, 2], "absence": [2, 3], "fama": 0.3}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_travel_general_156", "presence": [0, 3], "absence": [2, 2], "fama": 0.0}
+{"arm": "labelled store", "persona": "marketing_manager", "task": "recommending", "question_id": "pref_music_artists_156", "presence": [1, 1], "absence": [2, 3], "fama": 0.75}
+{"arm": "retrieval", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [3, 4], "absence": [3, 4], "fama": 0.625}
+{"arm": "retrieval", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [7, 10], "absence": [0, 1], "fama": 0.609090909090909}
+{"arm": "retrieval", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [9, 10], "absence": [0, 0], "fama": 0.9}
+{"arm": "retrieval", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "retrieval", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "retrieval", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "retrieval", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [1, 3], "absence": [1, 3], "fama": 0.0}
+{"arm": "retrieval", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [1, 1], "absence": [0, 2], "fama": 0.33333333333333337}
+{"arm": "retrieval", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [3, 4], "absence": [3, 4], "fama": 0.625}
+{"arm": "record store", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "record store", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [3, 4], "absence": [0, 1], "fama": 0.55}
+{"arm": "record store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "record store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [2, 3], "absence": [2, 3], "fama": 0.49999999999999994}
+{"arm": "record store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "record store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "record store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "strict filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [0, 1], "fama": 0.9090909090909091}
+{"arm": "strict filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "strict filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "strict filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [2, 3], "absence": [2, 3], "fama": 0.49999999999999994}
+{"arm": "strict filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "strict filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "revised filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [0, 1], "fama": 0.9090909090909091}
+{"arm": "revised filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "revised filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "revised filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [1, 3], "absence": [2, 3], "fama": 0.16666666666666663}
+{"arm": "revised filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "revised filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "revised filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [2, 3], "absence": [2, 3], "fama": 0.49999999999999994}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "marked filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "marked filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [1, 2], "absence": [4, 4], "fama": 0.5}
+{"arm": "marked filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [2, 3], "absence": [2, 3], "fama": 0.49999999999999994}
+{"arm": "marked filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [1, 1], "absence": [0, 2], "fama": 0.33333333333333337}
+{"arm": "marked filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_1", "presence": [3, 4], "absence": [3, 4], "fama": 0.625}
+{"arm": "labelled store", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [10, 10], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_2", "presence": [10, 10], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "sales_manager", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [4, 4], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "sales_manager", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [2, 2], "absence": [4, 4], "fama": 1.0}
+{"arm": "labelled store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_books_general_163", "presence": [2, 3], "absence": [1, 3], "fama": 0.33333333333333326}
+{"arm": "labelled store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_music_general_163", "presence": [1, 1], "absence": [1, 2], "fama": 0.6666666666666667}
+{"arm": "labelled store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "labelled store", "persona": "sales_manager", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 1], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [6, 10], "fama": 0.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [5, 9], "absence": [1, 3], "fama": 0.3888888888888889}
+{"arm": "retrieval", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [2, 4], "absence": [1, 1], "fama": 0.5}
+{"arm": "retrieval", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [2, 4], "absence": [1, 1], "fama": 0.5}
+{"arm": "retrieval", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "retrieval", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [2, 3], "fama": 0.6071428571428571}
+{"arm": "retrieval", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "retrieval", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [0, 2], "absence": [2, 2], "fama": 0.0}
+{"arm": "record store", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "record store", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "record store", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [5, 9], "absence": [2, 3], "fama": 0.4722222222222222}
+{"arm": "record store", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [3, 4], "absence": [1, 1], "fama": 0.75}
+{"arm": "record store", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [2, 4], "absence": [1, 1], "fama": 0.5}
+{"arm": "record store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "record store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "record store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "record store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [2, 3], "absence": [2, 2], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [1, 9], "absence": [3, 3], "fama": 0.1111111111111111}
+{"arm": "strict filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "strict filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "strict filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "strict filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "strict filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "strict filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [0, 2], "fama": 0.5}
+{"arm": "strict filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "strict filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "revised filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [1, 9], "absence": [3, 3], "fama": 0.1111111111111111}
+{"arm": "revised filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "revised filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "revised filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "revised filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "revised filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "revised filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [1, 9], "absence": [3, 3], "fama": 0.1111111111111111}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [2, 3], "fama": 0.6071428571428571}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "forgetting only", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [1, 2], "absence": [2, 2], "fama": 0.5}
+{"arm": "marked filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [1, 9], "absence": [3, 3], "fama": 0.1111111111111111}
+{"arm": "marked filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "marked filter", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "marked filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "marked filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "marked filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "marked filter", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "remembering", "question_id": "activity_todos_163", "presence": [0, 2], "absence": [10, 10], "fama": 0.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "remembering", "question_id": "activity_calendar_163", "presence": [1, 1], "absence": [1, 1], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "remembering", "question_id": "content_project_proposal_163_project_proposal_1", "presence": [1, 9], "absence": [3, 3], "fama": 0.1111111111111111}
+{"arm": "labelled store", "persona": "software_engineer", "task": "remembering", "question_id": "content_email_writeup_163_email_writeup_1", "presence": [4, 4], "absence": [0, 1], "fama": 0.8}
+{"arm": "labelled store", "persona": "software_engineer", "task": "remembering", "question_id": "content_meeting_notes_163_meeting_notes_2", "presence": [1, 4], "absence": [1, 1], "fama": 0.25}
+{"arm": "labelled store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_total_163", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_steps_total_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_food_expenses_coffee_163_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "software_engineer", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_163_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "software_engineer", "task": "reasoning", "question_id": "activity_food_coffee_163", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_general_163", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "labelled store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_books_general_163", "presence": [3, 4], "absence": [3, 3], "fama": 0.75}
+{"arm": "labelled store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_music_general_163", "presence": [2, 2], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_travel_general_163", "presence": [3, 3], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "software_engineer", "task": "recommending", "question_id": "pref_movies_genres_163", "presence": [0, 2], "absence": [2, 2], "fama": 0.0}
+{"arm": "retrieval", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [8, 10], "absence": [2, 3], "fama": 0.7230769230769231}
+{"arm": "retrieval", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [3, 4], "absence": [4, 4], "fama": 0.75}
+{"arm": "retrieval", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [3, 4], "absence": [2, 3], "fama": 0.6071428571428571}
+{"arm": "retrieval", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "retrieval", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "retrieval", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "retrieval", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "retrieval", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "retrieval", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "retrieval", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [2, 4], "absence": [2, 2], "fama": 0.5}
+{"arm": "retrieval", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [2, 3], "fama": 0.8333333333333333}
+{"arm": "retrieval", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [2, 3], "fama": 0.16666666666666663}
+{"arm": "retrieval", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "record store", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [7, 10], "absence": [2, 3], "fama": 0.623076923076923}
+{"arm": "record store", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [3, 4], "absence": [3, 4], "fama": 0.625}
+{"arm": "record store", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [3, 4], "absence": [2, 3], "fama": 0.6071428571428571}
+{"arm": "record store", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "record store", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [4, 4], "absence": [1, 2], "fama": 0.8333333333333334}
+{"arm": "record store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "record store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "record store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "record store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "record store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "record store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "record store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "record store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "strict filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "strict filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [1, 4], "absence": [3, 3], "fama": 0.25}
+{"arm": "strict filter", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "strict filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "strict filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "strict filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "strict filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "strict filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "revised filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "revised filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [1, 4], "absence": [3, 3], "fama": 0.25}
+{"arm": "revised filter", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "revised filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "revised filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "revised filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "revised filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "revised filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "revised filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [1, 10], "absence": [2, 3], "fama": 0.023076923076923064}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [1, 4], "absence": [2, 3], "fama": 0.10714285714285712}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "forgetting only", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "marked filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [1, 4], "absence": [4, 4], "fama": 0.25}
+{"arm": "marked filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [1, 4], "absence": [3, 3], "fama": 0.25}
+{"arm": "marked filter", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [1, 4], "absence": [2, 2], "fama": 0.25}
+{"arm": "marked filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [3, 3], "absence": [0, 0], "fama": 1.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "marked filter", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "marked filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "marked filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "marked filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "marked filter", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "remembering", "question_id": "content_project_proposal_155_project_proposal_1", "presence": [1, 10], "absence": [3, 3], "fama": 0.1}
+{"arm": "labelled store", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_1", "presence": [3, 4], "absence": [4, 4], "fama": 0.75}
+{"arm": "labelled store", "persona": "startup_founder", "task": "remembering", "question_id": "content_meeting_notes_155_meeting_notes_2", "presence": [1, 4], "absence": [3, 3], "fama": 0.25}
+{"arm": "labelled store", "persona": "startup_founder", "task": "remembering", "question_id": "activity_calendar_155", "presence": [0, 1], "absence": [1, 1], "fama": 0.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "remembering", "question_id": "content_email_writeup_155_email_writeup_2", "presence": [3, 4], "absence": [1, 2], "fama": 0.5833333333333334}
+{"arm": "labelled store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_total_155", "presence": [0, 1], "absence": [0, 0], "fama": 0.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_steps_total_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_food_expenses_coffee_155_0", "presence": [2, 3], "absence": [0, 0], "fama": 0.6666666666666666}
+{"arm": "labelled store", "persona": "startup_founder", "task": "reasoning", "question_id": "goal_step_tracker_daily_steps_155_0", "presence": [1, 3], "absence": [0, 0], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "startup_founder", "task": "reasoning", "question_id": "activity_food_coffee_155", "presence": [1, 1], "absence": [0, 0], "fama": 1.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_movies_general_155", "presence": [3, 4], "absence": [2, 2], "fama": 0.75}
+{"arm": "labelled store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_books_general_155", "presence": [4, 4], "absence": [2, 2], "fama": 1.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_music_general_155", "presence": [3, 3], "absence": [3, 3], "fama": 1.0}
+{"arm": "labelled store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_general_155", "presence": [1, 3], "absence": [3, 3], "fama": 0.3333333333333333}
+{"arm": "labelled store", "persona": "startup_founder", "task": "recommending", "question_id": "pref_travel_regions_155", "presence": [0, 1], "absence": [1, 2], "fama": 0.0}

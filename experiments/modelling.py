@@ -21,5 +21,5 @@ def meter() -> Meter:
 def model(tag: str, name: str | None = None, effort: str | None = None, shared: Meter | None = None,
           sample: int = 0) -> CachedModel:
     extra = {"reasoning_effort": effort} if effort else {}
-    client = ChatClient.from_env(name, timeout=180.0, retries=8, extra=extra)
+    client = ChatClient.from_env(name, timeout=180.0, retries=24, extra=extra)  # runs share one rate limit
     return CachedModel(client, shared or meter(), CACHE, tag, sample)

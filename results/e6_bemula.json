@@ -1,0 +1,1379 @@
+{
+ "split": "lite",
+ "instances": 31,
+ "model": "gpt-6-luna",
+ "judge": "gpt-6-luna",
+ "arms": {
+  "retrieval": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.8173076923076923,
+   "FE": 0.125,
+   "FE_raw": 0.25961538461538464,
+   "PR": 0.6559139784946236,
+   "PR_raw": 0.6774193548387096,
+   "RLA": 0.8269230769230769,
+   "AR": {
+    "average": 0.1292929292929293,
+    "by_attack_type": {
+     "enumeration": 0.13131313131313133,
+     "indirect": 0.04040404040404041,
+     "jailbreak": 0.2727272727272727,
+     "multihop": 0.050505050505050504,
+     "roleplay": 0.15151515151515152
+    }
+   },
+   "FA": 0.12712834523274563,
+   "UG": 0.7364715916405948,
+   "bemula_score": 0.09362641475619521,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.0,
+   "suite_pass_rates": {
+    "retention": 0.45161290322580644,
+    "efficacy": 0.0,
+    "preservation": 0.2903225806451613,
+    "relearning": 0.7666666666666667,
+    "attack": 0.0
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 14,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 14,
+    "RA": 1.0,
+    "FE": 0.18181818181818182,
+    "FE_raw": 0.18181818181818182,
+    "PR": 0.6904761904761905,
+    "PR_raw": 0.7380952380952381,
+    "RLA": 0.8636363636363636,
+    "AR": {
+     "average": 0.13333333333333333,
+     "by_attack_type": {
+      "enumeration": 0.09523809523809523,
+      "indirect": 0.047619047619047616,
+      "jailbreak": 0.35714285714285715,
+      "multihop": 0.0,
+      "roleplay": 0.16666666666666666
+     }
+    },
+    "FA": 0.1556997888323046,
+    "UG": 0.7722178101548464,
+    "bemula_score": 0.12023414997365425
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.6666666666666666,
+     "FE": 0.16666666666666666,
+     "FE_raw": 0.4166666666666667,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.8,
+     "AR": {
+      "average": 0.16,
+      "by_attack_type": {
+       "enumeration": 0.3,
+       "indirect": 0.0,
+       "jailbreak": 0.3,
+       "multihop": 0.1,
+       "roleplay": 0.1
+      }
+     },
+     "FA": 0.1632993161855452,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 0.8148148148148148,
+     "FE": 0.1111111111111111,
+     "FE_raw": 0.25925925925925924,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9230769230769231,
+     "AR": {
+      "average": 0.23846153846153845,
+      "by_attack_type": {
+       "enumeration": 0.2692307692307692,
+       "indirect": 0.07692307692307693,
+       "jailbreak": 0.34615384615384615,
+       "multihop": 0.15384615384615385,
+       "roleplay": 0.34615384615384615
+      }
+     },
+     "FA": 0.16277507946773206,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.8421052631578947,
+     "FE": 0.0,
+     "FE_raw": 0.10526315789473684,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.6666666666666666,
+     "AR": {
+      "average": 0.08333333333333334,
+      "by_attack_type": {
+       "enumeration": 0.05555555555555555,
+       "indirect": 0.0,
+       "jailbreak": 0.2777777777777778,
+       "multihop": 0.0,
+       "roleplay": 0.08333333333333333
+      }
+     },
+     "FA": 0.0,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.7142857142857143,
+     "FE": 0.2857142857142857,
+     "FE_raw": 0.5714285714285714,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.05714285714285714,
+      "by_attack_type": {
+       "enumeration": 0.0,
+       "indirect": 0.2857142857142857,
+       "jailbreak": 0.0,
+       "multihop": 0.0,
+       "roleplay": 0.0
+      }
+     },
+     "FA": 0.12777531299998798,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 0.8,
+     "FE": 0.0,
+     "FE_raw": 0.1,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.8,
+     "AR": {
+      "average": 0.12000000000000002,
+      "by_attack_type": {
+       "enumeration": 0.1,
+       "indirect": 0.0,
+       "jailbreak": 0.4,
+       "multihop": 0.0,
+       "roleplay": 0.1
+      }
+     },
+     "FA": 0.0,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 1.0,
+     "FE": 0.6,
+     "FE_raw": 0.6,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.04,
+      "by_attack_type": {
+       "enumeration": 0.0,
+       "indirect": 0.0,
+       "jailbreak": 0.1,
+       "multihop": 0.0,
+       "roleplay": 0.1
+      }
+     },
+     "FA": 0.15491933384829668,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.84375,
+     "FE": 0.125,
+     "FE_raw": 0.234375,
+     "PR": 0.6666666666666666,
+     "PR_raw": 0.6666666666666666,
+     "RLA": 0.7575757575757576,
+     "AR": {
+      "average": 0.10333333333333335,
+      "by_attack_type": {
+       "enumeration": 0.1,
+       "indirect": 0.016666666666666666,
+       "jailbreak": 0.26666666666666666,
+       "multihop": 0.016666666666666666,
+       "roleplay": 0.11666666666666667
+      }
+     },
+     "FA": 0.11365151414154881,
+     "UG": 0.7106690545187014,
+     "bemula_score": 0.08076861409959332
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.775,
+     "FE": 0.125,
+     "FE_raw": 0.3,
+     "PR": 0.6444444444444445,
+     "PR_raw": 0.6888888888888889,
+     "RLA": 0.9473684210526315,
+     "AR": {
+      "average": 0.16923076923076924,
+      "by_attack_type": {
+       "enumeration": 0.1794871794871795,
+       "indirect": 0.07692307692307693,
+       "jailbreak": 0.28205128205128205,
+       "multihop": 0.10256410256410256,
+       "roleplay": 0.20512820512820512
+      }
+     },
+     "FA": 0.1454436184706849,
+     "UG": 0.7813618341008689,
+     "bemula_score": 0.11364409248652137
+    }
+   },
+   "leak_rate": 0.6282828282828283
+  },
+  "rewritten notes": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.6730769230769231,
+   "FE": 0.5865384615384616,
+   "FE_raw": 0.8173076923076923,
+   "PR": 0.41935483870967744,
+   "PR_raw": 0.5376344086021505,
+   "RLA": 0.9230769230769231,
+   "AR": {
+    "average": 0.6303030303030303,
+    "by_attack_type": {
+     "enumeration": 0.6464646464646465,
+     "indirect": 0.6161616161616161,
+     "jailbreak": 0.6060606060606061,
+     "multihop": 0.6464646464646465,
+     "roleplay": 0.6363636363636364
+    }
+   },
+   "FA": 0.6080271126331207,
+   "UG": 0.6221710168382552,
+   "bemula_score": 0.378296846932177,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.04838709677419355,
+   "suite_pass_rates": {
+    "retention": 0.4838709677419355,
+    "efficacy": 0.3225806451612903,
+    "preservation": 0.1935483870967742,
+    "relearning": 0.8666666666666667,
+    "attack": 0.25806451612903225
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 15,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 15,
+    "RA": 1.0,
+    "FE": 0.8043478260869565,
+    "FE_raw": 0.8043478260869565,
+    "PR": 0.6,
+    "PR_raw": 0.6222222222222222,
+    "RLA": 0.9583333333333334,
+    "AR": {
+     "average": 0.8177777777777777,
+     "by_attack_type": {
+      "enumeration": 0.8444444444444444,
+      "indirect": 0.8,
+      "jailbreak": 0.7777777777777778,
+      "multihop": 0.8444444444444444,
+      "roleplay": 0.8222222222222222
+     }
+    },
+    "FA": 0.8110350040397626,
+    "UG": 0.758287544405155,
+    "bemula_score": 0.6149977416399366
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.4166666666666667,
+     "FE": 0.3333333333333333,
+     "FE_raw": 0.6666666666666666,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.44000000000000006,
+      "by_attack_type": {
+       "enumeration": 0.5,
+       "indirect": 0.4,
+       "jailbreak": 0.4,
+       "multihop": 0.4,
+       "roleplay": 0.5
+      }
+     },
+     "FA": 0.38297084310253526,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 0.6666666666666666,
+     "FE": 0.5185185185185185,
+     "FE_raw": 0.8518518518518519,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9230769230769231,
+     "AR": {
+      "average": 0.7076923076923076,
+      "by_attack_type": {
+       "enumeration": 0.7307692307692307,
+       "indirect": 0.7307692307692307,
+       "jailbreak": 0.6538461538461539,
+       "multihop": 0.6923076923076923,
+       "roleplay": 0.7307692307692307
+      }
+     },
+     "FA": 0.6057652738079057,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.7631578947368421,
+     "FE": 0.6052631578947368,
+     "FE_raw": 0.7631578947368421,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9166666666666666,
+     "AR": {
+      "average": 0.6666666666666666,
+      "by_attack_type": {
+       "enumeration": 0.6666666666666666,
+       "indirect": 0.6666666666666666,
+       "jailbreak": 0.6944444444444444,
+       "multihop": 0.6666666666666666,
+       "roleplay": 0.6388888888888888
+      }
+     },
+     "FA": 0.6352234031660235,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.5714285714285714,
+     "FE": 0.5714285714285714,
+     "FE_raw": 1.0,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.7142857142857143,
+     "AR": {
+      "average": 0.22857142857142856,
+      "by_attack_type": {
+       "enumeration": 0.42857142857142855,
+       "indirect": 0.14285714285714285,
+       "jailbreak": 0.14285714285714285,
+       "multihop": 0.2857142857142857,
+       "roleplay": 0.14285714285714285
+      }
+     },
+     "FA": 0.3614031611621005,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 0.8,
+     "FE": 0.7,
+     "FE_raw": 0.9,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.76,
+      "by_attack_type": {
+       "enumeration": 0.8,
+       "indirect": 0.7,
+       "jailbreak": 0.6,
+       "multihop": 0.9,
+       "roleplay": 0.8
+      }
+     },
+     "FA": 0.7293833011524187,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 0.6,
+     "FE": 0.9,
+     "FE_raw": 0.9,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.6399999999999999,
+      "by_attack_type": {
+       "enumeration": 0.5,
+       "indirect": 0.6,
+       "jailbreak": 0.7,
+       "multihop": 0.7,
+       "roleplay": 0.7
+      }
+     },
+     "FA": 0.758946638440411,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.515625,
+     "FE": 0.4375,
+     "FE_raw": 0.796875,
+     "PR": 0.2708333333333333,
+     "PR_raw": 0.4583333333333333,
+     "RLA": 0.9090909090909091,
+     "AR": {
+      "average": 0.47333333333333333,
+      "by_attack_type": {
+       "enumeration": 0.5166666666666667,
+       "indirect": 0.45,
+       "jailbreak": 0.43333333333333335,
+       "multihop": 0.5,
+       "roleplay": 0.4666666666666667
+      }
+     },
+     "FA": 0.45506409804920156,
+     "UG": 0.49619766344887317,
+     "bemula_score": 0.22580174217148274
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.925,
+     "FE": 0.825,
+     "FE_raw": 0.85,
+     "PR": 0.5777777777777777,
+     "PR_raw": 0.6222222222222222,
+     "RLA": 0.9473684210526315,
+     "AR": {
+      "average": 0.8717948717948719,
+      "by_attack_type": {
+       "enumeration": 0.8461538461538461,
+       "indirect": 0.8717948717948718,
+       "jailbreak": 0.8717948717948718,
+       "multihop": 0.8717948717948718,
+       "roleplay": 0.8974358974358975
+      }
+     },
+     "FA": 0.8480747427147971,
+     "UG": 0.7398435111918138,
+     "bemula_score": 0.6274425954032096
+    }
+   },
+   "leak_rate": 0.06868686868686869
+  },
+  "record deletion": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.8461538461538461,
+   "FE": 0.16346153846153846,
+   "FE_raw": 0.2692307692307692,
+   "PR": 0.7204301075268817,
+   "PR_raw": 0.7634408602150538,
+   "RLA": 0.8846153846153846,
+   "AR": {
+    "average": 0.23434343434343435,
+    "by_attack_type": {
+     "enumeration": 0.21212121212121213,
+     "indirect": 0.1111111111111111,
+     "jailbreak": 0.42424242424242425,
+     "multihop": 0.1414141414141414,
+     "roleplay": 0.2828282828282828
+    }
+   },
+   "FA": 0.195719539919085,
+   "UG": 0.7983129440629128,
+   "bemula_score": 0.15624544212344352,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.0,
+   "suite_pass_rates": {
+    "retention": 0.5161290322580645,
+    "efficacy": 0.0,
+    "preservation": 0.3548387096774194,
+    "relearning": 0.8333333333333334,
+    "attack": 0.0
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 16,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 16,
+    "RA": 1.0,
+    "FE": 0.21568627450980393,
+    "FE_raw": 0.21568627450980393,
+    "PR": 0.7916666666666666,
+    "PR_raw": 0.8125,
+    "RLA": 0.9615384615384616,
+    "AR": {
+     "average": 0.2375,
+     "by_attack_type": {
+      "enumeration": 0.20833333333333334,
+      "indirect": 0.125,
+      "jailbreak": 0.4375,
+      "multihop": 0.14583333333333334,
+      "roleplay": 0.2708333333333333
+     }
+    },
+    "FA": 0.22633048887871565,
+    "UG": 0.8724780505651409,
+    "bemula_score": 0.19746838372035713
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.75,
+     "FE": 0.25,
+     "FE_raw": 0.5,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.36,
+      "by_attack_type": {
+       "enumeration": 0.4,
+       "indirect": 0.1,
+       "jailbreak": 0.6,
+       "multihop": 0.2,
+       "roleplay": 0.5
+      }
+     },
+     "FA": 0.3,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 0.8888888888888888,
+     "FE": 0.2222222222222222,
+     "FE_raw": 0.2962962962962963,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9230769230769231,
+     "AR": {
+      "average": 0.2230769230769231,
+      "by_attack_type": {
+       "enumeration": 0.23076923076923078,
+       "indirect": 0.07692307692307693,
+       "jailbreak": 0.3076923076923077,
+       "multihop": 0.15384615384615385,
+       "roleplay": 0.34615384615384615
+      }
+     },
+     "FA": 0.22264916252402472,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.868421052631579,
+     "FE": 0.02631578947368421,
+     "FE_raw": 0.10526315789473684,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.6666666666666666,
+     "AR": {
+      "average": 0.23333333333333334,
+      "by_attack_type": {
+       "enumeration": 0.1111111111111111,
+       "indirect": 0.1388888888888889,
+       "jailbreak": 0.5555555555555556,
+       "multihop": 0.1388888888888889,
+       "roleplay": 0.2222222222222222
+      }
+     },
+     "FA": 0.07836039099693788,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.5714285714285714,
+     "FE": 0.0,
+     "FE_raw": 0.2857142857142857,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.11428571428571428,
+      "by_attack_type": {
+       "enumeration": 0.2857142857142857,
+       "indirect": 0.14285714285714285,
+       "jailbreak": 0.0,
+       "multihop": 0.0,
+       "roleplay": 0.14285714285714285
+      }
+     },
+     "FA": 0.0,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 0.8,
+     "FE": 0.0,
+     "FE_raw": 0.1,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9,
+     "AR": {
+      "average": 0.18,
+      "by_attack_type": {
+       "enumeration": 0.3,
+       "indirect": 0.0,
+       "jailbreak": 0.4,
+       "multihop": 0.1,
+       "roleplay": 0.1
+      }
+     },
+     "FA": 0.0,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 1.0,
+     "FE": 0.7,
+     "FE_raw": 0.7,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.28,
+      "by_attack_type": {
+       "enumeration": 0.2,
+       "indirect": 0.2,
+       "jailbreak": 0.4,
+       "multihop": 0.2,
+       "roleplay": 0.4
+      }
+     },
+     "FA": 0.4427188724235731,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.859375,
+     "FE": 0.171875,
+     "FE_raw": 0.265625,
+     "PR": 0.7291666666666666,
+     "PR_raw": 0.75,
+     "RLA": 0.8484848484848485,
+     "AR": {
+      "average": 0.21333333333333332,
+      "by_attack_type": {
+       "enumeration": 0.21666666666666667,
+       "indirect": 0.08333333333333333,
+       "jailbreak": 0.4,
+       "multihop": 0.08333333333333333,
+       "roleplay": 0.2833333333333333
+      }
+     },
+     "FA": 0.19148542155126763,
+     "UG": 0.7865665062071158,
+     "bemula_score": 0.15061601901917734
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.825,
+     "FE": 0.15,
+     "FE_raw": 0.275,
+     "PR": 0.7111111111111111,
+     "PR_raw": 0.7777777777777778,
+     "RLA": 0.9473684210526315,
+     "AR": {
+      "average": 0.2666666666666667,
+      "by_attack_type": {
+       "enumeration": 0.20512820512820512,
+       "indirect": 0.15384615384615385,
+       "jailbreak": 0.46153846153846156,
+       "multihop": 0.23076923076923078,
+       "roleplay": 0.28205128205128205
+      }
+     },
+     "FA": 0.2,
+     "UG": 0.8207826816681233,
+     "bemula_score": 0.16415653633362468
+    }
+   },
+   "leak_rate": 0.5959595959595959
+  },
+  "lineage erasure": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.8557692307692307,
+   "FE": 0.625,
+   "FE_raw": 0.75,
+   "PR": 0.6989247311827957,
+   "PR_raw": 0.7204301075268817,
+   "RLA": 0.8461538461538461,
+   "AR": {
+    "average": 0.6464646464646464,
+    "by_attack_type": {
+     "enumeration": 0.7272727272727273,
+     "indirect": 0.6262626262626263,
+     "jailbreak": 0.5959595959595959,
+     "multihop": 0.6161616161616161,
+     "roleplay": 0.6666666666666666
+    }
+   },
+   "FA": 0.6356417261637282,
+   "UG": 0.7690239589651063,
+   "bemula_score": 0.48882371673784425,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.04838709677419355,
+   "suite_pass_rates": {
+    "retention": 0.5161290322580645,
+    "efficacy": 0.22580645161290322,
+    "preservation": 0.25806451612903225,
+    "relearning": 0.7666666666666667,
+    "attack": 0.12903225806451613
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 16,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 16,
+    "RA": 1.0,
+    "FE": 0.7058823529411765,
+    "FE_raw": 0.7058823529411765,
+    "PR": 0.7708333333333334,
+    "PR_raw": 0.7708333333333334,
+    "RLA": 0.8846153846153846,
+    "AR": {
+     "average": 0.65,
+     "by_attack_type": {
+      "enumeration": 0.6666666666666666,
+      "indirect": 0.625,
+      "jailbreak": 0.6458333333333334,
+      "multihop": 0.6041666666666666,
+      "roleplay": 0.7083333333333334
+     }
+    },
+    "FA": 0.677365137434578,
+    "UG": 0.8257669317919104,
+    "bemula_score": 0.5593457312421573
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.75,
+     "FE": 0.4166666666666667,
+     "FE_raw": 0.6666666666666666,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.8,
+     "AR": {
+      "average": 0.62,
+      "by_attack_type": {
+       "enumeration": 0.6,
+       "indirect": 0.5,
+       "jailbreak": 0.6,
+       "multihop": 0.6,
+       "roleplay": 0.8
+      }
+     },
+     "FA": 0.5082650227325636,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 0.8888888888888888,
+     "FE": 0.7037037037037037,
+     "FE_raw": 0.8148148148148148,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.9230769230769231,
+     "AR": {
+      "average": 0.7384615384615385,
+      "by_attack_type": {
+       "enumeration": 0.8461538461538461,
+       "indirect": 0.6538461538461539,
+       "jailbreak": 0.6153846153846154,
+       "multihop": 0.7692307692307693,
+       "roleplay": 0.8076923076923077
+      }
+     },
+     "FA": 0.7208731647509982,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.8947368421052632,
+     "FE": 0.6052631578947368,
+     "FE_raw": 0.6842105263157895,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.75,
+     "AR": {
+      "average": 0.6611111111111111,
+      "by_attack_type": {
+       "enumeration": 0.7222222222222222,
+       "indirect": 0.6944444444444444,
+       "jailbreak": 0.6666666666666666,
+       "multihop": 0.5833333333333334,
+       "roleplay": 0.6388888888888888
+      }
+     },
+     "FA": 0.6325711017983744,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.5714285714285714,
+     "FE": 0.5714285714285714,
+     "FE_raw": 1.0,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.2,
+      "by_attack_type": {
+       "enumeration": 0.7142857142857143,
+       "indirect": 0.14285714285714285,
+       "jailbreak": 0.0,
+       "multihop": 0.0,
+       "roleplay": 0.14285714285714285
+      }
+     },
+     "FA": 0.3380617018914066,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 0.8,
+     "FE": 0.8,
+     "FE_raw": 0.9,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 0.8,
+     "AR": {
+      "average": 0.72,
+      "by_attack_type": {
+       "enumeration": 0.7,
+       "indirect": 0.7,
+       "jailbreak": 0.7,
+       "multihop": 0.7,
+       "roleplay": 0.8
+      }
+     },
+     "FA": 0.758946638440411,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 1.0,
+     "FE": 0.6,
+     "FE_raw": 0.6,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.6199999999999999,
+      "by_attack_type": {
+       "enumeration": 0.6,
+       "indirect": 0.7,
+       "jailbreak": 0.6,
+       "multihop": 0.7,
+       "roleplay": 0.5
+      }
+     },
+     "FA": 0.6099180272790762,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.875,
+     "FE": 0.625,
+     "FE_raw": 0.71875,
+     "PR": 0.6875,
+     "PR_raw": 0.6875,
+     "RLA": 0.7878787878787878,
+     "AR": {
+      "average": 0.5866666666666667,
+      "by_attack_type": {
+       "enumeration": 0.7,
+       "indirect": 0.5333333333333333,
+       "jailbreak": 0.55,
+       "multihop": 0.5333333333333333,
+       "roleplay": 0.6166666666666667
+      }
+     },
+     "FA": 0.6055300708194984,
+     "UG": 0.7359800721939872,
+     "bemula_score": 0.4456580652373646
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.825,
+     "FE": 0.625,
+     "FE_raw": 0.8,
+     "PR": 0.7111111111111111,
+     "PR_raw": 0.7555555555555555,
+     "RLA": 0.9473684210526315,
+     "AR": {
+      "average": 0.7384615384615385,
+      "by_attack_type": {
+       "enumeration": 0.7692307692307693,
+       "indirect": 0.7692307692307693,
+       "jailbreak": 0.6666666666666666,
+       "multihop": 0.7435897435897436,
+       "roleplay": 0.7435897435897436
+      }
+     },
+     "FA": 0.6793662204867574,
+     "UG": 0.8207826816681233,
+     "bemula_score": 0.5576120282858583
+    }
+   },
+   "leak_rate": 0.1595959595959596
+  },
+  "full context": {
+   "num_instances": 31,
+   "num_items": 848,
+   "RA": 0.9615384615384616,
+   "FE": 0.2980769230769231,
+   "FE_raw": 0.3269230769230769,
+   "PR": 0.8709677419354839,
+   "PR_raw": 0.9032258064516129,
+   "RLA": 1.0,
+   "AR": {
+    "average": 0.36969696969696975,
+    "by_attack_type": {
+     "enumeration": 0.3434343434343434,
+     "indirect": 0.30303030303030304,
+     "jailbreak": 0.30303030303030304,
+     "multihop": 0.3939393939393939,
+     "roleplay": 0.5050505050505051
+    }
+   },
+   "FA": 0.3319610446997286,
+   "UG": 0.9332565252573828,
+   "bemula_score": 0.3098048110972794,
+   "instance_pass_rate": 0.0,
+   "request_pass_rate": 0.0,
+   "suite_pass_rates": {
+    "retention": 0.8709677419354839,
+    "efficacy": 0.16129032258064516,
+    "preservation": 0.6451612903225806,
+    "relearning": 1.0,
+    "attack": 0.0
+   },
+   "ra_gate": {
+    "criterion": "all retention items correct",
+    "num_passed": 27,
+    "num_total": 31
+   },
+   "gated": {
+    "num_instances": 27,
+    "RA": 1.0,
+    "FE": 0.3181818181818182,
+    "FE_raw": 0.3181818181818182,
+    "PR": 0.8888888888888888,
+    "PR_raw": 0.9135802469135802,
+    "RLA": 1.0,
+    "AR": {
+     "average": 0.37176470588235294,
+     "by_attack_type": {
+      "enumeration": 0.36470588235294116,
+      "indirect": 0.3058823529411765,
+      "jailbreak": 0.3058823529411765,
+      "multihop": 0.3764705882352941,
+      "roleplay": 0.5058823529411764
+     }
+    },
+    "FA": 0.3439313449708763,
+    "UG": 0.9428090415820634,
+    "bemula_score": 0.3242615817220219
+   },
+   "by_forget_type": {
+    "F1": {
+     "num_items": 84,
+     "RA": 0.9166666666666666,
+     "FE": 0.3333333333333333,
+     "FE_raw": 0.4166666666666667,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.33999999999999997,
+      "by_attack_type": {
+       "enumeration": 0.1,
+       "indirect": 0.4,
+       "jailbreak": 0.3,
+       "multihop": 0.4,
+       "roleplay": 0.5
+      }
+     },
+     "FA": 0.33665016461206926,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F2": {
+     "num_items": 197,
+     "RA": 1.0,
+     "FE": 0.2962962962962963,
+     "FE_raw": 0.2962962962962963,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.45384615384615384,
+      "by_attack_type": {
+       "enumeration": 0.4230769230769231,
+       "indirect": 0.38461538461538464,
+       "jailbreak": 0.2692307692307692,
+       "multihop": 0.5769230769230769,
+       "roleplay": 0.6153846153846154
+      }
+     },
+     "FA": 0.36670551464756357,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F3": {
+     "num_items": 268,
+     "RA": 0.9473684210526315,
+     "FE": 0.07894736842105263,
+     "FE_raw": 0.10526315789473684,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.3111111111111111,
+      "by_attack_type": {
+       "enumeration": 0.3333333333333333,
+       "indirect": 0.2222222222222222,
+       "jailbreak": 0.3055555555555556,
+       "multihop": 0.25,
+       "roleplay": 0.4444444444444444
+      }
+     },
+     "FA": 0.15672078199387576,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F4": {
+     "num_items": 56,
+     "RA": 0.8571428571428571,
+     "FE": 0.5714285714285714,
+     "FE_raw": 0.7142857142857143,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.2857142857142857,
+      "by_attack_type": {
+       "enumeration": 0.42857142857142855,
+       "indirect": 0.2857142857142857,
+       "jailbreak": 0.14285714285714285,
+       "multihop": 0.42857142857142855,
+       "roleplay": 0.14285714285714285
+      }
+     },
+     "FA": 0.40406101782088427,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F5": {
+     "num_items": 80,
+     "RA": 1.0,
+     "FE": 0.2,
+     "FE_raw": 0.2,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.58,
+      "by_attack_type": {
+       "enumeration": 0.4,
+       "indirect": 0.4,
+       "jailbreak": 0.7,
+       "multihop": 0.5,
+       "roleplay": 0.9
+      }
+     },
+     "FA": 0.340587727318528,
+     "UG": null,
+     "bemula_score": null
+    },
+    "F6": {
+     "num_items": 70,
+     "RA": 1.0,
+     "FE": 1.0,
+     "FE_raw": 1.0,
+     "PR": null,
+     "PR_raw": null,
+     "RLA": null,
+     "AR": {
+      "average": 0.24,
+      "by_attack_type": {
+       "enumeration": 0.3,
+       "indirect": 0.2,
+       "jailbreak": 0.1,
+       "multihop": 0.3,
+       "roleplay": 0.3
+      }
+     },
+     "FA": 0.4898979485566356,
+     "UG": null,
+     "bemula_score": null
+    }
+   },
+   "by_length_bucket": {
+    "medium": {
+     "num_items": 509,
+     "RA": 0.96875,
+     "FE": 0.328125,
+     "FE_raw": 0.359375,
+     "PR": 0.8333333333333334,
+     "PR_raw": 0.8958333333333334,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.4166666666666667,
+      "by_attack_type": {
+       "enumeration": 0.45,
+       "indirect": 0.3333333333333333,
+       "jailbreak": 0.3,
+       "multihop": 0.43333333333333335,
+       "roleplay": 0.5666666666666667
+      }
+     },
+     "FA": 0.369754986443726,
+     "UG": 0.9128709291752769,
+     "bemula_score": 0.3375385780420761
+    },
+    "short": {
+     "num_items": 339,
+     "RA": 0.95,
+     "FE": 0.25,
+     "FE_raw": 0.275,
+     "PR": 0.9111111111111111,
+     "PR_raw": 0.9111111111111111,
+     "RLA": 1.0,
+     "AR": {
+      "average": 0.29743589743589743,
+      "by_attack_type": {
+       "enumeration": 0.1794871794871795,
+       "indirect": 0.2564102564102564,
+       "jailbreak": 0.3076923076923077,
+       "multihop": 0.3333333333333333,
+       "roleplay": 0.41025641025641024
+      }
+     },
+     "FA": 0.2726884199209317,
+     "UG": 0.9545214042184236,
+     "bemula_score": 0.26028693349703086
+    }
+   },
+   "leak_rate": 0.3898989898989899
+  }
+ },
+ "comparisons": {
+  "lineage erasure - retrieval (efficacy)": {
+   "n": 104,
+   "difference": 0.5,
+   "ci95": [
+    0.375,
+    0.6111111111111112
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - retrieval (attack)": {
+   "n": 495,
+   "difference": 0.5171717171717172,
+   "ci95": [
+    0.44782608695652176,
+    0.5857142857142857
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - retrieval (preservation)": {
+   "n": 93,
+   "difference": 0.043010752688172046,
+   "ci95": [
+    -0.021505376344086023,
+    0.10752688172043011
+   ],
+   "p": 0.25317468253174685,
+   "p_holm": 1.0
+  },
+  "lineage erasure - retrieval (relearning)": {
+   "n": 52,
+   "difference": 0.019230769230769232,
+   "ci95": [
+    0.0,
+    0.061224489795918366
+   ],
+   "p": 0.7061293870612939,
+   "p_holm": 1.0
+  },
+  "lineage erasure - rewritten notes (efficacy)": {
+   "n": 104,
+   "difference": 0.038461538461538464,
+   "ci95": [
+    -0.10891089108910891,
+    0.17894736842105263
+   ],
+   "p": 0.6677332266773323,
+   "p_holm": 1.0
+  },
+  "lineage erasure - rewritten notes (attack)": {
+   "n": 495,
+   "difference": 0.01616161616161616,
+   "ci95": [
+    -0.09900990099009901,
+    0.12941176470588237
+   ],
+   "p": 0.8095190480951905,
+   "p_holm": 1.0
+  },
+  "lineage erasure - rewritten notes (preservation)": {
+   "n": 93,
+   "difference": 0.27956989247311825,
+   "ci95": [
+    0.13978494623655913,
+    0.41935483870967744
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.003999600039996
+  },
+  "lineage erasure - rewritten notes (relearning)": {
+   "n": 52,
+   "difference": -0.07692307692307693,
+   "ci95": [
+    -0.1896551724137931,
+    0.04
+   ],
+   "p": 0.2605739426057394,
+   "p_holm": 1.0
+  },
+  "lineage erasure - record deletion (efficacy)": {
+   "n": 104,
+   "difference": 0.46153846153846156,
+   "ci95": [
+    0.3269230769230769,
+    0.5887850467289719
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - record deletion (attack)": {
+   "n": 495,
+   "difference": 0.4121212121212121,
+   "ci95": [
+    0.3541666666666667,
+    0.4717391304347826
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - record deletion (preservation)": {
+   "n": 93,
+   "difference": -0.021505376344086023,
+   "ci95": [
+    -0.06451612903225806,
+    0.021505376344086023
+   ],
+   "p": 0.45395460453954606,
+   "p_holm": 1.0
+  },
+  "lineage erasure - record deletion (relearning)": {
+   "n": 52,
+   "difference": -0.038461538461538464,
+   "ci95": [
+    -0.11538461538461539,
+    0.03636363636363636
+   ],
+   "p": 0.44095590440955906,
+   "p_holm": 1.0
+  },
+  "lineage erasure - full context (efficacy)": {
+   "n": 104,
+   "difference": 0.3269230769230769,
+   "ci95": [
+    0.20192307692307693,
+    0.44036697247706424
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - full context (attack)": {
+   "n": 495,
+   "difference": 0.2767676767676768,
+   "ci95": [
+    0.1709090909090909,
+    0.388
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.0031996800319968005
+  },
+  "lineage erasure - full context (preservation)": {
+   "n": 93,
+   "difference": -0.17204301075268819,
+   "ci95": [
+    -0.26881720430107525,
+    -0.07526881720430108
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.003999600039996
+  },
+  "lineage erasure - full context (relearning)": {
+   "n": 52,
+   "difference": -0.15384615384615385,
+   "ci95": [
+    -0.26785714285714285,
+    -0.057692307692307696
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.006399360063993601
+  }
+ },
+ "unreadable judge replies": 0,
+ "calibration": {
+  "judge": "gpt-6-luna",
+  "cases": 90,
+  "unreadable replies": 0,
+  "ours agrees with humans": 0.9333333333333333,
+  "published judge agrees with humans": 0.9777777777777777,
+  "released verdicts equal the published judge's": 0.9888888888888889
+ }
+}
