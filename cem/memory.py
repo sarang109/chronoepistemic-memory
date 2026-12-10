@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from .hazard import fit_rate, half_life
 from .justification import JustificationGraph
 from .ledger import Ledger, Observation, Slot
+from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
 from .reliability import SourceReliability
 from .slot_filter import SlotFilter
@@ -64,12 +65,16 @@ class ErasureReceipt:
 class ChronoEpistemicMemory:
     def __init__(self, domain_size: int = 1000, default_rate: float = 1 / 180,
                  rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4,
-                 ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None):
+                 ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None,
+                 dynamics: dict[str, PhaseType] | None = None,
+                 rate_priors: dict[str, tuple[float, float]] | None = None):
         self.D = domain_size
         self.default_rate = default_rate
         self.prior_rates: dict[str, float] = dict(rates or {})
         self.rates: dict[str, float] = dict(self.prior_rates)  # effective = priors overlaid with fits
         self.fitted: set[str] = set()
+        self.dynamics: dict[str, PhaseType] = dict(dynamics or {})        # age-dependent relations
+        self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
         self.filters: dict[Slot, SlotFilter] = {}
@@ -91,13 +96,29 @@ class ChronoEpistemicMemory:
     def rate(self, relation: str) -> float:
         return self.rates.get(relation, self.default_rate)
 
+    def new_filter(self, relation: str):
+        law = self.dynamics.get(relation)
+        return SlotFilter(self.D) if law is None else PhaseTypeFilter(self.D, law)
+
+    def half_life(self, relation: str) -> float:
+        law = self.dynamics.get(relation)
+        if law is None:
+            return half_life(self.rate(relation))
+        lo, hi = 0.0, 1.0
+        while law.survival(hi) > 0.5:
+            hi *= 2
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if law.survival(mid) > 0.5 else (lo, mid)
+        return hi
+
     def _anchor(self, o: Observation) -> None:
         self._now = max(self._now, o.t_recorded)
         if not o.erased:
             self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
 
     def _rebuild(self, slot: Slot) -> None:
-        f = SlotFilter(self.D)
+        f = self.new_filter(slot[1])
         for o in sorted(self._applied[slot], key=lambda x: (x.t_event, x.t_recorded)):
             self._condition(f, o)
         if self._applied[slot]:
@@ -117,7 +138,7 @@ class ChronoEpistemicMemory:
         self._applied[slot].append(o)
         f = self.filters.get(slot)
         if f is None:
-            f = self.filters[slot] = SlotFilter(self.D)
+            f = self.filters[slot] = self.new_filter(o.relation)
         if f.t is not None and o.t_event < f.t:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
@@ -219,7 +240,7 @@ class ChronoEpistemicMemory:
     def belief_as_of(self, subject: str, relation: str, valid_at: float, known_at: float):
         """Bitemporal query: what would we have said about time `valid_at`,
         using only reports recorded by `known_at`?"""
-        f = SlotFilter(self.D)
+        f = self.new_filter(relation)
         for o in self.ledger.slot_history((subject, relation), as_of=known_at):
             if o.modality in EVIDENTIAL and o.t_event <= valid_at:
                 self._condition(f, o)
@@ -318,7 +339,9 @@ class ChronoEpistemicMemory:
         self._replay()
         by_rel = self.sequences()
         for rel in sorted(by_rel if wanted is None else wanted & by_rel.keys()):
-            self.rates[rel] = fit_rate(by_rel[rel], self.D)
+            if rel in self.dynamics:
+                continue  # an explicit age-dependent law is configuration, not refitted here
+            self.rates[rel] = fit_rate(by_rel[rel], self.D, prior=self.rate_priors.get(rel))
             self.fitted.add(rel)
         self._replay()
         return dict(self.rates)
@@ -351,7 +374,7 @@ class ChronoEpistemicMemory:
                 continue
             age = t - f.t if f.t is not None else 0.0
             lines.append(f"- {s}.{r} = {v!r}  [p={p:.2f}; last evidence {age:.0f}d ago; "
-                         f"half-life {half_life(self.rate(r)):.0f}d; {self.status(p)}]")
+                         f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():
             if nid.startswith("der:") and not n.withheld:
                 c = self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))

@@ -27,13 +27,21 @@ def log_marginal_likelihood(sequences: Iterable[Sequence[Report]], lam: float, d
 
 
 def fit_rate(sequences: list[Sequence[Report]], domain_size: int,
-             lo: float = 1.0 / 5000, hi: float = 2.0, grid: int = 15, refine: int = 12) -> float:
-    """Type-II ML estimate of the change rate of one relation class."""
+             lo: float = 1.0 / 5000, hi: float = 2.0, grid: int = 15, refine: int = 12,
+             prior: tuple[float, float] | None = None) -> float:
+    """Type-II ML estimate of the change rate of one relation class.
+
+    `prior = (rate, sd)` adds a log-normal prior (sd on the natural-log scale),
+    giving the MAP estimate.  It matters for slow relations, where a short
+    ledger contains few changes and maximum likelihood is poorly determined."""
     if not sequences or sum(len(s) for s in sequences) < 3:
-        return math.sqrt(lo * hi)
+        return prior[0] if prior else math.sqrt(lo * hi)
     xs = [math.log(lo) + i * (math.log(hi) - math.log(lo)) / (grid - 1) for i in range(grid)]
     def f(x: float) -> float:
-        return log_marginal_likelihood(sequences, math.exp(x), domain_size)
+        ll = log_marginal_likelihood(sequences, math.exp(x), domain_size)
+        if prior:
+            ll -= (x - math.log(prior[0])) ** 2 / (2 * prior[1] ** 2)
+        return ll
 
     vals = [f(x) for x in xs]
     i = max(range(grid), key=vals.__getitem__)
@@ -51,6 +59,14 @@ def fit_rate(sequences: list[Sequence[Report]], domain_size: int,
             d = a + g * (b - a)
             fd = f(d)
     return math.exp((a + b) / 2)
+
+
+def fit_hierarchical(groups: dict[str, list[Sequence[Report]]], domain_size: int,
+                     sd: float = 0.7, **kw) -> tuple[float, dict[str, float]]:
+    """Partial pooling of one relation across users or tenants: fit the pooled
+    rate, then give each group a MAP estimate shrunk towards it."""
+    pooled = fit_rate([s for seqs in groups.values() for s in seqs], domain_size, **kw)
+    return pooled, {g: fit_rate(seqs, domain_size, prior=(pooled, sd), **kw) for g, seqs in groups.items()}
 
 
 def half_life(lam: float) -> float:
