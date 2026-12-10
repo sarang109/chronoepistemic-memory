@@ -36,6 +36,6 @@ extend-immutable-calls = ["fastapi.Body", "fastapi.Depends", "fastapi.Header"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E402", "E501", "E731", "B007"]
-"experiments/*" = ["E402", "E501"]
+"experiments/*" = ["E402", "E501", "B023"]
 "examples/*" = ["E402", "E501"]
 "tools/*" = ["E501"]
