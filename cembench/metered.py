@@ -84,25 +84,32 @@ class CachedModel:
     def __init__(self, client, meter: Meter, cache_dir: str, tag: str, sample: int = 0):
         self.client, self.meter, self.cache_dir, self.tag, self.sample = client, meter, cache_dir, tag, sample
 
-    def _path(self, system: str, user: str) -> str:
-        parts = [self.client.model, self.client.extra, system, user, self.sample]
+    def _path(self, *request) -> str:
+        parts = [self.client.model, self.client.extra, *request, self.sample]
         key = hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
         return os.path.join(self.cache_dir, key[:2], key + ".json")
 
     def cached(self, system: str, user: str) -> str | None:
-        path = self._path(system, user)
+        return self._read(self._path(system, user))
+
+    def _read(self, path: str) -> str | None:
         if not os.path.exists(path):
             return None
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)["text"]
 
     def __call__(self, system: str, user: str) -> str:
-        hit = self.cached(system, user)
+        return self._reply(self._path(system, user), lambda: self.client.request(system, user))
+
+    def chat(self, messages: list[dict]) -> str:
+        return self._reply(self._path(messages), lambda: self.client.complete(messages))
+
+    def _reply(self, path: str, send: Callable) -> str:
+        hit = self._read(path)
         if hit is not None:
             return hit
-        path = self._path(system, user)
         self.meter.check(self.client.model)
-        text, usage = self.client.request(system, user)
+        text, usage = send()
         self.meter.record(self.client.model, usage, self.tag)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         temporary = f"{path}.{threading.get_ident()}.tmp"

@@ -83,7 +83,8 @@ class TestChatClient(unittest.TestCase):
             return urlopen
 
         client = ChatClient("https://example.test/v1", "key", "model", retries=3)
-        for body, waits in ((b'{"error": "rate_limit_exceeded"}', [1, 2, 4]), (b'{"code": "insufficient_quota"}', [])):
+        for body, waits in ((b'{"error": "rate_limit_exceeded"}', [1, 2, 4]), (b'{"code": "insufficient_quota"}', []),
+                            (b'{"code": "billing_not_active"}', [])):
             slept = []
             with mock.patch("urllib.request.urlopen", failing(body)), mock.patch("time.sleep", slept.append), \
                     self.assertRaises(urllib.error.HTTPError):
