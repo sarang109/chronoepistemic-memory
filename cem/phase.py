@@ -67,8 +67,66 @@ class PhaseType:
         return cls([1.0] + [0.0] * (stages - 1), T)
 
     def survival(self, t: float) -> float:
+        """P(a value that has just changed still holds after t)."""
         m = expm(self.T, t)
         return sum(a * sum(row) for a, row in zip(self.alpha, m))
+
+    def stationary(self) -> list[float]:
+        """Phase distribution of a value met at a random moment, which is how an
+        agent usually meets one: proportional to alpha * (-T)^-1, the expected
+        time spent in each phase."""
+        n = len(self.alpha)
+        a = [[-self.T[j][i] for j in range(n)] + [self.alpha[i]] for i in range(n)]  # solve (-T)' x = alpha
+        for col in range(n):
+            pivot = max(range(col, n), key=lambda r: abs(a[r][col]))
+            a[col], a[pivot] = a[pivot], a[col]
+            for r in range(n):
+                if r != col and a[r][col]:
+                    factor = a[r][col] / a[col][col]
+                    a[r] = [x - factor * y for x, y in zip(a[r], a[col])]
+        x = [a[i][n] / a[i][i] for i in range(n)]
+        return [v / sum(x) for v in x]
+
+    def remaining_survival(self, t: float) -> float:
+        """P(a value met at a random moment still holds after t)."""
+        m = expm(self.T, t)
+        return sum(a * sum(row) for a, row in zip(self.stationary(), m))
+
+
+def fit_hyperexponential(durations, phases: int = 3, iterations: int = 300) -> PhaseType:
+    """Fit from *remaining* lifetimes (time from hearing a fact to its change,
+    with censoring).  For a hyperexponential holding time the remaining lifetime
+    is again hyperexponential, with weights proportional to alpha_k / rate_k, so
+    EM on the remaining lifetimes recovers the holding-time law."""
+    data = [(max(float(t), 1e-9), bool(e)) for t, e in durations]
+    events = sum(e for _, e in data)
+    if not events:
+        raise ValueError("need at least one observed change")
+    ordered = sorted(t for t, _ in data)
+    quantiles = [ordered[int((k + 0.5) / phases * len(ordered))] for k in range(phases)]
+    middle = (phases - 1) / 2
+    rates = [3.0 ** (middle - k) / max(q, 1e-9) for k, q in enumerate(quantiles)]  # fast phases first
+    weights = [1.0 / phases] * phases
+    for _ in range(iterations):
+        mass = [0.0] * phases
+        ended = [0.0] * phases
+        exposure = [0.0] * phases
+        for t, e in data:
+            logs = [math.log(w) + (math.log(r) if e else 0.0) - r * t if w > 0 else -math.inf
+                    for w, r in zip(weights, rates)]
+            top = max(logs)
+            resp = [math.exp(x - top) for x in logs]
+            total = sum(resp)
+            for k, x in enumerate(resp):
+                share = x / total
+                mass[k] += share
+                exposure[k] += share * t
+                if e:
+                    ended[k] += share
+        weights = [m / len(data) for m in mass]
+        rates = [max(ended[k] / exposure[k], 1e-9) if exposure[k] > 0 else rates[k] for k in range(phases)]
+    start = [w * r for w, r in zip(weights, rates)]  # undo the length bias
+    return PhaseType.hyperexponential([x / sum(start) for x in start], rates)
 
 
 class PhaseTypeFilter:
@@ -82,7 +140,7 @@ class PhaseTypeFilter:
         scale = domain_size / (domain_size - 1)  # matches the exact one-phase transition
         self._T = [[x * scale for x in row] for row in law.T]
         self._m: dict[object, list[float]] = {}
-        self._r = [a / domain_size for a in law.alpha]  # per never-observed value
+        self._r = [a / domain_size for a in law.stationary()]  # per never-observed value
         self.p: dict[object, float] = {}
         self.r = 1.0 / domain_size
         self.t: float | None = None
