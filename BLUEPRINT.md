@@ -302,6 +302,12 @@ Algorithm 3  FIT_RATE(relation class r)
 
 No labels are needed. Confirmations (same value re-reported) are evidence of persistence. Changes are evidence of hazard. Noise is absorbed by ρ. Refits run on a schedule (nightly, or with doubling intervals). In the pilot they took under a second per relation class for 150 slots.
 
+**Shrinkage for sparse relations.** A slow relation shows few changes in a short ledger, and maximum likelihood is then poorly determined (the pilot's +36% for `preference`). `fit_rate` accepts a log-normal prior (rate, sd) and returns the MAP estimate. Priors can come from public duration data (§9.3) at cold start, or from the pooled population: `fit_hierarchical` fits a relation across all users and then shrinks each user's estimate towards it.
+
+**Age-dependent hazards (`cem/phase.py`).** The exponential law says a fact held for ten years is as likely to change tomorrow as one learned today. A *phase-type* holding time removes the assumption: hyperexponential phases give a falling hazard (some values are sticky), Erlang phases a rising one (terms, leases, contracts). The filter tracks mass per (value, phase). Mass that stays on a value evolves by exp(TΔ), and mass that leaves is spread uniformly with the initial phase distribution. With one phase this equals (1) exactly; with several it is exact as D → ∞, with error O(1/D) from paths that leave a value and return. Theorem 3 parts (i)–(iii) hold unchanged, since they assume nothing about the change process.
+
+To choose a law, fit exponential and Weibull duration models with right censoring (`cem/survival.py`) and compare AIC. A Weibull shape below 1 calls for hyperexponential phases, above 1 for Erlang phases.
+
 ### 6.4 Graded justification maintenance (Algorithm 4)
 
 The confidence of a derived belief d at time t is
@@ -690,8 +696,8 @@ Consolidation (summarising many memories into one) is itself a derivation. The s
 
 ### 8.7 Extensions (ordered by expected value)
 
-1. **Hierarchical hazards.** Per-user and per-tenant offsets on log λ_r. Covariates such as "the user mentioned an upcoming move" feed a Cox-style proportional-hazards term.
-2. **Age-dependent hazards.** Weibull or semi-Markov dynamics. Replace (1) with a mixture over sojourn-age bins.
+1. **Hierarchical hazards.** *Implemented* as MAP shrinkage and partial pooling (§6.3). Open: covariates such as "the user mentioned an upcoming move" as a Cox-style proportional-hazards term.
+2. **Age-dependent hazards.** *Implemented* as phase-type filtering (§6.3). Open: learning the phase structure jointly with source reliability from the ledger.
 3. **Structured values.** Numeric slots (salary, weight) use a jump-diffusion filter instead of a categorical one. Set-valued slots (languages spoken) get one Bernoulli slot per element.
 4. **Multi-agent shared memory.** A per-agent source reliability ρ_agent. An *admission* gate that requires ρ̂ ≥ ρ_min for writes to shared slots, following [Epistemic admission]. A provenance cap on any single source's influence as a poisoning defence, following [Nous] and [MemGuard].
 5. **Learned derivation reliability q.** Calibrate q by checking derived beliefs against later direct observations.
@@ -1051,3 +1057,4 @@ Appendix: proofs; schema; prompts; benchmark generator.
 | 1.2 | Theorem 2 corrected to ρ' > p·e^(−λΔ) | The proof omitted the prior mass of the newly reported value |
 | 1.2 | Theorem 10, robust separation | Theorem 3 assumed a known rate |
 | 1.2 | Negative evidence in the slot model; selector-based erasure | Denials had no effect; erasure worked only record by record |
+| 1.3 | Phase-type (age-dependent) filter, censoring-aware duration fits, MAP shrinkage | The memoryless assumption was untestable, and slow relations were poorly estimated |
