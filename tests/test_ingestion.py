@@ -75,6 +75,21 @@ class TestChatClient(unittest.TestCase):
             self.assertEqual((client("s", "u"), client("s", "u")), ("ok", "ok"))
         self.assertEqual(sent, [True, False, False])
 
+    def test_rate_limits_back_off_and_an_empty_account_is_not_retried(self):
+        def failing(body):
+            def urlopen(request, timeout):
+                raise urllib.error.HTTPError(request.full_url, 429, "slow down", {"retry-after": "0.1"},
+                                             io.BytesIO(body))
+            return urlopen
+
+        client = ChatClient("https://example.test/v1", "key", "model", retries=3)
+        for body, waits in ((b'{"error": "rate_limit_exceeded"}', [1, 2, 4]), (b'{"code": "insufficient_quota"}', [])):
+            slept = []
+            with mock.patch("urllib.request.urlopen", failing(body)), mock.patch("time.sleep", slept.append), \
+                    self.assertRaises(urllib.error.HTTPError):
+                client("s", "u")
+            self.assertEqual(slept, waits)
+
 
 class TestCanonicalisation(unittest.TestCase):
     def test_relations(self):
