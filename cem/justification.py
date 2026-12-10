@@ -245,8 +245,9 @@ class JustificationGraph:
         """Governed erasure with taint cascade. Returns every erased node id.
 
         A node that loses a justification but keeps another survives, but its
-        stored content was written while the erased support existed.  It and
-        everything derived from it is marked `withheld` until re-materialised."""
+        stored content was written while the erased support existed.  That
+        content is destroyed, for it and for everything derived from it, and
+        the nodes stay `withheld` until re-materialised."""
         erased: list[str] = []
         stack = [nid]
         dirty: set[str] = set()
@@ -277,7 +278,7 @@ class JustificationGraph:
             self._relabel(n)
         self.propagate(survivors)
         for k in self.descendants(survivors) | set(survivors):
-            self.nodes[k].withheld = True
+            self.nodes[k].withheld, self.nodes[k].payload = True, None
         return erased
 
     def descendants(self, roots: Iterable[str]) -> set[str]:

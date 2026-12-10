@@ -8,7 +8,7 @@ from cem import ChronoEpistemicMemory, JustificationGraph, Ledger
 def stored_text(m):
     """Everything the memory still holds, as one string (for leakage probes)."""
     parts = [repr((o.value, o.text)) for o in m.ledger]
-    parts += [repr((nid, n.payload)) for nid, n in m.graph.nodes.items() if not n.withheld]
+    parts += [repr((nid, n.payload)) for nid, n in m.graph.nodes.items()]  # withheld nodes included
     parts += [repr(list(f.p)) for f in m.filters.values()]
     parts += [repr(m._props), repr(m.ledger.tombstones), m.render_context()]
     return " ".join(parts)
@@ -41,6 +41,7 @@ class TestValueLevelErasure(unittest.TestCase):
         m.derive("plan", "plan built on the menu text", [(["der:menu"], [], 0.9)])
         receipt = m.erase(a.obs_id, 1)
         self.assertEqual(set(receipt.withheld), {"der:menu", "der:plan"})
+        self.assertNotIn("mentions X", stored_text(m))  # destroyed, not merely hidden
         self.assertNotIn("mentions X", m.render_context())
         self.assertNotIn("built on", m.render_context())
         self.assertGreater(m.derived("plan"), 0.0)  # still believed, just not quotable
