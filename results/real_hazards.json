@@ -1,0 +1,270 @@
+{
+ "retrieved": "2026-12-10",
+ "sources": {
+  "wikidata: head_coach_of_football_club": {
+   "fit": {
+    "slots": 1000,
+    "spells": 8855,
+    "changes": 7855,
+    "km_median_days": 316.0,
+    "exponential_half_life_days": 475.61577366046083,
+    "weibull_shape": 0.6337493499957467,
+    "weibull_half_life_days": 292.7447485609877,
+    "aic_gain_of_weibull": 3661.23283911866
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.17257824651001044,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.14279662265906576,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.10039449546928389,
+     "auroc": 0.8914545986255501
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.1049437624523514,
+     "auroc": 0.8914545986255501
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.09539230614285266,
+     "auroc": 0.8914545986255501
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.09382293987352112,
+     "auroc": 0.8914527210902322
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.0938178027007246,
+     "auroc": 0.8914545986255501
+    }
+   }
+  },
+  "wikidata: chief_executive_of_company": {
+   "fit": {
+    "slots": 958,
+    "spells": 1628,
+    "changes": 670,
+    "km_median_days": 5946.0,
+    "exponential_half_life_days": 5851.501556012802,
+    "weibull_shape": 0.7531987257871993,
+    "weibull_half_life_days": 6239.8423196838385,
+    "aic_gain_of_weibull": 87.17094522974912
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.10587264237185298,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.09549581935184391,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.043474250982988606,
+     "auroc": 0.9554472462376037
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.04801082046694143,
+     "auroc": 0.9554472462376037
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.04921757202655997,
+     "auroc": 0.9554472462376037
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.049915788449435713,
+     "auroc": 0.9553060694623887
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.04978126823457323,
+     "auroc": 0.9554472462376037
+    }
+   }
+  },
+  "wikidata: head_of_government_of_city": {
+   "fit": {
+    "slots": 488,
+    "spells": 1363,
+    "changes": 875,
+    "km_median_days": 2899.0,
+    "exponential_half_life_days": 2669.7196617883787,
+    "weibull_shape": 0.9236254701261046,
+    "weibull_half_life_days": 2611.3585023675178,
+    "aic_gain_of_weibull": 6.542124598308874
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.11923151446441578,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.10502922795453001,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.056899471723043576,
+     "auroc": 0.9406425201185203
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.05683104417755154,
+     "auroc": 0.9406425201185203
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.056790990406643704,
+     "auroc": 0.9406425201185203
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.05678679014529803,
+     "auroc": 0.9405965749555882
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.05681277873339892,
+     "auroc": 0.9406425201185203
+    }
+   }
+  },
+  "pypi: latest version": {
+   "fit": {
+    "slots": 30,
+    "spells": 6591,
+    "changes": 6561,
+    "km_median_days": 3.0683329841776867,
+    "exponential_half_life_days": 16.216093556858695,
+    "weibull_shape": 0.5222175528213671,
+    "weibull_half_life_days": 5.584241072929214,
+    "aic_gain_of_weibull": 7439.038561189882
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.298055569851868,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.2101506671204278,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.1990046848521716,
+     "auroc": 0.7998016278351098
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.17686477372039,
+     "auroc": 0.7998016278351098
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.16152570758256077,
+     "auroc": 0.7998016278351098
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.16110436898515834,
+     "auroc": 0.799801277478444
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.16104230771936606,
+     "auroc": 0.7998016278351098
+    }
+   }
+  },
+  "npm: latest version": {
+   "fit": {
+    "slots": 20,
+    "spells": 6191,
+    "changes": 6171,
+    "km_median_days": 3.417309328706324,
+    "exponential_half_life_days": 10.11075338132491,
+    "weibull_shape": 0.5325352553618627,
+    "weibull_half_life_days": 3.613820773139348,
+    "aic_gain_of_weibull": 6859.267114448761
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.3273025210413924,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.2210776442937819,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.22726334734550788,
+     "auroc": 0.7558623590829405
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.21786908472496289,
+     "auroc": 0.7558623590829405
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.1841999432820396,
+     "auroc": 0.7558623590829405
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.18419646308863566,
+     "auroc": 0.7558627934587969
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.18420813603842412,
+     "auroc": 0.7558623590829405
+    }
+   }
+  },
+  "repository: dependency constraint": {
+   "fit": {
+    "slots": 332,
+    "spells": 2146,
+    "changes": 1815,
+    "km_median_days": 146.08813657407154,
+    "exponential_half_life_days": 369.2428369765338,
+    "weibull_shape": 0.4798109830785241,
+    "weibull_half_life_days": 161.3968680893632,
+    "aic_gain_of_weibull": 2140.541501245829
+   },
+   "held_out": {
+    "supersession (confidence 1)": {
+     "brier": 0.1626327901464713,
+     "auroc": 0.5
+    },
+    "best single confidence (evidence-triggered)": {
+     "brier": 0.13621230018924926,
+     "auroc": 0.5
+    },
+    "exponential, rate from whole durations": {
+     "brier": 0.10614562694749514,
+     "auroc": 0.8839171319564053
+    },
+    "exponential, rate from remaining lifetimes": {
+     "brier": 0.0915005727018227,
+     "auroc": 0.8839171319564053
+    },
+    "Weibull on remaining lifetimes": {
+     "brier": 0.09025476782801972,
+     "auroc": 0.8839171319564053
+    },
+    "Kaplan-Meier on remaining lifetimes": {
+     "brier": 0.08997114627519881,
+     "auroc": 0.8839156640430789
+    },
+    "SJR phase-type filter, 3 phases": {
+     "brier": 0.08995636666123391,
+     "auroc": 0.8839171319564053
+    }
+   }
+  },
+  "repository: test command": {
+   "fit": {
+    "slots": 3,
+    "spells": 38,
+    "changes": 35,
+    "km_median_days": 139.05138888888905,
+    "exponential_half_life_days": 270.8066883137715,
+    "weibull_shape": 0.4937680295145017,
+    "weibull_half_life_days": 115.96011369871894,
+    "aic_gain_of_weibull": 33.51436638725926
+   },
+   "held_out": null
+  }
+ }
+}
