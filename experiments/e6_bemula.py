@@ -123,6 +123,9 @@ class Store:
                 if nid.startswith("der:turn") and node.payload is not None}
         return {**self.loose, **held}
 
+    def read_index(self, reply: str) -> tuple[dict[int, list[tuple[str, str]]], set[int]]:
+        return parse_index(reply)
+
     def time(self, n: int) -> float:
         return float(n)
 
@@ -139,7 +142,8 @@ class Store:
     def session(self, lines: list[str]) -> None:
         known = "\n".join(f"{k} = {v}" for k, v in list(self.facts().items())[-300:]) or "(none yet)"
         numbered = "\n".join(f"{i}. {line}" for i, line in enumerate(lines))
-        cites, requests = parse_index(self.index(self.instructions, f"Known facts:\n{known}\n\nTurns:\n{numbered}"))
+        cites, requests = self.read_index(self.index(self.instructions,
+                                                     f"Known facts:\n{known}\n\nTurns:\n{numbered}"))
         # a request and its acknowledgement name what must go: neither may bring it back as a fact
         naming = {j for i in requests for j in (i, i + 1)}
         for i, line in enumerate(lines):

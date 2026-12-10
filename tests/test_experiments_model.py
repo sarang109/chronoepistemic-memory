@@ -1,4 +1,5 @@
 """The pieces of the model experiments that need no model."""
+import json
 import unittest
 
 from experiments import e4_longmemeval as e4
@@ -79,6 +80,36 @@ class TestJustificationFilter(unittest.TestCase):
             store.today = today
             store.session(lines)
         self.assertEqual(sorted(store.valid_turns(739008.0).values()), sorted([first[2], second[0], second[1]]))
+
+
+class TestRevisedFilter(unittest.TestCase):
+    FIRST = ["[d1] user: Coffee cost $4.", "[d1] user: Gym on Monday, and I have a cat.", "[d1] user: I am vegan."]
+    SECOND = ["[d2] user: Coffee cost $5.", "[d2] user: Gym moved to Friday.", "[d2] user: Still vegan, as I said."]
+
+    def run_store(self, kind):
+        def fact(key, value, turn, sort="state", changed=True):
+            return {"key": key, "value": value, "turns": [turn], "kind": sort, "changed": changed}
+
+        replies = iter([
+            json.dumps({"facts": [fact("coffee", "$4", 0, "event"), fact("gym_day", "Monday", 1),
+                                  fact("pet", "cat", 1), fact("diet", "vegan", 2)]}),
+            json.dumps({"facts": [fact("coffee", "$5", 0, "event"), fact("gym_day", "Friday", 1),
+                                  fact("diet", "plant based", 2, changed=False)]})])
+        store = kind(True, lambda s, u: next(replies), lambda s, u: "{}")
+        for today, lines in ((739000.0, self.FIRST), (739001.0, self.SECOND)):
+            store.today = today
+            store.session(lines)
+        return store
+
+    def test_events_accumulate_rewordings_are_not_changes_and_one_live_fact_keeps_a_turn(self):
+        revised, strict = self.run_store(e7.Revised), self.run_store(e7.Typed)
+        self.assertEqual(revised.facts()["coffee"], "$4")
+        self.assertEqual(revised.facts()["coffee_2"], "$5")
+        self.assertEqual(revised.facts()["diet"], "vegan")
+        self.assertEqual(len(revised.valid_turns(739002.0)), 6)  # the gym turn still carries the cat
+        self.assertNotIn(self.FIRST[1], strict.valid_turns(739002.0).values())
+        revised.memory.forget("user", "gym_day", t=739002.0)
+        self.assertNotIn(self.FIRST[1], revised.valid_turns(739002.0).values())
 
 
 if __name__ == "__main__":
