@@ -54,7 +54,7 @@ def parse(rows: list[dict], observed_until: float, since: float = 0.0) -> dict[s
         statements.setdefault(slot, []).append((start, end, row["o"]["value"].rsplit("/", 1)[-1]))
     histories = {}
     for slot, items in statements.items():
-        items.sort()
+        items.sort(key=lambda item: (item[0], float("inf") if item[1] is None else item[1], item[2]))
         events: list[tuple[float, object]] = []
         for i, (start, end, value) in enumerate(items):
             events.append((start, value))

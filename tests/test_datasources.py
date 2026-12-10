@@ -34,6 +34,12 @@ class TestWikidata(unittest.TestCase):
         self.assertEqual([v for _, v in h["Q1"]], ["A", "B", None, "C"])
         self.assertNotIn("Q2", h)
 
+    def test_same_start_with_and_without_end(self):
+        rows = [binding("Q1", "A", "2000-01-01T00:00:00Z"),
+                binding("Q1", "B", "2000-01-01T00:00:00Z", "2001-01-01T00:00:00Z")]
+        h = wikidata.parse(rows, wikidata.to_day("2010-01-01T00:00:00Z"))
+        self.assertEqual([v for _, v in h["Q1"]], ["B", "A"])
+
     def test_query_mentions_the_property(self):
         self.assertIn("p:P169", wikidata.query("chief_executive_of_company"))
 
