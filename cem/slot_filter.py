@@ -109,6 +109,12 @@ class SlotFilter:
             return None, self.prob(None, t, lam)
         return v, self.prob(v, t, lam)
 
+    def grade(self, v, t: float, lam: float, gate: float) -> bool | None:
+        """Does a report of `v` agree with a confident prior belief?  None if the
+        belief is not confident enough to grade the source against."""
+        value, p = self.map(t, lam)
+        return None if value is None or p < gate else v == value
+
     def distribution(self, t: float | None = None, lam: float = 0.0, top: int = 5):
         items = sorted(self.p, key=self.p.get, reverse=True)[:top]
         return [(v, self.prob(v, t, lam)) for v in items]
