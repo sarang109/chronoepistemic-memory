@@ -40,7 +40,7 @@
 | Filter | Brier ↓ |
 |---|---|
 | memoryless filter | 0.216 |
-| phase-type filter | 0.199 |
+| phase-type filter | 0.196 |
 
 ### Erasure leakage on the real memory, by lineage completeness
 
