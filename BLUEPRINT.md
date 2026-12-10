@@ -327,18 +327,25 @@ Algorithm 4  PROPAGATE(changed set Δ, ε)
 
 ```
 Algorithm 5  ERASE(observation o, legal basis β, time t)
-    # content and value destroyed; salted digest kept for audit
+    # content and value destroyed; keyed MAC kept for audit
  1  TOMBSTONE(o, β, t)
- 2  E ← {obs:o};  work ← children(obs:o)
+ 2  E ← {obs:o};  R ← ∅;  work ← children(obs:o)
  3  for d in work (topological order):
         # drop every justification tainted by o
  4      J(d) ← { j ∈ J(d) : obs:o ∉ ancestors(j) }
  5      if J(d) = ∅:  E ← E ∪ {d};  work ← work ∪ children(d)
-        # regenerate text from untainted support only
- 6      else:  RE-MATERIALISE(d) from the surviving J(d)
- 7  REPLAY(slot(o))                            # beliefs recomputed without o
- 8  purge E from vector indexes, caches, summaries, and fine-tuning queues; write an erasure receipt
+ 6      else:  R ← R ∪ {d}
+        # value-level erasure: no other live report mentions the value
+ 7  if value(o) is unsupported:  repeat 2–6 from the proposition node "slot(o) = value(o)"
+        # anything that read a repaired node's old text is also stale
+ 8  W ← R ∪ descendants(R);  WITHHOLD(W)
+ 9  for d in W (topological order):  RE-MATERIALISE(d) from the surviving J(d); un-withhold
+        # learned parameters must forget o too
+10  REPLAY(ledger);  REFIT(fitted rates)
+11  purge E from vector indexes, caches, summaries, and fine-tuning queues; write an erasure receipt
 ```
+
+Withholding fails closed: until a derived memory is rewritten from its surviving premises, it can still be *reasoned with* (its confidence is maintained) but its text is never rendered. The rewriter receives the surviving premises only, never the old text.
 
 `ARCHIVE` changes only the storage tier and the retrieval prior. `SUPERSEDE` is never an operation at all, because it is what the filter's posterior already says.
 
@@ -498,9 +505,11 @@ Let the justification graph be acyclic. This is guaranteed because premises must
 
 ### Theorem 6 (Derivative-erasure completeness) [Proved]
 
-Call the store *lineage-complete* if every derived node's justifications list, among their premises and lineage, every observation and derived node whose content the deriving process read. After `ERASE(o)` (Algorithm 5) on a lineage-complete store, every surviving node has at least one justification whose transitive ancestors exclude o. If surviving nodes are re-materialised from those justifications (step 6), no retrievable content is a function of o.
+Call the store *lineage-complete* if every derived node's justifications list, among their premises and lineage, every observation and derived node whose content the deriving process read. After `ERASE(o)` (Algorithm 5) on a lineage-complete store, every surviving node has at least one justification whose transitive ancestors exclude o. If every node in W (steps 8–9) is re-materialised, in topological order, from those justifications, and is withheld until then, no retrievable content is a function of o.
 
-*Proof.* By induction on rank. Base: obs:o is removed. Step: a node d of rank k survives only if, after removing justifications that contain a removed node, J(d) ≠ ∅. Every premise of a surviving justification has rank < k and, by hypothesis, is either a base node other than o or a survivor with an o-free justification. Concatenating gives an o-free derivation of d. Re-materialisation computes d's content only from that derivation. ∎
+*Proof.* By induction on rank. Base: obs:o is removed. Step: a node d of rank k survives only if, after removing justifications that contain a removed node, J(d) ≠ ∅. Every premise of a surviving justification has rank < k and, by hypothesis, is either a base node other than o or a survivor with an o-free justification. Concatenating gives an o-free derivation of d. A node outside W never read o, directly or through a repaired node. A node inside W is rebuilt only from premises of lower rank, which are already clean. ∎
+
+*Why step 8 is needed.* Version 1.0 re-materialised only the nodes that lost a justification (set R). A node derived from such a node's text, say a plan built on a consolidated summary, kept content that was a function of o even though its own justification list never changed. Withholding the descendants of R closes this gap (`tests/test_correctness.py::TestValueLevelErasure`).
 
 **Corollary (necessity of lineage).** Without lineage there is no erasure procedure that is sound against an adversary who queries derived memories. In the pilot, erasure without lineage leaves dependent derived memories retrievable in 100% of the erasures that had dependents [Pilot].
 
@@ -521,6 +530,14 @@ For a single decision with loss C_err when acting on an invalid belief, and a pe
 
 *Proof.* Compare the expected costs (1 − p)·C_err and C_v. Substitute p(τ) and solve. ∎
 *Example (S1).* For home_city with a 624-day half-life, p₀ = 0.99 and C_err/C_v = 20, the horizon is τ* ≈ 37 days.
+
+### Theorem 9 (Exact unlearning by replay) [Proved]
+
+Let the derived state S = (slot filters, reliability estimates, fitted rates) be computed as a deterministic function F(𝓛, config) of the live ledger in transaction order and of the configuration. Then after `ERASE(o)` followed by recomputation, S = F(𝓛 ∖ {o}, config): it is identical to the state of a memory that never received o.
+
+*Proof.* Immediate from S = F(𝓛, config) and the fact that erasure removes o's value from 𝓛 and excludes o from replay. ∎
+
+**Why it matters.** Theorem 6 covers *content*. But a reliability estimate or a learned change rate is also a function of o, and an online system that only deletes o keeps that influence. SJR can afford the strongest notion of unlearning, equality with a model never trained on the item, because every learned quantity is cheap to recompute from the ledger. The implementation obeys two rules: reliability is estimated only by replay in transaction order, and rates are fitted from reliabilities computed under the *prior* rates, so no fitted value feeds on an earlier fit. The cost is O(N) per erasure plus a refit; §8 discusses sharding by subject.
 
 ### Positioning against the AGM postulates
 
@@ -594,7 +611,8 @@ CREATE TABLE justification_premise (
   premise_ref TEXT, value_json JSONB);
 
 CREATE TABLE tombstone (obs_or_der_id TEXT PRIMARY KEY, t_erased TIMESTAMPTZ, legal_basis TEXT,
-  digest TEXT, cascade_ids TEXT[], receipt_sent BOOLEAN DEFAULT FALSE);
+  digest TEXT,                          -- HMAC under a per-tenant secret; never a public salt
+  cascade_ids TEXT[], receipt_sent BOOLEAN DEFAULT FALSE);
 ```
 
 ### 8.3 Extraction and canonicalisation
@@ -889,13 +907,14 @@ Appendix: proofs; schema; prompts; benchmark generator.
 
 ## 11. Open problems
 
-1. **Finite-sample separation.** Theorem 3 assumes the change rate is known. A finite-sample version with a learned λ̂ would bound how much data a time-aware memory needs before it provably beats every evidence-triggered one.
-1. **Probabilistic iterated-revision postulates.** Which probabilistic analogues of Darwiche–Pearl C1–C4 does the slot filter satisfy?
-2. **Learning q and canonicalisation jointly with λ and ρ.** This is an EM over latent slot identities.
-3. **Hazards that are covariate- and conversation-aware.** "I'm thinking of moving" should raise λ for `home_city`.
-4. **Memory in weights.** Should beliefs whose survival is high be distilled into model weights, and what derivative-erasure guarantee survives distillation? (Compare with RippleEdits.)
-5. **Multi-agent epistemics.** Belief merging across agents with different ledgers; Byzantine-robust ρ estimation.
-6. **User-burden-optimal verification.** Batch several verifications into one question; bandit learning of C_v.
+1. **Sub-linear exact unlearning.** Theorem 9 replays the whole ledger. Reliability couples slots through shared sources, so a per-slot replay is not exact. Is there an incremental scheme with the same guarantee?
+2. **Finite-sample separation.** Theorem 3 assumes the change rate is known. A finite-sample version with a learned λ̂ would bound how much data a time-aware memory needs before it provably beats every evidence-triggered one.
+3. **Probabilistic iterated-revision postulates.** Which probabilistic analogues of Darwiche–Pearl C1–C4 does the slot filter satisfy?
+4. **Learning q and canonicalisation jointly with λ and ρ.** This is an EM over latent slot identities.
+5. **Hazards that are covariate- and conversation-aware.** "I'm thinking of moving" should raise λ for `home_city`.
+6. **Memory in weights.** Should beliefs whose survival is high be distilled into model weights, and what derivative-erasure guarantee survives distillation? (Compare with RippleEdits.)
+7. **Multi-agent epistemics.** Belief merging across agents with different ledgers; Byzantine-robust ρ estimation.
+8. **User-burden-optimal verification.** Batch several verifications into one question; bandit learning of C_v.
 
 ---
 
@@ -983,3 +1002,15 @@ Appendix: proofs; schema; prompts; benchmark generator.
 - Do language models rethink after retraction? arXiv:2611.37980.
 - AGM-Bench: Do large language models revise beliefs rationally? *ICLR 2026*.
 - Forgetful but faithful (FiFA). arXiv:2512.12856.
+
+---
+
+## 14. Revision log
+
+| Revision | Change | Why |
+|---|---|---|
+| 1.1 | Value-level erasure of proposition nodes (Alg. 5, step 7) | The reference code kept the erased value inside the justification graph, and derivations that cited only the proposition survived |
+| 1.1 | Withhold and re-materialise descendants of repaired nodes (step 8); Theorem 6 restated | Content derived from a repaired node's text was still a function of the erased item |
+| 1.1 | Theorem 9, exact unlearning by replay | Erasure left the item's influence in reliability estimates and fitted rates |
+| 1.1 | Keyed MAC for tombstone digests | A public salt allows dictionary attacks on low-entropy values |
+| 1.1 | Residual accumulators implemented | Algorithm 4 and Theorem 5 required them; without them the error reached 0.4 at ε = 0.05 |

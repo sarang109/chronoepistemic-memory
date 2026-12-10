@@ -7,13 +7,18 @@
     reconsider-> to_verify()          value-of-information triggered re-checks
     explain   -> render_context()     epistemic status rendered for the LLM
 
-The class is storage-agnostic: swap the dicts for Postgres/SQLite tables (schema
-in BLUEPRINT.md section 8.2) without touching the maths.
+The ledger is the only source of truth.  Slot filters and source-reliability
+estimates are a deterministic function of (live ledger, configuration), which is
+what makes erasure exact: the state after erasing a report equals the state of a
+memory that never received it (Theorem 9).
 """
 from __future__ import annotations
 
+import json
+import math
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, field
 
 from .hazard import fit_rate, half_life
 from .justification import JustificationGraph
@@ -23,75 +28,185 @@ from .reliability import SourceReliability
 from .slot_filter import SlotFilter
 
 Premise = tuple[str, str, object]  # (subject, relation, value)
+Justification = tuple[Sequence[object], Sequence[str], float]  # (premises, lineage_ids, q)
+Rematerialiser = Callable[[str, list[str]], "str | None"]  # (derived_id, surviving premises) -> text
+
+ASSERTIVE = ("assert", "reported_by_other", "inferred")
+
+
+def freeze(value):
+    """JSON-style values as hashable objects (lists -> tuples, dicts -> sorted pairs)."""
+    if isinstance(value, (list, tuple)):
+        return tuple(freeze(v) for v in value)
+    if isinstance(value, dict):
+        return tuple(sorted((k, freeze(v)) for k, v in value.items()))
+    if isinstance(value, set):
+        return tuple(sorted(map(freeze, value), key=repr))
+    return value
 
 
 def prop_id(subject: str, relation: str, value) -> str:
-    return f"prop:{subject}|{relation}={value}"
+    return "prop:" + json.dumps([subject, relation, value], default=repr, ensure_ascii=False)
+
+
+@dataclass
+class ErasureReceipt:
+    obs_id: str
+    t: float
+    reason: str
+    erased: list[str] = field(default_factory=list)    # graph node ids removed
+    withheld: list[str] = field(default_factory=list)  # derived ids awaiting re-materialisation
+
+    def __contains__(self, node_id: str) -> bool:
+        return node_id in self.erased
 
 
 class ChronoEpistemicMemory:
     def __init__(self, domain_size: int = 1000, default_rate: float = 1 / 180,
-                 rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4):
+                 rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4,
+                 ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None):
         self.D = domain_size
         self.default_rate = default_rate
-        self.rates: dict[str, float] = dict(rates or {})
-        self.ledger = Ledger()
+        self.prior_rates: dict[str, float] = dict(rates or {})
+        self.rates: dict[str, float] = dict(self.prior_rates)  # effective = priors overlaid with fits
+        self.fitted: set[str] = set()
+        self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
         self.filters: dict[Slot, SlotFilter] = {}
         self.graph = JustificationGraph(hi=hi, lo=lo)
+        self.rematerialiser = rematerialiser
+        self.erase_listeners: list[Callable[[ErasureReceipt], None]] = []  # purge indexes, caches, ...
         self._props: dict[str, Premise] = {}
+        self._applied: dict[Slot, list[Observation]] = defaultdict(list)
         self._now = 0.0
+        for o in self.ledger:
+            self._anchor(o)
+        self._replay()
 
     # ------------------------------------------------------------ helpers
+    @property
+    def now(self) -> float:
+        return self._now
+
     def rate(self, relation: str) -> float:
         return self.rates.get(relation, self.default_rate)
 
-    def _rebuild(self, slot: Slot) -> SlotFilter:
+    def _anchor(self, o: Observation) -> None:
+        self._now = max(self._now, o.t_recorded)
+        if not o.erased:
+            self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
+
+    def _rebuild(self, slot: Slot) -> None:
         f = SlotFilter(self.D)
-        for o in self.ledger.slot_history(slot):
-            if o.modality in ("assert", "reported_by_other", "inferred"):
-                f.observe(o.t_event, o.value, self.reliability.rho(o.source), self.rate(slot[1]))
-        self.filters[slot] = f
-        return f
+        for o in sorted(self._applied[slot], key=lambda x: (x.t_event, x.t_recorded)):
+            self._condition(f, o)
+        if self._applied[slot]:
+            self.filters[slot] = f
+        else:
+            self.filters.pop(slot, None)
+
+    def _condition(self, f: SlotFilter, o: Observation) -> None:
+        f.observe(o.t_event, o.value, self.reliability.rho(o.source), self.rate(o.relation))
+
+    def _apply(self, o: Observation) -> None:
+        """Fold one recorded observation into the derived state."""
+        if o.erased or o.modality not in ASSERTIVE:
+            return  # plans and hypotheticals are provenance only
+        slot = o.slot
+        self._applied[slot].append(o)
+        f = self.filters.get(slot)
+        if f is None:
+            f = self.filters[slot] = SlotFilter(self.D)
+        if f.t is not None and o.t_event < f.t:
+            self._rebuild(slot)  # late report: replay the slot in event-time order
+            return
+        v, pv = f.map(o.t_event, self.rate(o.relation))
+        self.reliability.score(o.source, o.value, v, pv)
+        self._condition(f, o)
+
+    def _replay(self) -> None:
+        self.reliability.reset()
+        self.filters.clear()
+        self._applied.clear()
+        for o in self.ledger:
+            self._apply(o)
 
     # ----------------------------------------------------------- remember
     def observe(self, subject: str, relation: str, value, source: str, t: float,
-                modality: str = "assert", text: str | None = None) -> Observation:
-        o = self.ledger.append(subject, relation, value, source, t, modality=modality, text=text)
-        self._now = max(self._now, t)
-        self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
-        if modality in ("plan", "hypothetical", "negate"):
-            return o  # stored for provenance; does not assert the slot's current value
-        slot = o.slot
-        f = self.filters.get(slot)
-        if f is None or (f.t is not None and t < f.t):
-            f = self._rebuild(slot)  # late/out-of-order report: replay (bitemporal correctness)
-        else:
-            v, pv = f.map(t, self.rate(relation))
-            self.reliability.score(source, value, v, pv)
-            f.observe(t, value, self.reliability.rho(source), self.rate(relation))
+                modality: str = "assert", text: str | None = None,
+                recorded_at: float | None = None) -> Observation:
+        """`t` is valid time; `recorded_at` is when the agent learned it (default:
+        the latest time seen, so late reports stay bitemporally correct)."""
+        recorded = max(t, self._now) if recorded_at is None else recorded_at
+        o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text)
+        self._anchor(o)
+        self._apply(o)
         return o
 
+    def set_reliability(self, source: str, rho: float) -> None:
+        """Retroactive re-scoring, e.g. after a source is found to be poisoned."""
+        self.reliability.fix(source, rho)
+        self._replay()
+
     # -------------------------------------------------------------- derive
-    def derive(self, did: str, statement: str,
-               justifications: Sequence[tuple[Sequence[Premise], Sequence[str], float]]) -> None:
-        """justifications: [(premises, lineage_obs_ids, q)].  Premises are slot
-        propositions; lineage lists the observations the deriving model actually
-        read.  A derivation that cites nothing is refused."""
-        js = []
+    def derive(self, did: str, statement: str, justifications: Sequence[Justification]) -> None:
+        """justifications: [(premises, lineage_ids, q)].  A premise is a slot
+        proposition (subject, relation, value) or the id of another derived
+        belief ("der:x"); lineage lists what the deriving model actually read.
+        A derivation that cites nothing, or cites something unknown, is refused."""
+        if not justifications:
+            raise ValueError("cite-or-don't-write: a derived belief must cite its support")
+        js, new_props = [], {}
         for premises, lineage, q in justifications:
             if not premises and not lineage:
                 raise ValueError("cite-or-don't-write: a derived belief must cite its support")
+            if not 0 < q <= 1:
+                raise ValueError("inference reliability q must be in (0, 1]")
             ids = []
-            for s, r, v in premises:
+            for premise in premises:
+                if isinstance(premise, str):
+                    ids.append(premise)
+                    continue
+                s, r, v = premise[0], premise[1], freeze(premise[2])
                 pid = prop_id(s, r, v)
                 if pid not in self.graph.nodes:
-                    self.graph.add_base(pid, 0.0)
-                    self._props[pid] = (s, r, v)
+                    if not self.ledger.supports((s, r), v):
+                        raise KeyError(f"premise {s}.{r}={v!r} has no observation: cite-or-don't-write")
+                    new_props[pid] = (s, r, v)
                 ids.append(pid)
-            ids += [f"obs:{oid}" if not str(oid).startswith(("obs:", "der:")) else str(oid) for oid in lineage]
+            ids += [x if str(x).startswith(("obs:", "der:")) else f"obs:{x}" for x in lineage]
             js.append((ids, q))
+        missing = {i for ids, _ in js for i in ids if i not in self.graph.nodes and i not in new_props}
+        if missing:
+            raise KeyError(f"unknown premises {sorted(missing)}: cite-or-don't-write")
+        if f"der:{did}" in self.graph.nodes:
+            raise KeyError(f"duplicate derived belief {did}")
+        for pid, prop in new_props.items():
+            self.graph.add_base(pid, 0.0)
+            self._props[pid] = prop
         self.graph.add_derived(f"der:{did}", js, payload=statement)
+
+    def rematerialise(self, did: str, statement: str) -> None:
+        """Replace the content of a withheld derived belief with text produced
+        from its surviving justifications only."""
+        node = self.graph.nodes[f"der:{did}"]
+        node.payload, node.withheld = statement, False
+
+    def statement(self, did: str) -> str | None:
+        node = self.graph.nodes.get(f"der:{did}")
+        return None if node is None or node.withheld else node.payload
+
+    def premises(self, did: str) -> list[str]:
+        """Human-readable premises of the surviving justifications of a derived belief."""
+        out: list[str] = []
+        for prem, _ in self.graph.nodes[f"der:{did}"].justifications:
+            for p in sorted(prem):
+                if p in self._props:
+                    s, r, v = self._props[p]
+                    out.append(f"{s}.{r} = {v!r}")
+                elif p.startswith("der:") and not self.graph.nodes[p].withheld:
+                    out.append(str(self.graph.nodes[p].payload))
+        return list(dict.fromkeys(out))
 
     # -------------------------------------------------------------- recall
     def belief(self, subject: str, relation: str, t: float | None = None):
@@ -99,6 +214,15 @@ class ChronoEpistemicMemory:
         if f is None:
             return None, 0.0
         return f.map(self._now if t is None else t, self.rate(relation))
+
+    def belief_as_of(self, subject: str, relation: str, valid_at: float, known_at: float):
+        """Bitemporal query: what would we have said about time `valid_at`,
+        using only reports recorded by `known_at`?"""
+        f = SlotFilter(self.D)
+        for o in self.ledger.slot_history((subject, relation), as_of=known_at):
+            if o.modality in ASSERTIVE and o.t_event <= valid_at:
+                self._condition(f, o)
+        return (None, 0.0) if f.t is None else f.map(valid_at, self.rate(relation))
 
     def prop_conf(self, pid: str, t: float) -> float:
         if pid.startswith("obs:"):
@@ -108,33 +232,73 @@ class ChronoEpistemicMemory:
         return 0.0 if f is None else f.prob(v, t, self.rate(r))
 
     def derived(self, did: str, t: float | None = None) -> float:
+        nid = f"der:{did}"
+        if nid not in self.graph.nodes:
+            return 0.0
         t = self._now if t is None else t
-        return self.graph.evaluate(f"der:{did}", lambda k: self.prop_conf(k, t))
+        return self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
 
     def history(self, subject: str, relation: str, as_of: float | None = None) -> list[Observation]:
         return self.ledger.slot_history((subject, relation), as_of)
 
     # -------------------------------------------------------------- forget
-    def erase(self, obs_id: str, t: float, reason: str = "user_request") -> list[str]:
+    def erase(self, obs_id: str, t: float, reason: str = "user_request") -> ErasureReceipt:
         o = self.ledger.get(obs_id)
-        slot = o.slot
+        receipt = ErasureReceipt(obs_id, t, reason)
+        if o.erased:
+            return receipt
+        slot, value = o.slot, o.value
         self.ledger.erase(obs_id, t, reason)
-        gone = self.graph.erase(f"obs:{obs_id}")
-        self._rebuild(slot)
-        return gone
+        receipt.erased = self.graph.erase(f"obs:{obs_id}")
+        # If no other live report mentions the value, the proposition itself is
+        # erased content: remove it and everything that rests only on it.
+        pid = prop_id(slot[0], slot[1], value)
+        if pid in self._props and not self.ledger.supports(slot, value):
+            receipt.erased += self.graph.erase(pid)
+        for gone in receipt.erased:
+            self._props.pop(gone, None)
+        if self.fitted:
+            self.refit_rates(self.fitted)  # fitted rates must not remember the erased report
+        else:
+            self._replay()
+        self._rematerialise_withheld()
+        receipt.withheld = [k for k, n in self.graph.nodes.items() if n.withheld]
+        for listener in self.erase_listeners:
+            listener(receipt)
+        return receipt
+
+    def _rematerialise_withheld(self) -> None:
+        if self.rematerialiser is None:
+            return
+        for nid, n in sorted(self.graph.nodes.items(), key=lambda kv: kv[1].rank):
+            if n.withheld:
+                did = nid[len("der:"):]
+                text = self.rematerialiser(did, self.premises(did))
+                if text is not None:
+                    self.rematerialise(did, text)
 
     # ---------------------------------------------------------- reconsider
-    def refit_rates(self, relations: Iterable[str] | None = None) -> dict[str, float]:
+    def sequences(self) -> dict[str, list[list[tuple[float, object, float]]]]:
+        """Per relation, the report sequences used to fit change rates."""
         by_rel = defaultdict(list)
         for slot in self.ledger.slots():
             seq = [(o.t_event, o.value, self.reliability.rho(o.source))
-                   for o in self.ledger.slot_history(slot) if o.modality in ("assert", "reported_by_other", "inferred")]
+                   for o in self.ledger.slot_history(slot) if o.modality in ASSERTIVE]
             if seq:
                 by_rel[slot[1]].append(seq)
-        for rel in (relations or by_rel.keys()):
+        return by_rel
+
+    def refit_rates(self, relations: Iterable[str] | None = None) -> dict[str, float]:
+        wanted = None if relations is None else set(relations)
+        # Fit from reliabilities estimated under the prior rates, so the result
+        # depends only on the live ledger and the configuration.
+        self.rates, self.fitted = dict(self.prior_rates), set()
+        self._replay()
+        by_rel = self.sequences()
+        for rel in sorted(by_rel if wanted is None else wanted & by_rel.keys()):
             self.rates[rel] = fit_rate(by_rel[rel], self.D)
-        for slot in list(self.filters):
-            self._rebuild(slot)
+            self.fitted.add(rel)
+        self._replay()
         return dict(self.rates)
 
     def to_verify(self, t: float, cost_error: float, cost_verify: float) -> list[tuple[Slot, object, float]]:
@@ -149,6 +313,11 @@ class ChronoEpistemicMemory:
         return reverification_horizon(p0, self.rate(relation), cost_error, cost_verify)
 
     # ------------------------------------------------------------- explain
+    def status(self, p: float) -> str:
+        if p >= self.graph.hi:
+            return "current"
+        return "uncertain: re-verify before relying" if p > self.graph.lo else "probably outdated"
+
     def render_context(self, t: float | None = None, min_conf: float = 0.05) -> str:
         """Epistemic rendering for the LLM prompt: value + confidence + age +
         status, so the model can hedge or ask instead of asserting stale facts."""
@@ -156,19 +325,13 @@ class ChronoEpistemicMemory:
         lines = []
         for (s, r), f in sorted(self.filters.items()):
             v, p = f.map(t, self.rate(r))
-            if v is None or p < min_conf:
+            if v is None or p < min_conf or not math.isfinite(p):
                 continue
             age = t - f.t if f.t is not None else 0.0
-            if p >= self.graph.hi:
-                status = "current"
-            elif p > self.graph.lo:
-                status = "uncertain: re-verify before relying"
-            else:
-                status = "probably outdated"
             lines.append(f"- {s}.{r} = {v!r}  [p={p:.2f}; last evidence {age:.0f}d ago; "
-                         f"half-life {half_life(self.rate(r)):.0f}d; {status}]")
+                         f"half-life {half_life(self.rate(r)):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():
-            if nid.startswith("der:"):
+            if nid.startswith("der:") and not n.withheld:
                 c = self.graph.evaluate(nid, lambda k: self.prop_conf(k, t))
                 if c >= min_conf:
                     lines.append(f"- (derived) {n.payload}  [p={c:.2f}]")

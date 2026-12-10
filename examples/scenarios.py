@@ -73,9 +73,12 @@ def governed_erasure():
     m.derive("clinic", "Remind about endocrinologist visits near Austin",
              [([("user", "condition", "type-2 diabetes"), ("user", "city", "Austin")], [c.obs_id, k.obs_id], 0.9)])
     gone = m.erase(c.obs_id, 5, reason="user_request:art17")
-    print("erased:", gone)
+    print("erased:", [g if not g.startswith("prop:") else "prop:(condition value)" for g in gone.erased])
+    print("withheld until re-materialised:", gone.withheld)
     print("surviving derived:", [n for n in m.graph.nodes if n.startswith("der:")],
           "| menu now justified only by diet:", round(m.derived("menu", 5), 2))
+    m.rematerialise("menu", "Suggest low-carb restaurants")
+    print("re-materialised from the surviving premise", m.premises("menu"), "->", m.statement("menu"))
     print("condition belief after erasure:", m.belief("user", "condition", 5), "| tombstones:", list(m.ledger.tombstones))
 
 

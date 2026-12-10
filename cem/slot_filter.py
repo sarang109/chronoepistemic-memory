@@ -68,6 +68,9 @@ class SlotFilter:
     def observe(self, t: float, v, rho: float, lam: float) -> float:
         """Condition on a report; returns its predictive probability (for
         marginal-likelihood fitting of lam and rho)."""
+        if not 0.0 <= rho <= 1.0:
+            raise ValueError("reliability must be in [0, 1]")
+        rho = min(max(rho, 1e-12), 1.0 - 1e-12)  # certainty would leave nothing to renormalise
         self.advance(t, lam)
         if v not in self.p:
             self.p[v] = self.r
