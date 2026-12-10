@@ -34,6 +34,7 @@ Justification = tuple[Sequence[object], Sequence[str], "float | None"]  # (premi
 Rematerialiser = Callable[[str, list[str]], "str | None"]  # (derived_id, surviving premises) -> text
 
 EVIDENTIAL = ("assert", "negate", "reported_by_other", "inferred")  # modalities that condition a slot
+VERIFIED_SOURCE = "verification"  # answers to explicit checks; pinned, not learned
 
 
 def freeze(value):
@@ -78,6 +79,7 @@ class ChronoEpistemicMemory:
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
+        self.reliability.fix(VERIFIED_SOURCE, 0.995)
         self.derivation = DerivationReliability()
         self.rules: dict[str, str] = {}  # derived id -> kind of inference that produced it
         self.filters: dict[Slot, SlotFilter] = {}

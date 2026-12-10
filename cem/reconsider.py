@@ -12,9 +12,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from .ledger import Slot
-from .memory import ChronoEpistemicMemory
-
-VERIFIED_SOURCE = "verification"
+from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory
 
 # verify(subject, relation, believed_value) -> True (confirmed), False (denied),
 # any other value (the correct one), or None (no answer)
@@ -96,7 +94,6 @@ def before_act(memory: ChronoEpistemicMemory, beliefs: Sequence[object], cost_er
                cost_verify: float | dict[str, float] = 1.0, verify: Verifier | None = None,
                t: float | None = None, budget: VerificationBudget | None = None) -> Decision:
     t = memory.now if t is None else t
-    memory.reliability.fixed.setdefault(VERIFIED_SOURCE, 0.995)
     asked: list[Question] = []
     done: set[tuple[Slot, object]] = set()
     while True:
