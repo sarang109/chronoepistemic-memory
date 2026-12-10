@@ -70,7 +70,8 @@ class ChronoEpistemicMemory:
                  ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None,
                  dynamics: dict[str, PhaseType | SetLaw | NumericLaw] | None = None,
                  rate_priors: dict[str, tuple[float, float]] | None = None,
-                 implications: dict[str, Sequence[tuple[str, float]]] | None = None):
+                 implications: dict[str, Sequence[tuple[str, float]]] | None = None,
+                 echo_window: float = 0.0):
         self.D = domain_size
         self.default_rate = default_rate
         self.prior_rates: dict[str, float] = dict(rates or {})
@@ -89,8 +90,10 @@ class ChronoEpistemicMemory:
         self.erase_listeners: list[Callable[[ErasureReceipt], None]] = []  # purge indexes, caches, ...
         self._props: dict[str, Premise] = {}
         self.implications = dict(implications or {})  # relation -> [(dependent relation, q)]
+        self.echo_window = echo_window  # days before a source repeating itself counts fully again
         # per slot: (valid time, recorded time, observation or None, shock probability)
         self._applied: dict[Slot, list[tuple[float, float, Observation | None, float]]] = defaultdict(list)
+        self._said: dict[tuple, float] = {}  # (slot, source, value, modality) -> last valid time
         self._now = 0.0
         for o in self.ledger:
             self._anchor(o)
@@ -135,29 +138,50 @@ class ChronoEpistemicMemory:
         if not o.erased:
             self.graph.add_base(f"obs:{o.obs_id}", 1.0, payload=o.obs_id)  # lineage anchor
 
-    def effective_rho(self, o: Observation) -> float:
-        """Source reliability discounted towards chance by extraction confidence."""
+    def effective_rho(self, o: Observation, weight: float = 1.0) -> float:
+        """Source reliability discounted towards chance by extraction confidence
+        and, for repetitions, by the echo weight."""
         chance = 1.0 / self.D
-        return chance + (self.reliability.rho(o.source) - chance) * o.confidence
+        return chance + (self.reliability.rho(o.source) - chance) * o.confidence * weight
+
+    def echo_weight(self, o: Observation, said: dict[tuple, float]) -> float:
+        """A source repeating itself is not independent evidence: the repeat
+        regains weight linearly over `echo_window` days.  Updates `said`."""
+        if self.echo_window <= 0:
+            return 1.0
+        key = (o.slot, o.source, o.value, o.modality)
+        previous = said.get(key)
+        said[key] = o.t_event
+        return 1.0 if previous is None else min(1.0, abs(o.t_event - previous) / self.echo_window)
 
     def _rebuild(self, slot: Slot) -> None:
         f = self.new_filter(slot[1])
+        said: dict[tuple, float] = {}
         for t, _, o, q in sorted(self._applied[slot], key=lambda x: (x[0], x[1])):
             if o is None:
                 f.shock(t, q, self.rate(slot[1]))
             else:
-                self._condition(f, o)
+                self._condition(f, o, self.echo_weight(o, said))
+        self._said.update(said)
         if self._applied[slot]:
             self.filters[slot] = f
         else:
             self.filters.pop(slot, None)
 
-    def _condition(self, f: SlotFilter, o: Observation) -> None:
-        f.observe(o.t_event, o.value, self.effective_rho(o), self.rate(o.relation),
-                  negated=o.modality == "negate")
+    def _condition(self, f: SlotFilter, o: Observation, weight: float = 1.0) -> None:
+        rho = self.effective_rho(o, weight)
+        if weight <= 0:
+            f.advance(o.t_event, self.rate(o.relation))
+            return
+        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate")
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
+        if o.modality == "quarantined" and not o.erased:
+            f = self.filters.get(o.slot)
+            if f is not None and (f.t is None or o.t_event >= f.t):
+                self._grade(f, o)  # build the source's track record without trusting it
+            return
         if o.erased or o.modality not in EVIDENTIAL:
             return  # plans and hypotheticals are provenance only
         slot = o.slot
@@ -169,13 +193,18 @@ class ChronoEpistemicMemory:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
         before = f.map(o.t_event, self.rate(o.relation))[0]
-        agreed = f.grade(o.value, o.t_event, self.rate(o.relation), self.reliability.gate)
-        if agreed is not None:
-            self.reliability.record(o.source, agreed != (o.modality == "negate"))
-        self._condition(f, o)
+        weight = self.echo_weight(o, self._said)
+        if weight >= 1.0:  # echoes do not add to a source's track record either
+            self._grade(f, o)
+        self._condition(f, o, weight)
         if o.relation in self.implications and before is not None \
                 and f.map(o.t_event, self.rate(o.relation))[0] != before:
             self._imply(o)
+
+    def _grade(self, f, o: Observation) -> None:
+        agreed = f.grade(o.value, o.t_event, self.rate(o.relation), self.reliability.gate)
+        if agreed is not None:
+            self.reliability.record(o.source, agreed != (o.modality == "negate"))
 
     def _imply(self, trigger: Observation) -> None:
         """Implicit invalidation: the trigger's value changed, so dependent slots
@@ -195,6 +224,7 @@ class ChronoEpistemicMemory:
         self.reliability.reset()
         self.filters.clear()
         self._applied.clear()
+        self._said.clear()
         for o in self.ledger:
             self._apply(o)
 
@@ -220,6 +250,10 @@ class ChronoEpistemicMemory:
     def set_reliability(self, source: str, rho: float) -> None:
         """Retroactive re-scoring, e.g. after a source is found to be poisoned."""
         self.reliability.fix(source, rho)
+        self._replay()
+
+    def replay(self) -> None:
+        """Recompute all derived state from the ledger (after a configuration change)."""
         self._replay()
 
     # -------------------------------------------------------------- derive
@@ -443,8 +477,13 @@ class ChronoEpistemicMemory:
         """Per relation, the report sequences used to fit change rates."""
         by_rel = defaultdict(list)
         for slot in self.ledger.slots():
-            seq = [(o.t_event, o.value, self.effective_rho(o), o.modality == "negate")
-                   for o in self.ledger.slot_history(slot) if o.modality in EVIDENTIAL]
+            said: dict[tuple, float] = {}
+            seq = []
+            for o in self.ledger.slot_history(slot):
+                if o.modality in EVIDENTIAL:
+                    weight = self.echo_weight(o, said)
+                    if weight > 0:
+                        seq.append((o.t_event, o.value, self.effective_rho(o, weight), o.modality == "negate"))
             if seq:
                 by_rel[slot[1]].append(seq)
         return by_rel
