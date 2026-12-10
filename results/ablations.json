@@ -1,0 +1,103 @@
+{
+ "seeds": 3,
+ "entities": 80,
+ "components": {
+  "full SJR": {
+   "slot_accuracy": 0.8026854766610053,
+   "slot_brier": 0.11882395894548785,
+   "decision_cost": 0.7196941660685869,
+   "derived_brier": 0.024538045199398076
+  },
+  "reliability not learned (prior 0.8 for every source)": {
+   "slot_accuracy": 0.7941109536463303,
+   "slot_brier": 0.12092460120773194,
+   "decision_cost": 0.7177996928402587,
+   "derived_brier": 0.023856583175615953
+  }
+ },
+ "domain_size": {
+  "filter D = 10": {
+   "slot_accuracy": 0.8025160267671358,
+   "slot_brier": 0.11954383476055444,
+   "decision_cost": 0.7291183310976334,
+   "derived_brier": 0.024954788963978562
+  },
+  "filter D = 40 (true)": {
+   "slot_accuracy": 0.8026854766610053,
+   "slot_brier": 0.11882395894548785,
+   "decision_cost": 0.7196941660685869,
+   "derived_brier": 0.024538045199398076
+  },
+  "filter D = 1000": {
+   "slot_accuracy": 0.801676643192195,
+   "slot_brier": 0.11907093681800386,
+   "decision_cost": 0.7178300140307516,
+   "derived_brier": 0.02467483129970672
+  },
+  "filter D = 100000": {
+   "slot_accuracy": 0.801676643192195,
+   "slot_brier": 0.11916227098586453,
+   "decision_cost": 0.7176618337414816,
+   "derived_brier": 0.024686634011646134
+  }
+ },
+ "key_errors": {
+  "0% of reports mis-keyed": {
+   "slot_accuracy": 0.8026854766610053,
+   "slot_brier": 0.11882395894548785,
+   "decision_cost": 0.7196941660685869,
+   "derived_brier": 0.024538045199398076
+  },
+  "2% of reports mis-keyed": {
+   "slot_accuracy": 0.792637708398825,
+   "slot_brier": 0.12090932939902918,
+   "decision_cost": 0.7281607542883964,
+   "derived_brier": 0.02410476729469457
+  },
+  "5% of reports mis-keyed": {
+   "slot_accuracy": 0.7802195565411779,
+   "slot_brier": 0.12332836066924786,
+   "decision_cost": 0.727706244956898,
+   "derived_brier": 0.02079236958451456
+  },
+  "10% of reports mis-keyed": {
+   "slot_accuracy": 0.7639220181140765,
+   "slot_brier": 0.13050024771832652,
+   "decision_cost": 0.7520504905240214,
+   "derived_brier": 0.023145312794855464
+  }
+ },
+ "cost_ratio": {
+  "2": {
+   "SJR, learned hazard (proposed)": 0.371400515729631,
+   "Supersession + learned expiry (TTL)": 0.4760346670439527
+  },
+  "5": {
+   "SJR, learned hazard (proposed)": 0.5783352114297761,
+   "Supersession + learned expiry (TTL)": 0.7810135828968469
+  },
+  "10": {
+   "SJR, learned hazard (proposed)": 0.7196941660685869,
+   "Supersession + learned expiry (TTL)": 0.9720981987009629
+  },
+  "20": {
+   "SJR, learned hazard (proposed)": 0.8497453248904361,
+   "Supersession + learned expiry (TTL)": 1.0
+  },
+  "50": {
+   "SJR, learned hazard (proposed)": 0.9591767751882392,
+   "Supersession + learned expiry (TTL)": 1.0
+  }
+ },
+ "age_dependence_brier": {
+  "memoryless filter": 0.21644116108212041,
+  "phase-type filter": 0.1990276179156644
+ },
+ "leakage_by_lineage_completeness": {
+  "0.0": 1.0,
+  "0.25": 0.76,
+  "0.5": 0.5075,
+  "0.75": 0.26,
+  "1.0": 0.0
+ }
+}

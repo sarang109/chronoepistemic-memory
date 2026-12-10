@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: setup test lint scenarios pilot
+.PHONY: setup test lint scenarios pilot ablations latency
 
 setup:
 	python3 -m venv .venv
@@ -17,3 +17,9 @@ scenarios:
 
 pilot:
 	$(PY) experiments/pilot_simulation.py --seeds 5 --entities 150
+
+ablations:
+	$(PY) experiments/ablations.py
+
+latency:
+	$(PY) experiments/latency.py
