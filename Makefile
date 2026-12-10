@@ -4,7 +4,7 @@ PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
 setup:
 	python3 -m venv .venv
-	.venv/bin/pip install -e ".[service,postgres,figures,dev]"
+	.venv/bin/pip install -e ".[service,postgres,dev]"
 
 test:
 	$(PY) -m unittest discover -s tests -t .
