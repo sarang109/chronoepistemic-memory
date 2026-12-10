@@ -203,6 +203,14 @@ A report from source s at time t:
         P(report = v | X_σ(t) = u ≠ v)  = (1 − ρ_s) / (D − 1)
 ```
 
+A source may also **deny** a value ("I no longer live in Seattle", modality `negate`). It answers the yes/no question "is X = v?" correctly with probability ρ_s:
+
+```
+P(denies v | X_σ(t) = v) = 1 − ρ_s,        P(denies v | X_σ(t) ≠ v) = ρ_s
+```
+
+A denial multiplies the odds of v against every other value by (1 − ρ_s)/ρ_s and leaves all other ratios unchanged. Version 1.0 stored denials but did not condition on them.
+
 The prediction step over a gap Δ is the exact transition law of this chain. It includes paths that leave v and later return to it:
 
 ```
@@ -409,23 +417,29 @@ Notation: b_t(v) is the filter posterior, ρ is the reliability of the newest re
 
 ### Theorem 2 (The update–revision decision boundary) [Proved]
 
-Suppose that at time t₀ the filter holds b_{t₀}(v) = p for value v and negligible mass on a value v'. At t₀ + Δ a report of v' arrives from a source of reliability ρ'. In the limit D → ∞:
+Suppose that at time t₀ the filter holds b_{t₀}(v) = p for value v, and that v' has not been observed before, so it shares the remaining mass: b_{t₀}(v') = (1 − p)/(D − 1). At t₀ + Δ a report of v' arrives from a source of reliability ρ'. In the limit D → ∞:
 
 ```
-posterior odds( X = v'  :  X = v )  =  ρ'/(1 − ρ')  ·  (e^{λΔ} − 1) / p
+posterior odds( X = v'  :  X = v )  =  ρ'/(1 − ρ')  ·  (1 − p·e^{−λΔ}) / (p·e^{−λΔ})
 ```
 
-So the report is accepted as a **world change** (KM-update) iff
+So the report is accepted as the current value iff
 
 ```
-logit(ρ')  +  log(e^{λΔ} − 1)  >  log p
+ρ'  >  p · e^{−λΔ}
 ```
 
 and is otherwise treated as a **probable reporting error** (AGM-style revision of the new input, i.e. non-prioritised revision).
 
-*Proof.* Write A = e^(−κΔ). By (1), b⁻(v) = A·p + (1 − A)/D and b⁻(v') = (1 − A)/D. The correction step multiplies these by w = (1 − ρ')/(D − 1) and by ρ' respectively. The odds are therefore ρ'(1 − A)/D ÷ [w·(A·p + (1 − A)/D)] = ρ'(1 − A)(1 − 1/D) / [(1 − ρ')(A·p + (1 − A)/D)]. As D → ∞, A → e^(−λΔ) and the 1/D terms vanish, which gives (ρ'/(1 − ρ'))·(e^{λΔ} − 1)/p. ∎
+*In words: believe the newcomer exactly when its reliability exceeds the confidence in the incumbent that has survived until now.*
 
-**Reading.** The *same* contradicting report is noise when it arrives soon after a confident observation of a slow relation, and is news when enough half-lives have passed. Scenario S1 in `examples/` shows this directly. A low-reliability "Portland" report 20 days after a confident "Seattle" leaves Seattle at 0.79. The identical report after 1,500 days flips the belief to Portland at 0.77. No supersession or cascade system can express this, and the AGM and KM frameworks each capture only one branch. SJR is a *probabilistic mixture of non-prioritised revision and update*, with the mixing weight given in closed form.
+*Proof.* Write A = e^(−κΔ). By (1), b⁻(v) = A·p + (1 − A)/D and b⁻(v') = A·(1 − p)/(D − 1) + (1 − A)/D. The correction step multiplies these by w = (1 − ρ')/(D − 1) and by ρ' respectively. As D → ∞, A → e^(−λΔ), b⁻(v) → pA, D·b⁻(v') → 1 − pA and D·w → 1 − ρ'. The odds are therefore ρ'(1 − pA) / ((1 − ρ')·pA), which exceeds 1 iff ρ'(1 − pA) > (1 − ρ')pA, iff ρ' > pA. ∎
+
+*Special cases.* At Δ = 0 the rule is static Bayes (the more reliable report wins), in agreement with Theorem 1(ii). At ρ' = 1 it is last-write-wins. As Δ grows, any report with ρ' > 0 is eventually accepted.
+
+*Correction to version 1.0.* The earlier statement gave odds ρ'/(1 − ρ')·(e^{λΔ} − 1)/p, which assumed that v' carries no prior mass. A never-seen value carries its share of the doubt about v, which is of the same order as the mass it gains by change. The earlier formula predicted that a simultaneous contradicting report is rejected however reliable it is. `tests/test_theory.py::TestTheorem2Boundary` now checks the odds against the filter.
+
+**Reading.** The *same* contradicting report is noise when it arrives soon after a confident observation of a slow relation, and is news when enough half-lives have passed. Scenario S1 in `examples/` shows this directly. A low-reliability "Portland" report 20 days after a confident "Seattle" leaves Seattle at 0.79. The identical report after 1,500 days flips the belief to Portland at 0.77. In the numbers of S1, the incumbent's surviving confidence is 0.95 after 20 days and 0.18 after 1,500, against a newcomer reliability of 0.80. No supersession or cascade system can express this, and the AGM and KM frameworks each capture only one branch. SJR is a *probabilistic mixture of non-prioritised revision and update*, with the switch point given in closed form.
 
 ### Theorem 3 (Separation: evidence-triggered memory is strictly suboptimal) [Proved]
 
@@ -539,6 +553,26 @@ Let the derived state S = (slot filters, reliability estimates, fitted rates) be
 
 **Why it matters.** Theorem 6 covers *content*. But a reliability estimate or a learned change rate is also a function of o, and an online system that only deletes o keeps that influence. SJR can afford the strongest notion of unlearning, equality with a model never trained on the item, because every learned quantity is cheap to recompute from the ledger. The implementation obeys two rules: reliability is estimated only by replay in transaction order, and rates are fitted from reliabilities computed under the *prior* rates, so no fitted value feeds on an earlier fit. The cost is O(N) per erasure plus a refit; §8 discusses sharding by subject.
 
+### Theorem 10 (Robust separation: the rate need only be roughly right) [Proved]
+
+Theorem 3 compares evidence-triggered memories with a time-aware one that knows λ. A real system has an estimate λ̂ = cλ. Take p₀ = 1, D → ∞ and query delays exponential of mean m, and write r = λm. Then the time-aware memory's excess Brier score over the optimum is
+
+```
+E[(g_{cλ}(Δ) − g_λ(Δ))²]  =  2r²(c − 1)² / ( (1 + 2cr)(1 + 2r)(1 + r(1 + c)) )
+```
+
+and it beats **every** evidence-triggered memory, including one tuned with full knowledge of λ and of Q, iff
+
+```
+c₋(r) < c < c₊(r),        c±(r) = ( 3r + 4 ± √(9r² + 16r + 8) ) / 4
+```
+
+Both bounds increase with r, from 1 ∓ √2/2 at r → 0, and c₋ → 1/3. Hence **any c in [1/3, 1 + √2/2] wins at every query-delay scale**: an estimated half-life between 0.59 and 3 times the true one is enough.
+
+*Proof.* With g_λ(Δ) = e^(−λΔ), expand the square and use E[e^(−sλΔ)] = 1/(1 + sr): the excess is 1/(1 + 2cr) − 2/(1 + r(1 + c)) + 1/(1 + 2r), which simplifies to the expression above. By Theorem 3 the best evidence-triggered memory has excess Var_Q(g) = r²/((1 + 2r)(1 + r)²). The ratio of the two is below 1 iff 2(c − 1)²(1 + r)² < (1 + 2cr)(1 + r + rc). The difference of the two sides factors as (2r + 1)·(2c² − (3r + 4)c + r + 1), and 2r + 1 > 0, so the condition is the quadratic 2c² − (3r + 4)c + (r + 1) < 0. ∎
+
+**Reading.** This turns the separation from a statement about an oracle into one about a learned system. The pilot's worst half-life error (+36%, c ≈ 0.74) is well inside the interval. It does not cover errors in the *shape* of g (§9.3), only in its rate.
+
 ### Positioning against the AGM postulates
 
 SJR deliberately violates **Success**: a low-reliability report need not be believed. This places it in the family of *non-prioritised / credibility-limited* revision (Hansson, 1999). It also violates static **Consistency-preservation** in favour of *calibrated* inconsistency: probability mass sits on competing values until evidence resolves them. Theorem 1 recovers prioritised (lexicographic, latest-wins) behaviour as ρ → 1. Theorem 2 identifies the KM-update/AGM-revision split as a posterior quantity. Proving the probabilistic analogues of the Darwiche–Pearl C1–C4 postulates for the slot filter is an **open problem** (§11).
@@ -650,7 +684,7 @@ Consolidation (summarising many memories into one) is itself a derivation. The s
 | `memory.recall` | (query, as_of?, include_history?) → items with p, age, half-life, status | Validity-aware ranking |
 | `memory.why` | (item_id) → justification tree with confidences | Explanations and audits |
 | `memory.derive` | (statement, justifications) → der_id | Enforces citations |
-| `memory.forget` | (selector, legal_basis) → erasure receipt (erased ids, re-materialised ids) | Permission axis |
+| `memory.forget` | (subject, relation?, value?, legal_basis) → erasure receipt (erased ids, withheld ids) | Permission axis. "Forget my diagnosis" selects every report of the slot, not one record |
 | `memory.verify_needed` | (decision_context, C_err) → ranked premises to check | Algorithm 6 |
 | `memory.confirm` | (slot, value, source = "user_confirmed") | Verification result; pinned high ρ |
 
@@ -890,7 +924,7 @@ Ablations:
 Appendix: proofs; schema; prompts; benchmark generator.
 
 **Figures.**
-- Fig. 1: decision boundary of Theorem 2 (log p against Δ for several ρ).
+- Fig. 1: decision boundary of Theorem 2 (ρ' = p·e^{−λΔ} in the (Δ, ρ') plane, for several p).
 - Fig. 2: separation gap of Theorem 3, the minimum calibration excess Var_Q(g) against r = λ·m, peaking at the golden ratio, with measured points.
 - Fig. 3: architecture.
 - Fig. 4: reliability diagrams.
@@ -908,7 +942,7 @@ Appendix: proofs; schema; prompts; benchmark generator.
 ## 11. Open problems
 
 1. **Sub-linear exact unlearning.** Theorem 9 replays the whole ledger. Reliability couples slots through shared sources, so a per-slot replay is not exact. Is there an incremental scheme with the same guarantee?
-2. **Finite-sample separation.** Theorem 3 assumes the change rate is known. A finite-sample version with a learned λ̂ would bound how much data a time-aware memory needs before it provably beats every evidence-triggered one.
+2. **Finite-sample separation.** Theorem 10 shows that a rate within a constant factor suffices. What remains is to bound how many slot histories Algorithm 3 needs to reach that factor with high probability, and to extend the result to misspecified decay *shapes*.
 3. **Probabilistic iterated-revision postulates.** Which probabilistic analogues of Darwiche–Pearl C1–C4 does the slot filter satisfy?
 4. **Learning q and canonicalisation jointly with λ and ρ.** This is an EM over latent slot identities.
 5. **Hazards that are covariate- and conversation-aware.** "I'm thinking of moving" should raise λ for `home_city`.
@@ -1014,3 +1048,6 @@ Appendix: proofs; schema; prompts; benchmark generator.
 | 1.1 | Theorem 9, exact unlearning by replay | Erasure left the item's influence in reliability estimates and fitted rates |
 | 1.1 | Keyed MAC for tombstone digests | A public salt allows dictionary attacks on low-entropy values |
 | 1.1 | Residual accumulators implemented | Algorithm 4 and Theorem 5 required them; without them the error reached 0.4 at ε = 0.05 |
+| 1.2 | Theorem 2 corrected to ρ' > p·e^(−λΔ) | The proof omitted the prior mass of the newly reported value |
+| 1.2 | Theorem 10, robust separation | Theorem 3 assumed a known rate |
+| 1.2 | Negative evidence in the slot model; selector-based erasure | Denials had no effect; erasure worked only record by record |
