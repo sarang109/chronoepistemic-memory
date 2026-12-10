@@ -1,0 +1,63 @@
+{
+ "split": "dev",
+ "questions": 50,
+ "reader": "gpt-6-luna",
+ "judge": "gpt-4o-2024-08-06",
+ "extractor": "gpt-6-luna",
+ "budget_chars": 16000,
+ "arms": {
+  "latest-wins": {
+   "all": 0.78,
+   "knowledge-update": 0.875,
+   "multi-session": 0.46153846153846156,
+   "single-session-assistant": 1.0,
+   "single-session-preference": 1.0,
+   "single-session-user": 1.0,
+   "temporal-reasoning": 0.7692307692307693
+  },
+  "sjr": {
+   "all": 0.8,
+   "knowledge-update": 0.875,
+   "multi-session": 0.46153846153846156,
+   "single-session-assistant": 1.0,
+   "single-session-preference": 1.0,
+   "single-session-user": 1.0,
+   "temporal-reasoning": 0.8461538461538461
+  }
+ },
+ "comparisons": {
+  "sjr - latest-wins (all)": {
+   "n": 50,
+   "difference": 0.02,
+   "ci95": [
+    -0.04,
+    0.1
+   ],
+   "p": 0.7855214478552145,
+   "mcnemar_p": 1.0,
+   "p_holm": 1.0
+  },
+  "sjr - latest-wins (knowledge-update)": {
+   "n": 8,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "mcnemar_p": 1.0,
+   "p_holm": 1.0
+  },
+  "sjr - latest-wins (temporal-reasoning)": {
+   "n": 13,
+   "difference": 0.07692307692307693,
+   "ci95": [
+    0.0,
+    0.23076923076923078
+   ],
+   "p": 0.7103289671032896,
+   "mcnemar_p": 1.0,
+   "p_holm": 1.0
+  }
+ }
+}
