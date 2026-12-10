@@ -18,10 +18,10 @@ Retrieved 2026-12-10.
 
 | Predictor | wikidata: head_coach_of_football_club | wikidata: chief_executive_of_company | wikidata: head_of_government_of_city | pypi: latest version | npm: latest version | repository: dependency constraint |
 |---|---|---|---|---|---|---|
-| supersession (confidence 1) | 0.173 / 0.500 | 0.106 / 0.500 | 0.119 / 0.500 | 0.298 / 0.500 | 0.327 / 0.500 | 0.163 / 0.500 |
-| best single confidence (evidence-triggered) | 0.143 / 0.500 | 0.095 / 0.500 | 0.105 / 0.500 | 0.210 / 0.500 | 0.221 / 0.500 | 0.136 / 0.500 |
-| exponential, rate from whole durations | 0.100 / 0.891 | 0.043 / 0.955 | 0.057 / 0.941 | 0.199 / 0.800 | 0.227 / 0.756 | 0.106 / 0.884 |
-| exponential, rate from remaining lifetimes | 0.105 / 0.891 | 0.048 / 0.955 | 0.057 / 0.941 | 0.177 / 0.800 | 0.218 / 0.756 | 0.092 / 0.884 |
-| Weibull on remaining lifetimes | 0.095 / 0.891 | 0.049 / 0.955 | 0.057 / 0.941 | 0.162 / 0.800 | 0.184 / 0.756 | 0.090 / 0.884 |
-| Kaplan-Meier on remaining lifetimes | 0.094 / 0.891 | 0.050 / 0.955 | 0.057 / 0.941 | 0.161 / 0.800 | 0.184 / 0.756 | 0.090 / 0.884 |
-| SJR phase-type filter, 3 phases | 0.094 / 0.891 | 0.050 / 0.955 | 0.057 / 0.941 | 0.161 / 0.800 | 0.184 / 0.756 | 0.090 / 0.884 |
+| supersession (confidence 1) | 0.173 / 0.500 | 0.106 / 0.500 | 0.119 / 0.500 | 0.298 / 0.500 | 0.327 / 0.500 | 0.164 / 0.500 |
+| best single confidence (evidence-triggered) | 0.143 / 0.500 | 0.095 / 0.500 | 0.105 / 0.500 | 0.210 / 0.500 | 0.221 / 0.500 | 0.137 / 0.500 |
+| exponential, rate from whole durations | 0.100 / 0.891 | 0.043 / 0.955 | 0.057 / 0.941 | 0.199 / 0.800 | 0.227 / 0.756 | 0.106 / 0.887 |
+| exponential, rate from remaining lifetimes | 0.105 / 0.891 | 0.048 / 0.955 | 0.057 / 0.941 | 0.177 / 0.800 | 0.218 / 0.756 | 0.092 / 0.887 |
+| Weibull on remaining lifetimes | 0.095 / 0.891 | 0.049 / 0.955 | 0.057 / 0.941 | 0.162 / 0.800 | 0.184 / 0.756 | 0.090 / 0.887 |
+| Kaplan-Meier on remaining lifetimes | 0.094 / 0.891 | 0.050 / 0.955 | 0.057 / 0.941 | 0.161 / 0.800 | 0.184 / 0.756 | 0.090 / 0.887 |
+| SJR phase-type filter, 3 phases | 0.094 / 0.891 | 0.050 / 0.955 | 0.057 / 0.941 | 0.161 / 0.800 | 0.184 / 0.756 | 0.090 / 0.887 |
