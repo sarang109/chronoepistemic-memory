@@ -28,6 +28,7 @@ class Config:
     queries_per_user: int = 8
     forget_fraction: float = 0.25
     seed: int = 0
+    sources: dict | None = None  # name -> (probability a report is true, share); default SOURCES
 
 
 @dataclass
@@ -50,8 +51,9 @@ def generate(config: Config) -> Episode:
     rng = random.Random(config.seed)
     episode = Episode(asdict(config))
     events = []
-    names = list(SOURCES)
-    shares = [SOURCES[s][1] for s in names]
+    sources = config.sources or SOURCES
+    names = list(sources)
+    shares = [sources[s][1] for s in names]
     for u in range(config.users):
         user = f"u{u}"
         reports: dict[str, list[tuple[float, str]]] = {}
@@ -68,7 +70,7 @@ def generate(config: Config) -> Episode:
             while t < config.horizon:
                 source = rng.choices(names, shares)[0]
                 true = truth[bisect.bisect_right(times, t) - 1]
-                said = true if rng.random() < SOURCES[source][0] else rng.choice([v for v in values if v != true])
+                said = true if rng.random() < sources[source][0] else rng.choice([v for v in values if v != true])
                 events.append({"t": t, "type": "report", "user": user, "relation": relation, "value": said,
                                "source": source, "text": utterance.format(said)})
                 reports.setdefault(relation, []).append((t, said))
