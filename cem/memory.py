@@ -25,12 +25,12 @@ from .justification import JustificationGraph
 from .ledger import Ledger, Observation, Slot
 from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
-from .reliability import SourceReliability
+from .reliability import DerivationReliability, SourceReliability
 from .slot_filter import SlotFilter
 from .structured import NumericFilter, NumericLaw, SetFilter, SetLaw
 
 Premise = tuple[str, str, object]  # (subject, relation, value)
-Justification = tuple[Sequence[object], Sequence[str], float]  # (premises, lineage_ids, q)
+Justification = tuple[Sequence[object], Sequence[str], "float | None"]  # (premises, lineage_ids, q)
 Rematerialiser = Callable[[str, list[str]], "str | None"]  # (derived_id, surviving premises) -> text
 
 EVIDENTIAL = ("assert", "negate", "reported_by_other", "inferred")  # modalities that condition a slot
@@ -78,6 +78,8 @@ class ChronoEpistemicMemory:
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
+        self.derivation = DerivationReliability()
+        self.rules: dict[str, str] = {}  # derived id -> kind of inference that produced it
         self.filters: dict[Slot, SlotFilter] = {}
         self.graph = JustificationGraph(hi=hi, lo=lo)
         self.rematerialiser = rematerialiser
@@ -183,17 +185,20 @@ class ChronoEpistemicMemory:
         self._replay()
 
     # -------------------------------------------------------------- derive
-    def derive(self, did: str, statement: str, justifications: Sequence[Justification]) -> None:
+    def derive(self, did: str, statement: str, justifications: Sequence[Justification],
+               rule: str = "default") -> None:
         """justifications: [(premises, lineage_ids, q)].  A premise is a slot
         proposition (subject, relation, value) or the id of another derived
         belief ("der:x"); lineage lists what the deriving model actually read.
-        A derivation that cites nothing, or cites something unknown, is refused."""
+        A derivation that cites nothing, or cites something unknown, is refused.
+        With q=None the reliability learned for `rule` is used."""
         if not justifications:
             raise ValueError("cite-or-don't-write: a derived belief must cite its support")
         js, new_props = [], {}
         for premises, lineage, q in justifications:
             if not premises and not lineage:
                 raise ValueError("cite-or-don't-write: a derived belief must cite its support")
+            q = self.derivation.q(rule) if q is None else q
             if not 0 < q <= 1:
                 raise ValueError("inference reliability q must be in (0, 1]")
             ids = []
@@ -219,6 +224,17 @@ class ChronoEpistemicMemory:
             self.graph.add_base(pid, 0.0)
             self._props[pid] = prop
         self.graph.add_derived(f"der:{did}", js, payload=statement)
+        self.rules[did] = rule
+
+    def feedback(self, did: str, valid: bool, t: float | None = None) -> None:
+        """Record whether a derived belief turned out to be right."""
+        node = self.graph.nodes[f"der:{did}"]
+        if len(node.justifications) != 1:
+            return  # the outcome cannot be attributed to one inference step
+        premises = [p for p in node.justifications[0][0] if not p.startswith("obs:")]
+        t = self._now if t is None else t
+        confidence = self.graph.joint(premises, lambda k: self.prop_conf(k, t), self._exclusive_group)
+        self.derivation.record(self.rules.get(did, "default"), did, confidence, valid)
 
     def rematerialise(self, did: str, statement: str) -> None:
         """Replace the content of a withheld derived belief with text produced
@@ -361,6 +377,9 @@ class ChronoEpistemicMemory:
                 receipt.erased += self.graph.erase(pid)
         for gone in receipt.erased:
             self._props.pop(gone, None)
+            if gone.startswith("der:"):
+                self.derivation.forget(gone[len("der:"):])
+                self.rules.pop(gone[len("der:"):], None)
         if self.fitted:
             self.refit_rates(self.fitted)  # fitted rates must not remember the erased report
         else:
