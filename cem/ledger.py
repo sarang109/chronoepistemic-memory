@@ -17,7 +17,8 @@ from dataclasses import dataclass
 
 Slot = tuple[str, str]  # (subject, relation)
 
-MODALITIES = ("assert", "negate", "plan", "hypothetical", "reported_by_other", "inferred")
+MODALITIES = ("assert", "negate", "plan", "hypothetical", "reported_by_other", "inferred",
+              "quarantined")  # quarantined: grades its source but does not condition the slot
 
 
 @dataclass
