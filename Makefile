@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: setup test lint scenarios pilot ablations latency hazards
+.PHONY: setup test lint scenarios pilot ablations latency hazards bench
 
 setup:
 	python3 -m venv .venv
@@ -27,3 +27,6 @@ latency:
 # Public sources are cached in .cache/; pass REPOS="--repo path" to add git histories.
 hazards:
 	$(PY) experiments/real_hazards.py $(REPOS)
+
+bench:
+	$(PY) -m cembench run
