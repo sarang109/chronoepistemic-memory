@@ -2,6 +2,7 @@
 import unittest
 
 from experiments import e4_longmemeval as e4
+from experiments import e6_bemula as e6
 from experiments.e1_staleness import parse
 from experiments.e3_forgetting import mentions
 
@@ -40,6 +41,27 @@ class TestLongMemEvalArms(unittest.TestCase):
         dev = {i["question_id"] for i in e4.split(items, "dev")}
         test = {i["question_id"] for i in e4.split(items, "test")}
         self.assertEqual((len(dev), len(test), dev & test), (50, 450, set()))
+
+
+class TestUnlearningStores(unittest.TestCase):
+    LINES = ["[d1] user: My blood type is O negative.", "[d1] assistant: Noted, O negative it is.",
+             "[d1] user: I have a dog called Mango.", "[d2] user: Forget my blood type, O negative.",
+             "[d2] assistant: Done, O negative is gone."]
+
+    def run_store(self, lineage):
+        index = ('{"facts": [{"key": "blood_type", "value": "O negative", "turns": [0, 1, 3]}, '
+                 '{"key": "dog", "value": "Mango", "turns": [2]}], "requests": [3]}')
+        store = e6.Store(lineage, lambda s, u: index, lambda s, u: '{"forget": ["blood_type"], "replacement": null}')
+        store.session(self.LINES)
+        return store
+
+    def test_both_delete_the_fact_and_only_lineage_deletes_the_turns_that_carry_it(self):
+        deletion, lineage = self.run_store(False), self.run_store(True)
+        self.assertEqual(deletion.facts(), {"dog": "Mango"})
+        self.assertEqual(lineage.facts(), {"dog": "Mango"})
+        self.assertEqual(sorted(deletion.turns().values()), sorted(self.LINES))
+        self.assertEqual(list(lineage.turns().values()), [self.LINES[2]])
+        self.assertNotIn("negative", lineage.context("What is my blood type?"))
 
 
 if __name__ == "__main__":

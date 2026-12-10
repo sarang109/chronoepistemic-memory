@@ -144,6 +144,29 @@ def context(item: dict, arm: str, state: dict | None) -> str:
     return notes + longmemeval.excerpts(history, item["question"], BUDGET - len(notes))[0]
 
 
+def fact_blocks(items: list[dict], states: dict) -> dict:
+    """What SJR adds to the fact block (H6), and how often it believes something other than the latest report."""
+    sizes: dict[str, list[int]] = {"latest-wins": [], "sjr": []}
+    cut = {"latest-wins": 0, "sjr": 0}
+    facts = different = 0
+    for item in items:
+        state, now = states[item["question_id"]], longmemeval.parse_date(item["question_date"])
+        keys = select(state, item["question"])
+        if not keys:
+            continue
+        for arm in sizes:
+            size = len(render(state, keys, arm, now))
+            sizes[arm].append(size)
+            cut[arm] += size > BUDGET // 4
+        memory = build_memory({k: state[k] for k in keys})
+        facts += len(keys)
+        different += sum(memory.belief("user", k, now)[0] != state[k][-1][1] for k in keys)
+    plain, ours = sum(sizes["latest-wins"]), sum(sizes["sjr"])
+    return {"questions": len(sizes["sjr"]), "mean characters": {a: statistics.mean(v) for a, v in sizes.items()},
+            "sjr overhead": ours / plain - 1.0, "truncated": cut, "facts shown": facts,
+            "facts where sjr differs from latest": different}
+
+
 def judge_prompt(path: str):
     with open(path, encoding="utf-8") as fh:
         source = fh.read()
@@ -193,7 +216,9 @@ def run(a) -> None:
     with open(os.path.join(ROOT, "results", name + ".jsonl"), "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     meta = {"split": a.split, "questions": len(items), "reader": reader.client.model, "judge": JUDGE_MODEL,
-            "extractor": extractor.client.model, "budget_chars": BUDGET}
+            "extractor": extractor.client.model, "extract_effort": a.extract_effort, "budget_chars": BUDGET}
+    if states:
+        meta["fact_block"] = fact_blocks(items, states)
     summary = summarise(rows, meta)
     with open(os.path.join(ROOT, "results", name + ".json"), "w") as fh:
         json.dump(summary, fh, indent=1)
@@ -239,6 +264,13 @@ def markdown(s: dict) -> str:
     lines += ["", "| Comparison | n | difference [95% CI] | McNemar p | Holm p |", "|---|---|---|---|---|"]
     lines += [f"| {k} | {v['n']} | {v['difference']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}] | "
               f"{v['mcnemar_p']:.4f} | {v['p_holm']:.4f} |" for k, v in s["comparisons"].items()]
+    block = s.get("fact_block")
+    if block:
+        size = block["mean characters"]
+        lines += ["", f"Fact block: {size['latest-wins']:.0f} characters for latest-wins, {size['sjr']:.0f} for SJR "
+                  f"({block['sjr overhead']:+.1%}); cut to the limit in {block['truncated']['latest-wins']} and "
+                  f"{block['truncated']['sjr']} of {block['questions']} questions. SJR's value differs from the latest "
+                  f"report for {block['facts where sjr differs from latest']} of {block['facts shown']} facts shown."]
     return "\n".join(lines) + "\n"
 
 

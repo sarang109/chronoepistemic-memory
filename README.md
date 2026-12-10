@@ -108,9 +108,46 @@ pipeline.ingest("We just relocated, so I'm in Porto these days.", "user_direct",
 
 A constant change rate does about as well as the age-dependent law on some sources, and slightly better on chief executives ([full table](results/real_hazards.md)).
 
+**Against language models.** The same question put to `gpt-6-luna`, given only the kind of fact and the days since it was confirmed ([full table](results/e1_staleness.md), 600 held-out cases per source):
+
+| Source | SJR, fitted | Model | Model told the half-life |
+|---|---|---|---|
+| Football club head coach | **0.095** | 0.112 | 0.098 |
+| Company chief executive | **0.045** | 0.073 | **0.045** |
+| City head of government | **0.049** | 0.059 | **0.049** |
+| Latest PyPI version | **0.145** | 0.150 | 0.146 |
+| Latest npm version | **0.207** | 0.208 | 0.215 |
+| Repository dependency constraint | 0.083 | 0.086 | **0.082** |
+
+The margin is small. After correction for multiple tests it is significant only against the plain model on head coaches, and against the told model on npm. The model already has good priors, and being told the half-life closes most of the gap.
+
+**Memory over time, simulated.** Model memories on `cembench`, at two ways facts age ([full table](results/e2_model_baselines.md)):
+
+| Memory | Staleness error (Brier, lower is better) | Current value correct |
+|---|---|---|
+| Latest value wins | 0.206 / 0.188 | 79% / 82% |
+| Model estimates the probability | 0.114 / 0.078 | 84% / 89% |
+| The same, told the true rates | 0.097 / 0.060 | 84% / 89% |
+| SJR, rates learned | **0.084 / 0.046** | **87% / 92%** |
+
+A stronger model told the true rates ties SJR on staleness error and is about 6 points less accurate on the current value (one of five seeds). The simulated world matches SJR's assumptions.
+
+**Forgetting.** An attacker model tries to recover an erased health condition from what remains (chance is 10%, [full table](results/e3_forgetting.md)):
+
+| After "forget that" | Attacker succeeds |
+|---|---|
+| Only the fact record deleted | 72% |
+| Model rewrites its own summary | 4% |
+| Lineage erasure | 2% |
+| Never told at all | 4% |
+
+Lineage erasure and a careful model rewrite both reach the floor; this test does not separate them. Lineage erasure's price: 40% of the derived conclusions rested on the fact and have to be derived again.
+
+**Checks without a model** ([full tables](results/e5_model_free.md)): learning who is reliable is worth under 1 point when sources are alike and 28 points when one is right only 20% of the time. Questions about the past are answered correctly 91% of the time against 83% for a store that returns the latest report by then (both see the same reports; SJR's rates are estimated from the whole history).
+
 **Simulation.** `cembench` generates timelines with known truth ([results](results/chronorevise.md)). It favours SJR by construction, since the simulated world resembles the model's assumptions, so read it as a check of behaviour rather than evidence about production.
 
-**What did not help.** Learning source reliability added less than one point of accuracy in the pilot ([ablations](results/ablations.md)). A simple expiry rule keeps fewer stale facts than SJR in one pilot measure, though it is less accurate overall ([pilot](results/pilot_results.md)).
+**What did not help.** Learning source reliability added less than one point of accuracy in the pilot, whose sources were much alike ([ablations](results/ablations.md)). A simple expiry rule keeps fewer stale facts than SJR in one pilot measure, though it is less accurate overall ([pilot](results/pilot_results.md)).
 
 ## Reproduce
 
@@ -132,7 +169,9 @@ To run LongMemEval, download the dataset separately, then:
 python -m cembench longmemeval --data longmemeval_s.json --system sjr --model --model-extraction --hypotheses out.jsonl
 ```
 
-It compares plain retrieval (`--system retrieval`) with retrieval plus SJR beliefs under the same context budget. No model-based results are published here yet.
+It compares plain retrieval (`--system retrieval`) with retrieval plus SJR beliefs under the same context budget. The four-arm study with the benchmark's own judge prompts is `experiments/e4_longmemeval.py`; only its 50-question development split has been run, so no test result is reported yet.
+
+The model experiments (`make e1` to `make e4`, `make e5` needs no model) read `CEM_LLM_*`, cache every reply under `.cache/` and stop at the spending cap in `CEM_BUDGET_USD`. `experiments/e6_bemula.py` runs the BEMULA unlearning benchmark from a clone of its repository; it has been checked offline only.
 
 ## Layout
 
