@@ -7,6 +7,7 @@ so one client cannot read or erase another's memory.
 """
 from __future__ import annotations
 
+import contextlib
 import hmac
 import os
 import threading
@@ -33,7 +34,16 @@ def parse_tokens(spec: str) -> dict[str, str]:
 def create_app(database: str, tokens: dict[str, str]) -> FastAPI:
     if not tokens:
         raise ValueError("at least one API token is required")
-    app = FastAPI(title="chronoepistemic-memory", version="0.2.0")
+    stores: list[Store] = []
+
+    @contextlib.asynccontextmanager
+    async def lifespan(_app):
+        yield
+        for store in stores:
+            store.close()
+
+    app = FastAPI(title="chronoepistemic-memory", version="0.2.0", lifespan=lifespan)
+    app.state.stores = stores
     tenants: dict[str, tuple[MemoryTools, threading.Lock]] = {}
     registry = threading.Lock()
 
@@ -51,6 +61,7 @@ def create_app(database: str, tokens: dict[str, str]) -> FastAPI:
         with registry:
             if tenant not in tenants:
                 store = Store.connect(database)  # one connection per tenant, used under its lock
+                stores.append(store)
                 tenants[tenant] = (MemoryTools(open_agent_memory(store, tenant)), threading.Lock())
             return tenants[tenant]
 

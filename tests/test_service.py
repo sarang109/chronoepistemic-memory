@@ -123,8 +123,10 @@ class TestHttp(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         app = create_app(os.path.join(self.dir.name, "m.db"), {self.A: "alice", self.B: "bob"})
         self.client = TestClient(app)
+        self.client.__enter__()  # run startup and shutdown so connections are closed
 
     def tearDown(self):
+        self.client.__exit__(None, None, None)
         self.dir.cleanup()
 
     def post(self, op, token, **body):

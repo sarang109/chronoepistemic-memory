@@ -38,7 +38,14 @@ def main(argv: list[str] | None = None) -> int:
         from .server import serve  # needs the "service" extra
         serve(args.host, args.port)
         return 0
-    tools = MemoryTools(open_agent_memory(Store.connect(args.database), args.tenant))
+    store = Store.connect(args.database)
+    try:
+        return run(args, MemoryTools(open_agent_memory(store, args.tenant)))
+    finally:
+        store.close()
+
+
+def run(args: argparse.Namespace, tools: MemoryTools) -> int:
     if args.command == "mcp":
         from .mcp_server import McpServer
         McpServer(tools, args.allow_forget, args.allow_confirm).serve()
