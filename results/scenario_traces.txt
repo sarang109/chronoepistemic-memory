@@ -1,0 +1,30 @@
+
+==============================================================================
+S1  Personal assistant: silent staleness + update-vs-revision + derived plan
+==============================================================================
+day   1: home=('Seattle', 0.9689228547130231), travel=None@0.00, P(badge plan valid)=0.89
+day  11: home=('Seattle', 0.9582170375244701), travel=Denver@0.68, P(badge plan valid)=0.87
+day  30: home=('Seattle', 0.9382011295363875), travel=Denver@0.03, P(badge plan valid)=0.84
+day 400: home=('Seattle', 0.6220274464337084), travel=Denver@0.00, P(badge plan valid)=0.40
+day  20 after low-reliability 'Portland': ('Seattle', 0.7871475693979764)
+day 1500 same report, other timeline  : ('Portland', 0.7656877134080278)
+re-verify horizon for home_city (C_err=20 mis-shipment, C_v=1 ask): 37 days
+
+Prompt rendering at day 31:
+- user.employer = 'Contoso'  [p=0.94; last evidence 31d ago; half-life 762d; current]
+- user.home_city = 'Seattle'  [p=0.78; last evidence 11d ago; half-life 624d; current]
+- (derived) Ship the new office badge to the Seattle address  [p=0.70]
+
+==============================================================================
+S2  Coding agent: repository memory after a toolchain migration (derived-belief cascade)
+==============================================================================
+day 30 : {'cmd': 0.89, 'ci_hint': 0.54}
+day 31 after migration commit: {'cmd': 0.09, 'ci_hint': 0.05} | test_runner: ('vitest', 0.899707580665269)
+history kept for 'what did we use before?': [(0, 'jest'), (31, 'vitest')]
+
+==============================================================================
+S3  Governed erasure: 'forget what I told you about my diagnosis'
+==============================================================================
+erased: ['obs:o1', 'der:clinic']
+surviving derived: ['der:menu'] | menu now justified only by diet: 0.76
+condition belief after erasure: (None, 0.001) | tombstones: ['o1']
