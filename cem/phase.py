@@ -153,5 +153,9 @@ class PhaseTypeFilter:
             return None, sum(r)
         return v, sum(m[v])
 
+    def grade(self, v, t: float, lam: float, gate: float) -> bool | None:
+        value, p = self.map(t)
+        return None if value is None or p < gate else v == value
+
     def distribution(self, t: float | None = None, lam: float = 0.0, top: int = 5):
         return sorted(((v, self.prob(v, t)) for v in self.p), key=lambda x: -x[1])[:top]

@@ -27,6 +27,7 @@ from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
 from .reliability import SourceReliability
 from .slot_filter import SlotFilter
+from .structured import NumericFilter, NumericLaw, SetFilter, SetLaw
 
 Premise = tuple[str, str, object]  # (subject, relation, value)
 Justification = tuple[Sequence[object], Sequence[str], float]  # (premises, lineage_ids, q)
@@ -66,14 +67,14 @@ class ChronoEpistemicMemory:
     def __init__(self, domain_size: int = 1000, default_rate: float = 1 / 180,
                  rates: dict[str, float] | None = None, hi: float = 0.6, lo: float = 0.4,
                  ledger: Ledger | None = None, rematerialiser: Rematerialiser | None = None,
-                 dynamics: dict[str, PhaseType] | None = None,
+                 dynamics: dict[str, PhaseType | SetLaw | NumericLaw] | None = None,
                  rate_priors: dict[str, tuple[float, float]] | None = None):
         self.D = domain_size
         self.default_rate = default_rate
         self.prior_rates: dict[str, float] = dict(rates or {})
         self.rates: dict[str, float] = dict(self.prior_rates)  # effective = priors overlaid with fits
         self.fitted: set[str] = set()
-        self.dynamics: dict[str, PhaseType] = dict(dynamics or {})        # age-dependent relations
+        self.dynamics = dict(dynamics or {})  # relations that are age-dependent, set-valued or numeric
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
@@ -98,12 +99,22 @@ class ChronoEpistemicMemory:
 
     def new_filter(self, relation: str):
         law = self.dynamics.get(relation)
-        return SlotFilter(self.D) if law is None else PhaseTypeFilter(self.D, law)
+        if law is None:
+            return SlotFilter(self.D)
+        if isinstance(law, SetLaw):
+            return SetFilter(law)
+        if isinstance(law, NumericLaw):
+            return NumericFilter(law)
+        return PhaseTypeFilter(self.D, law)
 
     def half_life(self, relation: str) -> float:
         law = self.dynamics.get(relation)
         if law is None:
             return half_life(self.rate(relation))
+        if isinstance(law, SetLaw):
+            return half_life(law.remove_rate)
+        if isinstance(law, NumericLaw):
+            return half_life(law.jump_rate)
         lo, hi = 0.0, 1.0
         while law.survival(hi) > 0.5:
             hi *= 2
@@ -142,8 +153,9 @@ class ChronoEpistemicMemory:
         if f.t is not None and o.t_event < f.t:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
-        v, pv = f.map(o.t_event, self.rate(o.relation))
-        self.reliability.score(o.source, o.value, v, pv, negated=o.modality == "negate")
+        agreed = f.grade(o.value, o.t_event, self.rate(o.relation), self.reliability.gate)
+        if agreed is not None:
+            self.reliability.record(o.source, agreed != (o.modality == "negate"))
         self._condition(f, o)
 
     def _replay(self) -> None:
