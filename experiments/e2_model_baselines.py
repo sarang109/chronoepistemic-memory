@@ -172,7 +172,9 @@ def markdown(blob: dict) -> str:
     lines = ["# E2: ChronoRevise-Bench with model baselines", "",
              f"Model: `{blob['models']['model']}`; stronger model: `{blob['models']['stronger model']}` "
              f"(first {blob['strong_seeds']} seeds only). {blob['users']} users, {blob['seeds']} seeds.", "",
-             "Differences are arm minus SJR (learned rates) on the same queries, 95% interval, users resampled."]
+             "Differences are arm minus SJR (learned rates) on the same queries, 95% interval, users resampled.",
+             "The stronger model's means cover its seeds only: compare it through the difference columns, not with "
+             "other rows' means.", "The simulated world matches SJR's assumptions."]
     for shape, table in blob["shapes"].items():
         lines += [f"\n## Weibull shape {shape}\n",
                   "| Arm | T1 Brier ↓ | difference | T2 accuracy ↑ | difference | T3 Brier ↓ | difference |",
