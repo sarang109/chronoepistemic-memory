@@ -15,6 +15,7 @@ import json
 import sys
 
 from .api import MemoryTools
+from .store import StaleMemory
 
 RELAY_SOURCE = "agent_relay"
 PROTOCOL = "2025-06-18"
@@ -87,7 +88,7 @@ class McpServer:
             try:
                 output = self.call(params.get("name", ""), params.get("arguments") or {})
                 result = {"content": [{"type": "text", "text": json.dumps(output, default=str)}], "isError": False}
-            except (KeyError, TypeError, ValueError) as error:
+            except (KeyError, TypeError, ValueError, StaleMemory) as error:
                 result = {"content": [{"type": "text", "text": str(error)}], "isError": True}
         else:
             return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32601, "message": f"unknown method {method}"}}

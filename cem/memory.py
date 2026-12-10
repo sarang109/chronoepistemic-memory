@@ -67,6 +67,10 @@ class ErasureReceipt:
 class Journal:
     """Persistence hooks.  The default keeps everything in process memory."""
 
+    def stale(self) -> bool:
+        """Whether another writer has changed what this memory was loaded from."""
+        return False
+
     def observed(self, o: Observation) -> None: ...
 
     def erasing(self, observations: list[Observation], t: float, reason: str) -> None:

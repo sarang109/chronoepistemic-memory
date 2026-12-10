@@ -6,6 +6,7 @@ class, so they behave identically.  Times are days since the Unix epoch.
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import time
 
 from .ingest import Pipeline, agent_memory
@@ -34,12 +35,33 @@ def open_agent_memory(store: Store, tenant: str, **config) -> ChronoEpistemicMem
     return open_memory(store, tenant, factory=agent_memory, **config)
 
 
+def _fresh(operation):
+    """Never serve or build on a copy that another writer has outdated."""
+    @functools.wraps(operation)
+    def wrapped(self, *args, **kwargs):
+        self.refresh()
+        return operation(self, *args, **kwargs)
+    return wrapped
+
+
 class MemoryTools:
-    def __init__(self, memory: ChronoEpistemicMemory | None = None, extractor=None, clock=now_days):
-        self.memory = memory if memory is not None else agent_memory()
-        self.pipeline = Pipeline(self.memory, extractor=extractor)
-        self.retriever = Retriever(self.memory, aliases=aliases())
-        self.clock = clock
+    def __init__(self, memory: ChronoEpistemicMemory | None = None, extractor=None, clock=now_days, reload=None):
+        """`reload` returns a fresh memory when another writer has changed the stored one."""
+        self.extractor, self.clock, self.reload = extractor, clock, reload
+        self._bind(memory if memory is not None else agent_memory())
+
+    @classmethod
+    def for_store(cls, store: Store, tenant: str, **kwargs) -> MemoryTools:
+        return cls(open_agent_memory(store, tenant), reload=lambda: open_agent_memory(store, tenant), **kwargs)
+
+    def _bind(self, memory: ChronoEpistemicMemory) -> None:
+        self.memory = memory
+        self.pipeline = Pipeline(memory, extractor=self.extractor)
+        self.retriever = Retriever(memory, aliases=aliases())
+
+    def refresh(self) -> None:
+        if self.reload is not None and self.memory.journal.stale():
+            self._bind(self.reload())
 
     def _t(self, t) -> float:
         t = to_days(t)
@@ -56,15 +78,18 @@ class MemoryTools:
         return {"obs_id": o.obs_id, "subject": o.subject, "relation": o.relation, "value": o.value,
                 "source": o.source, "modality": o.modality, "t": o.t_event}
 
+    @_fresh
     def observe(self, subject: str, relation: str, value, source: str, modality: str = "assert", t=None) -> dict:
         o = self.memory.observe(subject, self._relation(relation), self.pipeline.resolver.resolve(value)
                                 if isinstance(value, str) else value, source, self._t(t), modality=modality)
         return self._observation(o)
 
+    @_fresh
     def ingest(self, text: str, source: str, t=None) -> dict:
         written = self.pipeline.ingest(text, source, self._t(t))
         return {"observations": [self._observation(o) for o in written]}
 
+    @_fresh
     def recall(self, query: str, as_of=None, include_history: bool | None = None, k: int = 8) -> dict:
         items = self.retriever.recall(query, t=self._t(as_of), k=k, historical=include_history)
         return {"context": self.retriever.render(items),
@@ -73,6 +98,7 @@ class MemoryTools:
                            "history": [{"t": t, "value": v, "denied": n} for t, v, n in i.history]}
                           for i in items]}
 
+    @_fresh
     def why(self, item_id: str, t=None) -> dict:
         t, m = self._t(t), self.memory
         if item_id.startswith("slot:"):
@@ -105,6 +131,7 @@ class MemoryTools:
                                      for prem, q in node.justifications]
         return out
 
+    @_fresh
     def derive(self, derived_id: str, statement: str, justifications: list[dict]) -> dict:
         parsed = []
         for j in justifications:
@@ -118,6 +145,7 @@ class MemoryTools:
         self.memory.derive(derived_id, statement, parsed)
         return {"derived_id": derived_id, "confidence": self.memory.derived(derived_id, self.clock())}
 
+    @_fresh
     def forget(self, subject: str, relation: str | None = None, value=None,
                legal_basis: str = "user_request") -> dict:
         relation = None if relation is None else self._relation(relation)
@@ -126,6 +154,7 @@ class MemoryTools:
                 "erased_nodes": [n for n in receipt.erased if not n.startswith("prop:")],  # ids embed values
                 "withheld": receipt.withheld, "legal_basis": receipt.reason}
 
+    @_fresh
     def verify_needed(self, beliefs: list, cost_error: float = 10.0, cost_verify: float = 1.0, t=None) -> dict:
         t = self._t(t)
         resolved = [b if isinstance(b, str) else (b["subject"], self._relation(b["relation"]), freeze(b["value"]))
@@ -137,5 +166,6 @@ class MemoryTools:
                 "questions": [{"subject": q.slot[0], "relation": q.slot[1], "value": q.value,
                                "confidence": q.confidence, "gain": q.gain} for q in questions] if needed else []}
 
+    @_fresh
     def confirm(self, subject: str, relation: str, value, confirmed: bool = True, t=None) -> dict:
         return self.observe(subject, relation, value, VERIFIED_SOURCE, "assert" if confirmed else "negate", t)

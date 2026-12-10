@@ -14,8 +14,8 @@ import threading
 
 from fastapi import Body, Depends, FastAPI, Header, HTTPException
 
-from .api import MemoryTools, open_agent_memory
-from .store import Store
+from .api import MemoryTools
+from .store import StaleMemory, Store
 
 OPERATIONS = ("observe", "ingest", "recall", "why", "derive", "forget", "verify_needed", "confirm")
 
@@ -62,7 +62,7 @@ def create_app(database: str, tokens: dict[str, str]) -> FastAPI:
             if tenant not in tenants:
                 store = Store.connect(database)  # one connection per tenant, used under its lock
                 stores.append(store)
-                tenants[tenant] = (MemoryTools(open_agent_memory(store, tenant)), threading.Lock())
+                tenants[tenant] = (MemoryTools.for_store(store, tenant), threading.Lock())
             return tenants[tenant]
 
     def endpoint(operation: str):
@@ -71,6 +71,8 @@ def create_app(database: str, tokens: dict[str, str]) -> FastAPI:
             with lock:
                 try:
                     return getattr(tools, operation)(**payload)
+                except StaleMemory as error:  # raced with another process; the next request reloads
+                    raise HTTPException(409, str(error)) from None
                 except (TypeError, ValueError) as error:
                     raise HTTPException(422, str(error)) from None
                 except KeyError as error:
