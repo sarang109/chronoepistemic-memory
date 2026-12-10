@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: setup test lint scenarios pilot ablations latency hazards bench
+.PHONY: setup test lint scenarios pilot ablations latency hazards bench e1 e2 e3 e4 e5
 
 setup:
 	python3 -m venv .venv
@@ -30,3 +30,21 @@ hazards:
 
 bench:
 	$(PY) -m cembench run
+
+# E1-E4 call a model: set CEM_LLM_*. Replies are cached in .cache/ and spend is capped by CEM_BUDGET_USD.
+e1:
+	$(PY) experiments/e1_staleness.py
+
+e2:
+	$(PY) experiments/e2_model_baselines.py
+
+e3:
+	$(PY) experiments/e3_forgetting.py
+
+# make e4 LME_DATA=longmemeval_s.json LME_JUDGE=evaluate_qa.py SPLIT=test
+SPLIT ?= dev
+e4:
+	$(PY) experiments/e4_longmemeval.py --data $(LME_DATA) --judge $(LME_JUDGE) --split $(SPLIT)
+
+e5:
+	$(PY) experiments/e5_model_free.py
