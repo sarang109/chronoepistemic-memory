@@ -1,0 +1,8 @@
+{
+ "judge": "gpt-6-luna",
+ "cases": 90,
+ "unreadable replies": 0,
+ "ours agrees with humans": 0.9333333333333333,
+ "published judge agrees with humans": 0.9777777777777777,
+ "released verdicts equal the published judge's": 0.9888888888888889
+}
