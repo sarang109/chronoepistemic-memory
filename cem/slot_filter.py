@@ -11,6 +11,10 @@ Generative model (the "slot process"):
         P(report = v | X = v) = rho_s
         P(report = v | X = u != v) = (1 - rho_s) / (D - 1)
 
+A source may also *deny* a value ("I no longer live in Seattle").  It answers
+the yes/no question "is X = v?" correctly with probability rho_s, so the
+likelihood of the denial is 1 - rho_s if X = v and rho_s otherwise.
+
 This single model contains the two most common production heuristics as limits
 (see Theorem 1 in the blueprint):
   * rho -> 1            : last-write-wins (supersession)
@@ -61,11 +65,13 @@ class SlotFilter:
             self.t = t
 
     # ----------------------------------------------------------- observation
-    def predictive(self, v, rho: float) -> float:
+    def predictive(self, v, rho: float, negated: bool = False) -> float:
         pv = self.p.get(v, self.r)
+        if negated:
+            return (1.0 - rho) * pv + rho * (1.0 - pv)
         return rho * pv + (1.0 - rho) / (self.D - 1) * (1.0 - pv)
 
-    def observe(self, t: float, v, rho: float, lam: float) -> float:
+    def observe(self, t: float, v, rho: float, lam: float, negated: bool = False) -> float:
         """Condition on a report; returns its predictive probability (for
         marginal-likelihood fitting of lam and rho)."""
         if not 0.0 <= rho <= 1.0:
@@ -74,11 +80,11 @@ class SlotFilter:
         self.advance(t, lam)
         if v not in self.p:
             self.p[v] = self.r
-        lik = self.predictive(v, rho)
-        w = (1.0 - rho) / (self.D - 1)
+        lik = self.predictive(v, rho, negated)
+        hit, miss = (1.0 - rho, rho) if negated else (rho, (1.0 - rho) / (self.D - 1))
         for u in self.p:
-            self.p[u] *= rho if u == v else w
-        self.r *= w
+            self.p[u] *= hit if u == v else miss
+        self.r *= miss
         z = sum(self.p.values()) + self.r * (self.D - len(self.p))
         for u in self.p:
             self.p[u] /= z
@@ -99,6 +105,8 @@ class SlotFilter:
         if not self.p:
             return None, self.prob(None, t, lam)
         v = max(self.p, key=self.p.get)
+        if self.p[v] < self.r:  # only denials seen: every unseen value is more probable
+            return None, self.prob(None, t, lam)
         return v, self.prob(v, t, lam)
 
     def distribution(self, t: float | None = None, lam: float = 0.0, top: int = 5):
