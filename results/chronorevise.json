@@ -1,0 +1,116 @@
+{
+ "1.0": {
+  "supersession": {
+   "T1 Brier": 0.22305121278073112,
+   "T1 AUROC": 0.5,
+   "T1 stale asserted": 0.22305121278073112,
+   "T2 current accuracy": 0.7881038218292501,
+   "T2 confidently wrong": 0.2118961781707499,
+   "T3 derived Brier": 0.23888888888888887,
+   "T3 collateral damage": 0.0,
+   "T4 leakage, sole support": 1.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "supersession + binary cascade": {
+   "T1 Brier": 0.22305121278073112,
+   "T1 AUROC": 0.5,
+   "T1 stale asserted": 0.22305121278073112,
+   "T2 current accuracy": 0.7881038218292501,
+   "T2 confidently wrong": 0.2118961781707499,
+   "T3 derived Brier": 0.11444444444444445,
+   "T3 collateral damage": 0.10953184070831129,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "supersession + learned expiry": {
+   "T1 Brier": 0.14505201771730555,
+   "T1 AUROC": 0.7737338290897205,
+   "T1 stale asserted": 0.20255507739965123,
+   "T2 current accuracy": 0.7881038218292501,
+   "T2 confidently wrong": 0.1926282641684868,
+   "T3 derived Brier": 0.12933333017661092,
+   "T3 collateral damage": 0.11251758045875693,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "SJR (learned rates)": {
+   "T1 Brier": 0.08776166451729371,
+   "T1 AUROC": 0.9022856045880968,
+   "T1 stale asserted": 0.07533840618921366,
+   "T2 current accuracy": 0.8643211143566397,
+   "T2 confidently wrong": 0.10804013929457996,
+   "T3 derived Brier": 0.04238157557741777,
+   "T3 collateral damage": 0.0208439039951645,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 0.0
+  },
+  "SJR (age-dependent law)": {
+   "T1 Brier": 0.08743227102103775,
+   "T1 AUROC": 0.9074415995458627,
+   "T1 stale asserted": 0.07575594272366042,
+   "T2 current accuracy": 0.8643193600168417,
+   "T2 confidently wrong": 0.10385516170627089,
+   "T3 derived Brier": 0.042061642737135654,
+   "T3 collateral damage": 0.02367503644814569,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 0.0
+  }
+ },
+ "0.5": {
+  "supersession": {
+   "T1 Brier": 0.1803140039732111,
+   "T1 AUROC": 0.5,
+   "T1 stale asserted": 0.1803140039732111,
+   "T2 current accuracy": 0.8185711627562904,
+   "T2 confidently wrong": 0.18142883724370965,
+   "T3 derived Brier": 0.14278719397363465,
+   "T3 collateral damage": 0.0,
+   "T4 leakage, sole support": 1.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "supersession + binary cascade": {
+   "T1 Brier": 0.1803140039732111,
+   "T1 AUROC": 0.5,
+   "T1 stale asserted": 0.1803140039732111,
+   "T2 current accuracy": 0.8185711627562904,
+   "T2 confidently wrong": 0.18142883724370965,
+   "T3 derived Brier": 0.11485875706214689,
+   "T3 collateral damage": 0.10877583772320615,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "supersession + learned expiry": {
+   "T1 Brier": 0.12916478997242156,
+   "T1 AUROC": 0.7641305168485344,
+   "T1 stale asserted": 0.17318435966265666,
+   "T2 current accuracy": 0.8185711627562904,
+   "T2 confidently wrong": 0.17471754776023374,
+   "T3 derived Brier": 0.12940562915065007,
+   "T3 collateral damage": 0.11262199156936,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 1.0
+  },
+  "SJR (learned rates)": {
+   "T1 Brier": 0.05056920640837725,
+   "T1 AUROC": 0.9480132946735039,
+   "T1 stale asserted": 0.038997278340825024,
+   "T2 current accuracy": 0.9241502827708787,
+   "T2 confidently wrong": 0.06830071204065348,
+   "T3 derived Brier": 0.03400500296911835,
+   "T3 collateral damage": 0.014305439869349644,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 0.0
+  },
+  "SJR (age-dependent law)": {
+   "T1 Brier": 0.05316276309163014,
+   "T1 AUROC": 0.9415136946884182,
+   "T1 stale asserted": 0.035642099791417844,
+   "T2 current accuracy": 0.914514468371211,
+   "T2 confidently wrong": 0.07794004249109303,
+   "T3 derived Brier": 0.03477380521965278,
+   "T3 collateral damage": 0.009305277350390133,
+   "T4 leakage, sole support": 0.0,
+   "T4 leakage, shared support": 0.0
+  }
+ }
+}
