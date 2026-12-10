@@ -34,6 +34,8 @@ class Node:
     label: str | None = None
     uncertain: bool = False
     payload: object = None
+    residual: float = 0.0    # change accumulated but not yet propagated to children
+    withheld: bool = False   # content may reflect erased data; re-materialise before showing it
 
 
 class JustificationGraph:
@@ -89,18 +91,27 @@ class JustificationGraph:
 
     def evaluate(self, nid: str, base_conf: Callable[[str], float]) -> float:
         """Lazy, time-indexed evaluation: base confidences supplied by caller
-        (e.g. slot filters advanced to query time).  Memoised per call."""
+        (e.g. slot filters advanced to query time).  Memoised per call and
+        iterative, so arbitrarily long derivation chains are safe."""
         memo: dict[str, float] = {}
-
-        def rec(k: str) -> float:
+        stack = [nid]
+        while stack:
+            k = stack[-1]
             if k in memo:
-                return memo[k]
+                stack.pop()
+                continue
             n = self.nodes[k]
-            v = base_conf(k) if n.base else self._eval(n, rec)
-            memo[k] = v
-            return v
-
-        return rec(nid)
+            if n.base:
+                memo[k] = base_conf(k)
+                stack.pop()
+                continue
+            pending = [p for prem, _ in n.justifications for p in prem if p not in memo]
+            if pending:
+                stack.extend(pending)
+                continue
+            memo[k] = self._eval(n, memo.__getitem__)
+            stack.pop()
+        return memo[nid]
 
     def _relabel(self, n: Node) -> None:
         old = n.label
@@ -126,7 +137,9 @@ class JustificationGraph:
 
     def propagate(self, changed: Iterable[str], eps: float = 0.0) -> list[str]:
         """Incremental re-evaluation of descendants in topological (rank) order.
-        With eps = 0 the result equals full recomputation (Theorem 5)."""
+        With eps = 0 the result equals full recomputation (Theorem 5).  With
+        eps > 0 each node accumulates the change it has not yet passed on, so
+        many small updates cannot drift without bound."""
         heap: list[tuple[int, str]] = []
         seen: set[str] = set()
         for c in changed:
@@ -141,10 +154,11 @@ class JustificationGraph:
             if n is None:
                 continue
             new = self._eval(n)
-            delta = abs(new - n.conf)
+            delta = abs(new - n.conf) + n.residual
             n.conf = new
             self._relabel(n)
             touched.append(k)
+            n.residual = 0.0 if delta > eps else delta
             if delta > eps:
                 for ch in self.children[k]:
                     if ch not in seen:
@@ -160,7 +174,11 @@ class JustificationGraph:
 
     # ------------------------------------------------------------- erasure
     def erase(self, nid: str) -> list[str]:
-        """Governed erasure with taint cascade. Returns every erased node id."""
+        """Governed erasure with taint cascade. Returns every erased node id.
+
+        A node that loses a justification but keeps another survives, but its
+        stored content was written while the erased support existed.  It and
+        everything derived from it is marked `withheld` until re-materialised."""
         erased: list[str] = []
         stack = [nid]
         dirty: set[str] = set()
@@ -184,12 +202,25 @@ class JustificationGraph:
                     stack.append(ch)
                 else:
                     dirty.add(ch)
-        for ch in [d for d in dirty if d in self.nodes]:
+        survivors = sorted((d for d in dirty if d in self.nodes), key=lambda k: self.nodes[k].rank)
+        for ch in survivors:
             n = self.nodes[ch]
             n.conf = self._eval(n)
             self._relabel(n)
-        self.propagate([d for d in dirty if d in self.nodes])
+        self.propagate(survivors)
+        for k in self.descendants(survivors) | set(survivors):
+            self.nodes[k].withheld = True
         return erased
+
+    def descendants(self, roots: Iterable[str]) -> set[str]:
+        out: set[str] = set()
+        stack = list(roots)
+        while stack:
+            for ch in self.children.get(stack.pop(), ()):
+                if ch not in out:
+                    out.add(ch)
+                    stack.append(ch)
+        return out
 
     def ancestors(self, nid: str) -> set[str]:
         out: set[str] = set()
