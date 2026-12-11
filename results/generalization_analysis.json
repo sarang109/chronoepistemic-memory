@@ -1,0 +1,1047 @@
+{
+ "development seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "test seeds": [
+  1600,
+  1601,
+  1602,
+  1603,
+  1604,
+  1605,
+  1606,
+  1607,
+  1608,
+  1609,
+  1610,
+  1611,
+  1612,
+  1613,
+  1614,
+  1615,
+  1616,
+  1617,
+  1618,
+  1619
+ ],
+ "users": 10,
+ "variant order": [
+  "original world",
+  "no dependencies",
+  "chain of three",
+  "one parent, four dependents",
+  "weaker links (x0.5)",
+  "certain links (strength 1)",
+  "facts change 4x faster",
+  "facts change 4x slower",
+  "sources less reliable (-0.15)",
+  "chain, faster, less reliable",
+  "unseen combination: change x2 speed, links x0.5, sources -0.15",
+  "unseen combination: change x2 speed, links x0.5, sources +0.00",
+  "unseen combination: change x2 speed, links certain, sources -0.15",
+  "unseen combination: change x2 speed, links certain, sources +0.00",
+  "unseen combination: change x0.5 speed, links x0.5, sources -0.15",
+  "unseen combination: change x0.5 speed, links x0.5, sources +0.00",
+  "unseen combination: change x0.5 speed, links certain, sources -0.15",
+  "unseen combination: change x0.5 speed, links certain, sources +0.00"
+ ],
+ "groups": {
+  "original world": "control",
+  "no dependencies": "structure",
+  "chain of three": "structure",
+  "one parent, four dependents": "structure",
+  "weaker links (x0.5)": "strength",
+  "certain links (strength 1)": "strength",
+  "facts change 4x faster": "dynamics",
+  "facts change 4x slower": "dynamics",
+  "sources less reliable (-0.15)": "sources",
+  "chain, faster, less reliable": "combined",
+  "unseen combination: change x2 speed, links x0.5, sources -0.15": "combination",
+  "unseen combination: change x2 speed, links x0.5, sources +0.00": "combination",
+  "unseen combination: change x2 speed, links certain, sources -0.15": "combination",
+  "unseen combination: change x2 speed, links certain, sources +0.00": "combination",
+  "unseen combination: change x0.5 speed, links x0.5, sources -0.15": "combination",
+  "unseen combination: change x0.5 speed, links x0.5, sources +0.00": "combination",
+  "unseen combination: change x0.5 speed, links certain, sources -0.15": "combination",
+  "unseen combination: change x0.5 speed, links certain, sources +0.00": "combination"
+ },
+ "changed tables": {
+  "original world": [],
+  "no dependencies": [
+   "depends"
+  ],
+  "chain of three": [
+   "depends"
+  ],
+  "one parent, four dependents": [
+   "depends"
+  ],
+  "weaker links (x0.5)": [
+   "depends"
+  ],
+  "certain links (strength 1)": [
+   "depends"
+  ],
+  "facts change 4x faster": [
+   "relations"
+  ],
+  "facts change 4x slower": [
+   "relations"
+  ],
+  "sources less reliable (-0.15)": [
+   "sources"
+  ],
+  "chain, faster, less reliable": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x2 speed, links x0.5, sources -0.15": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x2 speed, links x0.5, sources +0.00": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x2 speed, links certain, sources -0.15": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x2 speed, links certain, sources +0.00": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x0.5 speed, links x0.5, sources -0.15": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x0.5 speed, links x0.5, sources +0.00": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x0.5 speed, links certain, sources -0.15": [
+   "depends",
+   "relations",
+   "sources"
+  ],
+  "unseen combination: change x0.5 speed, links certain, sources +0.00": [
+   "depends",
+   "relations",
+   "sources"
+  ]
+ },
+ "variants": {
+  "original world": {
+   "group": "control",
+   "cost": {
+    "SJR, transferred": 1.3627777777777779,
+    "temporal Bayes, no dependencies, transferred": 1.5121527777777777,
+    "SJR, retuned": 1.363888888888889,
+    "temporal Bayes, no dependencies, retuned": 1.5121527777777777,
+    "latest-wins": 2.9027777777777777
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.04041666666666666,
+    "temporal Bayes, no dependencies, transferred": 0.05138888888888889,
+    "SJR, retuned": 0.04048611111111111,
+    "temporal Bayes, no dependencies, retuned": 0.05138888888888889,
+    "latest-wins": 0.2902777777777778
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.149375,
+    "ci95": [
+     -0.17,
+     -0.12798611111111113
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.1482638888888889,
+    "ci95": [
+     -0.16875000000000004,
+     -0.12680555555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.0011111111111111126,
+    "ci95": [
+     -0.002777777777777779,
+     0.00013888888888888656
+    ],
+    "p": 0.09038192361527694
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.54,
+    "ci95": [
+     -1.6108333333333333,
+     -1.4699305555555557
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "no dependencies": {
+   "group": "structure",
+   "cost": {
+    "SJR, transferred": 1.1926388888888888,
+    "temporal Bayes, no dependencies, transferred": 1.3065277777777777,
+    "SJR, retuned": 1.192986111111111,
+    "temporal Bayes, no dependencies, retuned": 1.3072916666666667,
+    "latest-wins": 2.660416666666667
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.043194444444444445,
+    "temporal Bayes, no dependencies, transferred": 0.04472222222222222,
+    "SJR, retuned": 0.043402777777777776,
+    "temporal Bayes, no dependencies, retuned": 0.04826388888888889,
+    "latest-wins": 0.2660416666666667
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.1138888888888889,
+    "ci95": [
+     -0.12555555555555553,
+     -0.10270833333333335
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.11430555555555558,
+    "ci95": [
+     -0.12666666666666668,
+     -0.10250000000000004
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.00034722222222222007,
+    "ci95": [
+     -0.003402777777777774,
+     0.0025694444444444475
+    ],
+    "p": 0.8210357928414317
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.4677777777777776,
+    "ci95": [
+     -1.5397916666666667,
+     -1.3968055555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "chain of three": {
+   "group": "structure",
+   "cost": {
+    "SJR, transferred": 1.524375,
+    "temporal Bayes, no dependencies, transferred": 1.5934027777777777,
+    "SJR, retuned": 1.5251388888888888,
+    "temporal Bayes, no dependencies, retuned": 1.6045833333333333,
+    "latest-wins": 3.15625
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.03881944444444444,
+    "temporal Bayes, no dependencies, transferred": 0.050347222222222224,
+    "SJR, retuned": 0.03875,
+    "temporal Bayes, no dependencies, retuned": 0.04743055555555555,
+    "latest-wins": 0.315625
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.06902777777777777,
+    "ci95": [
+     -0.08840277777777779,
+     -0.04958333333333332
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.07944444444444443,
+    "ci95": [
+     -0.09826388888888889,
+     -0.059583333333333294
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.0007638888888888899,
+    "ci95": [
+     -0.00416666666666667,
+     0.002430555555555558
+    ],
+    "p": 0.6750649870025994
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.631875,
+    "ci95": [
+     -1.6975694444444445,
+     -1.5665972222222222
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "one parent, four dependents": {
+   "group": "structure",
+   "cost": {
+    "SJR, transferred": 1.4247222222222222,
+    "temporal Bayes, no dependencies, transferred": 1.5796527777777778,
+    "SJR, retuned": 1.4226388888888888,
+    "temporal Bayes, no dependencies, retuned": 1.5794444444444444,
+    "latest-wins": 3.0659722222222223
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.043541666666666666,
+    "temporal Bayes, no dependencies, transferred": 0.053125,
+    "SJR, retuned": 0.043472222222222225,
+    "temporal Bayes, no dependencies, retuned": 0.05340277777777778,
+    "latest-wins": 0.30659722222222224
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.15493055555555557,
+    "ci95": [
+     -0.1767361111111111,
+     -0.1334027777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.15680555555555556,
+    "ci95": [
+     -0.17819444444444443,
+     -0.1357638888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.0020833333333333316,
+    "ci95": [
+     -0.002916666666666662,
+     0.007152777777777787
+    ],
+    "p": 0.41991601679664065
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.6412499999999999,
+    "ci95": [
+     -1.7086805555555555,
+     -1.5709027777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "weaker links (x0.5)": {
+   "group": "strength",
+   "cost": {
+    "SJR, transferred": 1.3284027777777778,
+    "temporal Bayes, no dependencies, transferred": 1.4313888888888888,
+    "SJR, retuned": 1.3122916666666666,
+    "temporal Bayes, no dependencies, retuned": 1.4288888888888889,
+    "latest-wins": 2.7680555555555557
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.043611111111111114,
+    "temporal Bayes, no dependencies, transferred": 0.050416666666666665,
+    "SJR, retuned": 0.043819444444444446,
+    "temporal Bayes, no dependencies, retuned": 0.05361111111111111,
+    "latest-wins": 0.2768055555555556
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.10298611111111113,
+    "ci95": [
+     -0.12277777777777779,
+     -0.08333333333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.11659722222222223,
+    "ci95": [
+     -0.13458333333333336,
+     -0.0985416666666667
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.016111111111111114,
+    "ci95": [
+     0.008194444444444459,
+     0.024166666666666663
+    ],
+    "p": 0.0007998400319936012
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.4396527777777777,
+    "ci95": [
+     -1.5162499999999999,
+     -1.3636805555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "certain links (strength 1)": {
+   "group": "strength",
+   "cost": {
+    "SJR, transferred": 1.3502083333333332,
+    "temporal Bayes, no dependencies, transferred": 1.4945833333333334,
+    "SJR, retuned": 1.3532638888888888,
+    "temporal Bayes, no dependencies, retuned": 1.4971527777777778,
+    "latest-wins": 2.902083333333333
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.041180555555555554,
+    "temporal Bayes, no dependencies, transferred": 0.050694444444444445,
+    "SJR, retuned": 0.04145833333333333,
+    "temporal Bayes, no dependencies, retuned": 0.050138888888888886,
+    "latest-wins": 0.29020833333333335
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.14437500000000003,
+    "ci95": [
+     -0.16083333333333333,
+     -0.1282638888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.1438888888888889,
+    "ci95": [
+     -0.1604166666666667,
+     -0.12770833333333337
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.003055555555555553,
+    "ci95": [
+     -0.007291666666666672,
+     0.0009722222222222308
+    ],
+    "p": 0.13597280543891221
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.551875,
+    "ci95": [
+     -1.6214583333333332,
+     -1.4804861111111112
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "facts change 4x faster": {
+   "group": "dynamics",
+   "cost": {
+    "SJR, transferred": 2.114236111111111,
+    "temporal Bayes, no dependencies, transferred": 2.2135416666666665,
+    "SJR, retuned": 2.1109722222222222,
+    "temporal Bayes, no dependencies, retuned": 2.2202083333333333,
+    "latest-wins": 4.460416666666666
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.042986111111111114,
+    "temporal Bayes, no dependencies, transferred": 0.05736111111111111,
+    "SJR, retuned": 0.042638888888888886,
+    "temporal Bayes, no dependencies, retuned": 0.049930555555555554,
+    "latest-wins": 0.44604166666666667
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.09930555555555555,
+    "ci95": [
+     -0.11930555555555555,
+     -0.08041666666666664
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.10923611111111112,
+    "ci95": [
+     -0.12923611111111113,
+     -0.09076388888888891
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.0032638888888888956,
+    "ci95": [
+     0.0006250000000000034,
+     0.006319444444444461
+    ],
+    "p": 0.011597680463907219
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.3461805555555557,
+    "ci95": [
+     -2.438819444444445,
+     -2.254652777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "facts change 4x slower": {
+   "group": "dynamics",
+   "cost": {
+    "SJR, transferred": 0.69375,
+    "temporal Bayes, no dependencies, transferred": 0.8226388888888889,
+    "SJR, retuned": 0.6930555555555555,
+    "temporal Bayes, no dependencies, retuned": 0.8036111111111112,
+    "latest-wins": 1.9520833333333334
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.02784722222222222,
+    "temporal Bayes, no dependencies, transferred": 0.031041666666666665,
+    "SJR, retuned": 0.027916666666666666,
+    "temporal Bayes, no dependencies, retuned": 0.042708333333333334,
+    "latest-wins": 0.19520833333333334
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.1288888888888889,
+    "ci95": [
+     -0.14590277777777777,
+     -0.11215277777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.11055555555555556,
+    "ci95": [
+     -0.12763888888888889,
+     -0.09388888888888888
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.0006944444444444443,
+    "ci95": [
+     -0.0020833333333333355,
+     0.0035416666666666643
+    ],
+    "p": 0.6422715456908619
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.2583333333333333,
+    "ci95": [
+     -1.32375,
+     -1.1947916666666667
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "sources less reliable (-0.15)": {
+   "group": "sources",
+   "cost": {
+    "SJR, transferred": 1.8507638888888889,
+    "temporal Bayes, no dependencies, transferred": 1.87875,
+    "SJR, retuned": 1.6252777777777778,
+    "temporal Bayes, no dependencies, retuned": 1.705138888888889,
+    "latest-wins": 4.048611111111111
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.05125,
+    "temporal Bayes, no dependencies, transferred": 0.06256944444444444,
+    "SJR, retuned": 0.04652777777777778,
+    "temporal Bayes, no dependencies, retuned": 0.0525,
+    "latest-wins": 0.4048611111111111
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.02798611111111111,
+    "ci95": [
+     -0.052847222222222205,
+     -0.0027083333333333265
+    ],
+    "p": 0.028794241151769647
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.0798611111111111,
+    "ci95": [
+     -0.10055555555555555,
+     -0.05944444444444443
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.22548611111111108,
+    "ci95": [
+     0.18874999999999995,
+     0.2621527777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.1978472222222223,
+    "ci95": [
+     -2.2700694444444443,
+     -2.124236111111111
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "chain, faster, less reliable": {
+   "group": "combined",
+   "cost": {
+    "SJR, transferred": 2.569027777777778,
+    "temporal Bayes, no dependencies, transferred": 2.604791666666667,
+    "SJR, retuned": 2.4494444444444445,
+    "temporal Bayes, no dependencies, retuned": 2.502291666666667,
+    "latest-wins": 5.409027777777778
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.04513888888888889,
+    "temporal Bayes, no dependencies, transferred": 0.06138888888888889,
+    "SJR, retuned": 0.04173611111111111,
+    "temporal Bayes, no dependencies, retuned": 0.04972222222222222,
+    "latest-wins": 0.5409027777777777
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.035763888888888866,
+    "ci95": [
+     -0.05249999999999996,
+     -0.01909722222222218
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.05284722222222224,
+    "ci95": [
+     -0.07138888888888889,
+     -0.03444444444444446
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.11958333333333337,
+    "ci95": [
+     0.09222222222222226,
+     0.14638888888888893
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.8400000000000003,
+    "ci95": [
+     -2.927222222222222,
+     -2.754375
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x2 speed, links x0.5, sources -0.15": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 2.2513194444444444,
+    "temporal Bayes, no dependencies, transferred": 2.2867361111111113,
+    "SJR, retuned": 2.017986111111111,
+    "temporal Bayes, no dependencies, retuned": 2.096041666666667,
+    "latest-wins": 4.707638888888889
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.05708333333333333,
+    "temporal Bayes, no dependencies, transferred": 0.07236111111111111,
+    "SJR, retuned": 0.04861111111111111,
+    "temporal Bayes, no dependencies, retuned": 0.05527777777777778,
+    "latest-wins": 0.47076388888888887
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.03541666666666665,
+    "ci95": [
+     -0.05847222222222218,
+     -0.012222222222222221
+    ],
+    "p": 0.0023995200959808036
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.07805555555555553,
+    "ci95": [
+     -0.09965277777777777,
+     -0.056597222222222195
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.23333333333333334,
+    "ci95": [
+     0.20020833333333332,
+     0.26743055555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.4563194444444445,
+    "ci95": [
+     -2.52875,
+     -2.3827777777777777
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x2 speed, links x0.5, sources +0.00": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 1.7046527777777778,
+    "temporal Bayes, no dependencies, transferred": 1.800625,
+    "SJR, retuned": 1.6952083333333334,
+    "temporal Bayes, no dependencies, retuned": 1.8288194444444446,
+    "latest-wins": 3.4972222222222222
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.045,
+    "temporal Bayes, no dependencies, transferred": 0.056666666666666664,
+    "SJR, retuned": 0.04708333333333333,
+    "temporal Bayes, no dependencies, retuned": 0.05416666666666667,
+    "latest-wins": 0.3497222222222222
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.09597222222222221,
+    "ci95": [
+     -0.11631944444444445,
+     -0.07645833333333334
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.1336111111111111,
+    "ci95": [
+     -0.15375,
+     -0.11291666666666665
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.009444444444444443,
+    "ci95": [
+     -0.000555555555555572,
+     0.019444444444444448
+    ],
+    "p": 0.0623875224955009
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.7925694444444444,
+    "ci95": [
+     -1.871875,
+     -1.7152083333333332
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x2 speed, links certain, sources -0.15": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 2.227847222222222,
+    "temporal Bayes, no dependencies, transferred": 2.2570833333333336,
+    "SJR, retuned": 2.071875,
+    "temporal Bayes, no dependencies, retuned": 2.162847222222222,
+    "latest-wins": 4.790972222222222
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.050069444444444444,
+    "temporal Bayes, no dependencies, transferred": 0.06333333333333334,
+    "SJR, retuned": 0.04548611111111111,
+    "temporal Bayes, no dependencies, retuned": 0.053125,
+    "latest-wins": 0.47909722222222223
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.029236111111111112,
+    "ci95": [
+     -0.049027777777777774,
+     -0.009513888888888898
+    ],
+    "p": 0.003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.09097222222222222,
+    "ci95": [
+     -0.11687499999999999,
+     -0.06576388888888887
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.1559722222222222,
+    "ci95": [
+     0.12277777777777782,
+     0.18798611111111108
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.563125,
+    "ci95": [
+     -2.6468055555555554,
+     -2.477847222222222
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x2 speed, links certain, sources +0.00": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 1.7309027777777777,
+    "temporal Bayes, no dependencies, transferred": 1.8722222222222222,
+    "SJR, retuned": 1.7326388888888888,
+    "temporal Bayes, no dependencies, retuned": 1.889375,
+    "latest-wins": 3.6354166666666665
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.045208333333333336,
+    "temporal Bayes, no dependencies, transferred": 0.058680555555555555,
+    "SJR, retuned": 0.04541666666666667,
+    "temporal Bayes, no dependencies, retuned": 0.05472222222222222,
+    "latest-wins": 0.36354166666666665
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.14131944444444447,
+    "ci95": [
+     -0.1607638888888889,
+     -0.1220138888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.1567361111111111,
+    "ci95": [
+     -0.17715277777777777,
+     -0.13680555555555554
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.0017361111111111086,
+    "ci95": [
+     -0.006319444444444456,
+     0.0027083333333333477
+    ],
+    "p": 0.4331133773245351
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.9045138888888888,
+    "ci95": [
+     -1.989375,
+     -1.8173611111111112
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x0.5 speed, links x0.5, sources -0.15": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 1.525486111111111,
+    "temporal Bayes, no dependencies, transferred": 1.5121527777777777,
+    "SJR, retuned": 1.2263194444444445,
+    "temporal Bayes, no dependencies, retuned": 1.3117361111111112,
+    "latest-wins": 3.642361111111111
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.05,
+    "temporal Bayes, no dependencies, transferred": 0.05388888888888889,
+    "SJR, retuned": 0.04548611111111111,
+    "temporal Bayes, no dependencies, retuned": 0.050625,
+    "latest-wins": 0.3642361111111111
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": 0.013333333333333324,
+    "ci95": [
+     -0.01090277777777778,
+     0.03701388888888887
+    ],
+    "p": 0.2979404119176165
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.08541666666666667,
+    "ci95": [
+     -0.1025,
+     -0.06833333333333334
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.29916666666666664,
+    "ci95": [
+     0.26305555555555554,
+     0.334375
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.116875,
+    "ci95": [
+     -2.1940277777777775,
+     -2.0391666666666666
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": false
+  },
+  "unseen combination: change x0.5 speed, links x0.5, sources +0.00": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 0.9697222222222223,
+    "temporal Bayes, no dependencies, transferred": 1.0716666666666668,
+    "SJR, retuned": 0.9540277777777778,
+    "temporal Bayes, no dependencies, retuned": 1.053125,
+    "latest-wins": 2.295138888888889
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.03763888888888889,
+    "temporal Bayes, no dependencies, transferred": 0.041527777777777775,
+    "SJR, retuned": 0.03847222222222222,
+    "temporal Bayes, no dependencies, retuned": 0.04756944444444444,
+    "latest-wins": 0.22951388888888888
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.10194444444444443,
+    "ci95": [
+     -0.11826388888888889,
+     -0.08631944444444443
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.09909722222222221,
+    "ci95": [
+     -0.11368055555555555,
+     -0.08493055555555554
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.01569444444444444,
+    "ci95": [
+     0.0067361111111111155,
+     0.024513888888888894
+    ],
+    "p": 0.0011997600479904018
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.3254166666666667,
+    "ci95": [
+     -1.3876388888888889,
+     -1.2631249999999998
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  },
+  "unseen combination: change x0.5 speed, links certain, sources -0.15": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 1.552638888888889,
+    "temporal Bayes, no dependencies, transferred": 1.5755555555555556,
+    "SJR, retuned": 1.3047916666666666,
+    "temporal Bayes, no dependencies, retuned": 1.3878472222222222,
+    "latest-wins": 3.6729166666666666
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.04819444444444444,
+    "temporal Bayes, no dependencies, transferred": 0.05423611111111111,
+    "SJR, retuned": 0.04597222222222222,
+    "temporal Bayes, no dependencies, retuned": 0.050972222222222224,
+    "latest-wins": 0.3672916666666667
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.02291666666666666,
+    "ci95": [
+     -0.04666666666666667,
+     0.0013888888888888896
+    ],
+    "p": 0.06598680263947211
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.08305555555555554,
+    "ci95": [
+     -0.10437499999999998,
+     -0.06222222222222221
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": 0.24784722222222225,
+    "ci95": [
+     0.21493055555555557,
+     0.2801388888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -2.120277777777778,
+    "ci95": [
+     -2.201041666666667,
+     -2.0360416666666667
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": false
+  },
+  "unseen combination: change x0.5 speed, links certain, sources +0.00": {
+   "group": "combination",
+   "cost": {
+    "SJR, transferred": 1.0119444444444445,
+    "temporal Bayes, no dependencies, transferred": 1.1592361111111111,
+    "SJR, retuned": 1.0145833333333334,
+    "temporal Bayes, no dependencies, retuned": 1.1559722222222222,
+    "latest-wins": 2.377083333333333
+   },
+   "wrong acts": {
+    "SJR, transferred": 0.03625,
+    "temporal Bayes, no dependencies, transferred": 0.042569444444444444,
+    "SJR, retuned": 0.036180555555555556,
+    "temporal Bayes, no dependencies, retuned": 0.04826388888888889,
+    "latest-wins": 0.23770833333333333
+   },
+   "SJR minus no dependency tracking, transferred": {
+    "difference": -0.14729166666666668,
+    "ci95": [
+     -0.16423611111111114,
+     -0.12972222222222224
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking, retuned": {
+    "difference": -0.14138888888888887,
+    "ci95": [
+     -0.16034722222222222,
+     -0.12215277777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "cost of transfer": {
+    "difference": -0.00263888888888889,
+    "ci95": [
+     -0.0056944444444444456,
+     0.0002777777777777777
+    ],
+    "p": 0.07838432313537293
+   },
+   "SJR minus latest-wins, transferred": {
+    "difference": -1.365138888888889,
+    "ci95": [
+     -1.4325,
+     -1.2964583333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "carries over": true
+  }
+ },
+ "carry over": 16
+}
