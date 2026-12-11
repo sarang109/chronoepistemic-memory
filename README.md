@@ -123,31 +123,31 @@ pipeline.ingest("We just relocated, so I'm in Porto these days.", "user_direct",
 
 ## Results
 
-**Real data.** How often an unchallenged fact is still true, scored on held-out Wikidata, PyPI, npm and git-history records (Brier score, lower is better):
+**Real data.** Does a confirmed value still hold h days later? Wikidata, PyPI, npm and git history, scored at fixed horizons from 1 day to 3 years, counting only queries whose record was watched that long (Brier score, lower is better; [full tables](results/real_hazards.md)):
 
-| Source | Trust the last value | Best single confidence | SJR, age-dependent |
-|---|---|---|---|
-| Football club head coach | 0.173 | 0.143 | **0.094** |
-| Company chief executive | 0.106 | 0.095 | **0.050** |
-| City head of government | 0.119 | 0.105 | **0.057** |
-| Latest PyPI version | 0.298 | 0.210 | **0.161** |
-| Latest npm version | 0.327 | 0.221 | **0.184** |
-| Repository dependency constraint | 0.163 | 0.136 | **0.090** |
+| Source | Trust the last value | Best single confidence | Kaplan–Meier | SJR, age-dependent | SJR, later time held out |
+|---|---|---|---|---|---|
+| Football club head coach | 0.175 | 0.144 | 0.101 | 0.101 | 0.110 |
+| Company chief executive | 0.026 | 0.026 | 0.024 | 0.024 | 0.021 |
+| City head of government | 0.065 | 0.061 | 0.052 | 0.052 | 0.040 |
+| Latest PyPI version | 0.548 | 0.248 | 0.121 | 0.121 | 0.117 |
+| Latest npm version | 0.580 | 0.245 | 0.138 | 0.138 | 0.128 |
+| Repository dependency constraint | 0.164 | 0.137 | 0.099 | 0.099 | 0.092 |
 
-A constant change rate does about as well as the age-dependent law on some sources, and slightly better on chief executives ([full table](results/real_hazards.md)).
+Knowing the age of a fact matters. **SJR's duration law is no better than Kaplan–Meier**, the standard survival estimate: the two tie on every source and both splits. For chief executives there is little to gain over trusting the last value, because few change within the horizons. An earlier version of this table dropped censored queries with unknown outcomes, which kept too many changes.
 
-**Against language models.** The same question put to `gpt-6-luna`, given only the kind of fact and the days since it was confirmed ([full table](results/e1_staleness.md), 600 held-out cases per source):
+**Against language models.** The same question put to a model that is given only the kind of fact and the days since it was confirmed, slots held out ([full tables](results/e1_staleness.md)):
 
-| Source | SJR, fitted | Model | Model told the half-life |
-|---|---|---|---|
-| Football club head coach | **0.095** | 0.112 | 0.098 |
-| Company chief executive | **0.045** | 0.073 | **0.045** |
-| City head of government | **0.049** | 0.059 | **0.049** |
-| Latest PyPI version | **0.145** | 0.150 | 0.146 |
-| Latest npm version | **0.207** | 0.208 | 0.215 |
-| Repository dependency constraint | 0.083 | 0.086 | **0.082** |
+| Source | SJR, fitted | `gpt-6-luna` | `gpt-6-luna` told the half-life | `gpt-6.1-terra` |
+|---|---|---|---|---|
+| Football club head coach | 0.101 | 0.111 | 0.102 | 0.107 |
+| Company chief executive | **0.028** | 0.044 | 0.029 | 0.036 |
+| City head of government | **0.056** | 0.065 | 0.056 | 0.058 |
+| Latest PyPI version | 0.115 | 0.114 | 0.277 | 0.115 |
+| Latest npm version | 0.132 | 0.146 | 0.136 | 0.142 |
+| Repository dependency constraint | 0.094 | 0.100 | 0.095 | 0.118 |
 
-The margin is small. After correction for multiple tests it is significant only against the plain model on head coaches, and against the told model on npm. The model already has good priors, and being told the half-life closes most of the gap.
+Margins are small. After correction for multiple tests the fitted law beats the plain small model on chief executives and heads of government (also when later time is held out) and is level with it on most of the rest. Telling the model a half-life usually helps, and hurts badly where the half-life is a few days.
 
 **Memory over time, simulated.** Model memories on `cembench`, at two ways facts age ([full table](results/e2_model_baselines.md)):
 

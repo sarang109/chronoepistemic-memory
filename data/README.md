@@ -1,7 +1,9 @@
 # Data
 
 `real_spells.json.gz` holds the validity spells behind `results/real_hazards.*`: for each source, rows of
-`[slot id, start day (days since 1970-01-01), length in days, ended by a change]`.  Retrieved 10 December 2026.
+`[slot id, start day (days since 1970-01-01), length in days, ended by a change, value code]`.  Two rows of a slot
+have the same value code if they had the same value, so a value that returns can be told from one that never changed;
+the values are not stored.  Retrieved 10 December 2026.
 
 | Source | Origin |
 |---|---|
