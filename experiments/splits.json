@@ -1170,5 +1170,37 @@
    1538,
    1539
   ]
+ },
+ "generalization": {
+  "note": "variants are retuned on the benchmark's development seeds 0-4 under each variant's own world; the test seeds are new and scored once",
+  "development seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "test seeds": [
+   1600,
+   1601,
+   1602,
+   1603,
+   1604,
+   1605,
+   1606,
+   1607,
+   1608,
+   1609,
+   1610,
+   1611,
+   1612,
+   1613,
+   1614,
+   1615,
+   1616,
+   1617,
+   1618,
+   1619
+  ]
  }
 }

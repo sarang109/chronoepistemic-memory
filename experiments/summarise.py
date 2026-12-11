@@ -100,7 +100,72 @@ def tables(results: str = RESULTS) -> dict[str, Callable[[], tuple[dict, str]]]:
             meta = {k: v for k, v in saved.items() if k in e11_toolsandbox.META}
             return with_markdown(e11_toolsandbox, e11_toolsandbox.summarise(e11_toolsandbox.load_decisions(path), meta))
         found[name] = toolsandbox
+    found.update(local_tables(results))
     return dict(sorted(found.items()))
+
+
+def local_tables(results: str) -> dict[str, Callable[[], tuple[dict, str]]]:
+    """The experiments that need no model: each rebuilds its summary from its saved rows."""
+    from experiments import (
+        calibration_benchmark,
+        continuous_shock,
+        coupled_hmm_baseline,
+        dependency_robustness,
+        e11_uncertainty,
+        generalization_analysis,
+        justification_graph_benchmark,
+        verification_policy_benchmark,
+    )
+    found: dict[str, Callable] = {}
+
+    def has(name: str) -> bool:
+        return os.path.exists(os.path.join(results, name + ".csv.gz")) and os.path.exists(os.path.join(results, name + ".json"))
+
+    def saved(name: str) -> dict:
+        return read_json(os.path.join(results, name + ".json"))
+
+    def rows_of(module, name: str) -> list[dict]:
+        return module.load(os.path.join(results, name + ".csv.gz"))
+
+    def done(module, summary: dict) -> tuple[dict, str]:
+        return summary, module.markdown(summary)
+
+    if has("justification_graph_benchmark"):
+        found["justification_graph_benchmark"] = lambda: done(justification_graph_benchmark, justification_graph_benchmark.summarise(
+            rows_of(justification_graph_benchmark, "justification_graph_benchmark")))
+    if has("coupled_hmm_baseline"):
+        found["coupled_hmm_baseline"] = lambda: done(coupled_hmm_baseline, coupled_hmm_baseline.summarise(
+            rows_of(coupled_hmm_baseline, "coupled_hmm_baseline"),
+            {k: v for k, v in saved("coupled_hmm_baseline").items() if k not in ("cells", "comparisons")}))
+    if has("verification_policy_benchmark"):
+        found["verification_policy_benchmark"] = lambda: done(verification_policy_benchmark, verification_policy_benchmark.summarise(
+            rows_of(verification_policy_benchmark, "verification_policy_benchmark"),
+            {k: v for k, v in saved("verification_policy_benchmark").items() if k != "settings"}))
+    for name in ("continuous_shock", "continuous_shock_dev"):
+        if has(name):
+            found[name] = lambda name=name: done(continuous_shock, continuous_shock.summarise(
+                rows_of(continuous_shock, name),
+                {k: saved(name)[k] for k in ("split", "slot seeds", "decision seeds", "users")}))
+    if has("calibration_benchmark") and has("coupled_hmm_baseline"):
+        found["calibration_benchmark"] = lambda: done(calibration_benchmark, calibration_benchmark.summarise(
+            rows_of(calibration_benchmark, "calibration_benchmark"), rows_of(coupled_hmm_baseline, "coupled_hmm_baseline"),
+            {k: saved("calibration_benchmark")[k] for k in ("test seeds", "recalibration seeds")}))
+    if has("dependency_robustness"):
+        found["dependency_robustness"] = lambda: done(dependency_robustness, dependency_robustness.summarise(
+            rows_of(dependency_robustness, "dependency_robustness"),
+            {k: v for k, v in saved("dependency_robustness").items() if k not in ("levels", "boundaries")}))
+    if has("generalization_analysis"):
+        found["generalization_analysis"] = lambda: done(generalization_analysis, generalization_analysis.summarise(
+            rows_of(generalization_analysis, "generalization_analysis"),
+            {k: v for k, v in saved("generalization_analysis").items() if k not in ("variants", "carry over")}))
+    counts = os.path.join(results, "e11_uncertainty_gpt-6-luna_counts.csv.gz")
+    if os.path.exists(counts) and os.path.exists(os.path.join(results, "e11_rollouts_gpt-6-luna.jsonl")):
+        def uncertainty():
+            _, rollouts, lines = e11_toolsandbox.load_table("gpt-6-luna")
+            return done(e11_uncertainty, e11_uncertainty.summarise(
+                e11_uncertainty.load(counts), e11_uncertainty.cases(rollouts, lines), lines))
+        found["e11_uncertainty_gpt-6-luna"] = uncertainty
+    return found
 
 
 def repeats(paths: list[str]) -> str:

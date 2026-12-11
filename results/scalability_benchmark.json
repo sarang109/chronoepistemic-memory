@@ -1,0 +1,659 @@
+{
+ "hardware": {
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.14.7",
+  "cores": 8,
+  "cpu": "Apple M2",
+  "memory gigabytes": 16.0
+ },
+ "repeats": 3,
+ "calls per repetition": 200,
+ "results": {
+  "records": {
+   "100": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.007291033398360014,
+      "p95 milliseconds": 0.009541981853544712,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009999494068324566,
+      "p95 milliseconds": 0.0010840012691915035,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.044584041461348534,
+      "p95 milliseconds": 0.06691599264740944,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 1.1172089725732803,
+      "p95 milliseconds": 1.139041967689991,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 0.475136
+   },
+   "1000": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.007999944500625134,
+      "p95 milliseconds": 0.009125040378421545,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0010830117389559746,
+      "p95 milliseconds": 0.001207983586937189,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.05508301546797156,
+      "p95 milliseconds": 0.06495800334960222,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 5.248666973784566,
+      "p95 milliseconds": 5.2603340009227395,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 1.6384
+   },
+   "10000": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.008124974556267262,
+      "p95 milliseconds": 0.009457988198846579,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0010830117389559746,
+      "p95 milliseconds": 0.0012500095181167126,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.055957993026822805,
+      "p95 milliseconds": 0.06616697646677494,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 50.28629198204726,
+      "p95 milliseconds": 50.41033303132281,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 11.780096
+   },
+   "100000": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.008333008736371994,
+      "p95 milliseconds": 0.009750016033649445,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0010830117389559746,
+      "p95 milliseconds": 0.0012080417945981026,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.05529099144041538,
+      "p95 milliseconds": 0.07033301517367363,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 545.3691669972613,
+      "p95 milliseconds": 563.0927089951001,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 133.136384
+   }
+  },
+  "slots": {
+   "10": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.008124974556267262,
+      "p95 milliseconds": 0.009957992006093264,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0010830117389559746,
+      "p95 milliseconds": 0.001208973117172718,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.005417037755250931,
+      "p95 milliseconds": 0.009790994226932526,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 1.9396250136196613,
+      "p95 milliseconds": 1.9544159877113998,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 0.557056
+   },
+   "100": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.008041039109230042,
+      "p95 milliseconds": 0.009334005881100893,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0010830117389559746,
+      "p95 milliseconds": 0.001207983586937189,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.05437503568828106,
+      "p95 milliseconds": 0.06491603562608361,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 9.968957980163395,
+      "p95 milliseconds": 9.97762504266575,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 2.719744
+   },
+   "1000": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.008333998266607523,
+      "p95 milliseconds": 0.00962504418566823,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0011249794624745846,
+      "p95 milliseconds": 0.0012919772416353226,
+      "calls": 600
+     },
+     "verification scan": {
+      "median milliseconds": 0.7629169849678874,
+      "p95 milliseconds": 0.9106670040637255,
+      "calls": 15
+     },
+     "full replay": {
+      "median milliseconds": 94.38404196407646,
+      "p95 milliseconds": 95.40233301231638,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 24.1664
+   }
+  },
+  "implication chain": {
+   "1": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.011124997399747372,
+      "p95 milliseconds": 0.012832984793931246,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009579816833138466,
+      "p95 milliseconds": 0.0010830117389559746,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 0.753664
+   },
+   "2": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.012249976862221956,
+      "p95 milliseconds": 0.013750046491622925,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009579816833138466,
+      "p95 milliseconds": 0.00104197533801198,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 1.130496
+   },
+   "4": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.015249999705702066,
+      "p95 milliseconds": 0.01675001112744212,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009579816833138466,
+      "p95 milliseconds": 0.00104197533801198,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 1.654784
+   },
+   "6": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.019584025721997023,
+      "p95 milliseconds": 0.021499989088624716,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009579816833138466,
+      "p95 milliseconds": 0.00104197533801198,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 2.21184
+   },
+   "8": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.025374989490956068,
+      "p95 milliseconds": 0.028292008209973574,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009579816833138466,
+      "p95 milliseconds": 0.0010420335456728935,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 2.736128
+   },
+   "10": {
+    "operations": {
+     "insert": {
+      "median milliseconds": 0.03229198046028614,
+      "p95 milliseconds": 0.03612501313909888,
+      "calls": 600
+     },
+     "query": {
+      "median milliseconds": 0.0009170034900307655,
+      "p95 milliseconds": 0.0010830117389559746,
+      "calls": 600
+     }
+    },
+    "peak megabytes": 3.2768
+   }
+  },
+  "conclusion depth": {
+   "1": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.02358300844207406,
+      "p95 milliseconds": 0.032625044696033,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 1.2794585200026631,
+      "p95 milliseconds": 1.4113749493844807,
+      "calls": 150
+     },
+     "worlds needed": 3.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.475136
+   },
+   "2": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.07633300265297294,
+      "p95 milliseconds": 0.09420799324288964,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 4.785375029314309,
+      "p95 milliseconds": 5.168875039089471,
+      "calls": 150
+     },
+     "worlds needed": 9.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.57344
+   },
+   "4": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.8697294979356229,
+      "p95 milliseconds": 1.0136669734492898,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 75.4942080238834,
+      "p95 milliseconds": 78.71891598915681,
+      "calls": 150
+     },
+     "worlds needed": 81.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.638976
+   },
+   "6": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 10.939916537608951,
+      "p95 milliseconds": 11.111542000435293,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 1345.7844170043245,
+      "p95 milliseconds": 1356.3879590365104,
+      "calls": 45
+     },
+     "worlds needed": 729.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.704512
+   },
+   "8": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.10379200102761388,
+      "p95 milliseconds": 0.11345901293680072,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 26.637875474989414,
+      "p95 milliseconds": 26.99283300898969,
+      "calls": 150
+     },
+     "worlds needed": 6561.0,
+     "exact": 0.0
+    },
+    "peak megabytes": 0.344064
+   },
+   "10": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.1311670057475567,
+      "p95 milliseconds": 0.14212500536814332,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 40.66666652215645,
+      "p95 milliseconds": 41.11916699912399,
+      "calls": 150
+     },
+     "worlds needed": 59049.0,
+     "exact": 0.0
+    },
+    "peak megabytes": 0.344064
+   }
+  },
+  "alternatives, one shared premise": {
+   "1": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.01387501833960414,
+      "p95 milliseconds": 0.019000028260052204,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 0.4676664830185473,
+      "p95 milliseconds": 0.8185419719666243,
+      "calls": 90
+     },
+     "worlds needed": 1.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.458752
+   },
+   "2": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.02304196823388338,
+      "p95 milliseconds": 0.03083399496972561,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 0.9261665109079331,
+      "p95 milliseconds": 1.178791979327798,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.475136
+   },
+   "5": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.04083302337676287,
+      "p95 milliseconds": 0.05054200300946832,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 2.7022919966839254,
+      "p95 milliseconds": 2.9317080043256283,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.557056
+   },
+   "10": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.0712500186637044,
+      "p95 milliseconds": 0.08299999171867967,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 7.025958504527807,
+      "p95 milliseconds": 7.213875011075288,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.606208
+   },
+   "20": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.1319579896517098,
+      "p95 milliseconds": 0.15416700625792146,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 21.553291502641514,
+      "p95 milliseconds": 22.04954100307077,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.868352
+   },
+   "50": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.30587497167289257,
+      "p95 milliseconds": 0.3735420177690685,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 109.15529151679948,
+      "p95 milliseconds": 110.93529197387397,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 1.998848
+   }
+  },
+  "alternatives, dense overlap": {
+   "1": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.017209036741405725,
+      "p95 milliseconds": 0.0213750172406435,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 0.7905620150268078,
+      "p95 milliseconds": 1.120583969168365,
+      "calls": 90
+     },
+     "worlds needed": 1.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.442368
+   },
+   "2": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.027541012968868017,
+      "p95 milliseconds": 0.033374992199242115,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 1.5317294746637344,
+      "p95 milliseconds": 2.2113749873824418,
+      "calls": 90
+     },
+     "worlds needed": 2.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.49152
+   },
+   "5": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.1633749925531447,
+      "p95 milliseconds": 0.1991249737329781,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 8.635583042632788,
+      "p95 milliseconds": 10.847416007891297,
+      "calls": 90
+     },
+     "worlds needed": 16.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.557056
+   },
+   "10": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 4.433188034454361,
+      "p95 milliseconds": 7.626332982908934,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 253.78993750200607,
+      "p95 milliseconds": 431.1449579545297,
+      "calls": 90
+     },
+     "worlds needed": 512.0,
+     "exact": 1.0
+    },
+    "peak megabytes": 0.704512
+   },
+   "20": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.08254102431237698,
+      "p95 milliseconds": 0.09074999252334237,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 9.254458011128008,
+      "p95 milliseconds": 9.464125032536685,
+      "calls": 90
+     },
+     "worlds needed": 16384.0,
+     "exact": 0.0
+    },
+    "peak megabytes": 0.360448
+   },
+   "50": {
+    "operations": {
+     "infer": {
+      "median milliseconds": 0.15070801600813866,
+      "p95 milliseconds": 0.15879201237112284,
+      "calls": 600
+     },
+     "verification planning": {
+      "median milliseconds": 13.653041503857821,
+      "p95 milliseconds": 13.815791986417025,
+      "calls": 90
+     },
+     "worlds needed": 16384.0,
+     "exact": 0.0
+    },
+    "peak megabytes": 0.638976
+   }
+  },
+  "replay": {
+   "10": {
+    "operations": {
+     "late report": {
+      "median milliseconds": 0.0921249738894403,
+      "p95 milliseconds": 0.14808401465415955,
+      "calls": 150
+     },
+     "full replay": {
+      "median milliseconds": 4.425790975801647,
+      "p95 milliseconds": 4.461084026843309,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 0.344064
+   },
+   "100": {
+    "operations": {
+     "late report": {
+      "median milliseconds": 0.3174375160597265,
+      "p95 milliseconds": 0.37337496178224683,
+      "calls": 150
+     },
+     "full replay": {
+      "median milliseconds": 16.178417019546032,
+      "p95 milliseconds": 16.18208404397592,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 0.360448
+   },
+   "1000": {
+    "operations": {
+     "late report": {
+      "median milliseconds": 2.523103990824893,
+      "p95 milliseconds": 2.6172089856117964,
+      "calls": 150
+     },
+     "full replay": {
+      "median milliseconds": 130.2903339965269,
+      "p95 milliseconds": 132.38066603662446,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 1.458176
+   },
+   "10000": {
+    "operations": {
+     "late report": {
+      "median milliseconds": 24.89475000766106,
+      "p95 milliseconds": 25.268500030506402,
+      "calls": 150
+     },
+     "full replay": {
+      "median milliseconds": 1294.6311249979772,
+      "p95 milliseconds": 1298.2575420173816,
+      "calls": 3
+     }
+    },
+    "peak megabytes": 11.370496
+   }
+  }
+ }
+}

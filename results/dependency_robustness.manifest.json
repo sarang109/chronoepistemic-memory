@@ -1,0 +1,44 @@
+{
+ "written": "2026-12-11T21:04:17+00:00",
+ "commit": "8f9accee01a95543bbdc8b52516111cb20656959",
+ "uncommitted changes outside results": false,
+ "python": "3.14.7",
+ "config": {
+  "summarise": false,
+  "users": 10,
+  "workers": 4,
+  "out": "results"
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {},
+ "datasets": {},
+ "prompts": {},
+ "seeds": {
+  "scored": [
+   700,
+   701,
+   702,
+   703,
+   704,
+   705,
+   706,
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   717,
+   718,
+   719
+  ]
+ }
+}
