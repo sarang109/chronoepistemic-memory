@@ -49,6 +49,32 @@ def freeze(value):
     return value
 
 
+class KindConflict(ValueError):
+    """A slot holds either states or events; mixing them would let one replace the other."""
+
+
+@dataclass(frozen=True)
+class Event:
+    event_id: str
+    value: object
+    probability: float  # that it happened as described
+    status: str         # "occurred" | "uncertain" | "retracted"
+    t_event: float      # when it happened
+    t_recorded: float   # when the agent last learned something about it
+    records: int
+
+
+@dataclass
+class StateSpan:
+    """One stretch during which reports gave a slot one value.  `valid_*` is about
+    the world; `recorded_at` is when the agent first learned of it."""
+    value: object
+    valid_from: float
+    valid_until: float | None
+    recorded_at: float
+    status: str = "current"  # "current" | "superseded" | "retracted"
+
+
 def prop_id(subject: str, relation: str, value) -> str:
     return "prop:" + json.dumps([subject, relation, value], default=repr, ensure_ascii=False)
 
@@ -113,6 +139,7 @@ class ChronoEpistemicMemory:
         # per slot: (valid time, recorded time, observation or None, shock probability)
         self._applied: dict[Slot, list[tuple[float, float, Observation | None, float]]] = defaultdict(list)
         self._said: dict[tuple, float] = {}  # (slot, source, value, modality) -> last valid time
+        self._events: dict[Slot, list[Observation]] = {}  # event records, in the order learned
         self._now = 0.0
         self.journal = Journal()
         for o in self.ledger:
@@ -202,9 +229,12 @@ class ChronoEpistemicMemory:
             if f is not None and (f.t is None or o.t_event >= f.t):
                 self._grade(f, o)  # build the source's track record without trusting it
             return
-        if o.erased or o.modality not in EVIDENTIAL:
+        if o.erased or o.modality not in EVIDENTIAL or o.kind == "plan":
             return  # plans and hypotheticals are provenance only
         slot = o.slot
+        if o.kind == "event":
+            self._events.setdefault(slot, []).append(o)  # never conditions a state, grades or implies
+            return
         self._applied[slot].append((o.t_event, o.t_recorded, o, 0.0))
         f = self.filters.get(slot)
         if f is None:
@@ -245,6 +275,7 @@ class ChronoEpistemicMemory:
         self.filters.clear()
         self._applied.clear()
         self._said.clear()
+        self._events.clear()
         for o in self.ledger:
             self._apply(o)
 
@@ -257,14 +288,40 @@ class ChronoEpistemicMemory:
     # ----------------------------------------------------------- remember
     def observe(self, subject: str, relation: str, value, source: str, t: float,
                 modality: str = "assert", text: str | None = None,
-                recorded_at: float | None = None, confidence: float = 1.0) -> Observation:
+                recorded_at: float | None = None, confidence: float = 1.0,
+                kind: str | None = None, event_id: str | None = None, correction: bool = False) -> Observation:
         """`t` is valid time; `recorded_at` is when the agent learned it (default:
-        the latest time seen, so late reports stay bitemporally correct)."""
+        the latest time seen, so late reports stay bitemporally correct).
+
+        `kind` is "state" (default), "event" or "plan".  An event keeps its own
+        identity: a new one is created unless `event_id` is given or the same
+        value at the same time is restated."""
         recorded = max(t, self._now) if recorded_at is None else recorded_at
-        if modality in EVIDENTIAL:
-            self._check_domain((subject, relation), freeze(value))  # refuse before anything is written
-        o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text,
-                               confidence=confidence)
+        if kind == "plan" or modality == "plan":
+            kind, modality = "plan", "plan"
+        kind = kind or "state"
+        slot, value = (subject, relation), freeze(value)
+        if kind != "event" and (event_id is not None or correction):
+            raise ValueError("only event records have an event id or correct one")
+        if modality in EVIDENTIAL:  # refuse before anything is written
+            if slot in (self.filters if kind == "event" else self._events):
+                raise KindConflict(f"{subject}.{relation} holds {'states' if kind == 'event' else 'events'}; "
+                                   f"it cannot also take {kind} records")
+            if kind == "state":
+                self._check_domain(slot, value)
+        if kind == "event":
+            known = self._events.get(slot, [])
+            if correction and not any(o.event_id == event_id for o in known):
+                raise KeyError(f"no event {event_id!r} of {subject}.{relation} to correct")
+            if event_id is None:
+                event_id = next((o.event_id for o in known if o.value == value and o.t_event == t), None)
+            said = {o.value for o in known if o.event_id == event_id} if event_id is not None else set()
+            if modality in EVIDENTIAL and value not in said and len(said) >= self.D:
+                raise DomainExhausted(f"one event of {subject}.{relation} already has {self.D} different values")
+        o = self.ledger.append(subject, relation, value, source, t, recorded, modality, text,
+                               confidence=confidence, kind=kind, event_id=event_id, correction=correction)
+        if kind == "event" and o.event_id is None:
+            o.event_id = f"event:{o.obs_id}"
         try:
             self.journal.observed(o)
         except Exception:
@@ -273,6 +330,74 @@ class ChronoEpistemicMemory:
         self._anchor(o)
         self._apply(o)
         return o
+
+    def correct_event(self, subject: str, relation: str, event_id: str, value, source: str,
+                      t: float | None = None) -> Observation:
+        """"It was $40, not $50": the earlier records stay as history, and what
+        happened (and when) is now taken from this one."""
+        when = self._event_time(subject, relation, event_id)
+        return self.observe(subject, relation, value, source, when, recorded_at=max(self._now, t or self._now),
+                            kind="event", event_id=event_id, correction=True)
+
+    def retract_event(self, subject: str, relation: str, event_id: str, source: str,
+                      t: float | None = None) -> Observation:
+        """"That never happened": a revision, not an erasure."""
+        when = self._event_time(subject, relation, event_id)
+        value = self._summarise([o for o in self._events[(subject, relation)] if o.event_id == event_id]).value
+        return self.observe(subject, relation, value, source, when, modality="negate",
+                            recorded_at=max(self._now, t or self._now), kind="event", event_id=event_id,
+                            correction=True)
+
+    def _event_time(self, subject: str, relation: str, event_id: str) -> float:
+        for o in reversed(self._events.get((subject, relation), [])):
+            if o.event_id == event_id:
+                return o.t_event
+        raise KeyError(f"no event {event_id!r} of {subject}.{relation}")
+
+    def _summarise(self, records: list[Observation]) -> Event:
+        """One occurrence from its records.  A correction replaces what came
+        before it; later reports about it are weighed by source reliability."""
+        start = max((i for i, o in enumerate(records) if o.correction), default=0)
+        used = records[start:]
+        f = SlotFilter(self.D)
+        for i, o in enumerate(used):
+            f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate")
+        value = next((o.value for o in reversed(used) if o.modality != "negate"), used[-1].value)
+        p = f.prob(value)
+        status = "occurred" if p >= self.graph.hi else "retracted" if p <= self.graph.lo else "uncertain"
+        return Event(used[0].event_id, value, p, status, used[-1].t_event,
+                     max(o.t_recorded for o in records), len(records))
+
+    def event_slots(self) -> list[Slot]:
+        return list(self._events)
+
+    def events(self, subject: str, relation: str, t: float | None = None) -> list[Event]:
+        """Every occurrence recorded for a slot that had happened by time t."""
+        grouped: dict[str, list[Observation]] = {}
+        for o in self._events.get((subject, relation), []):
+            grouped.setdefault(o.event_id, []).append(o)
+        t = self._now if t is None else t
+        out = [self._summarise(records) for records in grouped.values()]
+        return sorted((e for e in out if e.t_event <= t), key=lambda e: (e.t_event, e.event_id))
+
+    def state_history(self, subject: str, relation: str) -> list[StateSpan]:
+        """The reported values of a slot over valid time.  Supersession closes a
+        span; it never removes one.  This is the record, not the belief: reports
+        are taken as given, without weighing their sources."""
+        spans: list[StateSpan] = []
+        current = None
+        for o in self.history(subject, relation):
+            if o.kind != "state" or o.modality not in EVIDENTIAL:
+                continue
+            if o.modality == "negate":
+                if current is not None and current.value == o.value:
+                    current.valid_until, current.status, current = o.t_event, "retracted", None
+            elif current is None or current.value != o.value:
+                if current is not None:
+                    current.valid_until, current.status = o.t_event, "superseded"
+                current = StateSpan(o.value, o.t_event, None, o.t_recorded)
+                spans.append(current)
+        return spans
 
     def _check_domain(self, slot: Slot, value) -> None:
         f = self.filters.get(slot)
@@ -381,28 +506,36 @@ class ChronoEpistemicMemory:
         using only reports recorded by `known_at`?"""
         f = self.new_filter(relation)
         for o in self.ledger.slot_history((subject, relation), as_of=known_at):
-            if o.modality in EVIDENTIAL and o.t_event <= valid_at:
+            if o.kind == "state" and o.modality in EVIDENTIAL and o.t_event <= valid_at:
                 self._condition(f, o)
         return (None, 0.0) if f.t is None else f.map(valid_at, self.rate(relation))
 
     def prop_conf(self, pid: str, t: float) -> float:
         if pid.startswith("obs:"):
             return 1.0
-        s, r, v = self._props[pid]
-        f = self.filters.get((s, r))
-        return 0.0 if f is None else f.prob(v, t, self.rate(r))
+        return self.prop_conf_of(*self._props[pid], t)
 
     def prop_conf_of(self, subject: str, relation: str, value, t: float | None = None) -> float:
-        """P(slot = value) at time t."""
-        f = self.filters.get((subject, relation))
+        """P(slot = value) at time t; for an event slot, P(such an event happened by t)."""
         t = self._now if t is None else t
-        return 0.0 if f is None else f.prob(freeze(value), t, self.rate(relation))
+        value = freeze(value)
+        records = self._events.get((subject, relation))
+        if records is not None:
+            about = {o.event_id for o in records if o.value == value}
+            miss = 1.0
+            for event in self.events(subject, relation, t):
+                if event.event_id in about and event.value == value:
+                    miss *= 1.0 - event.probability
+            return 1.0 - miss
+        f = self.filters.get((subject, relation))
+        return 0.0 if f is None else f.prob(value, t, self.rate(relation))
 
     def _exclusive_group(self, pid: str, props: dict[str, Premise] | None = None) -> str:
-        """Values of one categorical slot exclude each other; set members and
-        numeric ranges do not."""
+        """Values of one categorical slot exclude each other; set members,
+        numeric ranges and separate events do not."""
         prop = (self._props if props is None else props).get(pid)
-        if prop is not None and not isinstance(self.dynamics.get(prop[1]), (SetLaw, NumericLaw)):
+        if prop is not None and (prop[0], prop[1]) not in self._events \
+                and not isinstance(self.dynamics.get(prop[1]), (SetLaw, NumericLaw)):
             return f"slot:{prop[0]}|{prop[1]}"
         return pid
 
@@ -504,13 +637,16 @@ class ChronoEpistemicMemory:
         return self._erase([obs_id], t, reason)
 
     def forget(self, subject: str, relation: str | None = None, value=None, *, t: float | None = None,
-               reason: str = "user_request") -> ErasureReceipt:
-        """Selector-based erasure: "forget my diagnosis" means every report of
-        the slot (or of one value, or of a whole subject), not a single record."""
+               reason: str = "user_request", event_id: str | None = None) -> ErasureReceipt:
+        """Privacy erasure by selector: "forget my diagnosis" means every record
+        of the slot (or of one value, one event, or a whole subject), not a single
+        one.  To say that something changed or never happened, record that instead
+        (`observe`, `correct_event`, `retract_event`): history is then kept."""
         value = freeze(value)
         ids = [o.obs_id for o in self.ledger
                if not o.erased and o.subject == subject
-               and (relation is None or o.relation == relation) and (value is None or o.value == value)]
+               and (relation is None or o.relation == relation) and (value is None or o.value == value)
+               and (event_id is None or o.event_id == event_id)]
         return self._erase(ids, self._now if t is None else t, reason)
 
     def _erase(self, obs_ids: list[str], t: float, reason: str) -> ErasureReceipt:
@@ -565,7 +701,7 @@ class ChronoEpistemicMemory:
             said: dict[tuple, float] = {}
             seq = []
             for o in self.ledger.slot_history(slot):
-                if o.modality in EVIDENTIAL:
+                if o.kind == "state" and o.modality in EVIDENTIAL:
                     weight = self.echo_weight(o, said)
                     if weight > 0:
                         seq.append((o.t_event, o.value, self.effective_rho(o, weight), o.modality == "negate"))
@@ -619,6 +755,10 @@ class ChronoEpistemicMemory:
             age = t - last if last is not None else 0.0
             lines.append(f"- {s}.{r} = {v!r}  [p={p:.2f}; last evidence {age:.0f}d ago; "
                          f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
+        for s, r in sorted(self._events):
+            for e in self.events(s, r, t):
+                if e.status != "retracted" and e.probability >= min_conf:
+                    lines.append(f"- (event) {s}.{r} = {e.value!r}  [p={e.probability:.2f}; day {e.t_event:g}]")
         for nid, n in self.graph.nodes.items():
             if nid.startswith("der:") and not n.withheld:
                 c = self.infer([nid], t)

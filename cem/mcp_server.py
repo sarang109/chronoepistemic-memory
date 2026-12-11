@@ -31,7 +31,8 @@ _ANY: dict = {}
 TOOLS = {
     "memory_observe": ("observe", "Record a fact stated in the conversation.", _schema(
         ["subject", "relation", "value"], subject=_S, relation=_S, value=_ANY,
-        modality={"type": "string", "enum": ["assert", "negate", "plan", "hypothetical", "reported_by_other"]})),
+        modality={"type": "string", "enum": ["assert", "negate", "plan", "hypothetical", "reported_by_other"]},
+        kind={"type": "string", "enum": ["state", "event", "plan"]})),
     "memory_ingest": ("ingest", "Extract and record facts from a passage of text.", _schema(["text"], text=_S)),
     "memory_recall": ("recall", "Retrieve memories with confidence, age and status.", _schema(
         ["query"], query=_S, as_of=_ANY, include_history=_B, k={"type": "integer", "minimum": 1, "maximum": 50})),

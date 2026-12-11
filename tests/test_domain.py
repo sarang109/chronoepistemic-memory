@@ -34,6 +34,14 @@ class TestOverflow(unittest.TestCase):
         self.assertEqual(len(m.ledger), 2)
         m.observe("u", "door", "ajar", "s", 2, modality="plan")  # a plan does not condition the slot
 
+    def test_one_event_cannot_collect_more_values_than_the_domain_has(self):
+        m = ChronoEpistemicMemory(domain_size=2)
+        for value in ("a", "b"):
+            m.observe("u", "visit", value, "s", 0, kind="event", event_id="v1")
+        with self.assertRaises(DomainExhausted):
+            m.observe("u", "visit", "c", "s", 0, kind="event", event_id="v1")
+        self.assertEqual(len(m.events("u", "visit", 1)), 1)
+
 
 class TestInvariants(unittest.TestCase):
     def check(self, f, domain: int, t: float):

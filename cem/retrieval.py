@@ -105,6 +105,9 @@ class Retriever:
         for key in list(self.utility.uses):
             if key.startswith("slot:") and tuple(key[5:].split("|", 1)) not in self.memory.filters:
                 self.utility.forget(key)
+            elif key.startswith("event:") and key[6:].split("|", 2)[2] not in {
+                    o.event_id for o in self.memory.ledger if not o.erased}:
+                self.utility.forget(key)
 
     def _candidates(self, t: float):
         m = self.memory
@@ -119,6 +122,12 @@ class Retriever:
             last = history[-1][0] if history else f.t
             yield (f"slot:{s}|{r}", f"{s}.{r} = {value!r}", f"{s} {r} {extra} {value}", past, p,
                    [h[0] for h in history], t - last, m.half_life(r), history)
+        for s, r in sorted(m.event_slots()):
+            extra = " ".join(self.aliases.get(r, ()))
+            for e in m.events(s, r, t):
+                if e.status != "retracted":
+                    yield (f"event:{s}|{r}|{e.event_id}", f"(event) {s}.{r} = {e.value!r} on day {e.t_event:g}",
+                           f"{s} {r} {extra} {e.value}", "", e.probability, [e.t_event], t - e.t_event, None, [])
         for nid, node in m.graph.nodes.items():
             if nid.startswith("der:") and not node.withheld:
                 result = m.infer([nid], t)

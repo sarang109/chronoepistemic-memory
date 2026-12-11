@@ -19,6 +19,9 @@ Slot = tuple[str, str]  # (subject, relation)
 
 MODALITIES = ("assert", "negate", "plan", "hypothetical", "reported_by_other", "inferred",
               "quarantined")  # quarantined: grades its source but does not condition the slot
+# state: one current value that a later one replaces.  event: something that happened, with its own
+# identity; another occurrence does not replace it.  plan: an intention; conditions nothing.
+KINDS = ("state", "event", "plan")
 
 
 @dataclass
@@ -34,6 +37,9 @@ class Observation:
     text: str | None = None
     erased: bool = False
     confidence: float = 1.0  # how sure the extractor is that the source said this
+    kind: str = "state"
+    event_id: str | None = None  # which occurrence an event record is about
+    correction: bool = False     # revises the earlier records of that occurrence; they stay as history
 
     @property
     def slot(self) -> Slot:
@@ -62,9 +68,12 @@ class Ledger:
 
     def append(self, subject: str, relation: str, value, source: str, t_event: float,
                t_recorded: float | None = None, modality: str = "assert",
-               text: str | None = None, obs_id: str | None = None, confidence: float = 1.0) -> Observation:
+               text: str | None = None, obs_id: str | None = None, confidence: float = 1.0,
+               kind: str = "state", event_id: str | None = None, correction: bool = False) -> Observation:
         if modality not in MODALITIES:
             raise ValueError(f"unknown modality {modality}")
+        if kind not in KINDS:
+            raise ValueError(f"unknown record kind {kind}")
         t_recorded = t_event if t_recorded is None else t_recorded
         if not 0.0 < confidence <= 1.0:
             raise ValueError("extraction confidence must be in (0, 1]")
@@ -77,7 +86,7 @@ class Ledger:
         elif obs_id in self._obs:
             raise KeyError(f"duplicate observation id {obs_id}")
         o = Observation(obs_id, subject, relation, value, source, t_event, t_recorded, modality, text,
-                        confidence=confidence)
+                        confidence=confidence, kind=kind, event_id=event_id, correction=correction)
         self._obs[obs_id] = o
         self._by_slot.setdefault(o.slot, []).append(obs_id)
         return o
@@ -127,5 +136,5 @@ class Ledger:
         if o.erased:
             return o
         self.tombstones[oid] = Tombstone(oid, t, reason, self.digest(oid, o.value))
-        o.value, o.text, o.erased = None, None, True
+        o.value, o.text, o.event_id, o.erased = None, None, None, True  # a caller's event id may name content
         return o

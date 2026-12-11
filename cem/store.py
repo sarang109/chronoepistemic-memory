@@ -28,7 +28,8 @@ SCHEMA = [
         subject_id TEXT NOT NULL, relation TEXT NOT NULL, value_json TEXT, text_span TEXT,
         source TEXT NOT NULL, modality TEXT NOT NULL, confidence DOUBLE PRECISION NOT NULL,
         t_event DOUBLE PRECISION NOT NULL, t_recorded DOUBLE PRECISION NOT NULL,
-        erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tenant_id, obs_id))""",
+        erased INTEGER NOT NULL DEFAULT 0, kind TEXT NOT NULL DEFAULT 'state', event_id TEXT,
+        correction INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tenant_id, obs_id))""",
     "CREATE INDEX IF NOT EXISTS observation_slot ON observation (tenant_id, subject_id, relation, t_event)",
     """CREATE TABLE IF NOT EXISTS tombstone (
         tenant_id TEXT NOT NULL, obs_id TEXT NOT NULL, t_erased DOUBLE PRECISION NOT NULL,
@@ -42,6 +43,10 @@ SCHEMA = [
 ]
 
 
+ADDED_COLUMNS = {  # to databases written before records had a kind
+    "kind": "TEXT NOT NULL DEFAULT 'state'", "event_id": "TEXT", "correction": "INTEGER NOT NULL DEFAULT 0"}
+
+
 class StaleMemory(RuntimeError):
     """Another writer changed this tenant; reopen the memory and try again."""
 
@@ -51,7 +56,18 @@ class Store:
         self.db, self.ph, self.postgres = connection, placeholder, postgres
         for statement in SCHEMA:
             self._run(statement)
+        self._migrate()
         self.db.commit()
+
+    def _migrate(self) -> None:
+        if self.postgres:
+            for name, definition in ADDED_COLUMNS.items():
+                self._run(f"ALTER TABLE observation ADD COLUMN IF NOT EXISTS {name} {definition}")
+            return
+        present = {row[1] for row in self._run("PRAGMA table_info(observation)").fetchall()}
+        for name, definition in ADDED_COLUMNS.items():
+            if name not in present:
+                self._run(f"ALTER TABLE observation ADD COLUMN {name} {definition}")
 
     @classmethod
     def sqlite(cls, path: str) -> Store:
@@ -119,15 +135,17 @@ class Store:
     # ------------------------------------------------------------ writing
     def add_observation(self, tenant: str, seq: int, o: Observation, expected: int | None = None) -> int:
         return self._transaction(tenant, [(
-            "INSERT INTO observation VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO observation (tenant_id, seq, obs_id, subject_id, relation, value_json, text_span, source, "
+            "modality, confidence, t_event, t_recorded, erased, kind, event_id, correction) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (tenant, seq, o.obs_id, o.subject, o.relation, json.dumps(o.value), o.text, o.source, o.modality,
-             o.confidence, o.t_event, o.t_recorded, 0))], expected)
+             o.confidence, o.t_event, o.t_recorded, 0, o.kind, o.event_id, int(o.correction)))], expected)
 
     def erase_observations(self, tenant: str, tombstones: list[Tombstone], expected: int | None = None) -> int:
         statements = []
         for t in tombstones:
-            statements.append(("UPDATE observation SET value_json = NULL, text_span = NULL, erased = 1 "
-                               "WHERE tenant_id = ? AND obs_id = ?", (tenant, t.obs_id)))
+            statements.append(("UPDATE observation SET value_json = NULL, text_span = NULL, event_id = NULL, "
+                               "erased = 1 WHERE tenant_id = ? AND obs_id = ?", (tenant, t.obs_id)))
             statements.append(("INSERT INTO tombstone VALUES (?, ?, ?, ?, ?)",
                                (tenant, t.obs_id, t.t_erased, t.reason, t.digest)))
         revision = self._transaction(tenant, statements, expected)
@@ -157,10 +175,13 @@ class Store:
             "SELECT obs_id, t_erased, legal_basis, digest FROM tombstone WHERE tenant_id = ?", (tenant,)).fetchall()}
         rows = self._run(
             "SELECT obs_id, subject_id, relation, value_json, source, t_event, t_recorded, modality, text_span, "
-            "erased, confidence FROM observation WHERE tenant_id = ? ORDER BY seq", (tenant,)).fetchall()
-        for oid, subject, relation, value, source, t_event, t_recorded, modality, text, erased, confidence in rows:
+            "erased, confidence, kind, event_id, correction FROM observation WHERE tenant_id = ? ORDER BY seq",
+            (tenant,)).fetchall()
+        for (oid, subject, relation, value, source, t_event, t_recorded, modality, text, erased, confidence,
+             kind, event_id, correction) in rows:
             yield (Observation(oid, subject, relation, None if value is None else freeze(json.loads(value)), source,
-                               t_event, t_recorded, modality, text, bool(erased), confidence),
+                               t_event, t_recorded, modality, text, bool(erased), confidence, kind, event_id,
+                               bool(correction)),
                    tombstones.get(oid))
 
     def derived_rows(self, tenant: str) -> list[tuple]:
