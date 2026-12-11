@@ -155,6 +155,16 @@ def _add_stay(rng: random.Random, config: Config, relation: str, timeline: tuple
     return None
 
 
+def depth(relation: str) -> int:
+    """How many links lead from `relation` up to a fact that depends on nothing."""
+    steps = 0
+    while relation in DEPENDS:
+        relation, steps = DEPENDS[relation][0], steps + 1
+        if steps > len(DEPENDS):
+            raise ValueError("dependencies form a cycle")
+    return steps
+
+
 def generate(config: Config) -> Episode:
     rng = random.Random(f"{config.process}/{config.seed}")
     away = random.Random(f"stays/{config.process}/{config.seed}")
@@ -164,7 +174,7 @@ def generate(config: Config) -> Episode:
     shares = [SOURCES[s][1] for s in names]
     for u in range(config.users):
         user = f"u{u}"
-        for relation in sorted(RELATIONS, key=lambda r: r in DEPENDS):  # parents first
+        for relation in sorted(RELATIONS, key=depth):  # parents first, down to the deepest dependent
             forced = []
             if relation in DEPENDS:
                 parent, q = DEPENDS[relation]
