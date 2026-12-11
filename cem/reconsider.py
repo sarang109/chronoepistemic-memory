@@ -207,6 +207,8 @@ class _Pricing:
                 answer("confirm" if said else "deny", answered * mass, said)
             return out
 
+        if f.full and value not in f.p:  # the domain is taken by other values: it cannot be this one
+            return [Outcome("no answer", 1.0, out[0].validity, out[0].alternative)]
         rate, at = self.memory.rate(relation), when if f.t is None else max(when, f.t)
         for said, mass in open_answers(lambda y: f.prob(y, at, rate), value, f.p, f.D, rho, deny_share):
             label = "confirm" if said is True else "deny" if said is False else "replace"

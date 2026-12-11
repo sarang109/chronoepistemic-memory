@@ -1,6 +1,8 @@
 """The verification policy against exhaustive one-step calculations."""
 import copy
 import itertools
+import os
+import tempfile
 import unittest
 
 from cem import ChronoEpistemicMemory
@@ -9,6 +11,7 @@ from cem.memory import VERIFIED_SOURCE
 from cem.phase import PhaseType
 from cem.policy import Costs, Outcome, terminal, value_of_asking
 from cem.reconsider import _Pricing, before_act, record_answer
+from cem.store import Store, open_memory
 from cem.structured import NumericLaw, SetLaw
 
 D = 4
@@ -218,6 +221,26 @@ class TestAnswersAverageToThePrior(unittest.TestCase):
             before_act(m, [("u", "weight", 70.0)], cost_error=10, t=1, exact_required=True)
 
 
+class TestPricingIsNeverStored(unittest.TestCase):
+    def test_a_database_backed_memory_keeps_only_real_answers(self):
+        for config in ({}, {"rate_mode": "history_learned"}):  # the latter is priced on a full copy
+            with tempfile.TemporaryDirectory() as tmp:
+                stores, file = [], os.path.join(tmp, "m.db")
+
+                def opened(path=file, config=config, stores=stores):
+                    stores.append(Store.sqlite(path))
+                    return open_memory(stores[-1], "t", **config)
+
+                m = opened()
+                m.observe("u", "x", "a", "user", 0)
+                self.assertEqual(before_act(m, [("u", "x", "a")], cost_error=100, t=100).action, "verify")
+                self.assertEqual((len(m.ledger), len(opened().ledger)), (1, 1))
+                before_act(m, [("u", "x", "a")], cost_error=100, t=100, verify=lambda *a: True)
+                self.assertEqual((len(m.ledger), len(opened().ledger)), (2, 2))
+                for store in stores:
+                    store.db.close()
+
+
 class TestActions(unittest.TestCase):
     def test_terminal_choice(self):
         costs = Costs(error=10)
@@ -273,6 +296,13 @@ class TestActions(unittest.TestCase):
         self.assertEqual((d.exact, d.method), (False, "independence approximation"))
         with self.assertRaises(InexactInference):
             before_act(m, ["one", "two"], cost_error=10, t=1, exact_required=True)
+
+    def test_a_value_the_domain_has_no_room_for_is_not_asked_about(self):
+        m = ChronoEpistemicMemory(domain_size=2)
+        m.observe("u", "x", "a", "user", 0)
+        m.observe("u", "x", "b", "user", 1)
+        d = before_act(m, [("u", "x", "z")], cost_error=10, t=1, verify=lambda *a: True)
+        self.assertEqual((d.action, d.asked, len(m.ledger)), ("abstain", [], 2))
 
     def test_verifying_an_event_revises_that_event(self):
         m = ChronoEpistemicMemory()
