@@ -6,8 +6,10 @@ import unittest
 from cem import ChronoEpistemicMemory
 from cem.justification import InexactInference
 from cem.memory import VERIFIED_SOURCE
+from cem.phase import PhaseType
 from cem.policy import Costs, Outcome, terminal, value_of_asking
 from cem.reconsider import _Pricing, _record, before_act
+from cem.structured import NumericLaw, SetLaw
 
 D = 4
 VALUES = ["a", "b", "c", "d"]
@@ -168,6 +170,52 @@ class TestPricedUpdateIsTheExecutedOne(unittest.TestCase):
                 m.observe("u", "purchase", "bike", "hearsay", 1, kind="event", event_id=o.event_id)
             self.check(m, [("u", "purchase", "bike")], ("u", "purchase", "bike"), 3,
                        [("confirm", True), ("deny", False)])
+
+
+class TestAnswersAverageToThePrior(unittest.TestCase):
+    """Whatever may be answered, the expected belief after asking is the belief before."""
+
+    def check(self, m, premise, t=0, rho=0.8, shares=(0.0, 0.5, 1.0), **places):
+        pricing = _Pricing(m, [premise], t, False)
+        pid = next(iter(pricing.premises))
+        for share in shares:
+            outcomes = pricing.outcomes(pid, rho, 0.1, share)
+            self.assertAlmostEqual(sum(o.probability for o in outcomes), 1.0, places=12)
+            self.assertAlmostEqual(sum(o.probability * o.validity for o in outcomes), pricing.now.probability,
+                                   msg=f"{premise} deny share {share}", **places)
+
+    def test_a_categorical_slot(self):
+        m = ChronoEpistemicMemory(domain_size=D)
+        m.reliability.fix("s", 0.6)
+        m.observe("u", "x", "a", "s", 0)
+        self.assertAlmostEqual(m.prop_conf_of("u", "x", "a", 0), 0.6)
+        for rho in (0.8, 0.995, 0.4):
+            self.check(m, ("u", "x", "a"), rho=rho)
+        for day, value in enumerate("bcd", 1):  # every value reported: none unseen
+            m.observe("u", "x", value, "s", day)
+        self.check(m, ("u", "x", "a"), t=30)
+
+    def test_an_aging_phase_type_slot(self):
+        m = ChronoEpistemicMemory(domain_size=D, dynamics={"x": PhaseType.hyperexponential([0.5, 0.5], [0.1, 0.01])})
+        m.observe("u", "x", "a", "user", 0)
+        self.check(m, ("u", "x", "a"), t=20)
+
+    def test_an_event_and_a_set_member(self):
+        m = ChronoEpistemicMemory(domain_size=D, dynamics={"likes": SetLaw(0.001, 0.01, prior=0.2)})
+        m.reliability.fix("hearsay", 0.6)
+        m.observe("u", "purchase", "bike", "hearsay", 0, kind="event")
+        m.observe("u", "likes", "tea", "hearsay", 0)
+        self.check(m, ("u", "purchase", "bike"))
+        self.check(m, ("u", "likes", "tea"))
+
+    def test_a_numeric_range_says_it_is_approximate(self):
+        law = NumericLaw(0.01, 0.0, 1.0, 50.0, 20.0, 2.0)
+        m = ChronoEpistemicMemory(dynamics={"weight": law})
+        m.observe("u", "weight", 70.0, "user", 0)
+        d = before_act(m, [("u", "weight", 70.0)], cost_error=10, t=1)
+        self.assertEqual((d.exact, d.method), (False, "a check of a numeric range is priced as a yes/no question"))
+        with self.assertRaises(InexactInference):
+            before_act(m, [("u", "weight", 70.0)], cost_error=10, t=1, exact_required=True)
 
 
 class TestActions(unittest.TestCase):

@@ -7,10 +7,11 @@ rest on it, and repeats until deciding is cheaper than asking or the
 user-burden budget is spent.  It returns what to do: act, verify (when nobody
 can be asked from here), replan or abstain.
 
-The verifier is modelled as a source that is wrong with probability
-`verifier_error`, gives no answer with probability `no_answer`, and, when it
-disagrees, says only "no" in a share `deny_share` of cases and names the current
-value otherwise.
+The verifier is the one `cem.verifier` describes: wrong with probability
+`verifier_error`, silent with probability `no_answer`, and, when it disagrees
+about a value that excludes others, saying only "no" in a share `deny_share` of
+cases and naming the value otherwise.  Answers are weighed with the same
+likelihoods they are priced with.
 
 Limits: the lookahead is one question.  Where only several answers together
 would change the decision, none looks worth asking on its own.  "Replan" means
@@ -24,17 +25,18 @@ import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
+from .justification import InexactInference, Inference
 from .ledger import Slot
 from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory, freeze, prop_id
 from .phase import PhaseTypeFilter
 from .policy import Choice, Costs, Outcome, terminal, value_of_asking
 from .slot_filter import SlotFilter
+from .structured import NumericFilter
+from .verifier import closed_answers, open_answers
 
 # verify(subject, relation, believed_value) -> True (confirmed), False (denied),
 # any other value (the correct one), or None (no answer)
 Verifier = Callable[[str, str, object], object]
-
-_UNSEEN = object()  # stands for any value never reported
 
 
 @dataclass
@@ -134,6 +136,11 @@ class _Pricing:
             self.inexact = result.method
         return result
 
+    def _approximate(self, why: str) -> None:
+        self.inexact = why
+        if self.exact_required:
+            raise InexactInference(Inference(self.now.probability, False, why))
+
     @staticmethod
     def categorical(memory: ChronoEpistemicMemory, slot: Slot):
         f = memory.filters.get(slot)
@@ -183,33 +190,27 @@ class _Pricing:
             out.append(Outcome(label, mass, self._infer(twin, when).probability, None if other is None else other[0]))
 
         f = self.categorical(self.memory, slot)
-        if f is None:  # membership, a range or an event: the answer is yes or no
-            p = self.memory.prop_conf_of(subject, relation, value, self.t)
-            if slot in self.memory.event_slots():
+        is_event = slot in self.memory.event_slots()
+        if f is None and not is_event and slot not in self.memory.filters and relation not in self.memory.dynamics:
+            f = self.memory.new_filter(relation)  # nothing recorded: every value is as likely
+        if f is None:  # an event, membership or a range: the question is closed
+            if is_event:
                 about = self.memory.event_about(subject, relation, value, when)
                 if about is None:  # no occurrence to ask about
                     return [Outcome("no answer", 1.0, out[0].validity, out[0].alternative)]
                 p = about[2]
-            yes = rho * p + (1.0 - rho) * (1.0 - p)
-            answer("confirm", answered * yes, True)
-            answer("deny", answered * (1.0 - yes), False)
+            else:
+                p = self.memory.prop_conf_of(subject, relation, value, when)
+                if isinstance(self.memory.filters.get(slot), NumericFilter):
+                    self._approximate("a check of a numeric range is priced as a yes/no question")
+            for said, mass in closed_answers(p, rho):
+                answer("confirm" if said else "deny", answered * mass, said)
             return out
 
-        rate, at = self.memory.rate(relation), max(self.t, f.t)
-        wrong = (1.0 - rho) / (f.D - 1)
-
-        def reported(y) -> float:
-            p = f.prob(y, at, rate)
-            return rho * p + wrong * (1.0 - p)
-
-        answer("confirm", answered * reported(value), True)
-        for other in list(f.p):
-            if other != value:
-                answer("replace", answered * (1.0 - deny_share) * reported(other), other)
-        unseen = f.D - len(f.p) - (value not in f.p)
-        if unseen > 0:  # all never-reported values lead to the same belief about the premises
-            answer("replace", answered * (1.0 - deny_share) * unseen * reported(_UNSEEN), _UNSEEN)
-        answer("deny", answered * deny_share * (1.0 - reported(value)), False)
+        rate, at = self.memory.rate(relation), when if f.t is None else max(when, f.t)
+        for said, mass in open_answers(lambda y: f.prob(y, at, rate), value, f.p, f.D, rho, deny_share):
+            label = "confirm" if said is True else "deny" if said is False else "replace"
+            answer(label, answered * mass, said)
         return out
 
 
@@ -234,7 +235,7 @@ def _record(memory: ChronoEpistemicMemory, slot: Slot, asked, answer, when: floa
     about = memory.event_about(*slot, asked, when)
     event_id, day = (None, when) if about is None else about[:2]
     memory.observe(*slot, value, VERIFIED_SOURCE, day, modality=modality, recorded_at=when, confidence=confidence,
-                   kind="event", event_id=event_id, correction=about is not None and answer is not True)
+                   kind="event", event_id=event_id)
 
 
 def _conclusions_on(memory: ChronoEpistemicMemory, slots: set[Slot]) -> list[str]:

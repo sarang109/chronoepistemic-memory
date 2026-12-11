@@ -279,7 +279,10 @@ class ChronoEpistemicMemory:
         if weight <= 0:
             f.advance(o.t_event, self.rate(o.relation))
             return
-        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate")
+        question = None
+        if o.source == VERIFIED_SOURCE:  # an answer to a check, not a volunteered report
+            question = "open" if isinstance(f, (SlotFilter, PhaseTypeFilter)) else "closed"
+        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate", question=question)
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
@@ -511,7 +514,8 @@ class ChronoEpistemicMemory:
         used = records[start:]
         f = SlotFilter(self.D)
         for i, o in enumerate(used):
-            f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate")
+            f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate",
+                      question="closed" if o.source == VERIFIED_SOURCE else None)
         return used, f
 
     def event_about(self, subject: str, relation: str, value, t: float) -> tuple[str, float, float] | None:
