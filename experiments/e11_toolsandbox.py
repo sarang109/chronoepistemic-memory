@@ -249,7 +249,7 @@ def save_decisions(path: str, rows: list[list]) -> None:
         fh.write(buffer.getvalue().encode())
 
 
-OURS, FIRST_RATE = "full SJR", "Kaplan-Meier + premise links"
+OURS, PRIMARY = "full SJR", "Kaplan-Meier + premise links"  # the survival baseline with the same dependency information
 EXCLUDED = ("full SJR", "SJR, true parameters", "oracle truth")
 
 
@@ -303,8 +303,9 @@ def summarise(rows: list[dict], meta: dict, resamples: int = 10000) -> dict:
             continue
         out["gaps"][other] = {"judged": gap(other, usable), "stale": gap(other, usable, "stale"),
                               "still valid": gap(other, usable, "valid")}
-    for relation in sorted(usable):
-        out["leave one out"][relation] = gap(strongest, usable - {relation}) if len(usable) > 1 else None
+    for other in dict.fromkeys((PRIMARY, strongest)):
+        out["leave one out"][other] = {r: gap(other, usable - {r}) for r in sorted(usable)} if len(usable) > 1 else {}
+    out["primary baseline"] = PRIMARY
     return out
 
 
@@ -334,8 +335,9 @@ def markdown(s: dict) -> str:
 
     for other, g in s["gaps"].items():
         lines.append(f"| {other} | {iv(g['judged'])} | {iv(g['stale'])} | {iv(g['still valid'])} |")
-    lines += ["", f"Leaving out one family (against {s['strongest baseline']}):", ""]
-    lines += [f"- without {r}: {iv(g)}" for r, g in s["leave one out"].items()]
+    for other, found in s["leave one out"].items():
+        lines += ["", f"Leaving out one family, against {other}:", ""]
+        lines += [f"- without {r}: {iv(g)}" for r, g in found.items()]
     lines += ["", "## By family", "", "| System | " + " | ".join(toolsandbox.TASKS) + " |",
               "|---|" + "---|" * len(toolsandbox.TASKS)]
     for name in s["systems"]:

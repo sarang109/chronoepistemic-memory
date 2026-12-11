@@ -74,7 +74,13 @@ Families the scorer can judge: boss, fredrik_phone, homer_phone.  Strongest base
 | dependencies, no decay | -0.207 [-0.289, -0.124] | -1.572 [-1.900, -1.250] | +0.170 [+0.146, +0.196] |
 | SJR, true parameters | -0.026 [-0.086, +0.029] | -0.259 [-0.485, -0.039] | +0.043 [+0.020, +0.070] |
 
-Leaving out one family (against temporal Bayes, no dependencies):
+Leaving out one family, against Kaplan-Meier + premise links:
+
+- without boss: -0.061 [-0.153, +0.020]
+- without fredrik_phone: -0.168 [-0.259, -0.082]
+- without homer_phone: -0.131 [-0.239, -0.030]
+
+Leaving out one family, against temporal Bayes, no dependencies:
 
 - without boss: +0.000 [+0.000, +0.000]
 - without fredrik_phone: -0.038 [-0.078, +0.004]

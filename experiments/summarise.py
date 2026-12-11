@@ -26,7 +26,7 @@ sys.path.insert(0, ROOT)
 
 from cembench import stats
 from cembench.metered import stage_of
-from experiments import decision_benchmark, e1_staleness, e3_forgetting, modelling
+from experiments import decision_benchmark, e1_staleness, e3_forgetting, e11_toolsandbox, modelling
 from experiments import e4_longmemeval as e4
 from experiments import e7_memora as e7
 from experiments import e8_stale as e8
@@ -92,6 +92,14 @@ def tables(results: str = RESULTS) -> dict[str, Callable[[], tuple[dict, str]]]:
             return with_markdown(decision_benchmark, decision_benchmark.summarise(
                 decision_benchmark.load_rows(path), meta))
         found[name] = decisions
+    for path in sorted(glob.glob(os.path.join(results, "e11_decisions_*.csv.gz"))):
+        name = os.path.basename(path).split(".")[0]
+
+        def toolsandbox(name=name, path=path):
+            saved = read_json(os.path.join(results, name + ".json"))
+            meta = {k: v for k, v in saved.items() if k in e11_toolsandbox.META}
+            return with_markdown(e11_toolsandbox, e11_toolsandbox.summarise(e11_toolsandbox.load_decisions(path), meta))
+        found[name] = toolsandbox
     return dict(sorted(found.items()))
 
 

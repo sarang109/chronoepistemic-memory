@@ -1349,6 +1349,7 @@
    }
   }
  },
+ "strongest baseline": "temporal Bayes, no dependencies",
  "systems": [
   "latest-wins",
   "latest-wins + doubt flags",
@@ -1369,7 +1370,6 @@
   "fredrik_phone",
   "homer_phone"
  ],
- "strongest baseline": "temporal Bayes, no dependencies",
  "judged families": {
   "latest-wins": {
    "decisions": 2702,
@@ -2024,29 +2024,57 @@
   }
  },
  "leave one out": {
-  "boss": {
-   "difference": 0.0,
-   "ci95": [
-    0.0,
-    0.0
-   ],
-   "p": 1.0
+  "Kaplan-Meier + premise links": {
+   "boss": {
+    "difference": -0.06144496725092915,
+    "ci95": [
+     -0.15284936949559758,
+     0.01953650682977324
+    ],
+    "p": 0.15158484151584842
+   },
+   "fredrik_phone": {
+    "difference": -0.16766301525390645,
+    "ci95": [
+     -0.2590405791241806,
+     -0.081665194394957
+    ],
+    "p": 0.00019998000199980003
+   },
+   "homer_phone": {
+    "difference": -0.13106393925482915,
+    "ci95": [
+     -0.23873681129108554,
+     -0.03020729438612147
+    ],
+    "p": 0.008399160083991601
+   }
   },
-  "fredrik_phone": {
-   "difference": -0.037665329016393016,
-   "ci95": [
-    -0.07821554243648614,
-    0.004087529991565738
-   ],
-   "p": 0.071992800719928
-  },
-  "homer_phone": {
-   "difference": -0.03955138200546557,
-   "ci95": [
-    -0.07877229354064372,
-    -0.0007672600710785348
-   ],
-   "p": 0.0463953604639536
+  "temporal Bayes, no dependencies": {
+   "boss": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "fredrik_phone": {
+    "difference": -0.037665329016393016,
+    "ci95": [
+     -0.07821554243648614,
+     0.004087529991565738
+    ],
+    "p": 0.071992800719928
+   },
+   "homer_phone": {
+    "difference": -0.03955138200546557,
+    "ci95": [
+     -0.07877229354064372,
+     -0.0007672600710785348
+    ],
+    "p": 0.0463953604639536
+   }
   }
  },
  "gaps": {
@@ -2336,5 +2364,6 @@
     "p": 0.00019998000199980003
    }
   }
- }
+ },
+ "primary baseline": "Kaplan-Meier + premise links"
 }
