@@ -1,0 +1,60 @@
+{
+ "note": "Run with cem/memory.py as in commit fe3a8b5, before late reports redrew implied doubts.",
+ "written": "2026-12-11T16:21:14+00:00",
+ "commit": "40f4a7d9b0c5b543279426ec13516c6f9d3158ad",
+ "uncommitted changes outside results": true,
+ "python": "3.14.7",
+ "config": {
+  "extraction": "oracle",
+  "split": "confirmation",
+  "arrival": "late",
+  "users": 10,
+  "workers": 7,
+  "summarise": false,
+  "model": null,
+  "sample": 0,
+  "out": "before_confirm"
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {
+  "extractor": null
+ },
+ "datasets": {},
+ "prompts": {},
+ "seeds": {
+  "development": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "scored": [
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219
+  ],
+  "sample": 0
+ }
+}

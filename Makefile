@@ -33,8 +33,9 @@ bench:
 
 # oracle extraction needs no model; EXTRACTION=model needs CEM_LLM_*
 EXTRACTION ?= oracle
+ARRIVAL ?= as-said
 e10:
-	$(PY) experiments/decision_benchmark.py --extraction $(EXTRACTION)
+	$(PY) experiments/decision_benchmark.py --extraction $(EXTRACTION) --arrival $(ARRIVAL)
 
 # E1-E4 call a model: set CEM_LLM_*. Replies are cached in .cache/ and spend is capped by CEM_BUDGET_USD.
 e1:
