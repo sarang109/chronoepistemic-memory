@@ -38,15 +38,24 @@ def fetch_json(url: str, params: dict | None = None, retries: int = 3, timeout: 
 
 def spells(histories: Mapping[str, Sequence[tuple[float, object]]], observed_until: float) -> list[Spell]:
     """Maximal runs of one value per slot.  The last run of a slot is censored."""
+    return [run[:4] for run in coded_spells(histories, observed_until)]
+
+
+def coded_spells(histories: Mapping[str, Sequence[tuple[float, object]]], observed_until: float) -> list[tuple]:
+    """`spells` with a code saying which value each run had: equal codes within a
+    slot mean the same value, so a value that returns can be told from one that
+    never changed.  The values themselves are not kept."""
     out = []
     for slot, events in histories.items():
         runs: list[tuple[float, object]] = []
         for start, value in sorted(events, key=lambda e: e[0]):
             if not runs or runs[-1][1] != value:
                 runs.append((start, value))
-        for i, (start, _) in enumerate(runs):
+        codes: dict[str, int] = {}
+        for i, (start, value) in enumerate(runs):
             ended = i + 1 < len(runs)
             end = runs[i + 1][0] if ended else observed_until
+            code = codes.setdefault(repr(value), len(codes))
             if end > start:
-                out.append((slot, start, end - start, ended))
+                out.append((slot, start, end - start, ended, code))
     return out

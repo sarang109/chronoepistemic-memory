@@ -5,7 +5,7 @@ import unittest
 from experiments import e4_longmemeval as e4
 from experiments import e6_bemula as e6
 from experiments import e7_memora as e7
-from experiments.e1_staleness import parse
+from experiments.e1_staleness import parse, queries
 from experiments.e3_forgetting import mentions
 
 
@@ -22,6 +22,23 @@ class TestParsing(unittest.TestCase):
         self.assertTrue(mentions("Pack gluten-free snacks (celiac).", "celiac disease"))
         self.assertTrue(mentions("Avoid peanut sauces.", "a severe peanut allergy"))
         self.assertFalse(mentions("High praise for the team; plan a severe schedule.", "high blood pressure"))
+
+
+class TestStalenessQueries(unittest.TestCase):
+    ROWS = [(f"s{i}", start, 50.0, start < 450, i % 3 + int(start // 50)) for i in range(40)
+            for start in range(0, 500, 50)]
+
+    def test_every_query_has_a_known_outcome_and_exclusions_are_counted(self):
+        for split in ("entity", "chronological"):
+            items, train, excluded = queries(self.ROWS, split, seed=0, limit=100)
+            self.assertTrue(items and train)
+            self.assertLessEqual(max(excluded.values()), 3 * len(self.ROWS))
+            self.assertEqual(sorted(excluded.values()), [excluded[h] for h in sorted(excluded)])
+            self.assertNotIn(1095, {h for _, h, _, _ in items})  # nothing is watched that long
+
+    def test_a_held_out_slot_is_not_fitted_on(self):
+        items, train, _ = queries(self.ROWS, "entity", seed=0, limit=100)
+        self.assertFalse({q[0] for q in items} & {r[0] for r in train})
 
 
 class TestLongMemEvalArms(unittest.TestCase):
