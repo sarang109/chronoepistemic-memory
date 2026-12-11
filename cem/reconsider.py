@@ -185,7 +185,7 @@ class _Pricing:
             if mass <= 0:
                 return
             twin = self.memory.hypothetical(slot)
-            _record(twin, slot, value, said, when, confidence)
+            record_answer(twin, slot, value, said, when, confidence)
             other = self.alternative(twin, when)
             out.append(Outcome(label, mass, self._infer(twin, when).probability, None if other is None else other[0]))
 
@@ -224,7 +224,7 @@ def _confidence_for(memory: ChronoEpistemicMemory, rho: float) -> float:
     return min(1.0, (rho - chance) / (pinned - chance))
 
 
-def _record(memory: ChronoEpistemicMemory, slot: Slot, asked, answer, when: float, confidence: float) -> None:
+def record_answer(memory: ChronoEpistemicMemory, slot: Slot, asked, answer, when: float, confidence: float) -> None:
     """Enter the answer to "is it `asked`?".  Both the pricing of a check and its
     execution go through here."""
     value = asked if isinstance(answer, bool) else freeze(answer)
@@ -307,6 +307,6 @@ def before_act(memory: ChronoEpistemicMemory, beliefs: Sequence[object], cost_er
         if answer is None:
             continue
         t = max(t, memory.now)
-        _record(memory, best.slot, best.value, answer, t, confidence)
+        record_answer(memory, best.slot, best.value, answer, t, confidence)
         touched.add(best.slot)
         touched.update((best.slot[0], r) for r, _ in memory.implications.get(best.slot[1], ()))

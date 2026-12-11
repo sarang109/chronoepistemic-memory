@@ -8,7 +8,7 @@ from cem.justification import InexactInference
 from cem.memory import VERIFIED_SOURCE
 from cem.phase import PhaseType
 from cem.policy import Costs, Outcome, terminal, value_of_asking
-from cem.reconsider import _Pricing, _record, before_act
+from cem.reconsider import _Pricing, before_act, record_answer
 from cem.structured import NumericLaw, SetLaw
 
 D = 4
@@ -136,7 +136,7 @@ class TestPricedUpdateIsTheExecutedOne(unittest.TestCase):
         priced = [(o.label, round(o.validity, 10)) for o in outcomes if o.probability > 0]
         for label, answer in answers:
             real = copy.deepcopy(m)
-            _record(real, premise[:2], premise[2], answer, max(t, real.now), confidence)
+            record_answer(real, premise[:2], premise[2], answer, max(t, real.now), confidence)
             validity = round(real.infer(beliefs, max(t, real.now)).probability, 10)
             self.assertIn((label, validity), priced, f"{label} {answer}: {priced}")
         return outcomes

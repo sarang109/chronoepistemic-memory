@@ -3,19 +3,22 @@
 Every system gets the same extracted records and answers the same three calls:
 what values it would act on, how likely they are to be right, and what to do
 with an answer to a check.  `cembench.decisions` applies one verification rule
-to all of them, so they differ only in how they estimate validity and whether
-they follow dependencies between facts.  All are given the same source
-reliabilities and the same dependency strengths, measured on development data.
+to all of them, pricing each answer by what the system itself does with it, so
+they differ only in how they estimate validity and whether they follow
+dependencies between facts.  All are given the same source reliabilities and the
+same dependency strengths, measured on development data.
 """
 from __future__ import annotations
 
 import bisect
+import copy
 import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from cem import ChronoEpistemicMemory
 from cem.memory import VERIFIED_SOURCE, prop_id
+from cem.reconsider import record_answer
 from cem.survival import fit_exponential, fit_weibull, kaplan_meier, survival_at
 
 DOMAIN = 12
@@ -72,9 +75,24 @@ class Planner:
     def concluded(self, ident: str, user: str, t: float) -> list[Item]:
         raise NotImplementedError
 
-    def validity(self, items: Sequence[Item], changed: dict[int, float], t: float) -> float:
-        """P(the plan is right), with the probability of some items replaced."""
-        return math.prod(changed.get(i, item.p) for i, item in enumerate(items))
+    def validity(self, items: Sequence[Item], t: float) -> float:
+        """P(the plan is right)."""
+        return math.prod(item.p for item in items)
+
+    def values_of(self, item: Item, t: float) -> tuple[Callable[[object], float], Sequence]:
+        """The system's belief about what a slot holds, as P(value), and the
+        values it can tell apart.  A system with one value and one probability
+        spreads the rest evenly over the domain."""
+        def prob(value) -> float:
+            if item.value is None:
+                return 1.0 / DOMAIN
+            return item.p if value == item.value else (1.0 - item.p) / (DOMAIN - 1)
+
+        return prob, ()
+
+    def fork(self, item: Item) -> Planner:
+        """A copy that can take an answer about `item` without this one changing."""
+        return copy.copy(self)
 
     def verified(self, item: Item, answer, t: float) -> None:
         """`answer`: True, False, or the value the verifier named instead."""
@@ -117,6 +135,18 @@ class Reports(Planner):
 
     def note_probability(self, ident: str, t: float) -> float:
         raise NotImplementedError
+
+    def values_of(self, item, t):
+        prob, _ = super().values_of(item, t)
+        return prob, list(dict.fromkeys(value for _, value, _ in self.slots.get((item.user, item.relation), ())))
+
+    def fork(self, item):
+        twin = super().fork(item)
+        twin.slots, twin.items, twin.notes = dict(self.slots), dict(self.items), dict(self.notes)
+        for table, key in ((twin.slots, (item.user, item.relation)), (twin.items, (item.user, item.value))):
+            if key in table:
+                table[key] = list(table[key])
+        return twin
 
     def bought(self, user, item, t):
         return Item(user, "purchase", item, self.event_probability(user, item), fixed=True)
@@ -414,10 +444,15 @@ class Survival(Reports):
         return [Item(user, relation, value, self._premise(user, relation, value, t), fixed=True, ident=ident)
                 for relation, value in self.premises[ident]]
 
-    def validity(self, items, changed, t):
+    def validity(self, items, t):
         if not (self.links and items and items[0].ident and items[0].relation != "conclusion"):
-            return super().validity(items, changed, t)
-        return 1.0 - math.prod(1.0 - changed.get(i, item.p) for i, item in enumerate(items))
+            return super().validity(items, t)
+        return 1.0 - math.prod(1.0 - item.p for item in items)
+
+    def fork(self, item):
+        twin = super().fork(item)
+        twin.denied = dict(self.denied)
+        return twin
 
     def verified(self, item, answer, t):
         if item.ident and item.relation != "conclusion":  # a premise, confirmed or denied
@@ -497,27 +532,31 @@ class Filtering(Planner):
         return [Item(s, r, v, self.memory.prop_conf_of(s, r, v, self._when(s, r, t)), fixed=True, ident=ident)
                 for _, (s, r, v) in sorted(premises.items())]
 
-    def validity(self, items, changed, t):
+    def validity(self, items, t):
         if not (self.tracking and items and items[0].ident and items[0].relation != "conclusion"):
-            return super().validity(items, changed, t)
-        override = {prop_id(item.user, item.relation, item.value): changed.get(i, item.p)
-                    for i, item in enumerate(items)}
+            return super().validity(items, t)
+        override = {prop_id(item.user, item.relation, item.value): item.p for item in items}
         return self.memory.infer([f"der:{items[0].ident}"], t, override=override).probability
 
+    def values_of(self, item, t):
+        f = self.memory.filters.get((item.user, item.relation))
+        if f is None:
+            return (lambda value: 1.0 / DOMAIN), ()
+        at, rate = self._when(item.user, item.relation, t), self.memory.rate(item.relation)
+        return (lambda value: f.prob(value, at, rate)), tuple(f.p)
+
+    def fork(self, item):
+        twin = super().fork(item)
+        twin.notes = dict(self.notes)
+        if item.relation != "conclusion":
+            twin.memory = self.memory.hypothetical((item.user, item.relation))
+        return twin
+
     def verified(self, item, answer, t):
-        modality = "negate" if answer is False else "assert"
         if item.relation == "conclusion":
             self.notes[item.ident] = (t, answer is True)
-        elif item.relation == "purchase":
-            event = next((e.event_id for e in self.memory.events(item.user, "purchase", t) if e.value == item.value),
-                         None)
-            when = t if event is None else next(e.t_event for e in self.memory.events(item.user, "purchase", t)
-                                                if e.event_id == event)
-            self.memory.observe(item.user, "purchase", item.value, VERIFIED, when, modality=modality, recorded_at=t,
-                                kind="event", event_id=event)
-        else:
-            value = item.value if isinstance(answer, bool) else answer
-            self.memory.observe(item.user, item.relation, value, VERIFIED, t, modality=modality)
+        else:  # the library's own update, at the reliability fixed for verification
+            record_answer(self.memory, (item.user, item.relation), item.value, answer, t, 1.0)
 
 
 class Oracle(Planner):
@@ -540,5 +579,8 @@ class Oracle(Planner):
     def concluded(self, ident, user, t):
         holds = any(self.episode.value_at(user, r, t) == v for r, v in self.premises.get(ident, []))
         return [Item(user, "conclusion", True, float(holds), fixed=True, ident=ident)]
+
+    def fork(self, item):
+        return self  # no answer changes what it knows
 
     def verified(self, item, answer, t): ...
