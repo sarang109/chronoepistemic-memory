@@ -2,7 +2,9 @@
 
 Both get only the kind of fact and the days since it was confirmed; entity names
 are withheld from the model so it cannot recall what actually happened.  Scored
-on slots the law was not fitted on.  Needs CEM_LLM_* in the environment.
+at fixed horizons (see real_hazards: only queries whose slot was watched that
+long, so no outcome is unknown), on slots the law was not fitted on and,
+separately, on a later period the law was not fitted on.  Needs CEM_LLM_*.
 """
 from __future__ import annotations
 
@@ -21,8 +23,7 @@ from cem.phase import PhaseTypeFilter, fit_hyperexponential
 from cem.survival import fit_exponential, kaplan_meier, median_survival, survival_at
 from cembench import stats
 from cembench.metered import parallel
-from experiments import modelling
-from experiments.real_hazards import load_snapshot
+from experiments import modelling, real_hazards
 
 DESCRIPTIONS = {
     "wikidata: head_coach_of_football_club": "who the head coach of one particular football club is",
@@ -37,32 +38,29 @@ SYSTEM = "You estimate probabilities. Reply with a single number between 0 and 1
 STRONG = "gpt-6.1-terra"
 
 
-def queries(rows, seed: int, limit: int):
-    """(slot, days since confirmation, still true) on held-out slots, plus the training sample."""
+def queries(rows, split: str, seed: int, limit: int):
+    """(queries, training rows, excluded per horizon) for one split.  A query is
+    (slot, days since confirmation, never changed, same value)."""
     rng = random.Random(seed)
-    slots = sorted({r[0] for r in rows})
-    rng.shuffle(slots)
-    train_ids = set(slots[: int(0.7 * len(slots))])
-
-    def residuals(chosen):
-        # a moment chosen at random in observed time: long spells are met more often
-        picks = rng.choices(chosen, weights=[r[2] for r in chosen], k=3 * len(chosen))
-        return [(slot, length - rng.uniform(0, length), ended) for slot, _, length, ended in picks]
-
-    train = [(t, e) for _, t, e in residuals([r for r in rows if r[0] in train_ids])]
-    test = residuals([r for r in rows if r[0] not in train_ids])
-    curve = kaplan_meier(train)
-    horizon = median_survival(curve)
-    horizon = horizon if math.isfinite(horizon) else max(t for t, _ in train)
-    out = []
-    for slot, remaining, ended in test:
-        delay = max(1, round(math.exp(rng.uniform(0.0, math.log(max(3 * horizon, 2.0))))))
-        if delay < remaining:
-            out.append((slot, delay, 1.0))
-        elif ended:
-            out.append((slot, delay, 0.0))
-    rng.shuffle(out)
-    return out[:limit], train
+    lines = real_hazards.timelines(rows)
+    if split == "entity":
+        slots = sorted(lines)
+        rng.shuffle(slots)
+        train_ids = set(slots[: int(0.7 * len(slots))])
+        train_rows = [r for r in rows if r[0] in train_ids]
+        held_out = [r for r in rows if r[0] not in train_ids]
+        test = real_hazards.moments(held_out, rng, 3 * len(held_out))
+    else:
+        cut = real_hazards.split_day(rows)
+        train_rows = real_hazards.before(rows, cut)
+        test = real_hazards.moments(rows, rng, 3 * sum(r[1] + r[2] > cut for r in rows), after=cut)
+    out, excluded = [], {}
+    for h in real_hazards.HORIZONS:
+        known = [(m[0], o) for m in test if (o := real_hazards.outcome(lines[m[0]], m, h)) is not None]
+        excluded[h] = len(test) - len(known)
+        if len(known) >= real_hazards.LEAST:
+            out += [(slot, h, *o) for slot, o in rng.sample(known, min(limit, len(known)))]
+    return out, train_rows, excluded
 
 
 def parse(reply: str) -> float | None:
@@ -85,59 +83,72 @@ def ask(model, source: str, delay: int, half_life: float | None) -> float:
     return 0.5 if value is None else value
 
 
-def run(limit: int = 600, strong_limit: int = 600, workers: int = 24) -> dict:
-    _, sources = load_snapshot(os.path.join(ROOT, "data", "real_spells.json.gz"))
+SPLITS = {"entity": "slots held out", "chronological": "later time held out"}
+OURS = "SJR fitted law"
+
+
+def run(limit: int = 300, workers: int = 24) -> dict:
+    _, sources = real_hazards.load_snapshot(os.path.join(ROOT, "data", "real_spells.json.gz"))
     meter = modelling.meter()
     small = modelling.model("e1", effort="low", shared=meter)
     strong = modelling.model("e1", STRONG, effort="low", shared=meter)
-    blob = {"models": {"model": small.client.model, "stronger model": strong.client.model}, "sources": {}}
+    blob = {"models": {"model": small.client.model, "stronger model": strong.client.model},
+            "queries per horizon, at most": limit, "splits": {}}
     predictions = []
-    for source in DESCRIPTIONS:
-        items, train = queries(sources[source], seed=0, limit=limit)
-        curve = kaplan_meier(train)
-        half = median_survival(curve)
-        half = half if math.isfinite(half) else fit_exponential(train).half_life
-        law = PhaseTypeFilter(100000, fit_hyperexponential(train, phases=3))
-        law.observe(0.0, "v", 1 - 1e-12)
-        constant = stats.mean([survival_at(curve, d) for _, d, _ in items])
-        arms = {
-            "SJR fitted law": [law.prob("v", d) for _, d, _ in items],
-            "constant confidence": [constant] * len(items),
-            "model, zero-shot": parallel(lambda q, s=source: ask(small, s, q[1], None), items, workers),
-            "model, told the half-life": parallel(lambda q, s=source, h=half: ask(small, s, q[1], h), items, workers),
-            "stronger model, zero-shot": parallel(lambda q, s=source: ask(strong, s, q[1], None),
-                                                  items[:strong_limit], workers),
-        }
-        outcomes = [y for _, _, y in items]
-        clusters = [s for s, _, _ in items]
-        table = {}
-        for name, ps in arms.items():
-            ys = outcomes[: len(ps)]
-            table[name] = {"n": len(ps), "brier": stats.brier(ps, ys), "auroc": stats.auroc(ps, ys),
-                           "ece": stats.ece(ps, ys)}
-        for name, ps in arms.items():
-            if name == "SJR fitted law":
-                continue
-            n = len(ps)
-            losses = [(p - y) ** 2 for p, y in zip(ps, outcomes[:n])]
-            ours = [(p - y) ** 2 for p, y in zip(arms["SJR fitted law"][:n], outcomes[:n])]
-            table[name]["brier minus SJR"] = stats.paired_bootstrap(losses, ours, clusters[:n])
-        blob["sources"][source] = {"half_life_days": half, "arms": table}
-        for i, (slot, delay, y) in enumerate(items):
-            predictions.append({"source": source, "slot": hashlib.sha256(slot.encode()).hexdigest()[:10],
-                                "days": delay, "still_true": y,
-                                **{name: round(ps[i], 4) for name, ps in arms.items() if i < len(ps)}})
-        print(source, {k: round(v["brier"], 3) for k, v in table.items()}, f"spent ${meter.spent:.3f}", flush=True)
+    for split in SPLITS:
+        tables = blob["splits"][split] = {}
+        for source in DESCRIPTIONS:
+            items, train_rows, excluded = queries(sources[source], split, seed=0, limit=limit)
+            train = real_hazards.residuals(train_rows, random.Random(1))
+            curve = kaplan_meier(train)
+            half = median_survival(curve)
+            half = half if math.isfinite(half) else fit_exponential(train).half_life
+            law = PhaseTypeFilter(100000, fit_hyperexponential(train, phases=3))
+            law.observe(0.0, "v", 1 - 1e-12)
+            horizons = sorted({h for _, h, _, _ in items})
+            constant = stats.mean([survival_at(curve, h) for h in horizons])
+            # entity names are withheld, so there is one distinct question per horizon
+            answers = {name: dict(zip(horizons, parallel(
+                lambda h, m=model, hint=hint, s=source: ask(m, s, h, hint), horizons, workers)))
+                for name, model, hint in (("model, zero-shot", small, None), ("model, told the half-life", small, half),
+                                          ("stronger model, zero-shot", strong, None))}
+            arms = {OURS: [law.prob("v", h) for _, h, _, _ in items],
+                    "Kaplan-Meier": [survival_at(curve, h) for _, h, _, _ in items],
+                    "constant confidence": [constant] * len(items),
+                    **{name: [by_horizon[h] for _, h, _, _ in items] for name, by_horizon in answers.items()}}
+            ys = [never for _, _, never, _ in items]
+            clusters = [slot for slot, _, _, _ in items]
+            table = {name: {"n": len(ps), "brier": stats.brier(ps, ys), "auroc": stats.auroc(ps, ys),
+                            "ece": stats.ece(ps, ys),
+                            "brier, same value": stats.brier(ps, [same for _, _, _, same in items])}
+                     for name, ps in arms.items()}
+            ours = [(p - y) ** 2 for p, y in zip(arms[OURS], ys)]
+            for name, ps in arms.items():
+                if name != OURS:
+                    losses = [(p - y) ** 2 for p, y in zip(ps, ys)]
+                    table[name]["brier minus SJR"] = stats.paired_bootstrap(losses, ours, clusters)
+            tables[source] = {"half_life_days": half, "excluded by horizon": excluded, "horizons": horizons,
+                              "arms": table}
+            for h in horizons:  # every query of one horizon gets the same predictions
+                at = [i for i, q in enumerate(items) if q[1] == h]
+                predictions.append({
+                    "split": split, "source": source, "days": h,
+                    "predicted": {name: round(ps[at[0]], 6) for name, ps in arms.items()},
+                    "queries": [[hashlib.sha256(items[i][0].encode()).hexdigest()[:10], int(items[i][2]),
+                                 int(items[i][3])] for i in at]})  # [slot, unchanged, same value]
+            print(split, source, {k: round(v["brier"], 3) for k, v in table.items()}, f"spent ${meter.spent:.3f}",
+                  flush=True)
 
-    adjusted = stats.holm({f"{s}|{a}": v["brier minus SJR"]["p"] for s, d in blob["sources"].items()
-                           for a, v in d["arms"].items() if "brier minus SJR" in v})
-    for key, p in adjusted.items():
-        source, arm = key.split("|")
-        blob["sources"][source]["arms"][arm]["brier minus SJR"]["p_holm"] = p
+        # one family of comparisons per split
+        adjusted = stats.holm({f"{s}|{a}": v["brier minus SJR"]["p"] for s, d in tables.items()
+                               for a, v in d["arms"].items() if "brier minus SJR" in v})
+        for key, p in adjusted.items():
+            source, arm = key.split("|")
+            tables[source]["arms"][arm]["brier minus SJR"]["p_holm"] = p
     with open(os.path.join(ROOT, "results", "e1_staleness.json"), "w") as fh:
         json.dump(blob, fh, indent=1)
     with open(os.path.join(ROOT, "results", "e1_predictions.jsonl"), "w") as fh:
-        fh.writelines(json.dumps(p) + "\n" for p in predictions)
+        fh.writelines(json.dumps(p, separators=(",", ":")) + "\n" for p in predictions)
     with open(os.path.join(ROOT, "results", "e1_staleness.md"), "w") as fh:
         fh.write(markdown(blob))
     return blob
@@ -146,16 +157,22 @@ def run(limit: int = 600, strong_limit: int = 600, workers: int = 24) -> dict:
 def markdown(blob: dict) -> str:
     lines = ["# E1: is a confirmed fact still true?", "",
              f"Model: `{blob['models']['model']}`; stronger model: `{blob['models']['stronger model']}`. "
-             "Held-out slots; entity names withheld.", "",
-             "| Source | Predictor | n | Brier ↓ | AUROC ↑ | ECE ↓ | Brier minus SJR [95% CI] | Holm p |",
-             "|---|---|---|---|---|---|---|---|"]
-    for source, data in blob["sources"].items():
-        for name, r in data["arms"].items():
-            gap = r.get("brier minus SJR")
-            ci = f"{gap['difference']:+.3f} [{gap['ci95'][0]:+.3f}, {gap['ci95'][1]:+.3f}]" if gap else "-"
-            p = f"{gap['p_holm']:.4f}" if gap else "-"
-            lines.append(f"| {source} | {name} | {r['n']} | {r['brier']:.3f} | {r['auroc']:.3f} | {r['ece']:.3f} | "
-                         f"{ci} | {p} |")
+             "Entity names withheld, so a model gives one answer per horizon. Queries are scored at fixed horizons "
+             f"(at most {blob['queries per horizon, at most']} per horizon) where the slot was watched that long."]
+    for split, title in SPLITS.items():
+        lines += ["", f"## {title.capitalize()}", "",
+                  "| Source | Predictor | n | Brier ↓ | AUROC ↑ | ECE ↓ | Brier minus SJR [95% CI] | Holm p |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for source, data in blob["splits"][split].items():
+            for name, r in data["arms"].items():
+                gap = r.get("brier minus SJR")
+                ci = f"{gap['difference']:+.3f} [{gap['ci95'][0]:+.3f}, {gap['ci95'][1]:+.3f}]" if gap else "-"
+                p = f"{gap['p_holm']:.4f}" if gap else "-"
+                lines.append(f"| {source} | {name} | {r['n']} | {r['brier']:.3f} | {r['auroc']:.3f} | "
+                             f"{r['ece']:.3f} | {ci} | {p} |")
+        lines += ["", "Queries left out because the slot was not watched long enough, by horizon in days: "
+                  + "; ".join(f"{source}: " + ", ".join(f"{h} d {n}" for h, n in data["excluded by horizon"].items())
+                              for source, data in blob["splits"][split].items()) + "."]
     return "\n".join(lines) + "\n"
 
 
