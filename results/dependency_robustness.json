@@ -1,0 +1,1272 @@
+{
+ "seeds": [
+  700,
+  701,
+  702,
+  703,
+  704,
+  705,
+  706,
+  707,
+  708,
+  709,
+  710,
+  711,
+  712,
+  713,
+  714,
+  715,
+  716,
+  717,
+  718,
+  719
+ ],
+ "users": 10,
+ "knowledge": "tuned on the E10 development seeds",
+ "false links": {
+  "employer to gym": 0.8,
+  "home_city to manager": 0.8,
+  "home_city to current_project": 0.8
+ },
+ "levels": {
+  "clean|-": {
+   "SJR": {
+    "incorrect": 0.041041666666666664,
+    "completed": 0.8646527777777778,
+    "abstained": 0.09430555555555556,
+    "questions": 0.4465972222222222,
+    "unnecessary": 0.32131944444444444,
+    "repaired": 0.1076388888888889,
+    "cost": 1.3285416666666667,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12354166666666667,
+    "ci95": [
+     -0.14125,
+     -0.1063888888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5846527777777777,
+    "ci95": [
+     -1.6631250000000002,
+     -1.5090277777777779
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "missing links|10%": {
+   "SJR": {
+    "incorrect": 0.04173611111111111,
+    "completed": 0.8655555555555555,
+    "abstained": 0.09270833333333334,
+    "questions": 0.44819444444444445,
+    "unnecessary": 0.32208333333333333,
+    "repaired": 0.10833333333333334,
+    "cost": 1.3290972222222222,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0005555555555555526,
+    "ci95": [
+     -0.005694444444444446,
+     0.006458333333333327
+    ],
+    "p": 0.8674265146970606
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12298611111111112,
+    "ci95": [
+     -0.14055555555555557,
+     -0.10569444444444445
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5840972222222223,
+    "ci95": [
+     -1.6634027777777776,
+     -1.5080555555555555
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "missing links|25%": {
+   "SJR": {
+    "incorrect": 0.042083333333333334,
+    "completed": 0.8658333333333333,
+    "abstained": 0.09208333333333334,
+    "questions": 0.4502083333333333,
+    "unnecessary": 0.32381944444444444,
+    "repaired": 0.10840277777777778,
+    "cost": 1.3314583333333334,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0029166666666666746,
+    "ci95": [
+     -0.004305555555555549,
+     0.010208333333333335
+    ],
+    "p": 0.4407118576284743
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.120625,
+    "ci95": [
+     -0.13805555555555554,
+     -0.10305555555555555
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5817361111111112,
+    "ci95": [
+     -1.6597916666666666,
+     -1.5063194444444443
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "missing links|50%": {
+   "SJR": {
+    "incorrect": 0.04388888888888889,
+    "completed": 0.8672916666666667,
+    "abstained": 0.08881944444444445,
+    "questions": 0.4535416666666667,
+    "unnecessary": 0.32625,
+    "repaired": 0.10951388888888888,
+    "cost": 1.3365277777777778,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.007986111111111121,
+    "ci95": [
+     -0.001041666666666662,
+     0.0171527777777778
+    ],
+    "p": 0.08638272345530894
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.11555555555555556,
+    "ci95": [
+     -0.1301388888888889,
+     -0.10145833333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5766666666666667,
+    "ci95": [
+     -1.6543750000000002,
+     -1.5025694444444444
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "incorrect links|10%": {
+   "SJR": {
+    "incorrect": 0.04131944444444444,
+    "completed": 0.8640277777777777,
+    "abstained": 0.09465277777777778,
+    "questions": 0.44729166666666664,
+    "unnecessary": 0.3220138888888889,
+    "repaired": 0.10784722222222222,
+    "cost": 1.33375,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.005208333333333337,
+    "ci95": [
+     0.0021527777777777812,
+     0.00909722222222223
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.11833333333333335,
+    "ci95": [
+     -0.13701388888888888,
+     -0.09958333333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5794444444444444,
+    "ci95": [
+     -1.6584027777777777,
+     -1.5030555555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "incorrect links|25%": {
+   "SJR": {
+    "incorrect": 0.04090277777777778,
+    "completed": 0.8634027777777777,
+    "abstained": 0.09569444444444444,
+    "questions": 0.4479166666666667,
+    "unnecessary": 0.3221527777777778,
+    "repaired": 0.10840277777777778,
+    "cost": 1.3354166666666667,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.006875,
+    "ci95": [
+     0.0021527777777777747,
+     0.011597222222222233
+    ],
+    "p": 0.003599280143971206
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.11666666666666668,
+    "ci95": [
+     -0.13520833333333335,
+     -0.09881944444444445
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.577777777777778,
+    "ci95": [
+     -1.6569444444444446,
+     -1.5018749999999998
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "incorrect links|50%": {
+   "SJR": {
+    "incorrect": 0.041180555555555554,
+    "completed": 0.8624305555555556,
+    "abstained": 0.09638888888888889,
+    "questions": 0.44916666666666666,
+    "unnecessary": 0.32305555555555554,
+    "repaired": 0.10881944444444444,
+    "cost": 1.3429166666666668,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.014374999999999997,
+    "ci95": [
+     0.007430555555555551,
+     0.02194444444444444
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.10916666666666668,
+    "ci95": [
+     -0.12805555555555556,
+     -0.09062500000000001
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5702777777777779,
+    "ci95": [
+     -1.649861111111111,
+     -1.4935416666666665
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|-50%": {
+   "SJR": {
+    "incorrect": 0.041527777777777775,
+    "completed": 0.8670833333333333,
+    "abstained": 0.0913888888888889,
+    "questions": 0.4494444444444444,
+    "unnecessary": 0.3234722222222222,
+    "repaired": 0.10777777777777778,
+    "cost": 1.3216666666666668,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": -0.006874999999999992,
+    "ci95": [
+     -0.012916666666666654,
+     -0.0010416666666666556
+    ],
+    "p": 0.016396720655868825
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.13041666666666668,
+    "ci95": [
+     -0.1473611111111111,
+     -0.11354166666666665
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5915277777777777,
+    "ci95": [
+     -1.6700694444444444,
+     -1.5154166666666666
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|-25%": {
+   "SJR": {
+    "incorrect": 0.041180555555555554,
+    "completed": 0.8655555555555555,
+    "abstained": 0.09326388888888888,
+    "questions": 0.446875,
+    "unnecessary": 0.3211111111111111,
+    "repaired": 0.10770833333333334,
+    "cost": 1.325,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": -0.0035416666666666635,
+    "ci95": [
+     -0.00708333333333333,
+     -0.00013888888888889024
+    ],
+    "p": 0.04239152169566087
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12708333333333333,
+    "ci95": [
+     -0.14430555555555555,
+     -0.11048611111111112
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5881944444444445,
+    "ci95": [
+     -1.6668055555555554,
+     -1.5118055555555554
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|-10%": {
+   "SJR": {
+    "incorrect": 0.041041666666666664,
+    "completed": 0.8651388888888889,
+    "abstained": 0.09381944444444444,
+    "questions": 0.4471527777777778,
+    "unnecessary": 0.3215277777777778,
+    "repaired": 0.10777777777777778,
+    "cost": 1.3266666666666667,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": -0.0018749999999999988,
+    "ci95": [
+     -0.004652777777777776,
+     0.0004166666666666615
+    ],
+    "p": 0.1251749650069986
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12541666666666668,
+    "ci95": [
+     -0.14229166666666668,
+     -0.10881944444444445
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5865277777777778,
+    "ci95": [
+     -1.6653472222222223,
+     -1.5102083333333334
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|+10%": {
+   "SJR": {
+    "incorrect": 0.041041666666666664,
+    "completed": 0.8644444444444445,
+    "abstained": 0.09451388888888888,
+    "questions": 0.44604166666666667,
+    "unnecessary": 0.31708333333333333,
+    "repaired": 0.11152777777777778,
+    "cost": 1.3290277777777777,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.000486111111111114,
+    "ci95": [
+     -0.0009722222222222225,
+     0.002013888888888892
+    ],
+    "p": 0.48830233953209357
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12305555555555556,
+    "ci95": [
+     -0.14076388888888888,
+     -0.10597222222222223
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5841666666666667,
+    "ci95": [
+     -1.6625694444444443,
+     -1.5079861111111112
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|+25%": {
+   "SJR": {
+    "incorrect": 0.041041666666666664,
+    "completed": 0.8642361111111111,
+    "abstained": 0.09472222222222222,
+    "questions": 0.44625,
+    "unnecessary": 0.31472222222222224,
+    "repaired": 0.11375,
+    "cost": 1.3302777777777777,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0017361111111111143,
+    "ci95": [
+     -0.0010416666666666686,
+     0.004513888888888903
+    ],
+    "p": 0.20355928814237154
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12180555555555556,
+    "ci95": [
+     -0.13951388888888888,
+     -0.10381944444444446
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5829166666666665,
+    "ci95": [
+     -1.6615277777777777,
+     -1.5068055555555555
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "shock strength|+50%": {
+   "SJR": {
+    "incorrect": 0.04111111111111111,
+    "completed": 0.8641666666666666,
+    "abstained": 0.09472222222222222,
+    "questions": 0.4465277777777778,
+    "unnecessary": 0.3104166666666667,
+    "repaired": 0.12006944444444445,
+    "cost": 1.33125,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0027083333333333404,
+    "ci95": [
+     -0.00027777777777777864,
+     0.005833333333333344
+    ],
+    "p": 0.07398520295940812
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.12083333333333333,
+    "ci95": [
+     -0.1388888888888889,
+     -0.10291666666666668
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5819444444444446,
+    "ci95": [
+     -1.660486111111111,
+     -1.5056944444444444
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.049375,
+    "completed": 0.8670833333333333,
+    "abstained": 0.08354166666666667,
+    "questions": 0.540625,
+    "unnecessary": 0.3798611111111111,
+    "repaired": 0.1111111111111111,
+    "cost": 1.4520833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "source reliability|-20%": {
+   "SJR": {
+    "incorrect": 0.053125,
+    "completed": 0.8536805555555556,
+    "abstained": 0.09319444444444444,
+    "questions": 0.41444444444444445,
+    "unnecessary": 0.27534722222222224,
+    "repaired": 0.11888888888888889,
+    "cost": 1.4116666666666666,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.08312500000000002,
+    "ci95": [
+     0.05708333333333335,
+     0.10868055555555557
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.11354166666666664,
+    "ci95": [
+     -0.13194444444444442,
+     -0.09499999999999997
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5015277777777778,
+    "ci95": [
+     -1.5776388888888888,
+     -1.4246527777777778
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05951388888888889,
+    "completed": 0.8550694444444444,
+    "abstained": 0.08541666666666667,
+    "questions": 0.5029861111111111,
+    "unnecessary": 0.3265972222222222,
+    "repaired": 0.12381944444444444,
+    "cost": 1.5252083333333333,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "source reliability|-10%": {
+   "SJR": {
+    "incorrect": 0.04770833333333333,
+    "completed": 0.8586805555555556,
+    "abstained": 0.09361111111111112,
+    "questions": 0.425,
+    "unnecessary": 0.29583333333333334,
+    "repaired": 0.10993055555555556,
+    "cost": 1.3701388888888888,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.041597222222222216,
+    "ci95": [
+     0.021736111111111112,
+     0.060833333333333336
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.115,
+    "ci95": [
+     -0.13270833333333334,
+     -0.09819444444444445
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.5430555555555554,
+    "ci95": [
+     -1.6179166666666667,
+     -1.4673611111111111
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05472222222222222,
+    "completed": 0.8607638888888889,
+    "abstained": 0.08451388888888889,
+    "questions": 0.5153472222222222,
+    "unnecessary": 0.3502777777777778,
+    "repaired": 0.11388888888888889,
+    "cost": 1.4851388888888888,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "source reliability|+10%": {
+   "SJR": {
+    "incorrect": 0.04618055555555556,
+    "completed": 0.8541666666666666,
+    "abstained": 0.09965277777777778,
+    "questions": 0.46520833333333333,
+    "unnecessary": 0.34118055555555554,
+    "repaired": 0.1082638888888889,
+    "cost": 1.4252777777777779,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.09673611111111112,
+    "ci95": [
+     0.07270833333333335,
+     0.12034722222222222
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.10180555555555554,
+    "ci95": [
+     -0.11840277777777776,
+     -0.0858333333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.4879166666666668,
+    "ci95": [
+     -1.5609722222222222,
+     -1.4161805555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05402777777777778,
+    "completed": 0.8592361111111111,
+    "abstained": 0.08673611111111111,
+    "questions": 0.553125,
+    "unnecessary": 0.3934722222222222,
+    "repaired": 0.11,
+    "cost": 1.5270833333333333,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "source reliability|+20%": {
+   "SJR": {
+    "incorrect": 0.045625,
+    "completed": 0.8522222222222222,
+    "abstained": 0.10215277777777777,
+    "questions": 0.47305555555555556,
+    "unnecessary": 0.34319444444444447,
+    "repaired": 0.11444444444444445,
+    "cost": 1.4400694444444444,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.1115277777777778,
+    "ci95": [
+     0.08583333333333336,
+     0.13715277777777776
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.09805555555555555,
+    "ci95": [
+     -0.11451388888888887,
+     -0.08208333333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.473125,
+    "ci95": [
+     -1.5466666666666666,
+     -1.3988194444444444
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05381944444444445,
+    "completed": 0.8582638888888889,
+    "abstained": 0.08791666666666667,
+    "questions": 0.5603472222222222,
+    "unnecessary": 0.3952777777777778,
+    "repaired": 0.11576388888888889,
+    "cost": 1.538125,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.29131944444444446,
+    "completed": 0.7086805555555555,
+    "abstained": 0.0,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 2.9131944444444446,
+    "decisions": 14400
+   }
+  },
+  "report delays|25% late, 60 days": {
+   "SJR": {
+    "incorrect": 0.044583333333333336,
+    "completed": 0.85125,
+    "abstained": 0.10416666666666667,
+    "questions": 0.4815277777777778,
+    "unnecessary": 0.3433333333333333,
+    "repaired": 0.12083333333333333,
+    "cost": 1.4481944444444443,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.118125,
+    "ci95": [
+     -0.13680555555555554,
+     -0.09993055555555555
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.6222916666666665,
+    "ci95": [
+     -1.7086805555555555,
+     -1.5399305555555556
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05340277777777778,
+    "completed": 0.855,
+    "abstained": 0.09159722222222222,
+    "questions": 0.5743055555555555,
+    "unnecessary": 0.40034722222222224,
+    "repaired": 0.12423611111111112,
+    "cost": 1.5663194444444444,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.3055555555555556,
+    "completed": 0.6914583333333333,
+    "abstained": 0.0029861111111111113,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 3.0704861111111112,
+    "decisions": 14400
+   }
+  },
+  "report delays|50% late, 60 days": {
+   "SJR": {
+    "incorrect": 0.04840277777777778,
+    "completed": 0.8393055555555555,
+    "abstained": 0.11229166666666666,
+    "questions": 0.5194444444444445,
+    "unnecessary": 0.36277777777777775,
+    "repaired": 0.13819444444444445,
+    "cost": 1.5649305555555555,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.10444444444444444,
+    "ci95": [
+     -0.1228472222222222,
+     -0.08597222222222224
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.7177083333333334,
+    "ci95": [
+     -1.7947222222222223,
+     -1.6376388888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05631944444444444,
+    "completed": 0.845,
+    "abstained": 0.09868055555555555,
+    "questions": 0.6127777777777778,
+    "unnecessary": 0.4182638888888889,
+    "repaired": 0.14305555555555555,
+    "cost": 1.669375,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.3252777777777778,
+    "completed": 0.66875,
+    "abstained": 0.0059722222222222225,
+    "questions": 0.0,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 3.282638888888889,
+    "decisions": 14400
+   }
+  },
+  "report delays|25% late, 180 days": {
+   "SJR": {
+    "incorrect": 0.044097222222222225,
+    "completed": 0.8447916666666667,
+    "abstained": 0.1111111111111111,
+    "questions": 0.4895138888888889,
+    "unnecessary": 0.34673611111111113,
+    "repaired": 0.12527777777777777,
+    "cost": 1.4860416666666667,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.11104166666666666,
+    "ci95": [
+     -0.1288888888888889,
+     -0.09347222222222222
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.6622916666666667,
+    "ci95": [
+     -1.7502083333333334,
+     -1.575
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.05305555555555556,
+    "completed": 0.85,
+    "abstained": 0.09694444444444444,
+    "questions": 0.5818055555555556,
+    "unnecessary": 0.403125,
+    "repaired": 0.12854166666666667,
+    "cost": 1.5970833333333334,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.310625,
+    "completed": 0.6809722222222222,
+    "abstained": 0.008402777777777778,
+    "questions": 6.944444444444444e-05,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 3.1483333333333334,
+    "decisions": 14400
+   }
+  },
+  "report delays|50% late, 180 days": {
+   "SJR": {
+    "incorrect": 0.050416666666666665,
+    "completed": 0.8206944444444444,
+    "abstained": 0.1288888888888889,
+    "questions": 0.5382638888888889,
+    "unnecessary": 0.37,
+    "repaired": 0.15020833333333333,
+    "cost": 1.686875,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.08743055555555554,
+    "ci95": [
+     -0.10687499999999998,
+     -0.06847222222222221
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.7788194444444445,
+    "ci95": [
+     -1.8552083333333333,
+     -1.7002083333333333
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.057916666666666665,
+    "completed": 0.8288194444444444,
+    "abstained": 0.11326388888888889,
+    "questions": 0.6288194444444445,
+    "unnecessary": 0.42215277777777777,
+    "repaired": 0.15520833333333334,
+    "cost": 1.7743055555555556,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.33847222222222223,
+    "completed": 0.6453472222222222,
+    "abstained": 0.016180555555555556,
+    "questions": 6.944444444444444e-05,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 3.4656944444444444,
+    "decisions": 14400
+   }
+  },
+  "report delays|75% late, 120 days": {
+   "SJR": {
+    "incorrect": 0.05479166666666667,
+    "completed": 0.8052777777777778,
+    "abstained": 0.13993055555555556,
+    "questions": 0.5878472222222222,
+    "unnecessary": 0.40465277777777775,
+    "repaired": 0.16319444444444445,
+    "cost": 1.8354166666666667,
+    "decisions": 14400
+   },
+   "SJR minus SJR with correct knowledge": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "SJR minus no dependency tracking": {
+    "difference": -0.07486111111111109,
+    "ci95": [
+     -0.09451388888888887,
+     -0.055347222222222214
+    ],
+    "p": 0.0003999200159968006
+   },
+   "SJR minus latest-wins": {
+    "difference": -1.855138888888889,
+    "ci95": [
+     -1.9352083333333332,
+     -1.774513888888889
+    ],
+    "p": 0.0003999200159968006
+   },
+   "no dependency tracking": {
+    "incorrect": 0.06145833333333333,
+    "completed": 0.8142361111111112,
+    "abstained": 0.12430555555555556,
+    "questions": 0.6741666666666667,
+    "unnecessary": 0.45368055555555553,
+    "repaired": 0.16791666666666666,
+    "cost": 1.9102777777777777,
+    "decisions": 14400
+   },
+   "latest-wins": {
+    "incorrect": 0.36083333333333334,
+    "completed": 0.6227777777777778,
+    "abstained": 0.01638888888888889,
+    "questions": 0.0002777777777777778,
+    "unnecessary": 0.0,
+    "repaired": 0.0,
+    "cost": 3.6905555555555556,
+    "decisions": 14400
+   }
+  }
+ },
+ "boundaries": {
+  "missing links": "none within the tested range",
+  "incorrect links": "none within the tested range",
+  "shock strength": "none within the tested range",
+  "source reliability": "none within the tested range",
+  "report delays": "none within the tested range"
+ }
+}
