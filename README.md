@@ -69,7 +69,8 @@ d.action, d.exact                                            # ('verify', True)
 - **Probabilities** come with `infer(...)`: whether the number is exact and how it was computed; `exact_required=True` raises instead of approximating. Impossible support is removed before any approximation.
 - **A closed domain** refuses a new value once all are taken, instead of reporting probabilities that sum above one.
 - **Rates** are `fixed`, `model_estimated` or `history_learned`; `as_known_at(day)` replays a prediction without anything recorded since.
-- **Verification** looks one question ahead, so it can miss cases where only several answers together would change the decision.
+- **Verification** prices each question with the update its answer would actually cause, including what the answer implies about other facts. One model of the verifier (`cem.verifier`) gives both how likely each answer is and how much it counts. It looks one question ahead, so it can miss cases where only several answers together would change the decision.
+- **Replanning** judges the same conclusions with the outdated values replaced, keeping which premises are all needed and which are alternatives. It assumes the inference holds for the new value, and offers nothing when a conclusion cites several values of one fact.
 
 On LongMemEval `history_learned` has little to work with: about 99% of the facts shown rest on the rate pooled over a user's keys and 90% have a single report, so the published results use model-estimated rates.
 
@@ -171,25 +172,29 @@ A stronger model told the true rates ties SJR on staleness error and is about 6 
 
 Lineage erasure and a careful model rewrite both reach the floor; this test does not separate them. Lineage erasure's price: 40% of the derived conclusions rested on the fact and have to be derived again.
 
-**Decisions.** Does a better memory lead to better actions? Simulated users move, change jobs and buy things; some facts change silently because another did; some reports are wrong; facts change by six different processes, five of which break SJR's assumptions. Each decision rests on one fact, two facts, a stored conclusion or a past purchase. Every memory gets the same records and the same rule for when to ask, and differs only in how it judges what is still true. Cost per decision at an error cost of 10 with one question allowed (asking costs 1, abstaining half the error cost; 20 held-out seeds, 14,400 decisions; full tables for [oracle](results/e10_decisions_oracle.md), [model](results/e10_decisions_model.md) and [pattern](results/e10_decisions_rules.md) extraction, lower is better):
+**Decisions.** Does a better memory lead to better actions? Simulated users move, change jobs and buy things; some facts change silently because another did; some reports are wrong; facts change by six different processes, five of which break SJR's assumptions. Each decision rests on one fact, two facts, a stored conclusion or a past purchase. Every memory gets the same records, the same verifier and the same rule for when to ask, pricing a question by what it would itself do with each answer; they differ only in how they judge what is still true. Cost per decision at an error cost of 10 with one question allowed (asking costs 1, abstaining half the error cost; 20 held-out seeds, 14,400 decisions; full tables for [oracle](results/e10_decisions_oracle.md), [model](results/e10_decisions_model.md) and [pattern](results/e10_decisions_rules.md) extraction, lower is better):
 
 | Memory | Facts given | Read by `gpt-6-luna` | Read by patterns |
 |---|---|---|---|
 | Latest value wins | 2.92 | 3.05 | 3.77 |
-| Latest value wins, dependent facts flagged | 2.30 | 2.34 | 2.50 |
-| Tuned expiry | 2.08 | 2.09 | 2.34 |
-| Exponential survival | 1.64 | 1.68 | 2.11 |
-| Weibull survival | 1.61 | 1.67 | 2.12 |
-| Kaplan–Meier survival | 1.65 | 1.71 | 2.15 |
-| Kaplan–Meier, dependent facts flagged | 1.62 | 1.67 | 2.11 |
-| Kaplan–Meier, flags and premise links | 1.51 | 1.56 | 2.04 |
-| Bayesian filter, no dependencies | 1.52 | 1.59 | 2.06 |
-| Dependencies, no ageing | 1.47 | 1.60 | 2.41 |
-| **SJR** | **1.39** | **1.46** | **1.96** |
-| SJR told the true rates and reliabilities | 1.36 | 1.42 | 1.93 |
-| Told the truth | 0.40 | 0.41 | 0.42 |
+| Latest value wins, dependent facts flagged | 2.22 | 2.25 | 2.49 |
+| Tuned expiry | 2.07 | 2.08 | 2.34 |
+| Exponential survival | 1.61 | 1.66 | 2.10 |
+| Weibull survival | 1.59 | 1.66 | 2.12 |
+| Kaplan–Meier survival | 1.63 | 1.70 | 2.14 |
+| Kaplan–Meier, dependent facts flagged | 1.58 | 1.64 | 2.09 |
+| Kaplan–Meier, flags and premise links | 1.47 | 1.53 | 2.01 |
+| Bayesian filter, no dependencies | 1.52 | 1.58 | 2.05 |
+| Dependencies, no ageing | 1.47 | 1.60 | 2.40 |
+| **SJR** | **1.38** | **1.45** | **1.96** |
+| SJR told the true rates and reliabilities | 1.34 | 1.41 | 1.92 |
+| Told the truth | 0.40 | 0.40 | 0.42 |
 
-With facts given, SJR costs 16% less than Kaplan–Meier survival (difference −0.26, 95% CI −0.29 to −0.23) and 8% less than the strongest baseline, Kaplan–Meier with premise links (−0.11, −0.14 to −0.09). The two parts of SJR help in different places. On decisions resting on a conclusion, remembering its premises is what matters: a plain survival estimate with premise links comes within 0.04 of SJR. On decisions resting on one or two facts, the filter is what matters: SJR is 0.11 and 0.16 below the best survival baseline, and a filter without dependencies comes within 0.02 of it. Decisions about past purchases come out the same for every memory that keeps events. With three questions allowed and a very high error cost (50), SJR and the strongest baseline tie.
+With facts given, SJR costs 15% less than Kaplan–Meier survival (difference −0.25, 95% CI −0.28 to −0.21) and 6% less than the strongest baseline, Kaplan–Meier with premise links (−0.09, −0.12 to −0.06). Over the pattern extractor the lead over that baseline is 3% (−0.06, −0.08 to −0.03). The two parts of SJR help in different places. On decisions resting on a conclusion, remembering its premises is what matters: a plain survival estimate with premise links comes within 0.04 of SJR, with an interval that includes zero. On decisions resting on one or two facts, the filter is what matters: SJR is 0.12 and 0.11 below the best survival baseline, and a filter without dependencies comes within 0.04 of it.
+
+SJR does worse on decisions about past purchases when facts are given or model-read: 1.15 against 1.03 for the other memories that give a purchase a probability (difference +0.12, 95% CI 0.10 to 0.15). It asked 157 more questions in 1,386 such decisions and made no fewer wrong actions: they were about claims where asking is worth close to nothing on paper, and in this world nothing. With three questions allowed and a very high error cost (50), the difference from the strongest baseline is not significant after correction.
+
+These figures replace earlier ones. The first run priced questions with a verifier that differed from the one it simulated; they now share one. The held-out seeds had already been scored, so this is a correction after the fact, not a fresh held-out test. SJR stayed first among the memories not told the truth or the true parameters, its lead over the strongest baseline shrank from 8% to 6%, and purchases went from a tie to a loss.
 
 How far this goes: the generator is ours, every memory is told which facts depend on which, and the verifier is simulated. The survival baselines had their way of combining reports and a recalibration chosen on development seeds; SJR had nothing chosen for it beyond the source reliabilities and dependency strengths that all memories share.
 
