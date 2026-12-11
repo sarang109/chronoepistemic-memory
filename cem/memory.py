@@ -14,14 +14,16 @@ memory that never received it (Theorem 9).
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
 import warnings
+from bisect import insort
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 
-from .hazard import fit_rate, half_life
+from .hazard import RATE_MODES, RateEstimate, RefitSchedule, evidence, fit_rate, fit_rates, half_life
 from .justification import InexactInference, InexactWarning, Inference, JustificationGraph
 from .ledger import Ledger, Observation, Slot
 from .phase import PhaseType, PhaseTypeFilter
@@ -114,7 +116,15 @@ class ChronoEpistemicMemory:
                  dynamics: dict[str, PhaseType | SetLaw | NumericLaw] | None = None,
                  rate_priors: dict[str, tuple[float, float]] | None = None,
                  implications: dict[str, Sequence[tuple[str, float]]] | None = None,
-                 echo_window: float = 0.0):
+                 echo_window: float = 0.0, rate_mode: str | None = None,
+                 refit_schedule: RefitSchedule | None = None):
+        """`rate_mode` says where change rates come from (see hazard.RATE_MODES).
+        Left unset, rates are configured and `refit_rates` fits the whole ledger
+        when called."""
+        if rate_mode is not None and rate_mode not in RATE_MODES:
+            raise ValueError(f"rate_mode must be one of {RATE_MODES}")
+        if refit_schedule is not None and rate_mode != "history_learned":
+            raise ValueError("a refit schedule applies to history_learned rates only")
         self.D = domain_size
         self.default_rate = check_rate(default_rate)
         self.prior_rates: dict[str, float] = {r: check_rate(x) for r, x in (rates or {}).items()}
@@ -124,6 +134,17 @@ class ChronoEpistemicMemory:
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
         if any(not (rate > 0 and sd > 0) for rate, sd in self.rate_priors.values()):
             raise ValueError("a rate prior needs a positive rate and a positive spread")
+        self.rate_mode = rate_mode
+        self.refit_schedule = (refit_schedule or RefitSchedule()) if rate_mode == "history_learned" else None
+        self.estimates: dict[str, RateEstimate] = {}  # evidence behind each fitted rate
+        self._pooled: RateEstimate | None = None      # history_learned: the rate of unseen relations
+        # relation -> [(day set, or None if configuration; rate; source)]
+        self._settings: dict[str, list[tuple[float | None, float, str]]] = {
+            r: [(None, x, "configured")] for r, x in self.prior_rates.items()}
+        self._recorded: list[float] = []   # recording days of the state reports, ascending
+        self._fit_size = 0                 # how many of them the current history-learned fit used
+        self._snapshots: dict[float, ChronoEpistemicMemory] = {}
+        self.rate_log: list[dict] | None = None  # set to [] to log the rate behind every prediction
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
         self.reliability.fix(VERIFIED_SOURCE, 0.995)
@@ -144,7 +165,7 @@ class ChronoEpistemicMemory:
         self.journal = Journal()
         for o in self.ledger:
             self._anchor(o)
-        self._replay()
+        self.replay()
 
     # ------------------------------------------------------------ helpers
     @property
@@ -152,7 +173,45 @@ class ChronoEpistemicMemory:
         return self._now
 
     def rate(self, relation: str) -> float:
-        return self.rates.get(relation, self.default_rate)
+        known = self.rates.get(relation)
+        if known is not None:
+            return known
+        return self.default_rate if self._pooled is None else self._pooled.rate
+
+    def rate_info(self, relation: str) -> RateEstimate:
+        """The rate used for a relation, where it came from and what supports it."""
+        if relation in self.estimates:
+            return self.estimates[relation]
+        if relation in self.rates:
+            settings = self._settings.get(relation)
+            source = "fitted" if relation in self.fitted else settings[-1][2] if settings else "configured"
+            return RateEstimate(relation, self.rates[relation], source)
+        if self._pooled is not None:
+            return RateEstimate(relation, self._pooled.rate, "pooled", prior=self._pooled.rate,
+                                through=self._pooled.through)
+        return RateEstimate(relation, self.default_rate, "default")
+
+    def set_rate(self, relation: str, rate: float, source: str = "configured", at: float | None = None) -> None:
+        """Give a relation its rate: configured, or a model's estimate (`source="model"`).
+        `at` is the day the estimate became available; earlier replays do not see it."""
+        if source not in ("configured", "model"):
+            raise ValueError('source must be "configured" or "model"')
+        if self.rate_mode == "history_learned":
+            raise ValueError("history_learned rates are fitted; pass priors as rates= or rate_priors=")
+        if self.rate_mode == "fixed" and source != "configured":
+            raise ValueError("rate_mode is fixed: only configured rates are accepted")
+        self.prior_rates[relation] = self.rates[relation] = check_rate(rate)
+        self.fitted.discard(relation)
+        self.estimates.pop(relation, None)
+        self._settings.setdefault(relation, []).append((at, rate, source))
+        self._snapshots.clear()
+        if any(slot[1] == relation for slot in self.filters):
+            self._replay()
+            self.journal.changed(self)
+
+    def _log_rate(self, subject: str, relation: str, t: float) -> None:
+        if self.rate_log is not None and relation not in self.dynamics:
+            self.rate_log.append({"subject": subject, "t": t, **asdict(self.rate_info(relation))})
 
     def new_filter(self, relation: str):
         law = self.dynamics.get(relation)
@@ -224,6 +283,7 @@ class ChronoEpistemicMemory:
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
+        self._snapshots.clear()
         if o.modality == "quarantined" and not o.erased:
             f = self.filters.get(o.slot)
             if f is not None and (f.t is None or o.t_event >= f.t):
@@ -235,6 +295,7 @@ class ChronoEpistemicMemory:
         if o.kind == "event":
             self._events.setdefault(slot, []).append(o)  # never conditions a state, grades or implies
             return
+        insort(self._recorded, o.t_recorded)
         self._applied[slot].append((o.t_event, o.t_recorded, o, 0.0))
         f = self.filters.get(slot)
         if f is None:
@@ -276,8 +337,72 @@ class ChronoEpistemicMemory:
         self._applied.clear()
         self._said.clear()
         self._events.clear()
+        self._recorded.clear()
+        self._snapshots.clear()
         for o in self.ledger:
             self._apply(o)
+
+    def _memory_of(self, records: Iterable[Observation], **config) -> ChronoEpistemicMemory:
+        """A memory with this configuration that has received only these records."""
+        ledger = Ledger()
+        for o in records:
+            ledger.restore(copy.copy(o), None)
+        memory = ChronoEpistemicMemory(
+            self.D, self.default_rate, hi=self.graph.hi, lo=self.graph.lo, ledger=ledger, dynamics=self.dynamics,
+            rate_priors=self.rate_priors, implications=self.implications, echo_window=self.echo_window, **config)
+        memory.reliability.fixed.update(self.reliability.fixed)
+        memory.replay()
+        return memory
+
+    def _refit_if_due(self) -> bool:
+        """Bring history-learned rates up to the latest refit boundary.  The fit
+        runs on a memory holding only the reports before it, so neither rates nor
+        source reliabilities see anything later."""
+        if self.refit_schedule is None:
+            return False
+        usable = self.refit_schedule.usable(self._recorded, self._now)
+        if usable == self._fit_size:
+            return False
+        self._fit_size = usable
+        live = [o for o in self.ledger if not o.erased]
+        reports = sorted((o for o in live if o.kind == "state" and o.modality in EVIDENTIAL),
+                         key=lambda o: o.t_recorded)[:usable]
+        self.estimates, self._pooled = {}, None
+        if reports:
+            through, chosen = reports[-1].t_recorded, {o.obs_id for o in reports}
+            seen = [o for o in live if o.obs_id in chosen or (o.modality == "quarantined" and o.t_recorded <= through)]
+            scratch = self._memory_of(seen, rates=self.prior_rates)
+            sequences = {r: s for r, s in scratch.sequences().items() if r not in self.dynamics}
+            self._pooled, self.estimates = fit_rates(sequences, self.D, self.default_rate, self.prior_rates,
+                                                     self.rate_priors, through=through)
+        self.rates = {**self.prior_rates, **{r: e.rate for r, e in self.estimates.items()}}
+        self.fitted = set(self.estimates)
+        self._replay()
+        return True
+
+    def advance_clock(self, t: float) -> None:
+        """Let time pass without a report, so that scheduled refits happen."""
+        self._now = max(self._now, t)
+        self._snapshots.clear()
+        self._refit_if_due()
+
+    def as_known_at(self, known_at: float) -> ChronoEpistemicMemory:
+        """This memory as it stood at day `known_at`: only records learned by then,
+        and only rates and source reliabilities estimated from them.  Reports added
+        since cannot change what it predicts.  Slot and event beliefs only:
+        derivations are not time-stamped, and erased records stay erased."""
+        if known_at not in self._snapshots:
+            settings = {r: [s for s in all_ if s[0] is None or s[0] <= known_at] for r, all_ in self._settings.items()}
+            then = self._memory_of(
+                (o for o in self.ledger if not o.erased and o.t_recorded <= known_at),
+                rates={r: s[-1][1] for r, s in settings.items() if s}, rate_mode=self.rate_mode,
+                refit_schedule=self.refit_schedule)
+            then._settings = {r: s for r, s in settings.items() if s}
+            then.advance_clock(known_at)
+            if self.rate_mode is None and self.fitted:
+                then.refit_rates(self.fitted)
+            self._snapshots[known_at] = then
+        return self._snapshots[known_at]
 
     def last_evidence(self, subject: str, relation: str) -> float | None:
         """Valid time of the newest report that conditioned the slot (implied
@@ -329,6 +454,9 @@ class ChronoEpistemicMemory:
             raise
         self._anchor(o)
         self._apply(o)
+        if self._fit_size and o.t_recorded <= self._recorded[self._fit_size - 1]:
+            self._fit_size = -1  # a back-dated record entered the part already fitted
+        self._refit_if_due()
         return o
 
     def correct_event(self, subject: str, relation: str, event_id: str, value, source: str,
@@ -409,12 +537,14 @@ class ChronoEpistemicMemory:
     def set_reliability(self, source: str, rho: float) -> None:
         """Retroactive re-scoring, e.g. after a source is found to be poisoned."""
         self.reliability.fix(source, rho)
-        self._replay()
+        self.replay()
         self.journal.changed(self)
 
     def replay(self) -> None:
         """Recompute all derived state from the ledger (after a configuration change)."""
         self._replay()
+        self._fit_size = -1 if self.refit_schedule else 0
+        self._refit_if_due()
 
     # -------------------------------------------------------------- derive
     def derive(self, did: str, statement: str, justifications: Sequence[Justification],
@@ -500,16 +630,27 @@ class ChronoEpistemicMemory:
         f = self.filters.get((subject, relation))
         if f is None:
             return None, 0.0
-        return f.map(self._now if t is None else t, self.rate(relation))
+        t = self._now if t is None else t
+        self._log_rate(subject, relation, t)
+        return f.map(t, self.rate(relation))
 
     def belief_as_of(self, subject: str, relation: str, valid_at: float, known_at: float):
         """Bitemporal query: what would we have said about time `valid_at`,
         using only reports recorded by `known_at`?"""
-        f = self.new_filter(relation)
-        for o in self.ledger.slot_history((subject, relation), as_of=known_at):
-            if o.kind == "state" and o.modality in EVIDENTIAL and o.t_event <= valid_at:
-                self._condition(f, o)
-        return (None, 0.0) if f.t is None else f.map(valid_at, self.rate(relation))
+        then, slot = self.as_known_at(known_at), (subject, relation)
+        f, said = then.new_filter(relation), {}
+        for t, _, o, q in sorted(then._applied.get(slot, ()), key=lambda x: (x[0], x[1])):
+            if t > valid_at:
+                break
+            if o is None:
+                f.shock(t, q, then.rate(relation))
+            else:
+                then._condition(f, o, then.echo_weight(o, said))
+        if f.t is None:
+            return None, 0.0
+        if self.rate_log is not None and relation not in self.dynamics:
+            self.rate_log.append({"subject": subject, "t": valid_at, **asdict(then.rate_info(relation))})
+        return f.map(valid_at, then.rate(relation))
 
     def prop_conf(self, pid: str, t: float) -> float:
         if pid.startswith("obs:"):
@@ -529,7 +670,10 @@ class ChronoEpistemicMemory:
                     miss *= 1.0 - event.probability
             return 1.0 - miss
         f = self.filters.get((subject, relation))
-        return 0.0 if f is None else f.prob(value, t, self.rate(relation))
+        if f is None:
+            return 0.0
+        self._log_rate(subject, relation, t)
+        return f.prob(value, t, self.rate(relation))
 
     def _exclusive_group(self, pid: str, props: dict[str, Premise] | None = None) -> str:
         """Values of one categorical slot exclude each other; set members,
@@ -673,10 +817,10 @@ class ChronoEpistemicMemory:
             if gone.startswith("der:"):
                 self.derivation.forget(gone[len("der:"):])
                 self.rules.pop(gone[len("der:"):], None)
-        if self.fitted:
+        if self.fitted and self.refit_schedule is None:
             self.refit_rates(self.fitted)  # fitted rates must not remember the erased report
         else:
-            self._replay()
+            self.replay()
         self._rematerialise_withheld()
         receipt.withheld = [k for k, n in self.graph.nodes.items() if n.withheld]
         self.journal.changed(self)
@@ -711,17 +855,24 @@ class ChronoEpistemicMemory:
         return by_rel
 
     def refit_rates(self, relations: Iterable[str] | None = None) -> dict[str, float]:
+        """Fit rates from the whole live ledger, now.  Only when no `rate_mode` is set."""
+        if self.rate_mode is not None:
+            raise ValueError(f"rate_mode is {self.rate_mode}: " + (
+                "rates follow the refit schedule" if self.refit_schedule else "rates are not fitted from history"))
         wanted = None if relations is None else set(relations)
         # Fit from reliabilities estimated under the prior rates, so the result
         # depends only on the live ledger and the configuration.
-        self.rates, self.fitted = dict(self.prior_rates), set()
+        self.rates, self.fitted, self.estimates = dict(self.prior_rates), set(), {}
         self._replay()
         by_rel = self.sequences()
         for rel in sorted(by_rel if wanted is None else wanted & by_rel.keys()):
             if rel in self.dynamics:
                 continue  # an explicit age-dependent law is configuration, not refitted here
-            self.rates[rel] = fit_rate(by_rel[rel], self.D, prior=self.rate_priors.get(rel))
+            prior = self.rate_priors.get(rel)
+            self.rates[rel] = fit_rate(by_rel[rel], self.D, prior=prior)
             self.fitted.add(rel)
+            self.estimates[rel] = RateEstimate(rel, self.rates[rel], "fitted", *evidence(by_rel[rel]),
+                                               prior[0] if prior else None, self._recorded[-1])
         self._replay()
         self.journal.changed(self)
         return dict(self.rates)

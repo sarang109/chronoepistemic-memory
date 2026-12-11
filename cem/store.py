@@ -278,9 +278,10 @@ def open_memory(store: Store, tenant: str, factory=ChronoEpistemicMemory, **conf
         count += 1
     memory = factory(ledger=ledger, **config)
     memory.reliability.fixed.update(json.loads(meta.get("pinned", "{}")))
-    for relation, rate in json.loads(meta.get("fitted_rates", "{}")).items():
-        memory.rates[relation] = rate
-        memory.fitted.add(relation)
+    if memory.rate_mode is None:  # history_learned rates are refitted from the ledger
+        for relation, rate in json.loads(meta.get("fitted_rates", "{}")).items():
+            memory.rates[relation] = rate
+            memory.fitted.add(relation)
     memory.derivation.outcomes = {rule: [tuple(row) for row in rows] for rule, rows
                                   in json.loads(meta.get("derivation_outcomes", "{}")).items()}
     memory.replay()
