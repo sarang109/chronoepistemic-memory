@@ -292,7 +292,7 @@ class Survival(Reports):
     combine reports; development data picks one:
 
       newest   score each value by the reliability of its last run of reports
-      vote     reliability-weighted vote over all reports, as a posterior over the domain
+      vote     reliability-weighted vote over the last eight reports, as a posterior over the domain
       guarded  a weak source changes the value only once a second report agrees
 
     links: also keep each conclusion's premises and judge it from the current
