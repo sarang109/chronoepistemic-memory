@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: setup test lint scenarios pilot ablations latency hazards bench e1 e2 e3 e4 e5
+.PHONY: setup test lint scenarios pilot ablations latency hazards bench e1 e2 e3 e4 e5 e10
 
 setup:
 	python3 -m venv .venv
@@ -30,6 +30,11 @@ hazards:
 
 bench:
 	$(PY) -m cembench run
+
+# oracle extraction needs no model; EXTRACTION=model needs CEM_LLM_*
+EXTRACTION ?= oracle
+e10:
+	$(PY) experiments/decision_benchmark.py --extraction $(EXTRACTION)
 
 # E1-E4 call a model: set CEM_LLM_*. Replies are cached in .cache/ and spend is capped by CEM_BUDGET_USD.
 e1:

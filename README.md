@@ -171,6 +171,28 @@ A stronger model told the true rates ties SJR on staleness error and is about 6 
 
 Lineage erasure and a careful model rewrite both reach the floor; this test does not separate them. Lineage erasure's price: 40% of the derived conclusions rested on the fact and have to be derived again.
 
+**Decisions.** Does a better memory lead to better actions? Simulated users move, change jobs and buy things; some facts change silently because another did; some reports are wrong; facts change by six different processes, five of which break the constant-rate assumption of SJR. Each decision rests on one fact, two facts, a stored conclusion or a past purchase. Every memory gets the same records and the same rule for when to ask, and differs only in how it judges what is still true. Cost per decision at an error cost of 10 with one question allowed (asking costs 1, abstaining half the error cost; 20 held-out seeds, 14,400 decisions; full tables for [oracle](results/e10_decisions_oracle.md), [model](results/e10_decisions_model.md) and [pattern](results/e10_decisions_rules.md) extraction, lower is better):
+
+| Memory | Facts given | Read by `gpt-6-luna` | Read by patterns |
+|---|---|---|---|
+| Latest value wins | 2.92 | 3.05 | 3.77 |
+| Latest value wins, dependent facts flagged | 2.30 | 2.34 | 2.50 |
+| Tuned expiry | 2.08 | 2.09 | 2.34 |
+| Exponential survival | 1.64 | 1.68 | 2.11 |
+| Weibull survival | 1.61 | 1.67 | 2.12 |
+| Kaplan–Meier survival | 1.65 | 1.71 | 2.15 |
+| Kaplan–Meier, dependent facts flagged | 1.62 | 1.67 | 2.11 |
+| Kaplan–Meier, flags and premise links | 1.51 | 1.56 | 2.04 |
+| Bayesian filter, no dependencies | 1.52 | 1.59 | 2.06 |
+| Dependencies, no ageing | 1.47 | 1.60 | 2.41 |
+| **SJR** | **1.39** | **1.46** | **1.96** |
+| SJR told the true rates and reliabilities | 1.36 | 1.42 | 1.93 |
+| Told the truth | 0.40 | 0.41 | 0.42 |
+
+With facts given, SJR costs 16% less than Kaplan–Meier survival (difference −0.26, 95% CI −0.29 to −0.23) and 8% less than the strongest baseline, Kaplan–Meier with premise links (−0.11, −0.14 to −0.09). The two parts of SJR help in different places. On decisions resting on a conclusion, remembering its premises is what matters: a plain survival estimate with premise links comes within 0.04 of SJR. On decisions resting on one or two facts, the filter is what matters: SJR is 0.13 and 0.16 below the best survival baseline, and a filter without dependencies matches it. Decisions about past purchases come out the same for every memory that keeps events. With three questions allowed and a very high error cost (50), SJR and the strongest baseline tie.
+
+How far this goes: the generator is ours, every memory is told which facts depend on which, and the verifier is simulated. The survival baselines had their way of combining reports and a recalibration chosen on development seeds; SJR had nothing chosen for it beyond the source reliabilities and dependency strengths that all memories share.
+
 **Public benchmarks.** `gpt-6-luna` reads and extracts in all of these. Where a judge differs from the benchmark's published one, scores are comparable only within the table.
 
 LongMemEval-S, 450 held-out questions, the benchmark's own judge ([full table](results/e4_test.md)):
@@ -192,9 +214,10 @@ STALE, 100 sampled cases where a later event makes a fact doubtful without contr
 | Latest value wins | 0.237 |
 | Latest value wins, doubtful facts flagged | 0.363 |
 | SJR probabilities, no flag | 0.350 |
-| SJR probabilities and flag | **0.413** |
+| SJR probabilities and flag | 0.413 |
+| Probabilities that only age, and flag | 0.430 |
 
-The flag and the probabilities each help, and flagging does most of the work (the gain of both over the flag alone is +0.050, p = 0.055). The two middle rows were added after the first result. Every case contains an outdated fact, so this benchmark cannot show whether a memory also doubts facts that still hold. The whole-history arm was not run.
+SJR is far ahead of a store without flags, but **not of a matched baseline**: the same facts, change rates and flags, with a probability that only ages, does as well (SJR minus it: −0.017, 95% CI −0.053 to +0.023). So on this benchmark the gain comes from flagging doubtful facts and showing an age-based probability; weighing the doubt in SJR adds nothing measurable. The last three rows were added after the first result. Every case contains an outdated fact, so this benchmark cannot show whether a memory also doubts facts that still hold. The whole-history arm was not run.
 
 BEMULA unlearning, 31 cases ([full table](results/e6_bemula.md); judge `gpt-6-luna`, which agrees with the benchmark's human labels on 93% of 90 cases):
 
@@ -246,6 +269,7 @@ make ablations
 make latency
 make hazards     # downloads public records into .cache/
 make bench       # ChronoRevise-Bench
+make e10         # decision benchmark; EXTRACTION=rules or model for the other two tables
 ```
 
 Other memory systems can be scored by subclassing `cembench.systems.System`, or from the JSON written by `python -m cembench generate --out episode.json`.
@@ -265,7 +289,7 @@ The model experiments (`make e1` to `make e4` and `make e6` to `make e8`; `make 
 | Path | Contents |
 |---|---|
 | `cem/` | Library: filters, justification graph, erasure, ingestion, storage, service, shadow mode |
-| `cembench/` | ChronoRevise-Bench and the LongMemEval adapter |
+| `cembench/` | ChronoRevise-Bench, the decision benchmark with its matched memories, and the LongMemEval adapter |
 | `datasources/` | Public records of how long facts stay true |
 | `experiments/`, `results/` | Studies and their recorded output |
 | `examples/`, `tests/`, `tools/` | Worked scenarios, tests, maintenance scripts |
