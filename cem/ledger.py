@@ -8,10 +8,12 @@ to derived beliefs by the justification graph.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import hmac
 import math
 import secrets
+from collections import ChainMap
 from collections.abc import Iterator
 from dataclasses import dataclass
 
@@ -90,6 +92,13 @@ class Ledger:
         self._obs[obs_id] = o
         self._by_slot.setdefault(o.slot, []).append(obs_id)
         return o
+
+    def fork(self, slot: Slot) -> Ledger:
+        """A view that takes new records about `slot` without this ledger seeing them."""
+        twin = copy.copy(self)
+        twin._obs = ChainMap({}, self._obs)
+        twin._by_slot = ChainMap({slot: list(self._by_slot.get(slot, ()))}, self._by_slot)
+        return twin
 
     def get(self, oid: str) -> Observation:
         return self._obs[oid]

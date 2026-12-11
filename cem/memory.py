@@ -354,6 +354,29 @@ class ChronoEpistemicMemory:
         memory.replay()
         return memory
 
+    def hypothetical(self, slot: Slot) -> ChronoEpistemicMemory:
+        """A throwaway copy to which records about `slot` can be added without
+        touching this memory, so that an answer can be priced with the very
+        update that would follow it.  What observing the slot cannot change is
+        shared with this memory."""
+        if self.refit_schedule is not None:  # any record can trigger a refit, which rewrites everything
+            return copy.deepcopy(self, {id(self.journal): Journal(), id(self.rematerialiser): self.rematerialiser,
+                                        id(self.erase_listeners): []})
+        twin = copy.copy(self)
+        twin.journal, twin.rate_log, twin._snapshots, twin._recorded = Journal(), None, {}, []
+        twin.ledger, twin.graph = self.ledger.fork(slot), self.graph.fork()
+        twin.reliability, twin._said = self.reliability.fork(), dict(self._said)
+        twin.filters, twin._events = dict(self.filters), dict(self._events)
+        twin._applied = defaultdict(list, self._applied)
+        for s in (slot, *((slot[0], relation) for relation, _ in self.implications.get(slot[1], ()))):
+            if s in twin.filters:
+                twin.filters[s] = copy.deepcopy(twin.filters[s])
+            if s in twin._applied:
+                twin._applied[s] = list(twin._applied[s])
+        if slot in twin._events:
+            twin._events[slot] = list(twin._events[slot])
+        return twin
+
     def _refit_if_due(self) -> bool:
         """Bring history-learned rates up to the latest refit boundary.  The fit
         runs on a memory holding only the reports before it, so neither rates nor
@@ -482,14 +505,35 @@ class ChronoEpistemicMemory:
                 return o.t_event
         raise KeyError(f"no event {event_id!r} of {subject}.{relation}")
 
-    def _summarise(self, records: list[Observation]) -> Event:
-        """One occurrence from its records.  A correction replaces what came
-        before it; later reports about it are weighed by source reliability."""
+    def _weigh(self, records: list[Observation]) -> tuple[list[Observation], SlotFilter]:
+        """The records of one occurrence that count, and what they say its value is."""
         start = max((i for i, o in enumerate(records) if o.correction), default=0)
         used = records[start:]
         f = SlotFilter(self.D)
         for i, o in enumerate(used):
             f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate")
+        return used, f
+
+    def event_about(self, subject: str, relation: str, value, t: float) -> tuple[str, float, float] | None:
+        """The occurrence a check of `value` is about: of those some report gave
+        that value, the one most likely to have had it.  Returns its id, its day
+        and that probability, or None if no occurrence was ever given the value."""
+        grouped: dict[str, list[Observation]] = {}
+        for o in self._events.get((subject, relation), []):
+            grouped.setdefault(o.event_id, []).append(o)
+        best = None
+        for event_id, records in grouped.items():
+            if all(o.value != value for o in records):
+                continue
+            used, f = self._weigh(records)
+            if used[-1].t_event <= t and (best is None or f.prob(value) > best[2]):
+                best = (event_id, used[-1].t_event, f.prob(value))
+        return best
+
+    def _summarise(self, records: list[Observation]) -> Event:
+        """One occurrence from its records.  A correction replaces what came
+        before it; later reports about it are weighed by source reliability."""
+        used, f = self._weigh(records)
         said = [o.value for o in reversed(used) if o.modality != "negate"]
         value = max(said, key=f.prob) if said else used[-1].value  # best supported; ties go to the latest
         p = f.prob(value)

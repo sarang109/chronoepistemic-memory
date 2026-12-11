@@ -20,7 +20,6 @@ inference holds for the new value as it did for the old one.
 """
 from __future__ import annotations
 
-import copy
 import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -127,31 +126,33 @@ class _Pricing:
         self.memory, self.beliefs, self.t, self.exact_required = memory, list(beliefs), t, exact_required
         self.premises = _premises(memory, beliefs)
         self.inexact: str | None = None
-        self.now = self._infer()
+        self.now = self._infer(memory, t)
 
-    def _infer(self, **kw):
-        result = self.memory.infer(self.beliefs, self.t, exact_required=self.exact_required, **kw)
+    def _infer(self, memory: ChronoEpistemicMemory, t: float, **kw):
+        result = memory.infer(self.beliefs, t, exact_required=self.exact_required, **kw)
         if not result.exact:
             self.inexact = result.method
         return result
 
-    def categorical(self, slot: Slot):
-        f = self.memory.filters.get(slot)
-        return f if isinstance(f, (SlotFilter, PhaseTypeFilter)) and slot not in self.memory.event_slots() else None
+    @staticmethod
+    def categorical(memory: ChronoEpistemicMemory, slot: Slot):
+        f = memory.filters.get(slot)
+        return f if isinstance(f, (SlotFilter, PhaseTypeFilter)) and slot not in memory.event_slots() else None
 
-    def alternative(self, changed: dict[str, float], filters: dict[Slot, object]):
+    def alternative(self, memory: ChronoEpistemicMemory | None = None, t: float | None = None):
         """(validity, plan) of drawing the conclusions again from the values now
         most probable: the same justifications, with each outdated value
         replaced.  None if nothing would be replaced, or if no replacement is
         defined: no value to name, or a slot the beliefs cite several values of."""
+        memory, t = memory or self.memory, self.t if t is None else t
         by_slot: dict[Slot, list[str]] = {}
         for pid, (s, r, _) in self.premises.items():
             by_slot.setdefault((s, r), []).append(pid)
         substitute, plan = {}, []
         for slot, pids in by_slot.items():
-            f = filters.get(slot) or self.categorical(slot)
+            f = self.categorical(memory, slot)
             planned = [self.premises[pid][2] for pid in pids]
-            value = None if f is None else f.map(max(self.t, f.t), self.memory.rate(slot[1]))[0]
+            value = None if f is None else f.map(max(t, f.t), memory.rate(slot[1]))[0]
             if f is None or value in planned:
                 plan += [self.premises[pid] for pid in pids]
                 continue
@@ -161,32 +162,37 @@ class _Pricing:
             plan.append((*slot, value))
         if not substitute:
             return None
-        values = {}
-        for s, r, v in substitute.values():
-            f = filters.get((s, r))
-            if f is not None:  # a hypothetical answer: take the slot's probability from its filter
-                values[prop_id(s, r, v)] = f.prob(v, max(self.t, f.t), self.memory.rate(r))
-        return self._infer(override={**changed, **values}, substitute=substitute).probability, plan
-
-    def _after(self, label: str, probability: float, changed: dict[str, float],
-               filters: dict[Slot, object]) -> Outcome:
-        validity = self._infer(override=changed).probability
-        other = self.alternative(changed, filters)
-        return Outcome(label, probability, validity, None if other is None else other[0])
+        return self._infer(memory, t, substitute=substitute).probability, plan
 
     def outcomes(self, pid: str, rho: float, no_answer: float, deny_share: float) -> list[Outcome]:
+        """Each answer a check of one premise can get, how likely it is, and what
+        would be believed after it.  The last is found by giving the answer to a
+        throwaway copy of the memory exactly as `before_act` would record it."""
         subject, relation, value = self.premises[pid]
         slot, answered = (subject, relation), 1.0 - no_answer
-        current = self.alternative({}, {})
+        confidence, when = _confidence_for(self.memory, rho), max(self.t, self.memory.now)
+        current = self.alternative()
         out = [Outcome("no answer", no_answer, self.now.probability, None if current is None else current[0])]
-        f = self.categorical(slot)
+
+        def answer(label: str, mass: float, said) -> None:
+            if mass <= 0:
+                return
+            twin = self.memory.hypothetical(slot)
+            _record(twin, slot, value, said, when, confidence)
+            other = self.alternative(twin, when)
+            out.append(Outcome(label, mass, self._infer(twin, when).probability, None if other is None else other[0]))
+
+        f = self.categorical(self.memory, slot)
         if f is None:  # membership, a range or an event: the answer is yes or no
             p = self.memory.prop_conf_of(subject, relation, value, self.t)
+            if slot in self.memory.event_slots():
+                about = self.memory.event_about(subject, relation, value, when)
+                if about is None:  # no occurrence to ask about
+                    return [Outcome("no answer", 1.0, out[0].validity, out[0].alternative)]
+                p = about[2]
             yes = rho * p + (1.0 - rho) * (1.0 - p)
-            if yes > 0:
-                out.append(self._after("confirm", answered * yes, {pid: rho * p / yes}, {}))
-            if yes < 1:
-                out.append(self._after("deny", answered * (1.0 - yes), {pid: (1.0 - rho) * p / (1.0 - yes)}, {}))
+            answer("confirm", answered * yes, True)
+            answer("deny", answered * (1.0 - yes), False)
             return out
 
         rate, at = self.memory.rate(relation), max(self.t, f.t)
@@ -196,22 +202,14 @@ class _Pricing:
             p = f.prob(y, at, rate)
             return rho * p + wrong * (1.0 - p)
 
-        def answer(label: str, mass: float, y, negated: bool = False) -> None:
-            if mass <= 0:
-                return
-            g = copy.deepcopy(f)
-            g.observe(at, y, rho, rate, negated=negated)
-            changed = {k: g.prob(v, at, rate) for k, (s, r, v) in self.premises.items() if (s, r) == slot}
-            out.append(self._after(label, mass, changed, {slot: g}))
-
-        answer("confirm", answered * reported(value), value)
+        answer("confirm", answered * reported(value), True)
         for other in list(f.p):
             if other != value:
                 answer("replace", answered * (1.0 - deny_share) * reported(other), other)
         unseen = f.D - len(f.p) - (value not in f.p)
         if unseen > 0:  # all never-reported values lead to the same belief about the premises
             answer("replace", answered * (1.0 - deny_share) * unseen * reported(_UNSEEN), _UNSEEN)
-        answer("deny", answered * deny_share * (1.0 - reported(value)), value, negated=True)
+        answer("deny", answered * deny_share * (1.0 - reported(value)), False)
         return out
 
 
@@ -225,15 +223,18 @@ def _confidence_for(memory: ChronoEpistemicMemory, rho: float) -> float:
     return min(1.0, (rho - chance) / (pinned - chance))
 
 
-def _record(memory: ChronoEpistemicMemory, q: Question, answer, when: float, confidence: float) -> None:
-    value = q.value if isinstance(answer, bool) else freeze(answer)
+def _record(memory: ChronoEpistemicMemory, slot: Slot, asked, answer, when: float, confidence: float) -> None:
+    """Enter the answer to "is it `asked`?".  Both the pricing of a check and its
+    execution go through here."""
+    value = asked if isinstance(answer, bool) else freeze(answer)
     modality = "negate" if answer is False else "assert"
-    if q.slot not in memory.event_slots():
-        memory.observe(*q.slot, value, VERIFIED_SOURCE, when, modality=modality, confidence=confidence)
+    if slot not in memory.event_slots():
+        memory.observe(*slot, value, VERIFIED_SOURCE, when, modality=modality, confidence=confidence)
         return
-    event = max((e for e in memory.events(*q.slot, when) if e.value == q.value), key=lambda e: e.probability)
-    memory.observe(*q.slot, value, VERIFIED_SOURCE, event.t_event, modality=modality, recorded_at=when,
-                   confidence=confidence, kind="event", event_id=event.event_id, correction=answer is not True)
+    about = memory.event_about(*slot, asked, when)
+    event_id, day = (None, when) if about is None else about[:2]
+    memory.observe(*slot, value, VERIFIED_SOURCE, day, modality=modality, recorded_at=when, confidence=confidence,
+                   kind="event", event_id=event_id, correction=about is not None and answer is not True)
 
 
 def _conclusions_on(memory: ChronoEpistemicMemory, slots: set[Slot]) -> list[str]:
@@ -276,7 +277,7 @@ def before_act(memory: ChronoEpistemicMemory, beliefs: Sequence[object], cost_er
     touched: set[Slot] = set()
     while True:
         pricing = _Pricing(memory, beliefs, t, exact_required)
-        other = pricing.alternative({}, {})
+        other = pricing.alternative()
         now = terminal(pricing.now.probability, None if other is None else other[0], costs)
         best = None
         for pid, (s, r, v) in sorted(pricing.premises.items()):
@@ -305,6 +306,6 @@ def before_act(memory: ChronoEpistemicMemory, beliefs: Sequence[object], cost_er
         if answer is None:
             continue
         t = max(t, memory.now)
-        _record(memory, best, answer, t, confidence)
+        _record(memory, best.slot, best.value, answer, t, confidence)
         touched.add(best.slot)
         touched.update((best.slot[0], r) for r, _ in memory.implications.get(best.slot[1], ()))

@@ -7,7 +7,7 @@ from cem import ChronoEpistemicMemory
 from cem.justification import InexactInference
 from cem.memory import VERIFIED_SOURCE
 from cem.policy import Costs, Outcome, terminal, value_of_asking
-from cem.reconsider import _Pricing, before_act
+from cem.reconsider import _Pricing, _record, before_act
 
 D = 4
 VALUES = ["a", "b", "c", "d"]
@@ -72,7 +72,7 @@ class TestAgainstExhaustiveCalculation(unittest.TestCase):
             expected, mass = exhaustive(m, t, costs, rho, no_answer, deny_share)
             self.assertAlmostEqual(mass, 1.0, places=9)
             self.assertAlmostEqual(sum(o.probability for o in outcomes), 1.0, places=9)
-            other = pricing.alternative({}, {})
+            other = pricing.alternative()
             now = terminal(pricing.now.probability, None if other is None else other[0], costs)
             priced = value_of_asking(now.loss, outcomes, costs, 1.0)
             self.assertAlmostEqual(priced, now.loss - 1.0 - expected, places=9,
@@ -113,6 +113,61 @@ class TestReplanKeepsTheStructure(unittest.TestCase):
             m.observe("u", "x", "c", "user", day)
         d = before_act(m, ["c"], cost_error=20, cost_verify=1000, cost_replan=0, t=5)
         self.assertEqual((d.replan, d.action), (None, "abstain"))
+
+
+def snapshot(m):
+    return (len(m.ledger), {s: (f.t, dict(f.p), f.r) for s, f in m.filters.items()},
+            {s: len(v) for s, v in m._applied.items()}, {s: len(v) for s, v in m._events.items()},
+            len(m.graph.nodes), dict(m.reliability.total), m.now)
+
+
+class TestPricedUpdateIsTheExecutedOne(unittest.TestCase):
+    """Every priced answer, given to a full copy of the memory, leads to the priced belief."""
+
+    def check(self, m, beliefs, premise, t, answers, rho=0.99):
+        pricing = _Pricing(m, beliefs, t, False)
+        pid = next(k for k, v in pricing.premises.items() if v == premise)
+        before = snapshot(m)
+        outcomes = pricing.outcomes(pid, rho, 0.0, 0.5)
+        self.assertEqual(snapshot(m), before)  # pricing leaves the memory alone
+        confidence = (rho - 1 / m.D) / (0.995 - 1 / m.D)
+        priced = [(o.label, round(o.validity, 10)) for o in outcomes if o.probability > 0]
+        for label, answer in answers:
+            real = copy.deepcopy(m)
+            _record(real, premise[:2], premise[2], answer, max(t, real.now), confidence)
+            validity = round(real.infer(beliefs, max(t, real.now)).probability, 10)
+            self.assertIn((label, validity), priced, f"{label} {answer}: {priced}")
+        return outcomes
+
+    def linked(self, **kw):
+        m = ChronoEpistemicMemory(domain_size=D, implications={"x": [("y", 0.9)]}, **kw)
+        m.reliability.fix("user", 0.9)
+        m.observe("u", "x", "a", "user", 0)
+        m.observe("u", "y", "c", "user", 0)
+        m.derive("plan", "p", [([("u", "x", "a"), ("u", "y", "c")], [], 1.0)])
+        return m
+
+    def test_confirmation_denial_replacement_and_what_they_imply(self):
+        answers = [("confirm", True), ("deny", False), ("replace", "b")]
+        for kw in ({}, {"echo_window": 30.0}, {"rate_mode": "history_learned"}):
+            self.check(self.linked(**kw), ["plan"], ("u", "x", "a"), 5, answers)
+        outcomes = self.check(self.linked(), ["plan"], ("u", "x", "a"), 5, answers)
+        replaced = [o for o in outcomes if o.label == "replace"]
+        m = self.linked()
+        m.implications.clear()
+        unlinked = [o for o in self.check(m, ["plan"], ("u", "x", "a"), 5, answers) if o.label == "replace"]
+        self.assertLess(replaced[0].alternative, unlinked[0].alternative)  # the change of x doubts y
+
+    def test_events_with_and_without_a_correction(self):
+        for correct in (False, True):
+            m = ChronoEpistemicMemory(domain_size=D)
+            m.reliability.fix("hearsay", 0.6)
+            o = m.observe("u", "purchase", "bike", "hearsay", 1, kind="event")
+            if correct:
+                m.correct_event("u", "purchase", o.event_id, "kayak", "hearsay", t=2)
+                m.observe("u", "purchase", "bike", "hearsay", 1, kind="event", event_id=o.event_id)
+            self.check(m, [("u", "purchase", "bike")], ("u", "purchase", "bike"), 3,
+                       [("confirm", True), ("deny", False)])
 
 
 class TestActions(unittest.TestCase):

@@ -17,7 +17,9 @@ uses it; a derived node that loses all justifications is erased in turn
 """
 from __future__ import annotations
 
+import copy
 import heapq
+from collections import ChainMap
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
@@ -81,6 +83,12 @@ class JustificationGraph:
         self.nodes[nid] = n
         self.children[nid] = set()
         return n
+
+    def fork(self) -> JustificationGraph:
+        """A view that takes new base nodes without this graph seeing them."""
+        twin = copy.copy(self)
+        twin.nodes, twin.children = ChainMap({}, self.nodes), ChainMap({}, self.children)
+        return twin
 
     def add_base(self, nid: str, conf: float, payload=None) -> None:
         n = self._new(nid, True, payload)
