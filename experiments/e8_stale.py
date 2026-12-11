@@ -5,6 +5,8 @@
   sjr invalidation   the same facts; messages that make a stored fact doubtful count as evidence against
                      it, and SJR reports how likely each fact still holds
   full history       every turn, as in the benchmark's model runs
+  expiry with doubts the matched baseline: the same facts, rates and doubt flags, with a probability that
+                     only ages (exponential expiry), so a doubt is shown but never weighed
 
 The two fact arms share one extraction, which lists new facts and stored facts the new messages make
 doubtful.  latest-wins ignores the second list.
@@ -39,7 +41,7 @@ from experiments import e6_bemula as e6
 from experiments import modelling
 
 ARMS = ("retrieval", "latest-wins", "sjr invalidation", "full history", "latest-wins with doubts",
-        "sjr without doubts")
+        "sjr without doubts", "expiry with doubts")
 ABLATIONS = ARMS[4:]  # added after the first result, to see which part of SJR invalidation does the work
 DIMS = ("dim1", "dim2", "dim3")
 JUDGE_MODEL = "gpt-6.1-terra"
@@ -118,7 +120,8 @@ def render(state: dict, doubts: list, keys: list[str], arm: str, now: float, mod
     if arm.startswith("sjr"):
         memory = believe(state, [] if arm == "sjr without doubts" else doubts, keys, mode, now)
         memory.rate_log = log
-    flagged = arm in ("sjr invalidation", "latest-wins with doubts")
+    rates = believe(state, [], keys, mode, now) if arm == "expiry with doubts" else None
+    flagged = arm in ("sjr invalidation", "latest-wins with doubts", "expiry with doubts")
     lines = []
     for key in keys:
         when, value, _ = state[key][-1]
@@ -126,6 +129,9 @@ def render(state: dict, doubts: list, keys: list[str], arm: str, now: float, mod
         note = ""
         if memory is not None:
             p = memory.prop_conf_of("user", key, value, now)
+            note = f"; {p:.0%} likely still current"
+        elif rates is not None:
+            p = 0.97 * math.exp(-rates.rate(key) * max(0.0, now - when))
             note = f"; {p:.0%} likely still current"
         later = [t for t, doubted in doubts if doubted == key and t > when] if flagged else []
         if later:
