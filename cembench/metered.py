@@ -14,6 +14,14 @@ import threading
 from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 
+# the last word of a call's tag -> the stage of the pipeline it pays for
+STAGES = {"extract": "extraction", "index": "extraction", "notes": "extraction", "select": "retrieval",
+          "read": "reading", "full": "reading", "judge": "judging", "verify": "verification"}
+
+
+def stage_of(tag: str) -> str:
+    return STAGES.get(tag.split()[-1], "other") if tag.split() else "other"
+
 
 class BudgetExceeded(RuntimeError):
     pass
@@ -24,6 +32,7 @@ class Meter:
         """`prices[model]` has dollars per million tokens: input, cached_input, output."""
         self.ledger, self.budget, self.prices = ledger, budget_usd, prices
         self.spent = 0.0
+        self.by_stage: dict[str, dict] = {}  # this run's calls, cached or not
         self._offset = 0
         self._lock = threading.Lock()
         os.makedirs(os.path.dirname(os.path.abspath(ledger)), exist_ok=True)
@@ -64,6 +73,17 @@ class Meter:
                 fh.write(json.dumps(row) + "\n")
             self._catch_up()
 
+    def note(self, model: str, usage: dict, tag: str, cached: bool) -> None:
+        """Count a call towards what this run takes, whether or not it was paid for now."""
+        with self._lock:
+            row = self.by_stage.setdefault(stage_of(tag), {"calls": 0, "from cache": 0, "prompt_tokens": 0,
+                                                           "completion_tokens": 0, "usd at list price": 0.0})
+            row["calls"] += 1
+            row["from cache"] += cached
+            row["prompt_tokens"] += usage.get("prompt_tokens", 0)
+            row["completion_tokens"] += usage.get("completion_tokens", 0)
+            row["usd at list price"] += self.cost(model, usage) if model in self.prices else 0.0
+
     def summary(self) -> dict:
         out: dict[str, dict] = {}
         if os.path.exists(self.ledger):
@@ -81,22 +101,24 @@ class Meter:
 class CachedModel:
     """`model(system, user) -> text`, usable wherever a completion function is expected."""
 
-    def __init__(self, client, meter: Meter, cache_dir: str, tag: str, sample: int = 0):
+    def __init__(self, client, meter: Meter, cache_dir: str, tag: str, sample: int = 0, family: str = ""):
         self.client, self.meter, self.cache_dir, self.tag, self.sample = client, meter, cache_dir, tag, sample
+        self.family = family  # endpoints of other providers may use the same model names
 
     def _path(self, *request) -> str:
-        parts = [self.client.model, self.client.extra, *request, self.sample]
+        parts = [self.client.model, self.client.extra, *request, self.sample, *([self.family] if self.family else [])]
         key = hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
         return os.path.join(self.cache_dir, key[:2], key + ".json")
 
     def cached(self, system: str, user: str) -> str | None:
-        return self._read(self._path(system, user))
+        found = self._read(self._path(system, user))
+        return None if found is None else found["text"]
 
-    def _read(self, path: str) -> str | None:
+    def _read(self, path: str) -> dict | None:
         if not os.path.exists(path):
             return None
         with open(path, encoding="utf-8") as fh:
-            return json.load(fh)["text"]
+            return json.load(fh)
 
     def __call__(self, system: str, user: str) -> str:
         return self._reply(self._path(system, user), lambda: self.client.request(system, user))
@@ -107,10 +129,12 @@ class CachedModel:
     def _reply(self, path: str, send: Callable) -> str:
         hit = self._read(path)
         if hit is not None:
-            return hit
+            self.meter.note(self.client.model, hit.get("usage") or {}, self.tag, cached=True)
+            return hit["text"]
         self.meter.check(self.client.model)
         text, usage = send()
         self.meter.record(self.client.model, usage, self.tag)
+        self.meter.note(self.client.model, usage, self.tag, cached=False)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         temporary = f"{path}.{threading.get_ident()}.tmp"
         with open(temporary, "w", encoding="utf-8") as fh:

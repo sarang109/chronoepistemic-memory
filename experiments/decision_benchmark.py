@@ -26,10 +26,11 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from cem.extraction import PROMPT
 from cem.policy import Costs
 from cem.survival import kaplan_meier
 from cembench import decisions as world
-from cembench import planners, stats
+from cembench import manifest, planners, stats
 
 ERROR_COSTS = (2, 5, 10, 20, 50)
 BUDGETS = (0, 1, 3)          # questions allowed per decision
@@ -56,7 +57,8 @@ def reader(table: dict | None):
     return world.oracle_extraction if table is None else lambda event: table[event["text"]]
 
 
-def sentence_table(mode: str, seeds: list[int], users: int) -> tuple[dict | None, dict]:
+def sentence_table(mode: str, seeds: list[int], users: int, meter=None, model_name: str | None = None,
+                   sample: int = 0) -> tuple[dict | None, dict]:
     if mode == "oracle":
         return None, {}
     texts = sorted({e["text"] for process in world.PROCESSES for seed in seeds
@@ -67,8 +69,7 @@ def sentence_table(mode: str, seeds: list[int], users: int) -> tuple[dict | None
         from cem.extraction import ModelExtractor
         from cembench.metered import parallel
         from experiments import modelling
-        meter = modelling.meter()
-        model = modelling.model("e10 extract", effort="low", shared=meter)
+        model = modelling.model("e10 extract", model_name, effort="low", shared=meter, sample=sample)
         extractor = ModelExtractor(model)
         meta["model"] = model.client.model
     read = world.extraction_with(extractor)
@@ -379,14 +380,19 @@ def markdown(s: dict) -> str:
 def run(a) -> None:
     frozen = splits()
     seeds = frozen["confirmation seeds" if a.split == "confirmation" else "development seeds"]
-    name = os.path.join(a.out, f"e10_decisions_{a.extraction}" + ("" if a.split == "confirmation" else "_dev"))
+    extra = "".join([f"_{a.model.replace(':', '-')}" if a.model else "", f"_sample{a.sample}" if a.sample else ""])
+    name = os.path.join(a.out, f"e10_decisions_{a.extraction}" + ("" if a.split == "confirmation" else "_dev") + extra)
     if a.summarise:
         with open(name + ".json") as fh:
             old = json.load(fh)
         meta = {k: v for k, v in old.items() if k not in ("settings", "by process", "by kind")}
     else:
         dev = frozen["development seeds"]
-        table, extraction = sentence_table(a.extraction, sorted({*dev, *seeds}), a.users)
+        meter = None
+        if a.extraction == "model":
+            from experiments import modelling
+            meter = modelling.meter()
+        table, extraction = sentence_table(a.extraction, sorted({*dev, *seeds}), a.users, meter, a.model, a.sample)
         tuned = tune(dev, a.users, table)
         jobs = [(process, seed, a.users, table, tuned) for process in world.PROCESSES for seed in seeds]
         with ProcessPoolExecutor(max_workers=a.workers) as pool:
@@ -394,6 +400,9 @@ def run(a) -> None:
         save_rows(name + ".csv.gz", rows)
         meta = {"extraction": a.extraction, "split": a.split, "seeds": seeds, "users": a.users, **extraction,
                 "tuned on development seeds": tuned}
+        manifest.write(name + ".manifest.json", vars(a), models={"extractor": extraction.get("model")},
+                       prompts={"extract": PROMPT} if a.extraction == "model" else {},
+                       seeds={"development": dev, "scored": seeds, "sample": a.sample}, meter=meter)
     summary = summarise(load_rows(name + ".csv.gz"), meta)
     with open(name + ".json", "w") as fh:
         json.dump(summary, fh, indent=1)
@@ -409,6 +418,8 @@ def main() -> None:
     ap.add_argument("--users", type=int, default=10)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--summarise", action="store_true", help="rebuild the tables from the saved rows")
+    ap.add_argument("--model", help='extractor for --extraction model ("name" or "family:name")')
+    ap.add_argument("--sample", type=int, default=0, help="number of a repeated model extraction")
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     a = ap.parse_args()
     if a.users < 1:

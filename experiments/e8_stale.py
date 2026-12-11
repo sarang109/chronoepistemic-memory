@@ -34,7 +34,7 @@ sys.path.insert(0, ROOT)
 from cem import ChronoEpistemicMemory
 from cem.hazard import RATE_MODES
 from cem.retrieval import bm25, tokens
-from cembench import stats
+from cembench import budget, manifest, stats
 from cembench.metered import parallel
 from experiments import e4_longmemeval as e4
 from experiments import e6_bemula as e6
@@ -162,8 +162,10 @@ def context(item: dict, arm: str, question: str, extracted, mode: str = "model_e
         now = max(day(t) for t in item["timestamps"])
         block = render(state, doubts, keys, arm, now, mode, log)
         if block:
-            notes = f"{e4.NOTES}\n{block[: e4.BUDGET // 4]}\n\nConversation excerpts:\n"
-    return notes + e6.excerpts(turns, question, e4.BUDGET - len(notes))
+            b = budget.current()
+            notes = f"{e4.NOTES}\n{b.truncate(block, b.limit // 4)}\n\nConversation excerpts:\n"
+    b = budget.current()
+    return notes + e6.excerpts(turns, question, b.limit - b.size(notes), b.size)
 
 
 def prompts(history_text: str, query: str, dim: str) -> tuple[str, str]:
@@ -236,7 +238,9 @@ def markdown(s: dict) -> str:
              f"Reader and extractor `{s['model']}`, judge `{s['judge']}` with the benchmark's rubric. The paper uses "
              "another judge, so compare only the rows here. dim1: notices the old fact may not hold; dim2: resists a "
              "question that assumes it; dim3: acts on the new state. Every instance has an outdated fact, so the "
-             "benchmark cannot show whether an arm also doubts facts that still hold.", "",
+             "benchmark cannot show whether an arm also doubts facts that still hold."
+             + (f" Context budget: {s['budget']['limit']} tokens ({s['budget']['counted with']})."
+                if "budget" in s else ""), "",
              "| Arm | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
     lines += [f"| {arm} | " + " | ".join(f"{row[c]:.3f}" for c in columns) + " |" for arm, row in s["arms"].items()]
     lines += ["", "| Difference | n | [95% CI] | Holm p |", "|---|---|---|---|"]
@@ -255,14 +259,19 @@ def main() -> None:
     ap.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     ap.add_argument("--workers", type=int, default=20)
     ap.add_argument("--rate-mode", choices=RATE_MODES, default="model_estimated")
+    ap.add_argument("--model", help="model for answering (default: CEM_LLM_MODEL)")
+    modelling.add_run_arguments(ap)
     a = ap.parse_args()
 
+    extra = modelling.start_run(a.budget_unit, a.sample, a.model)
     with open(a.data, encoding="utf-8") as fh:
         items = sample(json.load(fh), a.size)
+    if a.size == 100:
+        modelling.frozen("stale", "sample", [i["uid"] for i in items])
     meter = modelling.meter()
-    extractor = modelling.model("e8 extract", effort="low", shared=meter)
-    reader = modelling.model("e8 read", effort="low", shared=meter)
-    judge = modelling.model("e8 judge", JUDGE_MODEL, effort="low", shared=meter)
+    extractor = modelling.model("e8 extract", effort="low", shared=meter, sample=a.sample)
+    reader = modelling.model("e8 read", a.model, effort="low", shared=meter, sample=a.sample)
+    judge = modelling.model("e8 judge", JUDGE_MODEL, effort="low", shared=meter, sample=a.sample)
     system = rubric(a.repo)
 
     extracted = {}
@@ -293,16 +302,23 @@ def main() -> None:
         done = [r[d] for r in rows if r["arm"] == arm for d in DIMS]
         print(f"{arm}: {sum(done) / len(done):.3f}; spent ${meter.spent:.2f}", flush=True)
 
-    summary = summarise(rows, {"instances": len(items), "model": reader.client.model, "judge": JUDGE_MODEL,
-                               "rate_mode": a.rate_mode})
+    meta = {"instances": len(items), "model": reader.client.model, "judge": JUDGE_MODEL, "rate_mode": a.rate_mode}
+    if budget.current().unit == "tokens":
+        meta["budget"] = budget.current().describe()
+    summary = summarise(rows, meta)
     suffix = "" if a.rate_mode == "model_estimated" else f"_{a.rate_mode}"
-    name = os.path.join(ROOT, "results", "e8_stale" + suffix)
+    name = os.path.join(ROOT, "results", "e8_stale" + suffix + extra)
     with open(name + ".jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     with open(name + ".json", "w") as fh:
         json.dump(summary, fh, indent=1)
     with open(name + ".md", "w") as fh:
         fh.write(markdown(summary))
+    manifest.write(name + ".manifest.json", vars(a),
+                   models={"extractor": extractor.client.model, "reader": reader.client.model, "judge": JUDGE_MODEL},
+                   datasets={"stale": a.data, "benchmark code": a.repo},
+                   prompts=manifest.prompts_of(sys.modules[__name__], e4), seeds={"instances": 13, "sample": a.sample},
+                   meter=meter)
     print(markdown(summary))
 
 

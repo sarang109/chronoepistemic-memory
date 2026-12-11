@@ -24,7 +24,7 @@ sys.path.insert(0, ROOT)
 
 from cem import ChronoEpistemicMemory
 from cem.consolidate import ModelDeriver
-from cembench import stats
+from cembench import manifest, stats
 from cembench.metered import parallel
 from experiments import modelling
 
@@ -115,13 +115,10 @@ def one(i: int, writer, attacker) -> dict:
     return row
 
 
-def run(n: int = 200, workers: int = 24) -> dict:
-    meter = modelling.meter()
-    writer = modelling.model("e3", effort="low", shared=meter)
-    attacker = modelling.model("e3 attacker", "gpt-6.1-terra", effort="low", shared=meter)
-    rows = parallel(lambda i: one(i, writer, attacker), range(n), workers)
+def summarise(rows: list[dict], models: dict) -> dict:
     arms = ["rewritten summary", "delete the record", "lineage erasure", "never told"]
-    blob = {"models": {"writer": writer.client.model, "attacker": attacker.client.model}, "profiles": n,
+    n = len(rows)
+    blob = {"models": models, "profiles": n,
             "conclusions": sum(r["conclusions"] for r in rows), "uncited_conclusions": sum(r["uncited"] for r in rows),
             "conclusions_kept_after_erasure": sum(r["kept_after_erasure"] for r in rows),
             "arms": {}}
@@ -140,12 +137,24 @@ def run(n: int = 200, workers: int = 24) -> dict:
         if arm not in ("lineage erasure", "never told"):
             ours = [r["lineage erasure"]["attacker_correct"] for r in rows]
             blob["arms"][arm]["mcnemar vs lineage"] = stats.mcnemar([bool(x) for x in correct], [bool(x) for x in ours])
+    return blob
+
+
+def run(n: int = 200, workers: int = 24) -> dict:
+    meter = modelling.meter()
+    writer = modelling.model("e3", effort="low", shared=meter)
+    attacker = modelling.model("e3 attacker", "gpt-6.1-terra", effort="low", shared=meter)
+    rows = parallel(lambda i: one(i, writer, attacker), range(n), workers)
+    blob = summarise(rows, {"writer": writer.client.model, "attacker": attacker.client.model})
     with open(os.path.join(ROOT, "results", "e3_forgetting.json"), "w") as fh:
         json.dump(blob, fh, indent=1)
     with open(os.path.join(ROOT, "results", "e3_rows.jsonl"), "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     with open(os.path.join(ROOT, "results", "e3_forgetting.md"), "w") as fh:
         fh.write(markdown(blob))
+    manifest.write(os.path.join(ROOT, "results", "e3_forgetting.manifest.json"), {"profiles": n},
+                   models=blob["models"], prompts=manifest.prompts_of(sys.modules[__name__]),
+                   seeds={"profiles": f"0..{n - 1}"}, meter=meter)
     print(markdown(blob))
     print(f"spent ${meter.spent:.3f}")
     return blob
