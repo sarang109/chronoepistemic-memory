@@ -11,7 +11,7 @@ doubtful.  latest-wins ignores the second list.
 
   python experiments/e8_stale.py --data T1_T2_400_FULL.json --repo path/to/STALE
 
-Needs CEM_LLM_*.  The judge is not the one used in the paper, so only the arms here are comparable.
+--rate-mode is as in e4.  Needs CEM_LLM_*.  The judge is not the one used in the paper, so only the arms here are comparable.
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import argparse
 import ast
 import datetime
 import json
+import math
 import os
 import random
 import re
@@ -29,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from cem import ChronoEpistemicMemory
+from cem.hazard import RATE_MODES
 from cem.retrieval import bm25, tokens
 from cembench import stats
 from cembench.metered import parallel
@@ -86,13 +88,17 @@ def extract(item: dict, model) -> tuple[dict, list[tuple[float, str]]]:
     return state, doubts
 
 
-def believe(state: dict, doubts: list, keys: list[str]) -> ChronoEpistemicMemory:
-    memory = ChronoEpistemicMemory()
+def believe(state: dict, doubts: list, keys: list[str], mode: str, now: float) -> ChronoEpistemicMemory:
+    memory = e4.rated_memory(mode, state, now)
     memory.reliability.fix("user_direct", 0.97)
     memory.reliability.fix("implication", 0.8)
+    if mode == "history_learned":
+        keys = list(state)  # the pooled rate comes from all of the user's keys
     events = []
     for key in keys:
-        memory.rates[key] = 0.6931471805599453 / statistics.median(days for _, _, days in state[key])
+        if mode == "model_estimated":
+            median = statistics.median(days for _, _, days in state[key])
+            memory.set_rate(key, math.log(2) / median, source="model")
         events += [(t, 0, key, value) for t, value, _ in state[key]]
         events += [(t, 1, key, None) for t, doubted in doubts if doubted == key]
     for t, kind, key, value in sorted(events, key=lambda e: (e[0], e[1], e[2])):
@@ -101,11 +107,17 @@ def believe(state: dict, doubts: list, keys: list[str]) -> ChronoEpistemicMemory
         else:
             held = [v for s, v, _ in state[key] if s <= t]
             memory.observe("user", key, held[-1], "implication", t, modality="negate")
+    if mode == "history_learned":
+        memory.advance_clock(e4.asked(state, now))
     return memory
 
 
-def render(state: dict, doubts: list, keys: list[str], arm: str, now: float) -> str:
-    memory = believe(state, [] if arm == "sjr without doubts" else doubts, keys) if arm.startswith("sjr") else None
+def render(state: dict, doubts: list, keys: list[str], arm: str, now: float, mode: str = "model_estimated",
+           log: list | None = None) -> str:
+    memory = None
+    if arm.startswith("sjr"):
+        memory = believe(state, [] if arm == "sjr without doubts" else doubts, keys, mode, now)
+        memory.rate_log = log
     flagged = arm in ("sjr invalidation", "latest-wins with doubts")
     lines = []
     for key in keys:
@@ -130,7 +142,8 @@ def history(item: dict) -> dict[int, str]:
     return lines
 
 
-def context(item: dict, arm: str, question: str, extracted) -> str:
+def context(item: dict, arm: str, question: str, extracted, mode: str = "model_estimated",
+            log: list | None = None) -> str:
     turns = history(item)
     if arm == "full history":
         return "\n".join(turns[i] for i in sorted(turns))
@@ -141,7 +154,7 @@ def context(item: dict, arm: str, question: str, extracted) -> str:
         scores = bm25(tokens(question), docs)
         keys = sorted((k for k in docs if scores[k] > 0), key=lambda k: (-scores[k], k))[: e4.FACTS]
         now = max(day(t) for t in item["timestamps"])
-        block = render(state, doubts, keys, arm, now)
+        block = render(state, doubts, keys, arm, now, mode, log)
         if block:
             notes = f"{e4.NOTES}\n{block[: e4.BUDGET // 4]}\n\nConversation excerpts:\n"
     return notes + e6.excerpts(turns, question, e4.BUDGET - len(notes))
@@ -235,6 +248,7 @@ def main() -> None:
     ap.add_argument("--size", type=int, default=100)
     ap.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     ap.add_argument("--workers", type=int, default=20)
+    ap.add_argument("--rate-mode", choices=RATE_MODES, default="model_estimated")
     a = ap.parse_args()
 
     with open(a.data, encoding="utf-8") as fh:
@@ -255,13 +269,17 @@ def main() -> None:
 
     def answer(job):
         item, arm = job
-        replies = {}
+        replies, logs = {}, {}
         for dim in DIMS:
             query = item["probing_queries"][dim + "_query"]
-            given = context(item, arm, query, extracted.get(item["uid"]))
+            logs[dim] = []
+            given = context(item, arm, query, extracted.get(item["uid"]), a.rate_mode, logs[dim])
             replies[dim] = reader(*prompts(given, query, dim)).strip()
-        return {"uid": item["uid"], "type": item["type"], "arm": arm,
-                **verdicts(judge(system, judge_request(item, replies)))}
+        row = {"uid": item["uid"], "type": item["type"], "arm": arm,
+               **verdicts(judge(system, judge_request(item, replies)))}
+        if arm.startswith("sjr"):
+            row["rates"] = {dim: e4.rate_rows(log) for dim, log in logs.items()}
+        return row
 
     rows = []
     for arm in a.arms:
@@ -269,8 +287,10 @@ def main() -> None:
         done = [r[d] for r in rows if r["arm"] == arm for d in DIMS]
         print(f"{arm}: {sum(done) / len(done):.3f}; spent ${meter.spent:.2f}", flush=True)
 
-    summary = summarise(rows, {"instances": len(items), "model": reader.client.model, "judge": JUDGE_MODEL})
-    name = os.path.join(ROOT, "results", "e8_stale")
+    summary = summarise(rows, {"instances": len(items), "model": reader.client.model, "judge": JUDGE_MODEL,
+                               "rate_mode": a.rate_mode})
+    suffix = "" if a.rate_mode == "model_estimated" else f"_{a.rate_mode}"
+    name = os.path.join(ROOT, "results", "e8_stale" + suffix)
     with open(name + ".jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     with open(name + ".json", "w") as fh:
