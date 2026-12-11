@@ -1,0 +1,59 @@
+{
+ "written": "2026-12-11T16:09:32+00:00",
+ "commit": "40f4a7d9b0c5b543279426ec13516c6f9d3158ad",
+ "uncommitted changes outside results": false,
+ "python": "3.14.7",
+ "config": {
+  "extraction": "oracle",
+  "split": "confirmation",
+  "arrival": "late-stays",
+  "users": 10,
+  "workers": 7,
+  "summarise": false,
+  "model": null,
+  "sample": 0,
+  "out": "results"
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {
+  "extractor": null
+ },
+ "datasets": {},
+ "prompts": {},
+ "seeds": {
+  "development": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "scored": [
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319
+  ],
+  "sample": 0
+ }
+}

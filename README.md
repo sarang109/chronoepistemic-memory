@@ -67,6 +67,7 @@ d.action, d.exact                                            # ('verify', True)
 
 - **Records** are states (superseded, history kept), events (each keeps its identity; `correct_event`, `retract_event`) or plans. `forget` is privacy erasure, a different operation from saying something changed.
 - **Probabilities** come with `infer(...)`: whether the number is exact and how it was computed; `exact_required=True` raises instead of approximating. Impossible support is removed before any approximation.
+- **Late reports** count from the day they were true. Where a change in one fact casts doubt on others (a new employer on the manager), those doubts are redrawn from the whole dated history, so with fixed rates and source reliabilities the order of arrival does not matter. Learned reliabilities are scored as reports arrive and so do depend on it. Redrawing replays that subject's linked facts, so many late reports about one long history are slow.
 - **A closed domain** refuses a new value once all are taken, instead of reporting probabilities that sum above one.
 - **Rates** are `fixed`, `model_estimated` or `history_learned`; `as_known_at(day)` replays a prediction without anything recorded since.
 - **Verification** prices each question with the update its answer would actually cause, including what the answer implies about other facts. One model of the verifier (`cem.verifier`) gives both how likely each answer is and how much it counts. It looks one question ahead, so it can miss cases where only several answers together would change the decision.
@@ -196,6 +197,18 @@ SJR does worse on decisions about past purchases when facts are given or model-r
 
 These figures replace earlier ones. The first run priced questions with a verifier that differed from the one it simulated; they now share one. The held-out seeds had already been scored, so this is a correction after the fact, not a fresh held-out test. SJR stayed first among the memories not told the truth or the true parameters, its lead over the strongest baseline shrank from 8% to 6%, and purchases went from a tie to a loss.
 
+**Reports that arrive late.** Above, every memory hears of things on the day they are said. Two more conditions, each with 20 new held-out seeds and settings tuned on development seeds of the same condition: *random delay* (a quarter of reports arrive later, 60 days on average) and *late stays* (a user spends a few weeks at another employer and city, and the news arrives only after they are back). Cost per decision with facts given:
+
+| | In order | [Random delay](results/e10_decisions_oracle_late.md) | [Late stays](results/e10_decisions_oracle_late_stays.md) |
+|---|---|---|---|
+| SJR | 1.38 | 1.47 | 1.61 |
+| Kaplan–Meier, flags and premise links | 1.47 | 1.56 | 1.65 |
+| Difference, 95% CI | −0.09 (−0.12 to −0.06) | −0.08 (−0.11 to −0.06) | −0.04 (−0.08 to −0.01) |
+
+With late stays the lead halves and does not survive correction for multiple tests, with facts given or with either extractor. On the 310 decisions about a dependent fact not mentioned since a stay, SJR and that baseline are level (2.35 and 2.40; difference −0.06, 95% CI −0.20 to 0.06). The baselines that flag dependent facts could also choose to flag a change that had since been reversed, and did.
+
+The late-stay condition was built around a defect that has since been fixed: a report arriving after later ones did not redraw the doubts it implied. With the memory from before the fix, SJR cost 2.63 on those 310 decisions against 2.35 now (paired difference by episode 0.22, 95% CI 0.09 to 0.37) and took 35 wrong actions against 22; the ablation without ageing cost 5.65 against 2.41 ([rows](results/e10_decisions_oracle_late_stays_before_fix.md)). Over all decisions SJR changes by under 0.01, and under random delay by 0.002, because a later report usually gives a change away anyway. So the fix matters in a narrow case, and how often that case occurs in real use is not something this benchmark can say.
+
 How far this goes: the generator is ours, every memory is told which facts depend on which, and the verifier is simulated. The survival baselines had their way of combining reports and a recalibration chosen on development seeds; SJR had nothing chosen for it beyond the source reliabilities and dependency strengths that all memories share.
 
 **Public benchmarks.** `gpt-6-luna` reads and extracts in all of these. Where a judge differs from the benchmark's published one, scores are comparable only within the table.
@@ -274,7 +287,7 @@ make ablations
 make latency
 make hazards     # downloads public records into .cache/
 make bench       # ChronoRevise-Bench
-make e10         # decision benchmark; EXTRACTION=rules or model for the other two tables
+make e10         # decision benchmark; EXTRACTION=rules or model, ARRIVAL=late or late-stays
 make tables      # rebuild result tables from their per-item rows; fails if one differs
 ```
 

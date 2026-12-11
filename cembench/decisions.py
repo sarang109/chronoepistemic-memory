@@ -13,6 +13,14 @@ constant-rate process the slot filter assumes.  Every system is judged by the
 same rule (`cem.policy`): ask when the expected loss after the answer, plus the
 cost of asking, is below the loss of deciding now.
 
+A memory normally hears of things on the day they are said.  With `late`, a
+share of reports and purchases arrives afterwards, still dated the day it was
+said, so a change can be heard of after later news about it or about the facts
+that depend on it.  Random delays rarely hide a change altogether, since a later
+report gives it away.  With `stays`, a user also spends a few weeks at another
+employer and another city and comes back; the facts that depend on these tend to
+change both times, and everything said about the stay arrives only after the return.
+
 The verifier is the one `cem.verifier` describes, over the same domain size the
 systems assume.  A system prices a question by giving a copy of itself each
 answer it might get, as likely as its own belief makes that answer.
@@ -65,6 +73,10 @@ PHRASES = {  # the last phrasing of each is one a pattern extractor is unlikely 
 }
 CONCLUSION_PREMISES = ("employer", "current_project")  # a stored conclusion holds while either does
 CLOSED = ("purchase", "conclusion")  # claims a check can only answer with yes or no
+LATE_SHARE, LATE_DAYS = 0.25, 60.0     # the late-arrival condition: share delayed, mean delay
+STAY_DAYS = (15.0, 45.0)               # how long a temporary change lasts
+HEARD_AFTER = (5.0, 30.0)              # days after the return at which news of the stay arrives
+AFTER_STAY = "after a late stay"       # decisions on a dependent fact not heard of since a stay
 
 
 @dataclass
@@ -75,6 +87,7 @@ class Config:
     horizon: float = 720.0
     warmup: float = 240.0
     decisions: int = 12  # per user
+    stays: bool = False  # temporary changes that are heard of late
 
 
 @dataclass
@@ -83,6 +96,7 @@ class Episode:
     events: list[dict] = field(default_factory=list)
     truth: dict[tuple[str, str], tuple[list[float], list[str]]] = field(default_factory=dict)
     purchases: dict[tuple[str, str], float] = field(default_factory=dict)  # (user, item) -> day bought
+    stays: dict[tuple[str, str], tuple[float, float]] = field(default_factory=dict)  # (user, relation) -> days
 
     def value_at(self, user: str, relation: str, t: float) -> str:
         times, values = self.truth[(user, relation)]
@@ -126,8 +140,25 @@ def _timeline(rng: random.Random, config: Config, relation: str, forced: list[fl
     return times, held
 
 
+def _add_stay(rng: random.Random, config: Config, relation: str, timeline: tuple) -> tuple[float, float] | None:
+    """Insert a temporary change into a timeline, where nothing else changes."""
+    times, held = timeline
+    for _ in range(50):
+        start = rng.uniform(config.warmup * 0.5, config.horizon - 90)
+        end = start + rng.uniform(*STAY_DAYS)
+        if any(start <= t <= end for t in times):
+            continue
+        i = bisect.bisect_right(times, start)
+        elsewhere = rng.choice([v for v in RELATIONS[relation][2].split() if v != held[i - 1]])
+        times[i:i], held[i:i] = [start, end], [elsewhere, held[i - 1]]
+        return start, end
+    return None
+
+
 def generate(config: Config) -> Episode:
     rng = random.Random(f"{config.process}/{config.seed}")
+    away = random.Random(f"stays/{config.process}/{config.seed}")
+    parents = sorted({parent for parent, _ in DEPENDS.values()})
     episode = Episode(config)
     names = list(SOURCES)
     shares = [SOURCES[s][1] for s in names]
@@ -139,6 +170,10 @@ def generate(config: Config) -> Episode:
                 parent, q = DEPENDS[relation]
                 forced = [t for t in episode.truth[(user, parent)][0][1:] if rng.random() < q]
             episode.truth[(user, relation)] = _timeline(rng, config, relation, forced)
+            if config.stays and relation in parents:
+                stay = _add_stay(away, config, relation, episode.truth[(user, relation)])
+                if stay:
+                    episode.stays[(user, relation)] = stay
 
         def report(t: float, relation: str, source: str, user: str = user):
             true = episode.value_at(user, relation, t)
@@ -156,6 +191,16 @@ def generate(config: Config) -> Episode:
                 after = change + rng.uniform(0, 5)
                 if rng.random() < ANNOUNCED.get(relation, 0.0) and after < config.horizon:
                     report(after, relation, "user_direct")
+
+        for relation in parents:
+            if (user, relation) in episode.stays:  # said during the stay and after it, whatever else was
+                start, end = episode.stays[(user, relation)]
+                report(start + away.uniform(0, 5), relation, "user_direct")
+                report(end + away.uniform(0, 5), relation, "user_direct")
+                heard = end + away.uniform(*HEARD_AFTER)
+                for e in episode.events:
+                    if e["user"] == user and e.get("relation") == relation and start <= e["t"] < end:
+                        e["arrives"] = heard
 
         said_bought: list[tuple[float, str]] = []
 
@@ -226,27 +271,36 @@ def extraction_with(extractor=None) -> Callable[[dict], tuple[str, str] | None]:
     return read
 
 
-def records(episode: Episode, extraction) -> list[dict]:
-    """The episode as a memory receives it."""
-    out = []
-    latest: dict[tuple[str, str], str] = {}
+def records(episode: Episode, extraction, late: float = 0.0) -> list[dict]:
+    """The episode as a memory receives it, in order of arrival: "at" is the day
+    a record arrives and "t" the day it was said.  `late` is the share of reports
+    and purchases that arrive afterwards."""
+    rng = random.Random(f"late/{episode.config.process}/{episode.config.seed}")
+    arriving = []
     for e in episode.events:
+        delayed = e["type"] in ("report", "purchase") and rng.random() < late
+        arriving.append((e.get("arrives", e["t"]) + (rng.expovariate(1 / LATE_DAYS) if delayed else 0.0), e))
+    out = []
+    latest: dict[tuple[str, str], tuple[float, str]] = {}
+    for at, e in sorted(arriving, key=lambda pair: pair[0]):  # stable: ties keep the order they were said in
         if e["type"] in ("report", "purchase"):
             found = extraction(e)
             if found is None:
                 continue
             relation, value = found
             if relation == "purchase":
-                out.append({"t": e["t"], "type": "purchase", "user": e["user"], "item": value, "source": e["source"]})
-            else:
-                latest[(e["user"], relation)] = value
-                out.append({"t": e["t"], "type": "report", "user": e["user"], "relation": relation, "value": value,
+                out.append({"t": e["t"], "at": at, "type": "purchase", "user": e["user"], "item": value,
                             "source": e["source"]})
+                continue
+            if e["t"] >= latest.get((e["user"], relation), (0.0, ""))[0]:
+                latest[(e["user"], relation)] = (e["t"], value)
+            out.append({"t": e["t"], "at": at, "type": "report", "user": e["user"], "relation": relation,
+                        "value": value, "source": e["source"]})
         elif e["type"] == "conclude":
-            premises = [(r, latest[(e["user"], r)]) for r in CONCLUSION_PREMISES if (e["user"], r) in latest]
-            out.append({**e, "premises": premises})
+            premises = [(r, latest[(e["user"], r)][1]) for r in CONCLUSION_PREMISES if (e["user"], r) in latest]
+            out.append({**e, "at": at, "premises": premises})
         else:
-            out.append(e)
+            out.append({**e, "at": at})
     return out
 
 
@@ -261,9 +315,9 @@ class Fits:
     def at(self, day: float) -> dict:
         if day not in self._at:
             slots: dict[tuple[str, str], list] = {}
-            for e in self.stream:
-                if e["type"] == "report" and e["t"] < day:
-                    slots.setdefault((e["user"], e["relation"]), []).append((e["t"], e["value"], e["source"]))
+            heard = [e for e in self.stream if e["type"] == "report" and e["at"] < day]
+            for e in sorted(heard, key=lambda e: e["t"]):
+                slots.setdefault((e["user"], e["relation"]), []).append((e["t"], e["value"], e["source"]))
             sequences: dict[str, list] = {}
             for (_, relation), rows in slots.items():
                 sequences.setdefault(relation, []).append(
@@ -359,21 +413,39 @@ def choose(system: Planner, task: dict, user: str, t: float, items: list, costs:
     return best
 
 
+def after_a_stay(episode: Episode, task: dict, user: str, t: float, heard: dict) -> bool:
+    """Does the decision use a dependent fact that has not been mentioned since
+    its parent's temporary change, now that news of the change has arrived?
+    `heard` maps a slot to the latest day said among the reports that have."""
+    for relation in task.get("relations", []):
+        parent = DEPENDS.get(relation, ("",))[0]
+        stay = episode.stays.get((user, parent))
+        if stay and heard.get((user, parent, "stay")) and heard.get((user, relation), math.inf) < stay[1] <= t:
+            return True
+    return False
+
+
 def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, costs: Costs, budget: int,
          error: float, no_answer: float) -> dict[str, dict[str, float]]:
     """Replay one episode through one system; totals per kind of decision."""
     totals: dict[str, dict[str, float]] = {}
     premises: dict[str, list] = {}
     next_fit = fits.every
+    heard: dict = {}
     for e in stream:
-        t = e["t"]
-        while t >= next_fit:
+        t, now = e["t"], e["at"]
+        while now >= next_fit:
             system.refit(fits.at(next_fit), next_fit)
             next_fit += fits.every
         if e["type"] == "report":
-            system.report(e["user"], e["relation"], e["value"], e["source"], t)
+            slot = (e["user"], e["relation"])
+            heard[slot] = max(t, heard.get(slot, t))
+            stay = episode.stays.get(slot)
+            if stay and stay[0] <= t < stay[1]:
+                heard[(*slot, "stay")] = True
+            system.report(e["user"], e["relation"], e["value"], e["source"], t, now)
         elif e["type"] == "purchase":
-            system.purchase(e["user"], e["item"], e["source"], t)
+            system.purchase(e["user"], e["item"], e["source"], t, now)
         elif e["type"] == "conclude":
             premises[e["ident"]] = e["premises"]
             if e["premises"]:
@@ -383,7 +455,8 @@ def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, cost
             held = premises.get(task.get("ident", ""), [])
             if task["kind"] == "conclusion" and not held:
                 continue
-            row = totals.setdefault(task["kind"], dict.fromkeys(
+            kind = AFTER_STAY if after_a_stay(episode, task, user, t, heard) else task["kind"]
+            row = totals.setdefault(kind, dict.fromkeys(
                 ("decisions", "incorrect", "completed", "abstained", "questions", "unnecessary", "repaired",
                  "cost", "seconds"), 0.0))
             asked: set = set()

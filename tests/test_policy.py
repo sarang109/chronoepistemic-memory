@@ -123,7 +123,7 @@ class TestReplanKeepsTheStructure(unittest.TestCase):
 def snapshot(m):
     return (len(m.ledger), {s: (f.t, dict(f.p), f.r) for s, f in m.filters.items()},
             {s: len(v) for s, v in m._applied.items()}, {s: len(v) for s, v in m._events.items()},
-            len(m.graph.nodes), dict(m.reliability.total), m.now)
+            len(m.graph.nodes), dict(m.reliability.total), m.now, {k: len(v) for k, v in m._linked.items()})
 
 
 class TestPricedUpdateIsTheExecutedOne(unittest.TestCase):
@@ -162,6 +162,11 @@ class TestPricedUpdateIsTheExecutedOne(unittest.TestCase):
         m.implications.clear()
         unlinked = [o for o in self.check(m, ["plan"], ("u", "x", "a"), 5, answers) if o.label == "replace"]
         self.assertLess(replaced[0].alternative, unlinked[0].alternative)  # the change of x doubts y
+
+    def test_an_answer_dated_before_a_linked_report(self):
+        m = self.linked()
+        m.observe("u", "y", "d", "user", 50, recorded_at=2)  # y is dated after the day the check is made
+        self.check(m, ["plan"], ("u", "x", "a"), 5, [("confirm", True), ("deny", False), ("replace", "b")])
 
     def test_events_with_and_without_a_correction(self):
         for correct in (False, True):
