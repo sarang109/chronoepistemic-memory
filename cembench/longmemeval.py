@@ -16,7 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from cem.ingest import Pipeline, agent_memory
 from cem.llm import Complete
@@ -87,15 +87,17 @@ def transcript_line(turn: tuple) -> str:
     return f"[{_date(turn[0])}] {turn[1]}: {turn[2]}"
 
 
-def excerpts(history: Sequence[tuple], question: str, budget: int) -> tuple[str, set[int]]:
-    """The turns that best match the question, within `budget` characters, in time order."""
+def excerpts(history: Sequence[tuple], question: str, budget: int,
+             size: Callable[[str], int] = len) -> tuple[str, set[int]]:
+    """The turns that best match the question, within `budget` units of `size`, in time order."""
     lines = {i: transcript_line(turn) for i, turn in enumerate(history)}
     scores = bm25(tokens(question), {i: tokens(history[i][2]) for i in lines})
     left, chosen = budget, set()
     for i in sorted(lines, key=lambda i: (-scores[i], -i)):
-        if len(lines[i]) + 1 <= left:
+        need = size(lines[i] + "\n")
+        if need <= left:
             chosen.add(i)
-            left -= len(lines[i]) + 1
+            left -= need
     return "\n".join(lines[i] for i in sorted(chosen)), chosen
 
 

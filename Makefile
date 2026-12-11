@@ -54,6 +54,11 @@ e4:
 e5:
 	$(PY) experiments/e5_model_free.py
 
+# rebuild the summary tables from per-item outputs; fails if a saved table differs
+.PHONY: tables
+tables:
+	$(PY) experiments/summarise.py
+
 # make e6 BEMULA=path/to/bemula-benchmark
 .PHONY: e6
 e6:

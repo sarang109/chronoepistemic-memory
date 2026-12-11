@@ -33,7 +33,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from cembench import stats
+from cembench import budget, manifest, stats
 from cembench.metered import parallel
 from experiments import e6_bemula as e6
 from experiments import modelling
@@ -216,9 +216,11 @@ def context(store: Store, question: str, with_facts: bool, turns: dict[int, str]
         scores = e6.bm25(e6.tokens(question), docs)
         chosen = sorted((k for k in docs if scores[k] > 0), key=lambda k: (-scores[k], k))[: e6.FACTS]
         if chosen:
-            block = "\n".join(f"- {k}: {facts[k]}" for k in chosen)[: e6.BUDGET // 4]
+            b = budget.current()
+            block = b.truncate("\n".join(f"- {k}: {facts[k]}" for k in chosen), b.limit // 4)
             notes = f"{e6.HEADER}\n{block}\n\nConversation excerpts:\n"
-    return notes + e6.excerpts(turns, question, e6.BUDGET - len(notes))
+    b = budget.current()
+    return notes + e6.excerpts(turns, question, b.limit - b.size(notes), b.size)
 
 
 class Memora:
@@ -262,7 +264,7 @@ def persona_rows(memora: Memora, models: dict, repo: str, period: str, persona: 
         if arm == "full context":
             given = full
         elif arm == "retrieval":
-            given = e6.excerpts(plain, text, e6.BUDGET)
+            given = e6.excerpts(plain, text, budget.current().limit, budget.current().size)
         else:
             store = stores[arm]
             given = context(store, text, True, turns_for(arm, store, day(q["question_date"])))
@@ -320,7 +322,9 @@ def markdown(s: dict) -> str:
     lines = [f"# {title}, {s['period']} ({s['questions']} questions, {s['personas']} personas)", "",
              f"Reader, extractor and judge `{s['model']}`, with the benchmark's answer prompt, judge prompt and FAMA "
              "formula. One judge instead of three, so compare only the rows here. User turns, which the released "
-             "model evaluator drops, are included.", "",
+             "model evaluator drops, are included."
+             + (f" Context budget: {s['budget']['limit']} tokens ({s['budget']['counted with']})."
+                if "budget" in s else ""), "",
              *([s["note"], ""] if "note" in s else []),
              "| Arm | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
     lines += [f"| {arm} | " + " | ".join(f"{row[c]:.3f}" for c in columns) + " |" for arm, row in s["arms"].items()]
@@ -378,11 +382,15 @@ def main() -> None:
     ap.add_argument("--revised", action="store_true", help="E9: follow-up variants of the stores")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--diagnose", action="store_true", help="explain the justification filter's losses")
+    ap.add_argument("--model", help="model for answering (default: CEM_LLM_MODEL)")
+    modelling.add_run_arguments(ap)
     a = ap.parse_args()
 
+    extra = modelling.start_run(a.budget_unit, a.sample, a.model)
     memora = Memora(a.repo)
     meter = modelling.meter()
-    models = {name: modelling.model(f"e7 {name}", effort="low", shared=meter)
+    models = {name: modelling.model(f"e7 {name}", a.model if name == "read" else None, effort="low", shared=meter,
+                                    sample=a.sample)
               for name in ("index", "select", "read", "judge")}
     if a.diagnose:
         found = diagnose(a.repo, a.period, models)
@@ -400,19 +408,24 @@ def main() -> None:
     rows = [r for run in runs for r in run]
     meta = {"period": a.period, "personas": len(personas), "model": models["read"].client.model,
             "questions": len({(r["persona"], r["question_id"]) for r in rows})}
+    if budget.current().unit == "tokens":
+        meta["budget"] = budget.current().describe()
     if a.revised:
         meta["title"] = "E9: Memora, follow-up variants"
         if a.period == "weekly":
             meta["note"] = ("Development data: every variant here was designed after seeing the E7 result on these "
                             "same questions, so none of these numbers confirms anything.")
     summary = summarise(rows, meta, "labelled store" if a.revised else "justification filter")
-    name = os.path.join(ROOT, "results", f"{'e9_memora_revised' if a.revised else 'e7_memora'}_{a.period}")
+    name = os.path.join(ROOT, "results", f"{'e9_memora_revised' if a.revised else 'e7_memora'}_{a.period}{extra}")
     with open(name + ".jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     with open(name + ".json", "w") as fh:
         json.dump(summary, fh, indent=1)
     with open(name + ".md", "w") as fh:
         fh.write(markdown(summary))
+    manifest.write(name + ".manifest.json", vars(a), models={n: m.client.model for n, m in models.items()},
+                   datasets={"memora": a.repo}, prompts=manifest.prompts_of(sys.modules[__name__], e6),
+                   seeds={"sample": a.sample}, meter=meter)
     print(markdown(summary))
     print(f"spent ${meter.spent:.2f}")
 

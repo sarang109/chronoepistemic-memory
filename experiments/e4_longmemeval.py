@@ -35,12 +35,11 @@ sys.path.insert(0, ROOT)
 from cem import ChronoEpistemicMemory
 from cem.hazard import RATE_MODES, RefitSchedule
 from cem.retrieval import bm25, tokens
-from cembench import longmemeval, stats
+from cembench import budget, longmemeval, manifest, stats
 from cembench.metered import parallel
 from experiments import modelling
 
 ARMS = ("retrieval", "latest-wins", "sjr", "full-history")
-BUDGET = 16000
 FACTS = 25
 JUDGE_MODEL = "gpt-4o-2024-08-06"
 NOTES = ("Notes extracted from past conversations. They are incomplete summaries: where the excerpts below say "
@@ -173,8 +172,10 @@ def context(item: dict, arm: str, state: dict | None, mode: str = "model_estimat
         now = longmemeval.parse_date(item["question_date"])
         block = render(state, select(state, item["question"]), arm, now, mode, log)
         if block:
-            notes = f"{NOTES}\n{block[:BUDGET // 4]}\n\nConversation excerpts:\n"
-    return notes + longmemeval.excerpts(history, item["question"], BUDGET - len(notes))[0]
+            b = budget.current()
+            notes = f"{NOTES}\n{b.truncate(block, b.limit // 4)}\n\nConversation excerpts:\n"
+    b = budget.current()
+    return notes + longmemeval.excerpts(history, item["question"], b.limit - b.size(notes), b.size)[0]
 
 
 def fact_blocks(items: list[dict], states: dict, mode: str = "model_estimated") -> dict:
@@ -188,9 +189,9 @@ def fact_blocks(items: list[dict], states: dict, mode: str = "model_estimated") 
         if not keys:
             continue
         for arm in sizes:
-            size = len(render(state, keys, arm, now, mode))
-            sizes[arm].append(size)
-            cut[arm] += size > BUDGET // 4
+            block = render(state, keys, arm, now, mode)
+            sizes[arm].append(len(block))
+            cut[arm] += budget.current().size(block) > budget.current().limit // 4
         memory = build_memory(state, keys, mode, now)
         facts += len(keys)
         different += sum(memory.belief("user", k, now)[0] != state[k][-1][1] for k in keys)
@@ -211,11 +212,14 @@ def judge_prompt(path: str):
 
 
 def run(a) -> None:
-    items = split(longmemeval.load(a.data), a.split)[: a.limit]
+    suffix = modelling.start_run(a.budget_unit, a.sample, a.reader)
+    items = split(longmemeval.load(a.data), a.split)
+    modelling.frozen("longmemeval-s", a.split, [i["question_id"] for i in items])
+    items = items[: a.limit]
     meter = modelling.meter()
-    extractor = modelling.model("e4 extract", effort=a.extract_effort, shared=meter)
-    reader = modelling.model("e4 read", a.reader, effort="low", shared=meter)
-    judge = modelling.model("e4 judge", JUDGE_MODEL, shared=meter)
+    extractor = modelling.model("e4 extract", effort=a.extract_effort, shared=meter, sample=a.sample)
+    reader = modelling.model("e4 read", a.reader, effort="low", shared=meter, sample=a.sample)
+    judge = modelling.model("e4 judge", JUDGE_MODEL, shared=meter, sample=a.sample)
     judge.client.extra = {"max_tokens": 10}
     prompt_of = judge_prompt(a.judge)
     arms = a.arms
@@ -250,10 +254,13 @@ def run(a) -> None:
     name = f"e4_{a.split}" + (f"_{a.tag}" if a.tag else "")
     if a.rate_mode != "model_estimated":
         name += f"_{a.rate_mode}"
+    name += suffix
     with open(os.path.join(ROOT, "results", name + ".jsonl"), "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     meta = {"split": a.split, "questions": len(items), "reader": reader.client.model, "judge": JUDGE_MODEL,
-            "extractor": extractor.client.model, "extract_effort": a.extract_effort, "budget_chars": BUDGET,
+            "extractor": extractor.client.model, "extract_effort": a.extract_effort,
+            **({"budget_chars": budget.current().limit} if budget.current().unit == "chars"
+               else {"budget": budget.current().describe()}),
             "rate_mode": a.rate_mode}
     if states:
         meta["fact_block"] = fact_blocks(items, states, a.rate_mode)
@@ -262,6 +269,11 @@ def run(a) -> None:
         json.dump(summary, fh, indent=1)
     with open(os.path.join(ROOT, "results", name + ".md"), "w") as fh:
         fh.write(markdown(summary))
+    manifest.write(os.path.join(ROOT, "results", name + ".manifest.json"), vars(a),
+                   models={"extractor": extractor.client.model, "reader": reader.client.model, "judge": JUDGE_MODEL},
+                   datasets={"longmemeval": a.data, "judge prompts": a.judge},
+                   prompts=manifest.prompts_of(sys.modules[__name__], longmemeval),
+                   seeds={"split": 13, "sample": a.sample}, meter=meter)
     print(markdown(summary))
 
 
@@ -296,7 +308,9 @@ def markdown(s: dict) -> str:
     types = list(next(iter(s["arms"].values())))
     lines = [f"# E4: LongMemEval-S, {s['split']} split ({s['questions']} questions)", "",
              f"Reader `{s['reader']}`, extractor `{s['extractor']}`, judge `{s['judge']}` with the benchmark's "
-             f"prompts. Budget {s['budget_chars']} characters except full history.", "",
+             "prompts. Budget " + (f"{s['budget_chars']} characters" if "budget_chars" in s else
+                                   f"{s['budget']['limit']} tokens ({s['budget']['counted with']})")
+             + " except full history.", "",
              "| Arm | " + " | ".join(types) + " |", "|---" * (len(types) + 1) + "|"]
     lines += [f"| {arm} | " + " | ".join(f"{row[t]:.3f}" for t in types) + " |" for arm, row in s["arms"].items()]
     lines += ["", "| Comparison | n | difference [95% CI] | McNemar p | Holm p |", "|---|---|---|---|---|"]
@@ -324,6 +338,7 @@ def main() -> None:
     ap.add_argument("--tag", default="")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=40)
+    modelling.add_run_arguments(ap)
     run(ap.parse_args())
 
 

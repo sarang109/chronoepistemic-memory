@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from cembench import Config, evaluate, generate, stats
+from cembench import Config, evaluate, generate, manifest, stats
 from cembench.generate import RELATIONS, SOURCES
 from cembench.metered import parallel
 from cembench.systems import SJR, ExpiringMemory, ModelArbitration, SJRAgeDependent, Supersession
@@ -160,6 +160,10 @@ def run(users: int, seeds: int, shapes: list[float], strong_seeds: int, workers:
             name, metric = key.split("|")
             table[name][metric]["p_holm"] = p
         blob["shapes"][str(shape)] = table
+    manifest.write(os.path.join(ROOT, "results", "e2_model_baselines.manifest.json"),
+                   {"users": users, "seeds": seeds, "shapes": shapes, "strong_seeds": strong_seeds},
+                   models=blob["models"], prompts=manifest.prompts_of(sys.modules[__name__]),
+                   seeds=f"0..{seeds - 1}", meter=meter)
     return blob
 
 
