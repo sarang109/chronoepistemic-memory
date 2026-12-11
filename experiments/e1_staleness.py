@@ -21,7 +21,7 @@ sys.path.insert(0, ROOT)
 
 from cem.phase import PhaseTypeFilter, fit_hyperexponential
 from cem.survival import fit_exponential, kaplan_meier, median_survival, survival_at
-from cembench import stats
+from cembench import manifest, stats
 from cembench.metered import parallel
 from experiments import modelling, real_hazards
 
@@ -116,19 +116,7 @@ def run(limit: int = 300, workers: int = 24) -> dict:
                     "Kaplan-Meier": [survival_at(curve, h) for _, h, _, _ in items],
                     "constant confidence": [constant] * len(items),
                     **{name: [by_horizon[h] for _, h, _, _ in items] for name, by_horizon in answers.items()}}
-            ys = [never for _, _, never, _ in items]
-            clusters = [slot for slot, _, _, _ in items]
-            table = {name: {"n": len(ps), "brier": stats.brier(ps, ys), "auroc": stats.auroc(ps, ys),
-                            "ece": stats.ece(ps, ys),
-                            "brier, same value": stats.brier(ps, [same for _, _, _, same in items])}
-                     for name, ps in arms.items()}
-            ours = [(p - y) ** 2 for p, y in zip(arms[OURS], ys)]
-            for name, ps in arms.items():
-                if name != OURS:
-                    losses = [(p - y) ** 2 for p, y in zip(ps, ys)]
-                    table[name]["brier minus SJR"] = stats.paired_bootstrap(losses, ours, clusters)
-            tables[source] = {"half_life_days": half, "excluded by horizon": excluded, "horizons": horizons,
-                              "arms": table}
+            tables[source] = {"half_life_days": half, "excluded by horizon": excluded, "horizons": horizons}
             for h in horizons:  # every query of one horizon gets the same predictions
                 at = [i for i, q in enumerate(items) if q[1] == h]
                 predictions.append({
@@ -136,22 +124,47 @@ def run(limit: int = 300, workers: int = 24) -> dict:
                     "predicted": {name: round(ps[at[0]], 6) for name, ps in arms.items()},
                     "queries": [[hashlib.sha256(items[i][0].encode()).hexdigest()[:10], int(items[i][2]),
                                  int(items[i][3])] for i in at]})  # [slot, unchanged, same value]
-            print(split, source, {k: round(v["brier"], 3) for k, v in table.items()}, f"spent ${meter.spent:.3f}",
-                  flush=True)
+            print(split, source, f"spent ${meter.spent:.3f}", flush=True)
 
-        # one family of comparisons per split
-        adjusted = stats.holm({f"{s}|{a}": v["brier minus SJR"]["p"] for s, d in tables.items()
-                               for a, v in d["arms"].items() if "brier minus SJR" in v})
-        for key, p in adjusted.items():
-            source, arm = key.split("|")
-            tables[source]["arms"][arm]["brier minus SJR"]["p_holm"] = p
+    score(predictions, blob)
     with open(os.path.join(ROOT, "results", "e1_staleness.json"), "w") as fh:
         json.dump(blob, fh, indent=1)
     with open(os.path.join(ROOT, "results", "e1_predictions.jsonl"), "w") as fh:
         fh.writelines(json.dumps(p, separators=(",", ":")) + "\n" for p in predictions)
     with open(os.path.join(ROOT, "results", "e1_staleness.md"), "w") as fh:
         fh.write(markdown(blob))
+    manifest.write(os.path.join(ROOT, "results", "e1_staleness.manifest.json"), {"limit": limit},
+                   models=blob["models"], datasets={"spells": os.path.join(ROOT, "data", "real_spells.json.gz")},
+                   prompts={"system": SYSTEM, "questions": DESCRIPTIONS}, seeds={"queries": 0, "residuals": 1},
+                   meter=meter)
     return blob
+
+
+def score(predictions: list[dict], blob: dict) -> None:
+    """Fill the tables of every split and source from the saved predictions."""
+    for split, tables in blob["splits"].items():
+        for source, data in tables.items():
+            rows = [r for r in predictions if r["split"] == split and r["source"] == source]
+            arms = {name: [r["predicted"][name] for r in rows for _ in r["queries"]] for name in rows[0]["predicted"]}
+            queries_ = [q for r in rows for q in r["queries"]]
+            clusters = [slot for slot, _, _ in queries_]
+            ys = [bool(never) for _, never, _ in queries_]
+            table = {name: {"n": len(ps), "brier": stats.brier(ps, ys), "auroc": stats.auroc(ps, ys),
+                            "ece": stats.ece(ps, ys),
+                            "brier, same value": stats.brier(ps, [bool(same) for _, _, same in queries_])}
+                     for name, ps in arms.items()}
+            ours = [(p - y) ** 2 for p, y in zip(arms[OURS], ys)]
+            for name, ps in arms.items():
+                if name != OURS:
+                    losses = [(p - y) ** 2 for p, y in zip(ps, ys)]
+                    table[name]["brier minus SJR"] = stats.paired_bootstrap(losses, ours, clusters)
+            data["arms"] = table
+        # one family of comparisons per split
+        adjusted = stats.holm({f"{s}|{a}": v["brier minus SJR"]["p"] for s, d in tables.items()
+                               for a, v in d["arms"].items() if "brier minus SJR" in v})
+        for key, p in adjusted.items():
+            source, arm = key.split("|")
+            tables[source]["arms"][arm]["brier minus SJR"]["p_holm"] = p
 
 
 def markdown(blob: dict) -> str:
