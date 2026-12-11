@@ -67,6 +67,7 @@ d.action, d.exact                                            # ('verify', True)
 
 - **Records** are states (superseded, history kept), events (each keeps its identity; `correct_event`, `retract_event`) or plans. `forget` is privacy erasure, a different operation from saying something changed.
 - **Probabilities** come with `infer(...)`: whether the number is exact and how it was computed; `exact_required=True` raises instead of approximating. Impossible support is removed before any approximation.
+- **Late reports** count from the day they were true. Where a change in one fact casts doubt on others (a new employer on the manager), those doubts are redrawn from the whole dated history, so with fixed rates and source reliabilities the order of arrival does not matter. Learned reliabilities are scored as reports arrive and so do depend on it. Redrawing replays that subject's linked facts, so many late reports about one long history are slow.
 - **A closed domain** refuses a new value once all are taken, instead of reporting probabilities that sum above one.
 - **Rates** are `fixed`, `model_estimated` or `history_learned`; `as_known_at(day)` replays a prediction without anything recorded since.
 - **Verification** prices each question with the update its answer would actually cause, including what the answer implies about other facts. One model of the verifier (`cem.verifier`) gives both how likely each answer is and how much it counts. It looks one question ahead, so it can miss cases where only several answers together would change the decision.

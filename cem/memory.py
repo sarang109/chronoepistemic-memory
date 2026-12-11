@@ -160,6 +160,8 @@ class ChronoEpistemicMemory:
         # per slot: (valid time, recorded time, observation or None, shock probability)
         self._applied: dict[Slot, list[tuple[float, float, Observation | None, float]]] = defaultdict(list)
         self._said: dict[tuple, float] = {}  # (slot, source, value, modality) -> last valid time
+        # (subject, relations tied by implication rules) -> their state reports, in the order learned
+        self._linked: dict[tuple[str, frozenset[str]], list[Observation]] = {}
         self._events: dict[Slot, list[Observation]] = {}  # event records, in the order learned
         self._now = 0.0
         self.journal = Journal()
@@ -299,46 +301,91 @@ class ChronoEpistemicMemory:
             self._events.setdefault(slot, []).append(o)  # never conditions a state, grades or implies
             return
         insort(self._recorded, o.t_recorded)
-        self._applied[slot].append((o.t_event, o.t_recorded, o, 0.0))
         f = self.filters.get(slot)
         if f is None:
             f = self.filters[slot] = self.new_filter(o.relation)
-        if f.t is not None and o.t_event < f.t:
+        late = f.t is not None and o.t_event < f.t
+        family = self._family(o.relation)
+        if family is not None:
+            history = self._linked.setdefault((o.subject, family), [])
+            history.append(o)
+            # behind this slot, or behind one its changes bear on or that bears on it
+            if any((g := self.filters.get((o.subject, r))) is not None and g.t is not None and o.t_event < g.t
+                   for r in family):
+                if not late and self.echo_weight(o, dict(self._said)) >= 1.0:
+                    self._grade(f, o)
+                self._replay_linked(history)
+                return
+        self._applied[slot].append((o.t_event, o.t_recorded, o, 0.0))
+        if late:
             self._rebuild(slot)  # late report: replay the slot in event-time order
             return
-        before = f.map(o.t_event, self.rate(o.relation))[0]
         weight = self.echo_weight(o, self._said)
         if weight >= 1.0:  # echoes do not add to a source's track record either
             self._grade(f, o)
-        self._condition(f, o, weight)
-        if o.relation in self.implications and before is not None \
-                and f.map(o.t_event, self.rate(o.relation))[0] != before:
-            self._imply(o)
+        self._take(o, weight, self.filters, self._applied)
 
     def _grade(self, f, o: Observation) -> None:
         agreed = f.grade(o.value, o.t_event, self.rate(o.relation), self.reliability.gate)
         if agreed is not None:
             self.reliability.record(o.source, agreed != (o.modality == "negate"))
 
-    def _imply(self, trigger: Observation) -> None:
+    def _take(self, o: Observation, weight: float, filters: dict, applied: dict) -> None:
+        """Condition the report's slot on it and, if that changes the believed
+        value, cast doubt on the slots the change bears on.  `o` must not be
+        older than anything these filters have seen."""
+        f, rate = filters[o.slot], self.rate(o.relation)
+        before = f.map(o.t_event, rate)[0]
+        self._condition(f, o, weight)
+        if o.relation in self.implications and before is not None and f.map(o.t_event, rate)[0] != before:
+            self._imply(o, filters, applied)
+
+    def _imply(self, trigger: Observation, filters: dict, applied: dict) -> None:
         """Implicit invalidation: the trigger's value changed, so dependent slots
         of the same subject have probably changed too."""
         for relation, q in self.implications[trigger.relation]:
             slot = (trigger.subject, relation)
-            f = self.filters.get(slot)
+            f = filters.get(slot)
             if f is None or not hasattr(f, "shock"):
                 continue
-            self._applied[slot].append((trigger.t_event, trigger.t_recorded, None, q))
-            if f.t is not None and trigger.t_event < f.t:
-                self._rebuild(slot)
-            else:
-                f.shock(trigger.t_event, q, self.rate(relation))
+            applied[slot].append((trigger.t_event, trigger.t_recorded, None, q))
+            f.shock(trigger.t_event, q, self.rate(relation))
+
+    def _family(self, relation: str) -> frozenset[str] | None:
+        """The relations that implication rules tie to this one, directly or
+        through others; None if no rule mentions it."""
+        found, stack, tied = {relation}, [relation], False
+        while stack:
+            here = stack.pop()
+            for parent, children in self.implications.items():
+                names = [child for child, _ in children]
+                others = names if parent == here else [parent] if here in names else []
+                tied |= bool(others)
+                stack += [r for r in others if r not in found]
+                found.update(others)
+        return frozenset(found) if tied else None
+
+    def _replay_linked(self, history: list[Observation]) -> None:
+        """Replay, in event-time order, one subject's slots that implication rules
+        tie together.  A late report can change when a value changed, and so
+        which doubts that raised elsewhere: they are all drawn again from the
+        history, never added to the ones drawn before."""
+        filters, applied, said = {}, {}, {}
+        for o in sorted(history, key=lambda o: (o.t_event, o.t_recorded)):
+            if o.slot not in filters:
+                filters[o.slot], applied[o.slot] = self.new_filter(o.relation), []
+            applied[o.slot].append((o.t_event, o.t_recorded, o, 0.0))
+            self._take(o, self.echo_weight(o, said), filters, applied)
+        self.filters.update(filters)
+        self._applied.update(applied)
+        self._said.update(said)
 
     def _replay(self) -> None:
         self.reliability.reset()
         self.filters.clear()
         self._applied.clear()
         self._said.clear()
+        self._linked.clear()
         self._events.clear()
         self._recorded.clear()
         self._snapshots.clear()
@@ -370,7 +417,10 @@ class ChronoEpistemicMemory:
         twin.ledger, twin.graph = self.ledger.fork(slot), self.graph.fork()
         twin.reliability, twin._said = self.reliability.fork(), dict(self._said)
         twin.filters, twin._events = dict(self.filters), dict(self._events)
-        twin._applied = defaultdict(list, self._applied)
+        twin._applied, twin._linked = defaultdict(list, self._applied), dict(self._linked)
+        family = self._family(slot[1])
+        if (slot[0], family) in twin._linked:
+            twin._linked[slot[0], family] = list(twin._linked[slot[0], family])
         for s in (slot, *((slot[0], relation) for relation, _ in self.implications.get(slot[1], ()))):
             if s in twin.filters:
                 twin.filters[s] = copy.deepcopy(twin.filters[s])
