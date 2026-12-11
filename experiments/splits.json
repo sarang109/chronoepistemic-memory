@@ -691,5 +691,44 @@
  "real data": {
   "slots held out": "30% of slots, shuffled with seed 0",
   "later time held out": "the last 30% of reports by day (real_hazards.split_day)"
+ },
+ "toolsandbox": {
+  "development seeds": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ],
+  "confirmation seeds": [
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   607,
+   608,
+   609,
+   610,
+   611,
+   612,
+   613,
+   614,
+   615,
+   616,
+   617,
+   618,
+   619
+  ],
+  "development families": [
+   "homer_phone",
+   "homer_relationship"
+  ],
+  "held-out families": [
+   "boss",
+   "fredrik_phone"
+  ]
  }
 }
