@@ -121,8 +121,9 @@ class Retriever:
                    [h[0] for h in history], t - last, m.half_life(r), history)
         for nid, node in m.graph.nodes.items():
             if nid.startswith("der:") and not node.withheld:
-                yield (nid, f"(derived) {node.payload}", str(node.payload), "", m.validity([nid], t),
-                       [], None, None, [])
+                result = m.infer([nid], t)
+                text = f"(derived) {node.payload}" + ("" if result.exact else " (approximate)")
+                yield (nid, text, str(node.payload), "", result.probability, [], None, None, [])
 
     def recall(self, query: str, t: float | None = None, k: int = 8, include_cold: bool = False,
                historical: bool | None = None, min_validity: float = 0.05, touch: bool = True) -> list[Item]:

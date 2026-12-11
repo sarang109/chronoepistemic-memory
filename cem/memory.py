@@ -16,12 +16,13 @@ from __future__ import annotations
 
 import json
 import math
+import warnings
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 
 from .hazard import fit_rate, half_life
-from .justification import JustificationGraph
+from .justification import InexactInference, InexactWarning, Inference, JustificationGraph
 from .ledger import Ledger, Observation, Slot
 from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
@@ -340,7 +341,9 @@ class ChronoEpistemicMemory:
         premises = [p for p in node.justifications[0][0] if not p.startswith("obs:")]
         t = self._now if t is None else t
         confidence = self.graph.joint(premises, lambda k: self.prop_conf(k, t), self._exclusive_group)
-        self.derivation.record(self.rules.get(did, "default"), did, confidence, valid)
+        if not confidence.exact:
+            return  # learning from an approximate premise confidence would bias q
+        self.derivation.record(self.rules.get(did, "default"), did, confidence.probability, valid)
         self.journal.changed(self)
 
     def rematerialise(self, did: str, statement: str) -> None:
@@ -395,13 +398,12 @@ class ChronoEpistemicMemory:
         t = self._now if t is None else t
         return 0.0 if f is None else f.prob(freeze(value), t, self.rate(relation))
 
-    def _exclusive_group(self, pid: str) -> str:
+    def _exclusive_group(self, pid: str, props: dict[str, Premise] | None = None) -> str:
         """Values of one categorical slot exclude each other; set members and
         numeric ranges do not."""
-        if pid in self._props:
-            s, r, _ = self._props[pid]
-            if not isinstance(self.dynamics.get(r), (SetLaw, NumericLaw)):
-                return f"slot:{s}|{r}"
+        prop = (self._props if props is None else props).get(pid)
+        if prop is not None and not isinstance(self.dynamics.get(prop[1]), (SetLaw, NumericLaw)):
+            return f"slot:{prop[0]}|{prop[1]}"
         return pid
 
     def node_id(self, belief) -> str | None:
@@ -412,30 +414,73 @@ class ChronoEpistemicMemory:
             nid = prop_id(belief[0], belief[1], freeze(belief[2]))
         return nid if nid in self.graph.nodes else None
 
-    def validity(self, beliefs: Sequence[object], t: float | None = None,
-                 assume: Sequence[str] = ()) -> float:
+    def infer(self, beliefs: Sequence[object], t: float | None = None, assume: Sequence[str] = (),
+              exact_required: bool = False, override: dict[str, float] | None = None,
+              max_worlds: int = 4096) -> Inference:
         """Joint probability that every belief holds at time t, with shared and
-        mutually exclusive support handled exactly.  `assume` lists proposition
-        ids to take as true (used to price a verification)."""
+        mutually exclusive support handled, and whether that number is exact.
+        `assume` lists proposition ids to take as true; `override` replaces the
+        probability of some propositions (used to price a verification)."""
         t = self._now if t is None else t
-        ids, free = [], 1.0
+        props = dict(self._props)
+        ids = []
         for b in beliefs:
             nid = self.node_id(b)
-            if nid is not None:
-                ids.append(nid)
-            elif isinstance(b, str):
-                return 0.0
-            else:  # a proposition no derivation has cited yet
-                free *= self.prop_conf_of(b[0], b[1], b[2], t)
+            if nid is None:
+                if isinstance(b, str):
+                    return Inference(0.0, True, "unknown belief", max_worlds=max_worlds)
+                nid = prop_id(b[0], b[1], freeze(b[2]))  # a proposition no derivation has cited
+                props[nid] = (b[0], b[1], freeze(b[2]))
+            ids.append(nid)
         assumed = set(assume)
-        taken = {self._exclusive_group(p): p for p in assumed}
+        taken = {self._exclusive_group(p, props) for p in assumed}
+        given = override or {}
+
+        def group(k: str) -> str:
+            return self._exclusive_group(k, props)
 
         def conf(k: str) -> float:
             if k in assumed:
                 return 1.0
-            return 0.0 if self._exclusive_group(k) in taken else self.prop_conf(k, t)
+            if group(k) in taken:
+                return 0.0
+            if k in given:
+                return given[k]
+            if k in props:
+                return self.prop_conf_of(*props[k], t)
+            return self.prop_conf(k, t)
 
-        return free * self.graph.joint(ids, conf, self._exclusive_group)
+        result = self.graph.joint(ids, conf, group, max_worlds, exact_required)
+        if result.exact and self._overlapping_ranges(ids, props):
+            result = Inference(result.probability, False, "numeric ranges treated as independent", result.worlds,
+                               max_worlds, result.shared_variables, result.impossible_justifications)
+            if exact_required:
+                raise InexactInference(result)
+        return result
+
+    def _overlapping_ranges(self, ids: Sequence[str], props: dict[str, Premise]) -> bool:
+        """Two different values of one numeric slot are neither exclusive nor independent."""
+        seen: dict[tuple[str, str], str] = {}
+        stack, visited = list(ids), set()
+        while stack:
+            k = stack.pop()
+            if k in visited:
+                continue
+            visited.add(k)
+            if k in props and isinstance(self.dynamics.get(props[k][1]), NumericLaw):
+                if seen.setdefault(props[k][:2], k) != k:
+                    return True
+            if k in self.graph.nodes:
+                stack.extend(p for prem, _ in self.graph.nodes[k].justifications for p in prem)
+        return False
+
+    def validity(self, beliefs: Sequence[object], t: float | None = None,
+                 assume: Sequence[str] = (), exact_required: bool = False) -> float:
+        """`infer` as a plain number; warns if that number is an approximation."""
+        result = self.infer(beliefs, t, assume, exact_required)
+        if not result.exact:
+            warnings.warn(f"approximate probability ({result.method})", InexactWarning, stacklevel=2)
+        return result.probability
 
     def support(self, beliefs: Sequence[object]) -> dict[str, Premise]:
         """Every slot proposition that the beliefs rest on."""
@@ -576,7 +621,8 @@ class ChronoEpistemicMemory:
                          f"half-life {self.half_life(r):.0f}d; {self.status(p)}]")
         for nid, n in self.graph.nodes.items():
             if nid.startswith("der:") and not n.withheld:
-                c = self.validity([nid], t)
-                if c >= min_conf:
-                    lines.append(f"- (derived) {n.payload}  [p={c:.2f}]")
+                c = self.infer([nid], t)
+                if c.probability >= min_conf:
+                    mark = "" if c.exact else "; approximate"
+                    lines.append(f"- (derived) {n.payload}  [p={c.probability:.2f}{mark}]")
         return "\n".join(lines)

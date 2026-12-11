@@ -24,6 +24,30 @@ from dataclasses import dataclass, field
 IN, OUT = "IN", "OUT"
 
 
+@dataclass(frozen=True)
+class Inference:
+    """A probability and how it was obtained."""
+    probability: float
+    exact: bool
+    method: str                     # "tree" | "enumeration" | "contradiction" | "independence approximation"
+    worlds: int = 1                 # combinations an exact answer has to enumerate
+    max_worlds: int = 4096
+    shared_variables: int = 0       # exclusive groups and conclusions that are cited more than once
+    impossible_justifications: int = 0  # dropped because they need two values of one slot
+
+
+class InexactInference(RuntimeError):
+    """An exact answer was required and the computation budget does not allow one."""
+
+    def __init__(self, result: Inference):
+        super().__init__(f"exact inference needs {result.worlds} worlds, more than the budget of {result.max_worlds}")
+        self.result = result
+
+
+class InexactWarning(UserWarning):
+    """A plain number was asked for and only an approximation is available."""
+
+
 @dataclass
 class Node:
     nid: str
@@ -89,14 +113,20 @@ class JustificationGraph:
             miss *= 1.0 - s
         return 1.0 - miss
 
+    def _justifications(self, nid: str) -> list[tuple[frozenset[str], float]]:
+        node = self.nodes.get(nid)  # an id the graph does not hold is a base event of the caller's
+        return [] if node is None else node.justifications
+
     def evaluate(self, nid: str, base_conf: Callable[[str], float],
-                 fixed: dict[str, float] | None = None) -> float:
+                 fixed: dict[str, float] | None = None,
+                 justifications: Callable[[str], list] | None = None) -> float:
         """Lazy, time-indexed evaluation: base confidences supplied by caller
         (e.g. slot filters advanced to query time).  Memoised per call and
         iterative, so arbitrarily long derivation chains are safe.
 
         This treats every citation as independent, which is exact when no node
         is cited twice; use `joint` when support is shared."""
+        of = justifications or self._justifications
         memo: dict[str, float] = dict(fixed or {})
         stack = [nid]
         while stack:
@@ -104,31 +134,90 @@ class JustificationGraph:
             if k in memo:
                 stack.pop()
                 continue
-            n = self.nodes[k]
-            if n.base:
+            n = self.nodes.get(k)
+            if n is None or n.base:
                 memo[k] = base_conf(k)
                 stack.pop()
                 continue
-            pending = [p for prem, _ in n.justifications for p in prem if p not in memo]
+            pending = [p for prem, _ in of(k) for p in prem if p not in memo]
             if pending:
                 stack.extend(pending)
                 continue
-            memo[k] = self._eval(n, memo.__getitem__)
+            miss = 1.0
+            for prem, q in of(k):
+                s = q
+                for p in prem:
+                    s *= memo[p]
+                miss *= 1.0 - s
+            memo[k] = 1.0 - miss
             stack.pop()
         return memo[nid]
 
+    def _possible(self, roots: list[str], group_of: Callable[[str], str]):
+        """What can ever hold.  `needs[k]` is the set of base events that are true
+        whenever k is, or None if k cannot hold at all: two members of one
+        exclusive group would have to be true together.  Returns the
+        justifications that can fire and a function combining needs."""
+        seen, stack = set(), list(roots)
+        while stack:
+            k = stack.pop()
+            if k not in seen:
+                seen.add(k)
+                stack.extend(p for prem, _ in self._justifications(k) for p in prem)
+
+        needs: dict[str, frozenset[str] | None] = {}
+        live: dict[str, list] = {}
+        dropped = 0
+
+        def together(ids) -> frozenset[str] | None:
+            union: set[str] = set()
+            for p in ids:
+                if needs[p] is None:
+                    return None
+                union |= needs[p]
+            return frozenset(union) if len({group_of(k) for k in union}) == len(union) else None
+
+        def rank(k: str) -> int:
+            node = self.nodes.get(k)
+            return 0 if node is None or node.base else node.rank
+
+        for k in sorted(seen, key=rank):  # premises before what rests on them
+            node = self.nodes.get(k)
+            if node is None or node.base:
+                needs[k] = frozenset() if k.startswith("obs:") else frozenset([k])
+                live[k] = []
+                continue
+            kept, common = [], None
+            for prem, q in node.justifications:
+                needed = together(prem) if q > 0 else None
+                if needed is None:
+                    dropped += 1
+                    continue
+                kept.append((prem, q))
+                common = needed if common is None else common & needed
+            live[k] = kept
+            needs[k] = common
+        return live, together, dropped
+
     def joint(self, nids: Iterable[str], base_conf: Callable[[str], float],
-              group_of: Callable[[str], str] | None = None, max_worlds: int = 4096) -> float:
+              group_of: Callable[[str], str] | None = None, max_worlds: int = 4096,
+              exact_required: bool = False) -> Inference:
         """P(every node in `nids` holds) under possible-world semantics.
 
         Each base node is an event, each justification fires independently with
         probability q, and base nodes with the same `group_of` key are mutually
-        exclusive (two values of one slot).  Only variables cited more than once
-        are enumerated; the rest of the graph is then a tree, where the product
-        formula is exact (Theorem 11).  Falls back to the independence
-        approximation if more than `max_worlds` combinations would be needed."""
+        exclusive (two values of one slot).  Justifications that need two members
+        of a group are removed first, and only variables still cited more than
+        once are enumerated; the rest of the graph is then a tree, where the
+        product formula is exact (Theorem 11).  If more than `max_worlds`
+        combinations would be needed the result is marked as an independence
+        approximation, or `InexactInference` is raised if `exact_required`."""
         roots = list(nids)
         group_of = group_of or (lambda k: k)
+        live, together, dropped = self._possible(roots, group_of)
+        if together(roots) is None:
+            return Inference(0.0, True, "contradiction", max_worlds=max_worlds, impossible_justifications=dropped)
+        of = live.__getitem__
         scope, cited, stack = set(), {}, list(roots)
         for r in roots:
             cited[r] = cited.get(r, 0) + 1
@@ -137,17 +226,21 @@ class JustificationGraph:
             if k in scope:
                 continue
             scope.add(k)
-            for prem, _ in self.nodes[k].justifications:
+            for prem, _ in of(k):
                 for p in prem:
                     cited[p] = cited.get(p, 0) + 1
                     stack.append(p)
+
+        def is_base(k: str) -> bool:
+            node = self.nodes.get(k)
+            return node is None or node.base
+
         groups: dict[str, list[str]] = {}
         for k in scope:
-            if self.nodes[k].base and not k.startswith("obs:"):  # observation anchors are certain
+            if is_base(k) and not k.startswith("obs:"):  # observation anchors are certain
                 groups.setdefault(group_of(k), []).append(k)
         slots = [sorted(m) for m in groups.values() if len(m) > 1 or cited[m[0]] > 1]
-        shared = sorted((k for k in scope if not self.nodes[k].base and cited[k] > 1),
-                        key=lambda k: self.nodes[k].rank)
+        shared = sorted((k for k in scope if not is_base(k) and cited[k] > 1), key=lambda k: self.nodes[k].rank)
         worlds = 1
         for members in slots:
             worlds *= len(members) + 1
@@ -156,11 +249,17 @@ class JustificationGraph:
         def product(fixed):
             out = 1.0
             for r in roots:
-                out *= fixed[r] if r in fixed else self.evaluate(r, base_conf, fixed)
+                out *= fixed[r] if r in fixed else self.evaluate(r, base_conf, fixed, of)
             return out
 
+        def result(probability: float, exact: bool, method: str) -> Inference:
+            return Inference(probability, exact, method, worlds, max_worlds, len(slots) + len(shared), dropped)
+
         if worlds > max_worlds:
-            return product({})
+            approximate = result(product({}), False, "independence approximation")
+            if exact_required:
+                raise InexactInference(approximate)
+            return approximate
         base = {k: base_conf(k) for members in slots for k in members}
 
         def walk(i: int, fixed: dict[str, float]) -> float:
@@ -175,11 +274,11 @@ class JustificationGraph:
             j = i - len(slots)
             if j < len(shared):
                 k = shared[j]
-                p = self.evaluate(k, base_conf, fixed)
+                p = self.evaluate(k, base_conf, fixed, of)
                 return sum(w * walk(i + 1, {**fixed, k: v}) for w, v in ((p, 1.0), (1.0 - p, 0.0)) if w > 0)
             return product(fixed)
 
-        return walk(0, {})
+        return result(walk(0, {}), True, "enumeration" if slots or shared else "tree")
 
     def _relabel(self, n: Node) -> None:
         old = n.label
