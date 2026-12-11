@@ -114,6 +114,30 @@ class SlotFilter:
             self.p[v] = (1.0 - q) * self.p[v] + q / self.D
         self.r = 0.0 if self.full else (1.0 - q) * self.r + q / self.D
 
+    def jump_probability(self, t: float, v, rho: float, lam: float, negated: bool = False,
+                         question: str | None = None) -> float:
+        """P(the slot jumped at least once between its filter's clock and t | a report of `v` at t).
+
+        The slot jumps at rate lam, so with no jump the value at t is the value at
+        the clock and the report is scored against it (a jump and a return count as
+        a jump, which is what a slot that depends on this one reacts to).  Then
+            P(no jump | report) = exp(-lam*dt) * (hit*pi(v) + miss*(1 - pi(v))) / P(report)
+        where pi is the belief at the clock and P(report) the predictive probability
+        of the report at t.  A report that only repeats what is believed leaves little
+        doubt that anything changed; a surprising one soon after the clock is more
+        likely an error than a change; the same report after a long gap is more likely
+        a change.  Zero before any evidence.  Does not change the filter."""
+        if self.t is None or t <= self.t:
+            return 0.0
+        dt = t - self.t
+        hit, miss = likelihoods(min(max(rho, 1e-12), 1.0 - 1e-12), self.D, negated, question)
+        prior = self.p.get(v, self.r)
+        quiet = math.exp(-check_rate(lam) * dt) * (hit * prior + miss * (1.0 - prior))
+        a, c = self._decay(dt, lam)
+        now = a * prior + c * (1.0 - prior)
+        total = hit * now + miss * (1.0 - now)
+        return 0.0 if total <= 0.0 else min(1.0, max(0.0, 1.0 - quiet / total))
+
     # ----------------------------------------------------------- observation
     def predictive(self, v, rho: float, negated: bool = False, question: str | None = None) -> float:
         pv = self.p.get(v, self.r)

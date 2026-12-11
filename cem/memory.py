@@ -40,6 +40,9 @@ EVIDENTIAL = ("assert", "negate", "reported_by_other", "inferred")  # modalities
 VERIFIED_SOURCE = "verification"  # answers to explicit checks; pinned, not learned
 
 
+SHOCK_MODES = ("map", "continuous")
+
+
 def freeze(value):
     """JSON-style values as hashable objects (lists -> tuples, dicts -> sorted pairs)."""
     if isinstance(value, (list, tuple)):
@@ -117,10 +120,16 @@ class ChronoEpistemicMemory:
                  rate_priors: dict[str, tuple[float, float]] | None = None,
                  implications: dict[str, Sequence[tuple[str, float]]] | None = None,
                  echo_window: float = 0.0, rate_mode: str | None = None,
-                 refit_schedule: RefitSchedule | None = None):
+                 refit_schedule: RefitSchedule | None = None, shock_mode: str = "map"):
         """`rate_mode` says where change rates come from (see hazard.RATE_MODES).
         Left unset, rates are configured and `refit_rates` fits the whole ledger
-        when called."""
+        when called.  `shock_mode` says how a change of a fact casts doubt on the facts
+        that depend on it: "map" (the default) by the full strength of the link when
+        the most probable value changes, "continuous" by the strength times the
+        probability that the value changed since the last word on it."""
+        if shock_mode not in SHOCK_MODES:
+            raise ValueError(f"shock_mode must be one of {SHOCK_MODES}")
+        self.shock_mode = shock_mode
         if rate_mode is not None and rate_mode not in RATE_MODES:
             raise ValueError(f"rate_mode must be one of {RATE_MODES}")
         if refit_schedule is not None and rate_mode != "history_learned":
@@ -281,10 +290,15 @@ class ChronoEpistemicMemory:
         if weight <= 0:
             f.advance(o.t_event, self.rate(o.relation))
             return
-        question = None
-        if o.source == VERIFIED_SOURCE:  # an answer to a check, not a volunteered report
-            question = "open" if isinstance(f, (SlotFilter, PhaseTypeFilter)) else "closed"
-        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate", question=question)
+        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate",
+                  question=self._question(f, o))
+
+    @staticmethod
+    def _question(f, o: Observation) -> str | None:
+        """An answer to a check is not a volunteered report: how it is read depends on the kind of filter."""
+        if o.source != VERIFIED_SOURCE:
+            return None
+        return "open" if isinstance(f, (SlotFilter, PhaseTypeFilter)) else "closed"
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
@@ -336,20 +350,31 @@ class ChronoEpistemicMemory:
         older than anything these filters have seen."""
         f, rate = filters[o.slot], self.rate(o.relation)
         before = f.map(o.t_event, rate)[0]
+        moved = None
+        if self.shock_mode == "continuous" and o.relation in self.implications and hasattr(f, "jump_probability"):
+            moved = 0.0 if weight <= 0 else f.jump_probability(
+                o.t_event, o.value, self.effective_rho(o, weight), rate, negated=o.modality == "negate",
+                question=self._question(f, o))
         self._condition(f, o, weight)
-        if o.relation in self.implications and before is not None and f.map(o.t_event, rate)[0] != before:
+        if o.relation not in self.implications:
+            return
+        if moved is not None:
+            if moved > 0.0:
+                self._imply(o, filters, applied, moved)
+        elif before is not None and f.map(o.t_event, rate)[0] != before:
             self._imply(o, filters, applied)
 
-    def _imply(self, trigger: Observation, filters: dict, applied: dict) -> None:
+    def _imply(self, trigger: Observation, filters: dict, applied: dict, scale: float = 1.0) -> None:
         """Implicit invalidation: the trigger's value changed, so dependent slots
-        of the same subject have probably changed too."""
+        of the same subject have probably changed too.  `scale` is the probability
+        that it did change, where that is not taken as certain."""
         for relation, q in self.implications[trigger.relation]:
             slot = (trigger.subject, relation)
             f = filters.get(slot)
             if f is None or not hasattr(f, "shock"):
                 continue
-            applied[slot].append((trigger.t_event, trigger.t_recorded, None, q))
-            f.shock(trigger.t_event, q, self.rate(relation))
+            applied[slot].append((trigger.t_event, trigger.t_recorded, None, q * scale))
+            f.shock(trigger.t_event, q * scale, self.rate(relation))
 
     def _family(self, relation: str) -> frozenset[str] | None:
         """The relations that implication rules tie to this one, directly or
@@ -399,7 +424,8 @@ class ChronoEpistemicMemory:
             ledger.restore(copy.copy(o), None)
         memory = ChronoEpistemicMemory(
             self.D, self.default_rate, hi=self.graph.hi, lo=self.graph.lo, ledger=ledger, dynamics=self.dynamics,
-            rate_priors=self.rate_priors, implications=self.implications, echo_window=self.echo_window, **config)
+            rate_priors=self.rate_priors, implications=self.implications, echo_window=self.echo_window,
+            **{"shock_mode": self.shock_mode, **config})
         memory.reliability.fixed.update(self.reliability.fixed)
         memory.replay()
         return memory
