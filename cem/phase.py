@@ -18,6 +18,8 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 
+from .slot_filter import DomainExhausted, check_probability, check_rate
+
 Matrix = list[list[float]]
 
 
@@ -46,8 +48,14 @@ class PhaseType:
     """Holding-time law: initial phase distribution `alpha`, sub-generator `T`."""
 
     def __init__(self, alpha: Sequence[float], T: Matrix):
-        if abs(sum(alpha) - 1.0) > 1e-9 or min(alpha) < 0 or len(T) != len(alpha):
-            raise ValueError("alpha must be a distribution matching T")
+        n = len(alpha)
+        if not n or abs(sum(alpha) - 1.0) > 1e-9 or min(alpha) < 0 or len(T) != n or any(len(r) != n for r in T):
+            raise ValueError("alpha must be a distribution matching a square T")
+        for i, row in enumerate(T):
+            if not all(map(math.isfinite, row)) or row[i] >= 0 or any(x < 0 for j, x in enumerate(row) if j != i) \
+                    or sum(row) > 1e-9 * -row[i]:
+                raise ValueError("T must be a sub-generator: every phase left at a positive rate, "
+                                 "no negative transition rates, no row summing above zero")
         self.alpha = list(alpha)
         self.T = [list(row) for row in T]
 
@@ -62,6 +70,8 @@ class PhaseType:
 
     @classmethod
     def erlang(cls, stages: int, mean: float) -> PhaseType:
+        if stages < 1 or not mean > 0:
+            raise ValueError("an Erlang law needs at least one stage and a positive mean")
         r = stages / mean
         T = [[-r if i == j else r if j == i + 1 else 0.0 for j in range(stages)] for i in range(stages)]
         return cls([1.0] + [0.0] * (stages - 1), T)
@@ -134,8 +144,8 @@ class PhaseTypeFilter:
     dynamics carry their own time scale."""
 
     def __init__(self, domain_size: int, law: PhaseType):
-        if domain_size < 2:
-            raise ValueError("domain_size must be >= 2")
+        if not (isinstance(domain_size, int) and domain_size >= 2):
+            raise ValueError("domain_size must be an integer >= 2")
         self.D, self.law = domain_size, law
         scale = domain_size / (domain_size - 1)  # matches the exact one-phase transition
         self._T = [[x * scale for x in row] for row in law.T]
@@ -152,27 +162,34 @@ class PhaseTypeFilter:
             return [sum(row[i] * step[i][j] for i in range(len(row))) for j in range(len(row))]
 
         kept = {v: stay(m) for v, m in self._m.items()}
-        residual = stay(self._r)
         unseen = self.D - len(self._m)
+        residual = stay(self._r) if unseen else [0.0] * len(self._r)
         total = sum(map(sum, kept.values())) + unseen * sum(residual)
         refill = [max(0.0, 1.0 - total) * a / self.D for a in self.law.alpha]
         def add(row):
             return [x + y for x, y in zip(row, refill)]
 
-        return {v: add(m) for v, m in kept.items()}, add(residual)
+        return {v: add(m) for v, m in kept.items()}, add(residual) if unseen else residual
 
     def _sync(self) -> None:
         self.p = {v: sum(m) for v, m in self._m.items()}
         self.r = sum(self._r)
 
+    @property
+    def full(self) -> bool:
+        return len(self._m) >= self.D
+
     def shock(self, t: float, q: float, lam: float = 0.0) -> None:
+        check_probability(q, "the probability of an implied change")
         self.advance(t)
         fresh = [q * a / self.D for a in self.law.alpha]
         self._m = {v: [(1 - q) * x + y for x, y in zip(m, fresh)] for v, m in self._m.items()}
-        self._r = [(1 - q) * x + y for x, y in zip(self._r, fresh)]
+        if not self.full:
+            self._r = [(1 - q) * x + y for x, y in zip(self._r, fresh)]
         self._sync()
 
     def advance(self, t: float, lam: float = 0.0) -> None:
+        check_rate(lam)  # unused here, but a bad rate is a bug in the caller either way
         if self.t is None:
             self.t = t
             return
@@ -184,12 +201,15 @@ class PhaseTypeFilter:
             self.t = t
 
     def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False) -> float:
-        if not 0.0 <= rho <= 1.0:
-            raise ValueError("reliability must be in [0, 1]")
+        check_probability(rho, "reliability")
         rho = min(max(rho, 1e-12), 1.0 - 1e-12)
+        if v not in self._m and self.full:
+            raise DomainExhausted(f"all {self.D} values of this domain are taken")
         self.advance(t)
         if v not in self._m:
             self._m[v] = self._r[:]
+            if self.full:
+                self._r = [0.0] * len(self._r)
         pv = sum(self._m[v])
         hit, miss = (1.0 - rho, rho) if negated else (rho, (1.0 - rho) / (self.D - 1))
         lik = hit * pv + miss * (1.0 - pv)
@@ -204,6 +224,8 @@ class PhaseTypeFilter:
         return lik
 
     def prob(self, v, t: float | None = None, lam: float = 0.0) -> float:
+        if v not in self._m and self.full:
+            return 0.0
         if t is None or self.t is None or t <= self.t:
             return self.p.get(v, self.r)
         m, r = self._predict(t - self.t)

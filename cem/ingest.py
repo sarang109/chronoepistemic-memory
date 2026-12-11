@@ -6,6 +6,7 @@ from .canonicalize import Resolver
 from .extraction import Candidate, RuleExtractor
 from .ledger import Observation
 from .memory import ChronoEpistemicMemory
+from .slot_filter import DomainExhausted
 
 
 def agent_memory(**kwargs) -> ChronoEpistemicMemory:
@@ -52,7 +53,10 @@ class Pipeline:
                 self.rejected.append((c, reason))
                 continue
             relation = ontology.normalise_relation(c.relation)
-            written.append(self.memory.observe(
-                c.subject, relation, self.resolver.resolve(c.value), source, t,
-                modality=c.modality, text=c.source_span or None, confidence=c.confidence))
+            try:
+                written.append(self.memory.observe(
+                    c.subject, relation, self.resolver.resolve(c.value), source, t,
+                    modality=c.modality, text=c.source_span or None, confidence=c.confidence))
+            except DomainExhausted as error:
+                self.rejected.append((c, str(error)))
         return written

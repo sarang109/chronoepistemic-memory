@@ -22,18 +22,37 @@ This single model contains the two most common production heuristics as limits
 
 The representation is sparse: only values that were ever observed are stored;
 all never-observed values are exchangeable and share the residual mass `r`.
+The domain is closed: once D distinct values have been seen there is no unseen
+value left (r = 0), and a further new value is refused rather than counted,
+which would make the probabilities sum to more than one.
 """
 from __future__ import annotations
 
 import math
 
 
+class DomainExhausted(ValueError):
+    """A value outside a domain that is already full of other values."""
+
+
+def check_rate(lam: float) -> float:
+    if not (math.isfinite(lam) and lam >= 0):
+        raise ValueError(f"a change rate must be finite and not negative, got {lam!r}")
+    return lam
+
+
+def check_probability(p: float, what: str) -> float:
+    if not 0.0 <= p <= 1.0:
+        raise ValueError(f"{what} must be in [0, 1]")
+    return p
+
+
 class SlotFilter:
     __slots__ = ("D", "p", "r", "t")
 
     def __init__(self, domain_size: int = 1000):
-        if domain_size < 2:
-            raise ValueError("domain_size must be >= 2")
+        if not (isinstance(domain_size, int) and domain_size >= 2):
+            raise ValueError("domain_size must be an integer >= 2")
         self.D = domain_size
         self.p: dict[object, float] = {}
         self.r = 1.0 / domain_size  # mass of EACH never-observed value
@@ -45,12 +64,17 @@ class SlotFilter:
             P(X(t+dt) = v) = 1/D + (P(X(t) = v) - 1/D) * exp(-lam * D/(D-1) * dt)
         written as  a * p + c * (1 - p)  with  c = (1 - A)/D,  a = A + c.
         (Includes paths that leave v and later return; -> exp(-lam*dt) as D -> inf.)"""
-        A = math.exp(-lam * self.D / (self.D - 1) * dt)
+        A = math.exp(-check_rate(lam) * self.D / (self.D - 1) * dt)
         c = (1.0 - A) / self.D
         return A + c, c
 
+    @property
+    def full(self) -> bool:
+        return len(self.p) >= self.D
+
     def advance(self, t: float, lam: float) -> None:
         """Propagate the belief forward to time t (prediction step)."""
+        check_rate(lam)
         if self.t is None:
             self.t = t
             return
@@ -61,16 +85,17 @@ class SlotFilter:
             a, c = self._decay(dt, lam)
             for v, pv in self.p.items():
                 self.p[v] = a * pv + c * (1.0 - pv)
-            self.r = a * self.r + c * (1.0 - self.r)
+            self.r = 0.0 if self.full else a * self.r + c * (1.0 - self.r)
             self.t = t
 
     def shock(self, t: float, q: float, lam: float = 0.0) -> None:
         """An event elsewhere that changes this slot with probability q (a new
         employer probably means a new manager): mix towards uniform."""
+        check_probability(q, "the probability of an implied change")
         self.advance(t, lam)
         for v in self.p:
             self.p[v] = (1.0 - q) * self.p[v] + q / self.D
-        self.r = (1.0 - q) * self.r + q / self.D
+        self.r = 0.0 if self.full else (1.0 - q) * self.r + q / self.D
 
     # ----------------------------------------------------------- observation
     def predictive(self, v, rho: float, negated: bool = False) -> float:
@@ -82,12 +107,15 @@ class SlotFilter:
     def observe(self, t: float, v, rho: float, lam: float, negated: bool = False) -> float:
         """Condition on a report; returns its predictive probability (for
         marginal-likelihood fitting of lam and rho)."""
-        if not 0.0 <= rho <= 1.0:
-            raise ValueError("reliability must be in [0, 1]")
+        check_probability(rho, "reliability")
         rho = min(max(rho, 1e-12), 1.0 - 1e-12)  # certainty would leave nothing to renormalise
+        if v not in self.p and self.full:
+            raise DomainExhausted(f"all {self.D} values of this domain are taken")
         self.advance(t, lam)
         if v not in self.p:
             self.p[v] = self.r
+            if self.full:
+                self.r = 0.0
         lik = self.predictive(v, rho, negated)
         hit, miss = (1.0 - rho, rho) if negated else (rho, (1.0 - rho) / (self.D - 1))
         for u in self.p:
@@ -102,6 +130,8 @@ class SlotFilter:
     # ----------------------------------------------------------------- query
     def prob(self, v, t: float | None = None, lam: float = 0.0) -> float:
         """P(X(t) = v | reports so far), without mutating the filter."""
+        if v not in self.p and self.full:
+            return 0.0
         pv = self.p.get(v, self.r)
         if t is None or self.t is None or t <= self.t:
             return pv

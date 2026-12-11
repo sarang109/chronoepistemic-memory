@@ -26,7 +26,7 @@ from .ledger import Ledger, Observation, Slot
 from .phase import PhaseType, PhaseTypeFilter
 from .policy import reverification_horizon, should_verify
 from .reliability import DerivationReliability, SourceReliability
-from .slot_filter import SlotFilter
+from .slot_filter import DomainExhausted, SlotFilter, check_rate
 from .structured import NumericFilter, NumericLaw, SetFilter, SetLaw
 
 Premise = tuple[str, str, object]  # (subject, relation, value)
@@ -89,12 +89,14 @@ class ChronoEpistemicMemory:
                  implications: dict[str, Sequence[tuple[str, float]]] | None = None,
                  echo_window: float = 0.0):
         self.D = domain_size
-        self.default_rate = default_rate
-        self.prior_rates: dict[str, float] = dict(rates or {})
+        self.default_rate = check_rate(default_rate)
+        self.prior_rates: dict[str, float] = {r: check_rate(x) for r, x in (rates or {}).items()}
         self.rates: dict[str, float] = dict(self.prior_rates)  # effective = priors overlaid with fits
         self.fitted: set[str] = set()
         self.dynamics = dict(dynamics or {})  # relations that are age-dependent, set-valued or numeric
         self.rate_priors: dict[str, tuple[float, float]] = dict(rate_priors or {})  # (rate, log-sd)
+        if any(not (rate > 0 and sd > 0) for rate, sd in self.rate_priors.values()):
+            raise ValueError("a rate prior needs a positive rate and a positive spread")
         self.ledger = ledger if ledger is not None else Ledger()
         self.reliability = SourceReliability()
         self.reliability.fix(VERIFIED_SOURCE, 0.995)
@@ -258,6 +260,8 @@ class ChronoEpistemicMemory:
         """`t` is valid time; `recorded_at` is when the agent learned it (default:
         the latest time seen, so late reports stay bitemporally correct)."""
         recorded = max(t, self._now) if recorded_at is None else recorded_at
+        if modality in EVIDENTIAL:
+            self._check_domain((subject, relation), freeze(value))  # refuse before anything is written
         o = self.ledger.append(subject, relation, freeze(value), source, t, recorded, modality, text,
                                confidence=confidence)
         try:
@@ -268,6 +272,12 @@ class ChronoEpistemicMemory:
         self._anchor(o)
         self._apply(o)
         return o
+
+    def _check_domain(self, slot: Slot, value) -> None:
+        f = self.filters.get(slot)
+        if isinstance(f, (SlotFilter, PhaseTypeFilter)) and f.full and value not in f.p:
+            raise DomainExhausted(f"{slot[0]}.{slot[1]} already holds {self.D} different values; "
+                                  "raise domain_size, or record occurrences as events")
 
     def set_reliability(self, source: str, rho: float) -> None:
         """Retroactive re-scoring, e.g. after a source is found to be poisoned."""
