@@ -1,0 +1,143 @@
+{
+ "library agreement": {
+  "instances": 300,
+  "largest difference from the library's exact inference": 1.1102230246251565e-16,
+  "largest difference from the library's independent evaluation": 2.220446049250313e-16,
+  "instances outside 0 <= gap <= bound": 0
+ },
+ "worst case for two routes (b=c=0.9)": {
+  "shared probability": 0.5,
+  "overestimate": 0.2025
+ },
+ "example (a=0.45, b=c=0.9)": {
+  "exact": 0.4455,
+  "independent": 0.645975,
+  "action with exact": "abstain",
+  "action with independent": "act",
+  "regret": 0.5449999999999999
+ },
+ "uniform a, b, c": {
+  "abstain at half an error, no check": {
+   "act threshold": 0.5,
+   "mean overestimate": 0.04174618441954165,
+   "decisions that change": 0.064455,
+   "of which independent scoring acts": 1.0,
+   "mean regret": 0.032547771243818455,
+   "largest regret": 2.0021534325967174,
+   "regret never above error cost * overestimate": true
+  },
+  "abstain at half an error, check at 1": {
+   "act threshold": 0.9,
+   "mean overestimate": 0.04144987025993199,
+   "decisions that change": 0.018715,
+   "of which independent scoring acts": 1.0,
+   "mean regret": 0.009263461645755913,
+   "largest regret": 1.9679283202319429,
+   "regret never above error cost * overestimate": true
+  },
+  "abstain at a fifth of an error, no check": {
+   "act threshold": 0.8,
+   "mean overestimate": 0.04163471230044394,
+   "decisions that change": 0.03723,
+   "of which independent scoring acts": 1.0,
+   "mean regret": 0.02126706403070844,
+   "largest regret": 2.371935028608803,
+   "regret never above error cost * overestimate": true
+  },
+  "error 50, abstain 25, check at 1": {
+   "act threshold": 0.98,
+   "mean overestimate": 0.04169560995501,
+   "decisions that change": 0.0024,
+   "of which independent scoring acts": 1.0,
+   "mean regret": 0.003172903734045839,
+   "largest regret": 5.699015731139902,
+   "regret never above error cost * overestimate": true
+  }
+ },
+ "overlap, three routes of four premises": {
+  "abstain at half an error, no check": [
+   {
+    "shared premises of 4": 0,
+    "overlap": 0.0,
+    "mean exact probability": 0.7940050419095189,
+    "mean overestimate": 0.0,
+    "decisions that change": 0.0,
+    "mean regret": 0.0
+   },
+   {
+    "shared premises of 4": 1,
+    "overlap": 0.25,
+    "mean exact probability": 0.7071081287513084,
+    "mean overestimate": 0.08090471918234776,
+    "decisions that change": 0.0124,
+    "mean regret": 0.002183680673479291
+   },
+   {
+    "shared premises of 4": 2,
+    "overlap": 0.5,
+    "mean exact probability": 0.6128964255338567,
+    "mean overestimate": 0.1713185066911912,
+    "decisions that change": 0.2042,
+    "mean regret": 0.10717756430541925
+   },
+   {
+    "shared premises of 4": 3,
+    "overlap": 0.75,
+    "mean exact probability": 0.5087629018613806,
+    "mean overestimate": 0.26750530031621944,
+    "decisions that change": 0.5078,
+    "mean regret": 0.4557537417708838
+   },
+   {
+    "shared premises of 4": 4,
+    "overlap": 1.0,
+    "mean exact probability": 0.40987961147575913,
+    "mean overestimate": 0.360376694839908,
+    "decisions that change": 0.7744,
+    "mean regret": 1.0480974966859569
+   }
+  ],
+  "abstain at half an error, check at 1": [
+   {
+    "shared premises of 4": 0,
+    "overlap": 0.0,
+    "mean exact probability": 0.7947565080371837,
+    "mean overestimate": 0.0,
+    "decisions that change": 0.0,
+    "mean regret": 0.0
+   },
+   {
+    "shared premises of 4": 1,
+    "overlap": 0.25,
+    "mean exact probability": 0.7066638963750356,
+    "mean overestimate": 0.08094019533920069,
+    "decisions that change": 0.06575,
+    "mean regret": 0.029342443283323173
+   },
+   {
+    "shared premises of 4": 2,
+    "overlap": 0.5,
+    "mean exact probability": 0.6110496149872553,
+    "mean overestimate": 0.17139819822340188,
+    "decisions that change": 0.11285,
+    "mean regret": 0.11119181458043781
+   },
+   {
+    "shared premises of 4": 3,
+    "overlap": 0.75,
+    "mean exact probability": 0.5088157053340706,
+    "mean overestimate": 0.2678645655432476,
+    "decisions that change": 0.1365,
+    "mean regret": 0.24528162215526578
+   },
+   {
+    "shared premises of 4": 4,
+    "overlap": 1.0,
+    "mean exact probability": 0.41101450551369534,
+    "mean overestimate": 0.3605673050285815,
+    "decisions that change": 0.1513,
+    "mean regret": 0.4290565486715528
+   }
+  ]
+ }
+}
