@@ -37,6 +37,9 @@ ARRIVAL ?= as-said
 e10:
 	$(PY) experiments/decision_benchmark.py --extraction $(EXTRACTION) --arrival $(ARRIVAL)
 
+e11:
+	$(PY) experiments/e11_toolsandbox.py decide --agent gpt-6-luna
+
 # E1-E4 call a model: set CEM_LLM_*. Replies are cached in .cache/ and spend is capped by CEM_BUDGET_USD.
 e1:
 	$(PY) experiments/e1_staleness.py

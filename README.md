@@ -209,6 +209,22 @@ With late stays the lead halves and does not survive correction for multiple tes
 
 The late-stay condition was built around a defect that has since been fixed: a report arriving after later ones did not redraw the doubts it implied. With the memory from before the fix, SJR cost 2.63 on those 310 decisions against 2.35 now (paired difference by episode 0.22, 95% CI 0.09 to 0.37) and took 35 wrong actions against 22; the ablation without ageing cost 5.65 against 2.41 ([rows](results/e10_decisions_oracle_late_stays_before_fix.md)). Over all decisions SJR changes by under 0.01, and under random delay by 0.002, because a later report usually gives a change away anyway. So the fix matters in a narrow case, and how often that case occurs in real use is not something this benchmark can say.
 
+**A small external check (ToolSandbox).** [ToolSandbox](https://github.com/apple/ToolSandbox) (Apple) supplies the tasks, the tools and the scorer; the histories and the decision rule are ours. Four of its tasks need one fact about a contact that a memory could hold. The scorer rates a wrong relationship as high as a right one, so that task is dropped, leaving three: a phone number by name, the name of the boss, and the number for a message. Each fact gets a history from the decision benchmark's world (only the boss depends on another fact, the employer). A memory decides as above whether to act on the value it holds, look it up (cost 1) or give up (5); a wrong action costs 10. What follows is measured: `gpt-6-luna` played each task 15 times per case, looking the fact up itself, given the right value, or given a wrong one ([rollouts](results/e11_rollouts_gpt-6-luna.jsonl)). A wrong value never passed and a right one passed 90 to 100% of the time. Scored on 20 new histories, 10,802 decisions ([table](results/e11_decisions_gpt-6-luna.md)):
+
+| Memory | Cost per decision | Wrong actions | Completed | Lookups |
+|---|---|---|---|---|
+| Latest value wins | 2.44 | 24.4% | 75.6% | 0.00 |
+| Latest value wins, dependent facts flagged | 1.25 | 4.3% | 95.7% | 0.82 |
+| Kaplan–Meier survival | 1.13 | 6.7% | 93.3% | 0.46 |
+| Kaplan–Meier, flags and premise links | 1.08 | 8.4% | 91.6% | 0.24 |
+| Bayesian filter, no dependencies | 0.97 | 6.1% | 93.9% | 0.36 |
+| **SJR** | **0.96** | **5.9%** | **94.1%** | 0.36 |
+| Told the truth | 0.34 | 3.3% | 96.7% | 0.00 |
+
+The rule for what counts as support was fixed before scoring: SJR at least 0.10 cheaper than Kaplan–Meier with flags and premise links with the interval below zero, fewer wrong actions, completions no more than 2 points lower, and still cheaper without any one family. All four hold: the difference is −0.12 (95% CI −0.16 to −0.09, resampling histories). Where the newest report is no longer true SJR is 0.96 cheaper (−1.10 to −0.82); where it is still true it is 0.12 dearer, because it looks up more.
+
+What this does not show. The gain over the Bayesian filter without dependencies is only 0.02, so most of SJR's lead here comes from its filter, not from the dependency graph; without the boss family, the only one with a dependency, the lead over the survival baseline is 0.05, under the margin. Because a right value passes about 95% of the time and a wrong one never, this is the decision benchmark priced with measured rates. There are three families, so the interval resamples histories, not tasks; the pass lines were set from rollouts of all four families, so no family was held out; and there is one agent model.
+
 How far this goes: the generator is ours, every memory is told which facts depend on which, and the verifier is simulated. The survival baselines had their way of combining reports and a recalibration chosen on development seeds; SJR had nothing chosen for it beyond the source reliabilities and dependency strengths that all memories share.
 
 **Public benchmarks.** `gpt-6-luna` reads and extracts in all of these. Where a judge differs from the benchmark's published one, scores are comparable only within the table.
@@ -288,6 +304,7 @@ make latency
 make hazards     # downloads public records into .cache/
 make bench       # ChronoRevise-Bench
 make e10         # decision benchmark; EXTRACTION=rules or model, ARRIVAL=late or late-stays
+make e11         # ToolSandbox check from the saved rollouts; `rollouts` in experiments/e11_toolsandbox.py plays the tasks
 make tables      # rebuild result tables from their per-item rows; fails if one differs
 ```
 
@@ -307,6 +324,7 @@ The model experiments (`make e1` to `make e4` and `make e6` to `make e8`; `make 
 
 - *Context budgets.* A new run gives the reader 4,000 tokens (counted with `tiktoken` if installed, otherwise estimated, and the output says which) and writes under a `_tokens` name. The tables above used 16,000 characters: add `--budget-unit chars` to reproduce them. Of the benchmarks, only STALE has been rerun with token budgets, and it comes out the same way (SJR 0.400, matched expiry 0.413; [table](results/e8_stale_tokens.md)).
 - *Manifests.* Each model experiment and the decision benchmark writes a `.manifest.json`: commit, dataset hashes, models, prompts, settings, seeds, and calls and cost by stage. Those next to the published tables were written by rerunning them from cached replies, not at the time of the first run.
+- *ToolSandbox rollouts* need a checkout of ToolSandbox and the packages it lists (we used Python 3.12, a separate environment, and `httpx<0.28` for its old `openai` client): `python experiments/e11_toolsandbox.py rollouts --repo path/to/ToolSandbox`. Nothing of ToolSandbox is included here. Replies are cached under `.cache/toolsandbox` and spend is capped like the other model runs.
 - *Splits* are fixed in [experiments/splits.json](experiments/splits.json); LongMemEval and STALE runs refuse to start if theirs differ.
 - *Other models and repeated runs.* `--model family:name` sends the reader to another chat-completions endpoint (`CEM_LLM_BASE_URL_FAMILY`, `CEM_LLM_API_KEY_FAMILY`, and a price in `experiments/prices.json`), and `--sample N` asks again. `experiments/summarise.py --repeats` compares such runs. These options are tested, but every result here comes from one provider and one run.
 - *Cost* of the model calls so far, by experiment and stage: [results/spend_by_stage.md](results/spend_by_stage.md).
