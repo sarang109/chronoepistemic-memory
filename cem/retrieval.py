@@ -102,11 +102,11 @@ class Retriever:
         for node in receipt.erased:
             if node.startswith("der:"):
                 self.utility.forget(node)
+        events = {o.event_id for o in self.memory.ledger if not o.erased}
         for key in list(self.utility.uses):
             if key.startswith("slot:") and tuple(key[5:].split("|", 1)) not in self.memory.filters:
                 self.utility.forget(key)
-            elif key.startswith("event:") and key[6:].split("|", 2)[2] not in {
-                    o.event_id for o in self.memory.ledger if not o.erased}:
+            elif key.startswith("event:") and key[6:].split("|", 2)[2] not in events:
                 self.utility.forget(key)
 
     def _candidates(self, t: float):

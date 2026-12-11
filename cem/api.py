@@ -85,7 +85,7 @@ class MemoryTools:
         relation = self._relation(relation)
         o = self.memory.observe(subject, relation, self.pipeline.resolver.resolve(value)
                                 if isinstance(value, str) else value, source, self._t(t), modality=modality,
-                                kind=kind_of(relation) or kind, event_id=event_id)
+                                kind=kind if kind == "plan" else kind_of(relation) or kind, event_id=event_id)
         return self._observation(o)
 
     @_fresh
