@@ -1,12 +1,15 @@
 """Parsers for real temporal data, on small hand-made payloads (no network)."""
 import json
+import math
 import os
 import random
 import subprocess
 import tempfile
 import unittest
 
-from datasources import gitrepo, registries, spells, wikidata
+from cem.slot_filter import SlotFilter
+from cem.survival import fit_exponential, kaplan_meier, survival_at
+from datasources import coded_spells, gitrepo, registries, spells, wikidata
 from experiments import real_hazards
 
 
@@ -82,15 +85,75 @@ class TestGitRepository(unittest.TestCase):
         self.assertGreater(last, 0)
 
 
-class TestEvaluation(unittest.TestCase):
-    def test_time_aware_beats_constant_on_memoryless_data(self):
-        rng = random.Random(0)
-        rows = [(f"s{i % 200}", 0.0, rng.expovariate(1 / 100), True) for i in range(1200)]
-        out = real_hazards.evaluate(rows, splits=2)
-        aware = out["exponential, rate from remaining lifetimes"]["brier"]
-        self.assertLess(aware, out["best single confidence (evidence-triggered)"]["brier"] - 0.02)
-        self.assertLess(out["best single confidence (evidence-triggered)"]["brier"],
-                        out["supersession (confidence 1)"]["brier"])
+RATE, VALUES, END = 1 / 100, 3, 1000.0  # one change per 100 days among three values, watched for 1000
+
+
+def simulated(slots=600, seed=0):
+    """A known change process, censored at a known day: every change goes to one of
+    the other values, so a value can return."""
+    rng = random.Random(seed)
+    histories = {}
+    for i in range(slots):
+        day, value, events = 0.0, rng.randrange(VALUES), []
+        while day < END:
+            events.append((day, value))
+            day += rng.expovariate(RATE)
+            value = rng.choice([v for v in range(VALUES) if v != value])
+        histories[f"s{i}"] = events
+    return coded_spells(histories, END)
+
+
+class TestFixedHorizonScoring(unittest.TestCase):
+    ROWS = simulated()
+
+    def moments(self):
+        return real_hazards.moments(self.ROWS, random.Random(1), 40000)
+
+    def shares(self, horizon):
+        lines = real_hazards.timelines(self.ROWS)
+        found = [real_hazards.outcome(lines[m[0]], m, horizon) for m in self.moments()]
+        known = [o for o in found if o is not None]
+        return sum(n for n, _ in known) / len(known), sum(s for _, s in known) / len(known), len(found) - len(known)
+
+    def test_outcomes_match_the_process_they_came_from(self):
+        for horizon in (30, 100, 400):
+            unchanged, same, excluded = self.shares(horizon)
+            self.assertAlmostEqual(unchanged, math.exp(-RATE * horizon), delta=0.01)
+            # the same value h days later, returns included: what the slot filter computes
+            self.assertAlmostEqual(same, SlotFilter(VALUES)._decay(horizon, RATE)[0], delta=0.01)
+            self.assertAlmostEqual(excluded / 40000, horizon / END, delta=0.01)
+
+    def test_dropping_only_the_unknown_outcomes_would_be_biased(self):
+        horizon = 400
+        kept = [length > horizon for length, ended in ((end - day, ended) for _, day, end, ended, _ in self.moments())
+                if ended or length > horizon]
+        self.assertLess(sum(kept) / len(kept), math.exp(-RATE * horizon) - 0.003)
+
+    def test_censored_fits_recover_the_rate(self):
+        train = real_hazards.residuals(self.ROWS, random.Random(2))
+        self.assertAlmostEqual(1 / fit_exponential(train).scale, RATE, delta=0.0004)
+        self.assertAlmostEqual(survival_at(kaplan_meier(train), 100), math.exp(-1), delta=0.01)
+
+    def test_the_time_split_sees_nothing_after_the_cut(self):
+        cut = real_hazards.split_day(self.ROWS)
+        past = real_hazards.before(self.ROWS, cut)
+        self.assertTrue(all(start + length <= cut + 1e-9 for _, start, length, _, _ in past))
+        ended_later = {(r[0], r[1]) for r in self.ROWS if r[1] < cut < r[1] + r[2]}
+        self.assertTrue(ended_later and not any(ended for s, start, _, ended, _ in past if (s, start) in ended_later))
+        total = sum(r[2] for r in self.ROWS)
+        self.assertAlmostEqual(sum(r[2] for r in past) / total, 0.7, delta=0.005)
+
+    def test_time_aware_beats_constant_on_both_splits(self):
+        out = real_hazards.evaluate(self.ROWS, splits=2)
+        for split in ("entity", "chronological"):
+            predictors = out[split]["predictors"]
+            aware = predictors["exponential, rate from remaining lifetimes"]["brier"]
+            constant = predictors["best single confidence (evidence-triggered)"]["brier"]
+            self.assertLess(aware, constant - 0.02, split)
+            self.assertLess(constant, predictors["supersession (confidence 1)"]["brier"], split)
+        row = out["entity"]["horizons"]["365"]
+        self.assertAlmostEqual(row["excluded"] / (row["excluded"] + row["queries"]), 0.365, delta=0.03)
+        self.assertGreater(row["came back"], 0.2)
 
 
 if __name__ == "__main__":
