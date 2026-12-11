@@ -115,7 +115,7 @@ def calibration_job(job: tuple) -> list[list]:
     return hmm.run_world((name, condition, calibration_seeds(), saved))["rows"]
 
 
-def load_fit(path: str) -> list[dict]:
+def load(path: str) -> list[dict]:
     return hmm.load(path)
 
 
