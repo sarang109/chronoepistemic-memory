@@ -1,22 +1,40 @@
 """Reconsideration before acting (Algorithm 6).
 
-`before_act` asks the one question that most raises the joint validity of what a
-decision rests on per unit of cost, folds the answer into the ledger as ordinary
-evidence, and repeats until acting is cheaper than asking, nothing useful is
-left to ask, or the user-burden budget is spent.
+`before_act` prices each question the decision's premises raise by what its
+answer would change (see `cem.policy`), asks the most valuable one, folds the
+answer into the ledger as ordinary evidence, recomputes the conclusions that
+rest on it, and repeats until deciding is cheaper than asking or the
+user-burden budget is spent.  It returns what to do: act, verify (when nobody
+can be asked from here), replan or abstain.
+
+The verifier is modelled as a source that is wrong with probability
+`verifier_error`, gives no answer with probability `no_answer`, and, when it
+disagrees, says only "no" in a share `deny_share` of cases and names the current
+value otherwise.
+
+Limits: the lookahead is one question.  Where only several answers together
+would change the decision, none looks worth asking on its own.  "Replan" means
+deriving the conclusion again from the values now most probable; its validity is
+their joint probability times the reliability of the inference.
 """
 from __future__ import annotations
 
+import copy
 import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from .ledger import Slot
-from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory
+from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory, freeze, prop_id
+from .phase import PhaseTypeFilter
+from .policy import Choice, Costs, Outcome, terminal, value_of_asking
+from .slot_filter import SlotFilter
 
 # verify(subject, relation, believed_value) -> True (confirmed), False (denied),
 # any other value (the correct one), or None (no answer)
 Verifier = Callable[[str, str, object], object]
+
+_UNSEEN = object()  # stands for any value never reported
 
 
 @dataclass
@@ -26,6 +44,7 @@ class Question:
     confidence: float
     gain: float    # rise in joint validity if confirmed
     cost: float
+    net: float = 0.0  # expected saving from asking before deciding
 
     @property
     def priority(self) -> float:
@@ -34,10 +53,16 @@ class Question:
 
 @dataclass
 class Decision:
-    act: bool
-    validity: float
+    act: bool                     # action == "act"
+    validity: float               # P(what the plan rests on holds)
     reason: str
     asked: list[Question] = field(default_factory=list)
+    action: str = "abstain"       # "act" | "verify" | "replan" | "abstain"
+    expected_loss: float = 0.0
+    exact: bool = True            # whether every probability behind the decision was exact
+    method: str = "tree"
+    replan: list[tuple] | None = None  # for "replan": (subject, relation, value) to plan with instead
+    updated: dict[str, float] = field(default_factory=dict)  # conclusions recomputed after the answers
 
 
 class VerificationBudget:
@@ -61,22 +86,26 @@ def _cost_of(cost_verify: float | dict[str, float], relation: str) -> float:
     return cost_verify
 
 
+def _premises(memory: ChronoEpistemicMemory, beliefs: Sequence[object]) -> dict[str, tuple]:
+    """Proposition id -> (subject, relation, value) for everything the beliefs rest on."""
+    premises = dict(memory.support(beliefs))
+    for b in beliefs:  # a bare premise tuple is its own support
+        if not isinstance(b, str):
+            premises.setdefault(prop_id(b[0], b[1], freeze(b[2])), (b[0], b[1], freeze(b[2])))
+    return premises
+
+
 def rank_questions(memory: ChronoEpistemicMemory, beliefs: Sequence[object],
                    cost_verify: float | dict[str, float] = 1.0, t: float | None = None,
                    min_gain: float = 1e-3) -> list[Question]:
+    """Every premise whose confirmation would raise the joint validity, most useful
+    per unit of cost first.  A listing; `before_act` decides what is worth asking."""
     t = memory.now if t is None else t
-    current = memory.validity(beliefs, t)
-    premises = memory.support(beliefs)
-    for b in beliefs:  # a bare premise tuple is its own support
-        if not isinstance(b, str):
-            premises.setdefault(f"direct:{b!r}", (b[0], b[1], b[2]))
+    current = memory.infer(beliefs, t).probability
     out = []
-    for pid, (s, r, v) in premises.items():
+    for pid, (s, r, v) in _premises(memory, beliefs).items():
         p = memory.prop_conf_of(s, r, v, t)
-        if pid.startswith("direct:"):
-            gain = current / p - current if p > 0 else 1.0
-        else:
-            gain = memory.validity(beliefs, t, assume=[pid]) - current
+        gain = memory.infer(beliefs, t, assume=[pid]).probability - current
         if gain > min_gain:
             out.append(Question((s, r), v, p, gain, _cost_of(cost_verify, r)))
     return sorted(out, key=lambda q: (-q.priority, repr(q.slot)))
@@ -90,35 +119,183 @@ def batch_by_subject(questions: Sequence[Question], size: int = 3) -> list[list[
     return [g[i:i + size] for g in groups.values() for i in range(0, len(g), size)]
 
 
+class _Pricing:
+    """The probabilities one round of questions is priced with."""
+
+    def __init__(self, memory: ChronoEpistemicMemory, beliefs: Sequence[object], t: float, exact_required: bool):
+        self.memory, self.beliefs, self.t, self.exact_required = memory, list(beliefs), t, exact_required
+        self.premises = _premises(memory, beliefs)
+        self.inexact: str | None = None
+        self.now = self._infer()
+        self.factor = self._infer(assume=list(self.premises))  # reliability of the inference itself
+
+    def _infer(self, **kw):
+        result = self.memory.infer(self.beliefs, self.t, exact_required=self.exact_required, **kw)
+        if not result.exact:
+            self.inexact = result.method
+        return result
+
+    def categorical(self, slot: Slot):
+        f = self.memory.filters.get(slot)
+        return f if isinstance(f, (SlotFilter, PhaseTypeFilter)) and slot not in self.memory.event_slots() else None
+
+    def alternative(self, changed: dict[str, float], filters: dict[Slot, object]):
+        """(validity, plan) of planning with the values now most probable, or None
+        if those are the values already planned with."""
+        by_slot: dict[Slot, list[str]] = {}
+        for pid, (s, r, _) in self.premises.items():
+            by_slot.setdefault((s, r), []).append(pid)
+        probability, plan, different = self.factor.probability, [], False
+        for slot, pids in by_slot.items():
+            f = filters.get(slot) or self.categorical(slot)
+            if f is None:
+                for pid in pids:
+                    probability *= changed.get(pid, self.memory.prop_conf_of(*self.premises[pid], self.t))
+                    plan.append(self.premises[pid])
+                continue
+            value, p = f.map(max(self.t, f.t), self.memory.rate(slot[1]))
+            different |= value not in [self.premises[pid][2] for pid in pids]
+            probability *= p
+            plan.append((*slot, value))
+        return (probability, plan) if different else None
+
+    def _after(self, label: str, probability: float, changed: dict[str, float],
+               filters: dict[Slot, object]) -> Outcome:
+        validity = self._infer(override=changed).probability
+        other = self.alternative(changed, filters)
+        return Outcome(label, probability, validity, None if other is None else other[0])
+
+    def outcomes(self, pid: str, rho: float, no_answer: float, deny_share: float) -> list[Outcome]:
+        subject, relation, value = self.premises[pid]
+        slot, answered = (subject, relation), 1.0 - no_answer
+        current = self.alternative({}, {})
+        out = [Outcome("no answer", no_answer, self.now.probability, None if current is None else current[0])]
+        f = self.categorical(slot)
+        if f is None:  # membership, a range or an event: the answer is yes or no
+            p = self.memory.prop_conf_of(subject, relation, value, self.t)
+            yes = rho * p + (1.0 - rho) * (1.0 - p)
+            if yes > 0:
+                out.append(self._after("confirm", answered * yes, {pid: rho * p / yes}, {}))
+            if yes < 1:
+                out.append(self._after("deny", answered * (1.0 - yes), {pid: (1.0 - rho) * p / (1.0 - yes)}, {}))
+            return out
+
+        rate, at = self.memory.rate(relation), max(self.t, f.t)
+        wrong = (1.0 - rho) / (f.D - 1)
+
+        def reported(y) -> float:
+            p = f.prob(y, at, rate)
+            return rho * p + wrong * (1.0 - p)
+
+        def answer(label: str, mass: float, y, negated: bool = False) -> None:
+            if mass <= 0:
+                return
+            g = copy.deepcopy(f)
+            g.observe(at, y, rho, rate, negated=negated)
+            changed = {k: g.prob(v, at, rate) for k, (s, r, v) in self.premises.items() if (s, r) == slot}
+            out.append(self._after(label, mass, changed, {slot: g}))
+
+        answer("confirm", answered * reported(value), value)
+        for other in list(f.p):
+            if other != value:
+                answer("replace", answered * (1.0 - deny_share) * reported(other), other)
+        unseen = f.D - len(f.p) - (value not in f.p)
+        if unseen > 0:  # all never-reported values lead to the same belief about the premises
+            answer("replace", answered * (1.0 - deny_share) * unseen * reported(_UNSEEN), _UNSEEN)
+        answer("deny", answered * deny_share * (1.0 - reported(value)), value, negated=True)
+        return out
+
+
+def _confidence_for(memory: ChronoEpistemicMemory, rho: float) -> float:
+    """The extraction confidence that gives a verification answer reliability `rho`."""
+    chance, pinned = 1.0 / memory.D, memory.reliability.rho(VERIFIED_SOURCE)
+    if rho > pinned + 1e-12:
+        raise ValueError(f"verification is pinned at reliability {pinned}; raise it with set_reliability")
+    if not rho > chance:
+        raise ValueError("a verifier no better than chance is not worth asking")
+    return min(1.0, (rho - chance) / (pinned - chance))
+
+
+def _record(memory: ChronoEpistemicMemory, q: Question, answer, when: float, confidence: float) -> None:
+    value = q.value if isinstance(answer, bool) else freeze(answer)
+    modality = "negate" if answer is False else "assert"
+    if q.slot not in memory.event_slots():
+        memory.observe(*q.slot, value, VERIFIED_SOURCE, when, modality=modality, confidence=confidence)
+        return
+    event = max((e for e in memory.events(*q.slot, when) if e.value == q.value), key=lambda e: e.probability)
+    memory.observe(*q.slot, value, VERIFIED_SOURCE, event.t_event, modality=modality, recorded_at=when,
+                   confidence=confidence, kind="event", event_id=event.event_id, correction=answer is not True)
+
+
+def _conclusions_on(memory: ChronoEpistemicMemory, slots: set[Slot]) -> list[str]:
+    """Derived beliefs that rest, directly or not, on any of the slots."""
+    stack = [pid for pid, (s, r, _) in memory._props.items() if (s, r) in slots]
+    found: set[str] = set()
+    while stack:
+        for child in memory.graph.children.get(stack.pop(), ()):
+            if child not in found:
+                found.add(child)
+                stack.append(child)
+    return sorted(found)
+
+
+def _decision(pricing: _Pricing, now: Choice, other, action: str, reason: str, asked: list[Question],
+              touched: set[Slot]) -> Decision:
+    memory, t = pricing.memory, pricing.t
+    updated = {n: memory.infer([n], t).probability for n in _conclusions_on(memory, touched)}
+    return Decision(action == "act", pricing.now.probability, reason, asked, action, now.loss,
+                    pricing.inexact is None, pricing.inexact or pricing.now.method,
+                    other[1] if action == "replan" else None, updated)
+
+
 def before_act(memory: ChronoEpistemicMemory, beliefs: Sequence[object], cost_error: float,
                cost_verify: float | dict[str, float] = 1.0, verify: Verifier | None = None,
-               t: float | None = None, budget: VerificationBudget | None = None) -> Decision:
+               t: float | None = None, budget: VerificationBudget | None = None,
+               cost_abstain: float | None = None, cost_replan: float | None = None,
+               verifier_error: float | None = None, no_answer: float = 0.0, deny_share: float = 0.5,
+               exact_required: bool = False) -> Decision:
+    """What to do with a plan that rests on `beliefs`.  Costs default as in
+    `policy.Costs`; `verifier_error` to what the memory assumes of verification."""
+    if not (0.0 <= no_answer <= 1.0 and 0.0 <= deny_share <= 1.0):
+        raise ValueError("no_answer and deny_share are probabilities")
+    costs = Costs(cost_error, _cost_of(cost_verify, "*"), cost_abstain, cost_replan)
+    rho = memory.reliability.rho(VERIFIED_SOURCE) if verifier_error is None else 1.0 - verifier_error
+    confidence = _confidence_for(memory, rho)
     t = memory.now if t is None else t
     asked: list[Question] = []
     done: set[tuple[Slot, object]] = set()
+    touched: set[Slot] = set()
     while True:
-        p = memory.validity(beliefs, t)
-        open_questions = [q for q in rank_questions(memory, beliefs, cost_verify, t) if (q.slot, q.value) not in done]
-        cheapest = min((q.cost for q in open_questions), default=_cost_of(cost_verify, "*"))
-        if (1.0 - p) * cost_error <= cheapest:
-            return Decision(True, p, "expected error cost is below the cost of checking", asked)
-        if not open_questions:
-            return Decision(False, p, "nothing left to check would make this safe", asked)
+        pricing = _Pricing(memory, beliefs, t, exact_required)
+        other = pricing.alternative({}, {})
+        now = terminal(pricing.now.probability, None if other is None else other[0], costs)
+        best = None
+        for pid, (s, r, v) in sorted(pricing.premises.items()):
+            if ((s, r), v) in done:
+                continue
+            price = _cost_of(cost_verify, r)
+            net = value_of_asking(now.loss, pricing.outcomes(pid, rho, no_answer, deny_share), costs, price)
+            if net > 1e-12 and (best is None or net > best.net):
+                gain = memory.infer(beliefs, t, assume=[pid]).probability - pricing.now.probability
+                best = Question((s, r), v, memory.prop_conf_of(s, r, v, t), gain, price, net)
+
+        if best is None:
+            reason = {"act": "acting costs less than any check could save",
+                      "replan": "what the plan rests on has probably changed",
+                      "abstain": "too risky to act and no single check is worth its cost"}[now.action]
+            return _decision(pricing, now, other, now.action, reason, asked, touched)
         if verify is None:
-            return Decision(False, p, "verification needed", open_questions[:1])
+            return _decision(pricing, now, other, "verify", "verification needed", [*asked, best], touched)
         if budget is not None and not budget.remaining(t):
-            return Decision(False, p, "verification budget spent", asked)
-        q = open_questions[0]
-        done.add((q.slot, q.value))
-        answer = verify(q.slot[0], q.slot[1], q.value)
+            return _decision(pricing, now, other, now.action, "verification budget spent", asked, touched)
+        done.add((best.slot, best.value))
+        answer = verify(best.slot[0], best.slot[1], best.value)
         if budget is not None:
             budget.spend(t)
-        asked.append(q)
+        asked.append(best)
         if answer is None:
             continue
-        when = max(t, memory.now)
-        if answer is False:
-            memory.observe(*q.slot, q.value, VERIFIED_SOURCE, when, modality="negate")
-        else:
-            memory.observe(*q.slot, q.value if answer is True else answer, VERIFIED_SOURCE, when)
-        t = when
+        t = max(t, memory.now)
+        _record(memory, best, answer, t, confidence)
+        touched.add(best.slot)
+        touched.update((best.slot[0], r) for r, _ in memory.implications.get(best.slot[1], ()))
