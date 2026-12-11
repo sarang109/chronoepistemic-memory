@@ -6,6 +6,7 @@
  "extractor": "gpt-6-luna",
  "extract_effort": "low",
  "budget_chars": 16000,
+ "rate_mode": "model_estimated",
  "fact_block": {
   "questions": 447,
   "mean characters": {
