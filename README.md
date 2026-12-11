@@ -45,6 +45,34 @@ print(m.render_context(t=400))          # beliefs with confidence and age, ready
 m.erase(o.obs_id, t=401)                # the fact and the plan that quotes it are both destroyed
 ```
 
+### States, events, rates and decisions
+
+```python
+from cem.hazard import RefitSchedule
+from cem.reconsider import before_act
+
+# A second purchase does not replace the first; a plan is kept but believed by nothing.
+m.observe("user", "purchase", "bike", "user_direct", t=10, kind="event")
+m.observe("user", "purchase", "helmet", "user_direct", t=20, kind="event")
+len(m.events("user", "purchase", t=30))                      # 2
+
+# Change rates fitted only from what was recorded before each refit.
+learned = ChronoEpistemicMemory(rate_mode="history_learned", refit_schedule=RefitSchedule(every_days=30))
+learned.rate_info("home_city")                               # the rate, its source and the evidence behind it
+
+# Act, ask, plan again or abstain, priced by what each answer would change.
+d = before_act(m, [("user", "home_city", "Seattle")], cost_error=20, t=400)
+d.action, d.exact                                            # ('verify', True)
+```
+
+- **Records** are states (superseded, history kept), events (each keeps its identity; `correct_event`, `retract_event`) or plans. `forget` is privacy erasure, a different operation from saying something changed.
+- **Probabilities** come with `infer(...)`: whether the number is exact and how it was computed; `exact_required=True` raises instead of approximating. Impossible support is removed before any approximation.
+- **A closed domain** refuses a new value once all are taken, instead of reporting probabilities that sum above one.
+- **Rates** are `fixed`, `model_estimated` or `history_learned`; `as_known_at(day)` replays a prediction without anything recorded since.
+- **Verification** looks one question ahead, so it can miss cases where only several answers together would change the decision.
+
+On LongMemEval `history_learned` has little to work with: about 99% of the facts shown rest on the rate pooled over a user's keys and 90% have a single report, so the published results use model-estimated rates.
+
 ## Command line
 
 ```bash
