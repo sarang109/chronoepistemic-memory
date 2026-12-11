@@ -5,6 +5,7 @@ import unittest
 from experiments import e4_longmemeval as e4
 from experiments import e6_bemula as e6
 from experiments import e7_memora as e7
+from experiments import e8_stale as e8
 from experiments.e1_staleness import parse, queries
 from experiments.e3_forgetting import mentions
 
@@ -73,6 +74,17 @@ class TestLongMemEvalArms(unittest.TestCase):
         dev = {i["question_id"] for i in e4.split(items, "dev")}
         test = {i["question_id"] for i in e4.split(items, "test")}
         self.assertEqual((len(dev), len(test), dev & test), (50, 450, set()))
+
+
+class TestStaleArms(unittest.TestCase):
+    def test_the_matched_expiry_arm_shows_a_doubt_without_weighing_it(self):
+        state = {"gym": [(10.0, "Summit", 100.0)]}
+        doubts = [(20.0, "gym")]
+        expiry = e8.render(state, doubts, ["gym"], "expiry with doubts", 110.0)
+        self.assertIn(f"{0.97 / 2:.0%} likely still current; doubtful since", expiry)
+        self.assertEqual(expiry, e8.render(state, doubts, ["gym"], "expiry with doubts", 110.0, "model_estimated", []))
+        weighed = e8.render(state, doubts, ["gym"], "sjr invalidation", 110.0)
+        self.assertLess(int(weighed.split("; ")[1].split("%")[0]), 48)  # the doubt counts against it
 
 
 class TestUnlearningStores(unittest.TestCase):
