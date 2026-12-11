@@ -293,6 +293,20 @@ The loss comes from destroying text on request. Our reading, not tested, is that
 
 **What did not help.** Learning source reliability added less than one point of accuracy in the pilot, whose sources were much alike ([ablations](results/ablations.md)). A simple expiry rule keeps fewer stale facts than SJR in one pilot measure, though it is less accurate overall ([pilot](results/pilot_results.md)).
 
+## Further experiments (no model, no key)
+
+Each of these has a pre-stated protocol, frozen seeds in `experiments/splits.json`, and rows saved next to the table. [docs/evidence_map.md](docs/evidence_map.md) lists what each claim rests on and where it stops; [docs/reproducibility.md](docs/reproducibility.md) lists the commands.
+
+- **Shared premises** ([theory](results/theory_shared_premises.md), [graphs](results/justification_graph_benchmark.md)). Scoring routes to a conclusion as independent overestimates its validity when they share a premise: by exactly a(1−a)bc for two routes, never negative. On generated graphs it is exact when routes share nothing and off by up to 0.41 when four routes share three premises. SJR agrees with enumeration of every possible world, which checks the implementation, not the model.
+- **A coupled model** ([table](results/coupled_hmm_baseline.md)). An exact joint filter over all slots. With the true parameters SJR keeps about 89% of its gain over independent filters in a strongly coupled world; with parameters fitted from data the two, and SJR, agree to about 0.002 Brier because the independent filter absorbs the coupling. The joint model needs 2.9 s per report and 135 MB at seven slots; SJR needs 0.06 ms and no growth.
+- **Wrong knowledge** ([table](results/dependency_robustness.md)). Missing and false links, link strengths off by up to 50%, source reliabilities off by 20% and reports delayed up to 180 days: SJR stays cheaper than no dependency tracking at every level (by 0.075 to 0.130 per decision). False links cost up to 0.014 and wrong reliabilities up to 0.112.
+- **Unseen worlds** ([table](results/generalization_analysis.md)). Tuned on one world and run in 18 others (no links, a chain, one parent with four dependents, weaker and certain links, 4× faster or slower change, noisier sources, eight unseen combinations): the advantage holds in 16. Structure, link strength and speed of change transfer; source reliability does not, and has to be estimated again in a new setting.
+- **Which question to ask** ([table](results/verification_policy_benchmark.md)). On identical beliefs, value of information beats random, lowest-confidence and entropy rules by 0.11 to 0.27 per decision. One step ahead equals exhaustive search at one question; at three questions exhaustive search gains 0.007 to 0.020 for four times the compute.
+- **Calibration** ([table](results/calibration_benchmark.md)). Confidence in the most probable value is calibrated on held-out worlds (ECE 0.02 to 0.05); isotonic recalibration fitted on separate seeds makes it slightly worse.
+- **Continuous shock** ([table](results/continuous_shock.md)). Casting doubt on a dependent fact by the chance its parent changed, rather than when the parent's most probable value flips, lowers decision cost by 0.015 but does not improve Brier score with an interval clear of zero. The rule fixed beforehand was not met, so `shock_mode="map"` stays the default.
+- **ToolSandbox with the pass rates' own uncertainty** ([table](results/e11_uncertainty_gpt-6-luna.md)). The lead over Kaplan–Meier with premise links becomes −0.112 (95% interval −0.217 to −0.011).
+- **Scale** ([table](results/scalability_benchmark.md)). Latency and memory from 100 to 100,000 records, 10 to 1,000 slots, dependency depth up to 10, up to 50 alternative routes and up to 10,000 replayed reports; hardware is recorded in the table. Writes and reads stay flat; exact inference over many overlapping alternatives grows steeply until its 4,096-world budget, then falls back to the independence approximation, which is fast and inexact.
+
 ## Reproduce
 
 ```bash

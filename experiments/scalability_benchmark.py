@@ -133,8 +133,12 @@ def run_conclusion_depth(depth: int, rng: random.Random, calls: int) -> dict[str
         previous = f"der:c{level}"
     top = f"der:c{depth - 1}"
     t = float(2 * depth + 2)
-    return {"infer": time_calls(lambda i: m.infer([top], t), calls),
-            "verification planning": time_calls(lambda i: before_act(m, [top], 10.0, 1.0, t=t), min(calls, 50))}
+    out = {"infer": time_calls(lambda i: m.infer([top], t), calls),
+           "verification planning": time_calls(lambda i: before_act(m, [top], 10.0, 1.0, t=t), min(calls, 50))}
+    result = m.infer([top], t)
+    out["worlds needed"] = [float(result.worlds)]
+    out["exact"] = [float(result.exact)]
+    return out
 
 
 def run_alternatives(k: int, rng: random.Random, calls: int, dense: bool) -> dict[str, list[float]]:

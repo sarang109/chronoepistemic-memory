@@ -67,5 +67,16 @@ class Submission(unittest.TestCase):
             self.assertEqual(sub.pdf_pages(pdf), 3)
 
 
+class EvidenceMap(unittest.TestCase):
+    def test_every_linked_result_exists(self):
+        import re
+        docs = os.path.join(ROOT, "docs")
+        for name in ("evidence_map.md", "reproducibility.md"):
+            with open(os.path.join(docs, name), encoding="utf-8") as fh:
+                links = re.findall(r"\]\((\.\./[^)]+)\)", fh.read())
+            for link in links:
+                self.assertTrue(os.path.exists(os.path.normpath(os.path.join(docs, link))), link)
+
+
 if __name__ == "__main__":
     unittest.main()
