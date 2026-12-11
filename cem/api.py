@@ -124,8 +124,9 @@ class MemoryTools:
             s, r, v = m._props[nid]
             return {"slot": f"{s}.{r}", "value": v, "confidence": m.prop_conf_of(s, r, v, t)}
         node = m.graph.nodes[nid]
+        result = m.infer([nid], t)
         out = {"id": nid, "statement": None if node.withheld else node.payload,
-               "confidence": m.validity([nid], t), "withheld": node.withheld}
+               "confidence": result.probability, "exact": result.exact, "withheld": node.withheld}
         if depth < 6:
             out["justifications"] = [{"q": q, "premises": [self._explain(p, t, depth + 1) for p in sorted(prem)]}
                                      for prem, q in node.justifications]
@@ -143,7 +144,8 @@ class MemoryTools:
                     premises.append((p["subject"], self._relation(p["relation"]), freeze(p["value"])))
             parsed.append((premises, j.get("lineage", []), j.get("q")))
         self.memory.derive(derived_id, statement, parsed)
-        return {"derived_id": derived_id, "confidence": self.memory.derived(derived_id, self.clock())}
+        result = self.memory.infer([f"der:{derived_id}"], self.clock())
+        return {"derived_id": derived_id, "confidence": result.probability, "exact": result.exact}
 
     @_fresh
     def forget(self, subject: str, relation: str | None = None, value=None,
