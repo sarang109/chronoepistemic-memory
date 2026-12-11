@@ -82,10 +82,10 @@ def hmm_score(world: World, runs: list, rates, links) -> float:
     return total
 
 
-def sjr_score(world: World, runs: list, rates, links) -> float:
+def sjr_score(world: World, runs: list, rates, links, **memory) -> float:
     total = 0.0
     for run in runs:
-        s = SJRSystem(world, tuple(rates), tuple(links))
+        s = SJRSystem(world, tuple(rates), tuple(links), **memory)
         for r in _by_said(run):
             s.report(r, score=True)
         total += s.log_likelihood
