@@ -49,11 +49,16 @@ def calibration_seeds() -> list[int]:
 
 # --------------------------------------------------------------------------- isotonic recalibration
 def fit_isotonic(confidence: list[float], correct: list[float]) -> list[tuple[float, float]]:
-    """Pool-adjacent-violators: [(largest confidence in the block, fraction right)] increasing."""
-    pairs = sorted(zip(confidence, correct))
+    """Pool-adjacent-violators: [(largest confidence in the block, fraction right)] increasing.
+    Queries with the same confidence are pooled first, so one confidence gets one value."""
+    pooled: dict[float, list[float]] = {}
+    for c, y in zip(confidence, correct):
+        cell = pooled.setdefault(c, [0.0, 0.0])
+        cell[0] += y
+        cell[1] += 1.0
     blocks: list[list[float]] = []  # [sum of y, count, upper confidence]
-    for c, y in pairs:
-        blocks.append([y, 1.0, c])
+    for c in sorted(pooled):
+        blocks.append([pooled[c][0], pooled[c][1], c])
         while len(blocks) > 1 and blocks[-2][0] / blocks[-2][1] >= blocks[-1][0] / blocks[-1][1]:
             top = blocks.pop()
             blocks[-1] = [blocks[-1][0] + top[0], blocks[-1][1] + top[1], top[2]]
