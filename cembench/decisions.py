@@ -1,0 +1,384 @@
+"""Decisions that can be checked: remember, then act, ask or abstain.
+
+A user's life is simulated with a known truth at every moment: facts that rarely
+change, facts that are updated and announced, facts that change silently because
+another one did (a new employer brings a new manager), purchases, which add up
+rather than replace each other, and reports from sources that are sometimes
+wrong.  Decisions rest on one fact, on two, on a stored conclusion with two
+alternative premises, or on a past purchase.  A system acts on the values it
+believes, asks about one (within a budget), or abstains.
+
+Facts change according to one of several processes, most of which are not the
+constant-rate process the slot filter assumes.  Every system is judged by the
+same rule (`cem.policy`): ask when the expected loss after the answer, plus the
+cost of asking, is below the loss of deciding now.
+"""
+from __future__ import annotations
+
+import bisect
+import math
+import random
+import re
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+from cem.extraction import RuleExtractor
+from cem.hazard import fit_rates
+from cem.ontology import normalise_relation
+from cem.policy import Costs, Outcome, terminal, value_of_asking
+
+from .planners import DEFAULT_RATE, DOMAIN, Knowledge, Planner, survival_laws
+
+PROCESSES = ("memoryless", "weibull", "periodic", "bursty", "reverting", "regime shift")
+FAMILIES = ("exponential", "weibull", "kaplan-meier")
+
+# relation: (mean days a value holds, mean days between mentions, values)
+RELATIONS = {
+    "home_city": (500.0, 40.0, "Oslo Austin Lima Pune Kyoto Porto Accra Quito Tartu Perth Busan Leeds"),
+    "employer": (500.0, 40.0, "Acme Globex Initech Umbrella Hooli Vandelay Stark Wayne Tyrell Wonka"),
+    "manager": (350.0, 30.0, "Dana Ines Wei Omar Priya Lars Noor Mateo Yuki Zara"),
+    "current_project": (120.0, 20.0, "Atlas Borealis Comet Delta Ember Flux Gamma Helix Ion Juno"),
+    "gym": (400.0, 45.0, "Ironworks Summit Pulse Apex Harbor Meridian Cobalt Northside"),
+    "dietary_preference": (2500.0, 60.0, "vegetarian vegan pescatarian omnivore keto halal kosher paleo"),
+}
+# child: (parent, probability that a change of the parent changes the child)
+DEPENDS = {"manager": ("employer", 0.9), "current_project": ("employer", 0.8), "gym": ("home_city", 0.7)}
+ANNOUNCED = {"home_city": 0.7, "employer": 0.7}  # probability a change is mentioned within days
+# source: (probability a report is true, share of mentions)
+SOURCES = {"user_direct": (0.96, 0.55), "directory_tool": (0.99, 0.1), "colleague": (0.6, 0.2),
+           "inferred": (0.75, 0.15)}
+ITEMS = "bike kayak tent drone camera piano scooter projector".split()
+PHRASES = {  # the last phrasing of each is one a pattern extractor is unlikely to know
+    "home_city": ("I live in {}.", "I moved to {}.", "These days {} is where I call home."),
+    "employer": ("I work at {}.", "I joined {}.", "My paychecks come from {} now."),
+    "manager": ("My manager is {}.", "I report to {}.", "{} is the one who signs off my leave."),
+    "current_project": ("I'm working on {}.", "My current project is {}.", "Most of my week goes into {}."),
+    "gym": ("My gym is {}.", "I train at {}.", "You will find me lifting at {}."),
+    "dietary_preference": ("I am {}.", "I eat {}.", "Keep it {} for me."),
+    "purchase": ("I bought a {}.", "I just purchased a {}.", "Treated myself to a {}."),
+}
+CONCLUSION_PREMISES = ("employer", "current_project")  # a stored conclusion holds while either does
+
+
+@dataclass
+class Config:
+    process: str = "memoryless"
+    seed: int = 0
+    users: int = 10
+    horizon: float = 720.0
+    warmup: float = 240.0
+    decisions: int = 12  # per user
+
+
+@dataclass
+class Episode:
+    config: Config
+    events: list[dict] = field(default_factory=list)
+    truth: dict[tuple[str, str], tuple[list[float], list[str]]] = field(default_factory=dict)
+    purchases: dict[tuple[str, str], float] = field(default_factory=dict)  # (user, item) -> day bought
+
+    def value_at(self, user: str, relation: str, t: float) -> str:
+        times, values = self.truth[(user, relation)]
+        return values[bisect.bisect_right(times, t) - 1]
+
+    def owns(self, user: str, item: str, t: float) -> bool:
+        return self.purchases.get((user, item), math.inf) <= t
+
+
+def holding_time(rng: random.Random, process: str, mean: float, now: float) -> float:
+    if process == "weibull":    # shape 1/2: changes cluster soon after a change, as real data does
+        days = rng.weibullvariate(mean / 2, 0.5)
+    elif process == "periodic":
+        days = mean * rng.uniform(0.9, 1.1)
+    elif process == "bursty":
+        days = rng.expovariate(10 / mean) if rng.random() < 0.3 else rng.expovariate(0.7 / (0.97 * mean))
+    elif process == "regime shift":  # everything starts changing four times as fast half way through
+        days = rng.expovariate((1 if now < 360 else 4) / mean)
+    else:
+        days = rng.expovariate(1 / mean)
+    return max(days, 0.5)
+
+
+def _timeline(rng: random.Random, config: Config, relation: str, forced: list[float]):
+    """Change days and values of one slot; `forced` are changes its parent causes."""
+    mean, _, pool = RELATIONS[relation]
+    values = pool.split()
+    own, t = [], (rng.uniform(0, mean) if config.process == "periodic" else holding_time(rng, config.process, mean, 0))
+    while t < config.horizon:
+        own.append(t)
+        t += holding_time(rng, config.process, mean, t)
+    times, held = [0.0], [rng.choice(values)]
+    for t in sorted(own + forced):
+        usual = held[0]
+        if config.process == "reverting" and held[-1] != usual and rng.random() < 0.7:
+            value = usual
+        else:
+            value = rng.choice([v for v in values if v != held[-1]])
+        times.append(t)
+        held.append(value)
+    return times, held
+
+
+def generate(config: Config) -> Episode:
+    rng = random.Random(f"{config.process}/{config.seed}")
+    episode = Episode(config)
+    names = list(SOURCES)
+    shares = [SOURCES[s][1] for s in names]
+    for u in range(config.users):
+        user = f"u{u}"
+        for relation in sorted(RELATIONS, key=lambda r: r in DEPENDS):  # parents first
+            forced = []
+            if relation in DEPENDS:
+                parent, q = DEPENDS[relation]
+                forced = [t for t in episode.truth[(user, parent)][0][1:] if rng.random() < q]
+            episode.truth[(user, relation)] = _timeline(rng, config, relation, forced)
+
+        def report(t: float, relation: str, source: str, user: str = user):
+            true = episode.value_at(user, relation, t)
+            pool = RELATIONS[relation][2].split()
+            said = true if rng.random() < SOURCES[source][0] else rng.choice([v for v in pool if v != true])
+            episode.events.append({"t": t, "type": "report", "user": user, "relation": relation, "value": said,
+                                   "source": source, "text": rng.choice(PHRASES[relation]).format(said)})
+
+        for relation, (_, gap, _) in RELATIONS.items():
+            t = rng.uniform(0, gap)
+            while t < config.horizon:
+                report(t, relation, rng.choices(names, shares)[0])
+                t += rng.expovariate(1 / gap)
+            for change in episode.truth[(user, relation)][0][1:]:
+                after = change + rng.uniform(0, 5)
+                if rng.random() < ANNOUNCED.get(relation, 0.0) and after < config.horizon:
+                    report(after, relation, "user_direct")
+
+        said_bought: list[tuple[float, str]] = []
+
+        def claim(t: float, item: str, source: str, user: str = user, heard: list = said_bought):
+            heard.append((t, item))
+            episode.events.append({"t": t, "type": "purchase", "user": user, "item": item, "source": source,
+                                   "text": rng.choice(PHRASES["purchase"]).format(item)})
+
+        for item in rng.sample(ITEMS, rng.randint(2, 4)):
+            day = rng.uniform(0, config.horizon * 0.9)
+            episode.purchases[(user, item)] = day
+            claim(day + 0.01, item, rng.choices(names, shares)[0])
+        if rng.random() < 0.5:  # hearsay about something never bought
+            never = rng.choice([i for i in ITEMS if (user, i) not in episode.purchases])
+            claim(rng.uniform(0, config.horizon * 0.9), never, "colleague")
+
+        concluded = rng.uniform(config.warmup * 0.5, config.warmup)
+        episode.events.append({"t": concluded, "type": "conclude", "user": user, "ident": f"access-{user}"})
+        for _ in range(config.decisions):
+            t = rng.uniform(config.warmup, config.horizon)
+            kind = rng.choices(("single", "pair", "conclusion", "history"), (0.5, 0.25, 0.15, 0.1))[0]
+            task = {"kind": kind}
+            if kind == "single":
+                task["relations"] = [rng.choice(list(RELATIONS))]
+            elif kind == "pair":
+                task["relations"] = list(rng.choice([("manager", "current_project"), ("home_city", "gym")]))
+            elif kind == "conclusion":
+                task["ident"] = f"access-{user}"
+            else:
+                known = sorted(item for day, item in said_bought if day < t)
+                if known:
+                    task["item"] = rng.choice(known)
+                else:
+                    task = {"kind": "single", "relations": [rng.choice(list(RELATIONS))]}
+            episode.events.append({"t": t, "type": "decision", "user": user, "task": task})
+    order = {"report": 0, "purchase": 1, "conclude": 2, "decision": 3}
+    episode.events.sort(key=lambda e: (e["t"], order[e["type"]]))
+    return episode
+
+
+# ------------------------------------------------------------------ extraction
+def oracle_extraction(event: dict) -> tuple[str, str] | None:
+    return ("purchase", event["item"]) if event["type"] == "purchase" else (event["relation"], event["value"])
+
+
+def extraction_with(extractor=None) -> Callable[[dict], tuple[str, str] | None]:
+    """Read (relation, value) from the sentence.  What is not recognised, or not a
+    value of the world, is lost: that is the error being measured."""
+    extractor = extractor or RuleExtractor()
+    values = {r.lower(): {v.lower(): v for v in pool.split()} for r, (_, _, pool) in RELATIONS.items()}
+    values["purchase"] = {i: i for i in ITEMS}
+    cache: dict[str, tuple[str, str] | None] = {}
+
+    def read(event: dict):
+        text = event["text"]
+        if text not in cache:
+            cache[text] = None
+            for c in extractor.extract(text):
+                relation = normalise_relation(c.relation) or c.relation
+                relation = relation.removeprefix("custom:")
+                said = re.sub(r"^(a|an|the) ", "", str(c.value).strip().lower())
+                value = values.get(relation, {}).get(said)
+                if value and c.modality in ("assert", "reported_by_other"):
+                    cache[text] = (relation, value)
+                    break
+        return cache[text]
+
+    return read
+
+
+def records(episode: Episode, extraction) -> list[dict]:
+    """The episode as a memory receives it."""
+    out = []
+    latest: dict[tuple[str, str], str] = {}
+    for e in episode.events:
+        if e["type"] in ("report", "purchase"):
+            found = extraction(e)
+            if found is None:
+                continue
+            relation, value = found
+            if relation == "purchase":
+                out.append({"t": e["t"], "type": "purchase", "user": e["user"], "item": value, "source": e["source"]})
+            else:
+                latest[(e["user"], relation)] = value
+                out.append({"t": e["t"], "type": "report", "user": e["user"], "relation": relation, "value": value,
+                            "source": e["source"]})
+        elif e["type"] == "conclude":
+            premises = [(r, latest[(e["user"], r)]) for r in CONCLUSION_PREMISES if (e["user"], r) in latest]
+            out.append({**e, "premises": premises})
+        else:
+            out.append(e)
+    return out
+
+
+class Fits:
+    """Duration estimates on a fixed schedule, each from the reports before it.
+    Computed once per episode and shared by every system that learns."""
+
+    def __init__(self, stream: list[dict], knowledge: Knowledge, every: float = 60.0):
+        self.stream, self.know, self.every = stream, knowledge, every
+        self._at: dict[float, dict] = {}
+
+    def at(self, day: float) -> dict:
+        if day not in self._at:
+            slots: dict[tuple[str, str], list] = {}
+            for e in self.stream:
+                if e["type"] == "report" and e["t"] < day:
+                    slots.setdefault((e["user"], e["relation"]), []).append((e["t"], e["value"], e["source"]))
+            sequences: dict[str, list] = {}
+            for (_, relation), rows in slots.items():
+                sequences.setdefault(relation, []).append(
+                    [(t, v, self.know.reliability[s], False) for t, v, s in rows])
+            pooled, estimates = fit_rates(sequences, DOMAIN, DEFAULT_RATE)
+            self._at[day] = {"rates": {r: e.rate for r, e in estimates.items()}, "pooled rate": pooled.rate,
+                             **{family: survival_laws(slots, family) for family in FAMILIES}}
+        return self._at[day]
+
+
+# --------------------------------------------------------------------- deciding
+def plan(system: Planner, task: dict, user: str, t: float) -> list:
+    if task["kind"] == "history":
+        return [system.bought(user, task["item"], t)]
+    if task["kind"] == "conclusion":
+        return system.concluded(task["ident"], user, t)
+    return [system.slot(user, relation, t) for relation in task["relations"]]
+
+
+def truth_of(episode: Episode, item, premises: list, t: float) -> bool:
+    if item.relation == "purchase":
+        return episode.owns(item.user, item.value, t)
+    if item.relation == "conclusion":
+        return any(episode.value_at(item.user, r, t) == v for r, v in premises)
+    return episode.value_at(item.user, item.relation, t) == item.value
+
+
+def correct(episode: Episode, task: dict, items: list, premises: list, user: str, t: float) -> bool:
+    if task["kind"] == "conclusion":
+        return any(episode.value_at(user, r, t) == v for r, v in premises)
+    return all(truth_of(episode, item, premises, t) for item in items)
+
+
+def verifier(episode: Episode, item, premises: list, t: float, error: float, no_answer: float):
+    """The same question gets the same answer whichever system asks it."""
+    rng = random.Random(f"{episode.config.process}/{episode.config.seed}/{item.user}/{item.relation}/"
+                        f"{item.value if item.fixed else ''}/{t}")
+    if rng.random() < no_answer:
+        return None
+    wrong = rng.random() < error
+    right = truth_of(episode, item, premises, t)
+    if item.fixed:
+        return right != wrong
+    true = episode.value_at(item.user, item.relation, t)
+    if wrong:
+        true = rng.choice([v for v in RELATIONS[item.relation][2].split() if v != true])
+    return True if true == item.value else true
+
+
+def choose(system: Planner, items: list, t: float, costs: Costs, asked: set, rho: float, no_answer: float):
+    """(best terminal choice, index of the item worth asking about or None)."""
+    validity = system.validity(items, {}, t)
+    now = terminal(validity, None, costs)
+    best, best_net = None, 1e-12
+    for i, item in enumerate(items):
+        if (item.relation, item.value if item.fixed else None) in asked:
+            continue
+        yes = rho * item.p + (1 - rho) * (1 - item.p)
+        confirmed = system.validity(items, {i: rho * item.p / yes if yes > 0 else 0.0}, t)
+        other = rho if not item.fixed else ((1 - rho) * item.p / (1 - yes) if yes < 1 else 0.0)
+        denied = system.validity(items, {i: other}, t)
+        outcomes = [Outcome("no answer", no_answer, validity, None),
+                    Outcome("confirm", (1 - no_answer) * yes, confirmed, None),
+                    Outcome("deny" if item.fixed else "replace", (1 - no_answer) * (1 - yes), denied, None)]
+        net = value_of_asking(now.loss, outcomes, costs, costs.verify)
+        if net > best_net:
+            best, best_net = i, net
+    return now, best
+
+
+def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, costs: Costs, budget: int,
+         error: float, no_answer: float) -> dict[str, dict[str, float]]:
+    """Replay one episode through one system; totals per kind of decision."""
+    totals: dict[str, dict[str, float]] = {}
+    premises: dict[str, list] = {}
+    next_fit = fits.every
+    for e in stream:
+        t = e["t"]
+        while t >= next_fit:
+            system.refit(fits.at(next_fit), next_fit)
+            next_fit += fits.every
+        if e["type"] == "report":
+            system.report(e["user"], e["relation"], e["value"], e["source"], t)
+        elif e["type"] == "purchase":
+            system.purchase(e["user"], e["item"], e["source"], t)
+        elif e["type"] == "conclude":
+            premises[e["ident"]] = e["premises"]
+            if e["premises"]:
+                system.conclude(e["ident"], e["user"], e["premises"], t)
+        else:
+            task, user = e["task"], e["user"]
+            held = premises.get(task.get("ident", ""), [])
+            if task["kind"] == "conclusion" and not held:
+                continue
+            row = totals.setdefault(task["kind"], dict.fromkeys(
+                ("decisions", "incorrect", "completed", "abstained", "questions", "unnecessary", "repaired",
+                 "cost", "seconds"), 0.0))
+            asked: set = set()
+            first = None
+            started = time.perf_counter()
+            while True:
+                items = plan(system, task, user, t)
+                first = first or [item.value for item in items]
+                now, i = choose(system, items, t, costs, asked, system.know.verifier, no_answer)
+                if i is None or len(asked) >= budget:
+                    break
+                item = items[i]
+                asked.add((item.relation, item.value if item.fixed else None))
+                row["unnecessary"] += truth_of(episode, item, held, t) if item.value is not None else 0
+                answer = verifier(episode, item, held, t, error, no_answer)
+                if answer is not None:
+                    system.verified(item, answer, t)
+            row["seconds"] += time.perf_counter() - started
+            action = now.action if all(item.value is not None for item in items) else "abstain"
+            right = action == "act" and correct(episode, task, items, held, user, t)
+            row["decisions"] += 1
+            row["completed"] += right
+            row["incorrect"] += action == "act" and not right
+            row["abstained"] += action == "abstain"
+            row["questions"] += len(asked)
+            row["repaired"] += sum(a is not None and a != item.value for a, item in zip(first, items))
+            row["cost"] += (costs.verify * len(asked) + costs.error * (action == "act" and not right)
+                            + costs.abstain * (action == "abstain"))
+    return totals
