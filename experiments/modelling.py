@@ -53,7 +53,8 @@ def model(tag: str, name: str | None = None, effort: str | None = None, shared: 
     asked and cached separately."""
     extra = {"reasoning_effort": effort} if effort else {}
     settings = {"timeout": 180.0, "retries": 24, "extra": extra}  # runs share one rate limit
-    family, _, chosen = name.partition(":") if name and ":" in name else ("", "", name)
+    other = name is not None and ":" in name and not name.startswith("ft:")  # "ft:" names a fine-tuned model
+    family, _, chosen = name.partition(":") if other else ("", "", name)
     if family:
         suffix = family.upper().replace("-", "_")
         base = os.environ.get(f"CEM_LLM_BASE_URL_{suffix}")

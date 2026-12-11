@@ -71,6 +71,10 @@ class TestAccounting(unittest.TestCase):
         with mock.patch.dict(os.environ, {"CEM_LLM_BASE_URL_LOCAL": "http://localhost:1/v1"}, clear=True):
             made = modelling.model("t", "local:llama:8b", shared=object())
         self.assertEqual((made.client.model, made.family), ("llama:8b", "local"))
+        env = {"CEM_LLM_BASE_URL": "http://localhost:1/v1", "CEM_LLM_API_KEY": "k", "CEM_LLM_MODEL": "m"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            tuned = modelling.model("t", "ft:base:org", shared=object())
+        self.assertEqual((tuned.client.model, tuned.family), ("ft:base:org", ""))
 
 
 class TestRunRecords(unittest.TestCase):
@@ -106,7 +110,7 @@ class TestRunRecords(unittest.TestCase):
 
 class TestTables(unittest.TestCase):
     def test_saved_tables_come_from_their_rows(self):
-        self.assertEqual(summarise.check(["e3_", "e4_test", "e8_stale"]), [])
+        self.assertEqual(summarise.check(["e3_", "e4_test", "e8_stale"]), [])  # both STALE runs
 
     def test_repeated_runs(self):
         with tempfile.TemporaryDirectory() as folder:

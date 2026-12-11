@@ -247,7 +247,8 @@ def markdown(s: dict) -> str:
     lines += [f"| {k} | {v['n']} | {v['difference']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}] | "
               f"{v['p_holm']:.4f} |" for k, v in s["comparisons"].items()]
     if any(arm in s["arms"] for arm in ABLATIONS):
-        lines += ["", f"Added after the first result, outside the protocol: {', '.join(ABLATIONS)}."]
+        present = ", ".join(arm for arm in ABLATIONS if arm in s["arms"])
+        lines += ["", f"Added after the first result, outside the protocol: {present}."]
     return "\n".join(lines) + "\n"
 
 
