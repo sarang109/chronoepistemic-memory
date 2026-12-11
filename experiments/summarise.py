@@ -112,6 +112,7 @@ def local_tables(results: str) -> dict[str, Callable[[], tuple[dict, str]]]:
         coupled_hmm_baseline,
         dependency_robustness,
         e11_uncertainty,
+        generalization_analysis,
         justification_graph_benchmark,
         verification_policy_benchmark,
     )
@@ -153,6 +154,10 @@ def local_tables(results: str) -> dict[str, Callable[[], tuple[dict, str]]]:
         found["dependency_robustness"] = lambda: done(dependency_robustness, dependency_robustness.summarise(
             rows_of(dependency_robustness, "dependency_robustness"),
             {k: v for k, v in saved("dependency_robustness").items() if k not in ("levels", "boundaries")}))
+    if has("generalization_analysis"):
+        found["generalization_analysis"] = lambda: done(generalization_analysis, generalization_analysis.summarise(
+            rows_of(generalization_analysis, "generalization_analysis"),
+            {k: v for k, v in saved("generalization_analysis").items() if k not in ("variants", "carry over")}))
     counts = os.path.join(results, "e11_uncertainty_gpt-6-luna_counts.csv.gz")
     if os.path.exists(counts) and os.path.exists(os.path.join(results, "e11_rollouts_gpt-6-luna.jsonl")):
         def uncertainty():
