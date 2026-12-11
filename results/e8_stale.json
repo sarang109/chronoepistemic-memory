@@ -2,6 +2,7 @@
  "instances": 100,
  "model": "gpt-6-luna",
  "judge": "gpt-6.1-terra",
+ "rate_mode": "model_estimated",
  "arms": {
   "retrieval": {
    "overall": 0.23,

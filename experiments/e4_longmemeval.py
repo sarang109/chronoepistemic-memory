@@ -8,6 +8,10 @@
 The last two fact arms see the same extraction and the same selected facts; they
 differ only in what SJR adds.  Context budget for the first three: 16,000 characters.
 
+--rate-mode says where SJR's change rates come from: model_estimated (default; the extractor's
+"days" per fact, as in the published run), history_learned (fitted from the question's own earlier
+reports, pooled across keys) or fixed (one default rate).  Each SJR row logs the rate used per fact.
+
   python experiments/e4_longmemeval.py --data longmemeval_s.json --judge evaluate_qa.py --split dev
 
 `--judge` is the benchmark's own script; only its prompt function is loaded.
@@ -29,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from cem import ChronoEpistemicMemory
+from cem.hazard import RATE_MODES, RefitSchedule
 from cem.retrieval import bm25, tokens
 from cembench import longmemeval, stats
 from cembench.metered import parallel
@@ -98,14 +103,38 @@ def extract(item: dict, model) -> dict[str, list[tuple[float, str, float]]]:
     return state
 
 
-def build_memory(state: dict) -> ChronoEpistemicMemory:
-    memory = ChronoEpistemicMemory()
+def asked(state: dict, now: float) -> float:
+    """Just after everything the agent has been told when asked.  Some questions are dated before
+    some of their own sessions; the benchmark, and every arm here, treats those as already told."""
+    return math.nextafter(max([now, *(t for reports in state.values() for t, *_ in reports)]), math.inf)
+
+
+def rated_memory(mode: str, state: dict, now: float) -> ChronoEpistemicMemory:
+    """An empty memory for one question asked on day `now`."""
+    schedule = None
+    if mode == "history_learned":  # one fit, from everything told before the question
+        schedule = RefitSchedule(every_days=None, at=(asked(state, now),))
+    return ChronoEpistemicMemory(rate_mode=mode, refit_schedule=schedule)
+
+
+def build_memory(state: dict, keys: list[str], mode: str, now: float) -> ChronoEpistemicMemory:
+    memory = rated_memory(mode, state, now)
     memory.reliability.fix("user_direct", 0.97)
-    for key, reports in state.items():
-        memory.rates[key] = math.log(2) / statistics.median(days for _, _, days in reports)
-    for t, key, value in sorted((t, key, value) for key, reports in state.items() for t, value, _ in reports):
+    if mode == "history_learned":
+        keys = list(state)  # the pooled rate comes from all of the user's keys, not only those shown
+    if mode == "model_estimated":
+        for key in keys:
+            median = statistics.median(days for _, _, days in state[key])
+            memory.set_rate(key, math.log(2) / median, source="model")
+    for t, key, value in sorted((t, k, value) for k in keys for t, value, _ in state[k]):
         memory.observe("user", key, value, "user_direct", t)
+    if mode == "history_learned":
+        memory.advance_clock(asked(state, now))
     return memory
+
+
+def rate_rows(log: list[dict]) -> list[dict]:
+    return [{k: e[k] for k in ("relation", "rate", "source", "reports", "changes")} for e in log]
 
 
 def select(state: dict, question: str, limit: int = FACTS) -> list[str]:
@@ -115,8 +144,11 @@ def select(state: dict, question: str, limit: int = FACTS) -> list[str]:
     return sorted((k for k in docs if scores[k] > 0), key=lambda k: (-scores[k], k))[:limit]
 
 
-def render(state: dict, keys: list[str], arm: str, now: float) -> str:
-    memory = build_memory({k: state[k] for k in keys}) if arm == "sjr" else None
+def render(state: dict, keys: list[str], arm: str, now: float, mode: str = "model_estimated",
+           log: list | None = None) -> str:
+    memory = build_memory(state, keys, mode, now) if arm == "sjr" else None
+    if memory is not None:
+        memory.rate_log = log
     lines = []
     for key in keys:
         reports = state[key]
@@ -131,20 +163,21 @@ def render(state: dict, keys: list[str], arm: str, now: float) -> str:
     return "\n".join(lines)
 
 
-def context(item: dict, arm: str, state: dict | None) -> str:
+def context(item: dict, arm: str, state: dict | None, mode: str = "model_estimated",
+            log: list | None = None) -> str:
     history = longmemeval.turns(item)
     if arm == "full-history":
         return "\n".join(longmemeval.transcript_line(t) for t in history)
     notes = ""
     if arm != "retrieval":
         now = longmemeval.parse_date(item["question_date"])
-        block = render(state, select(state, item["question"]), arm, now)
+        block = render(state, select(state, item["question"]), arm, now, mode, log)
         if block:
             notes = f"{NOTES}\n{block[:BUDGET // 4]}\n\nConversation excerpts:\n"
     return notes + longmemeval.excerpts(history, item["question"], BUDGET - len(notes))[0]
 
 
-def fact_blocks(items: list[dict], states: dict) -> dict:
+def fact_blocks(items: list[dict], states: dict, mode: str = "model_estimated") -> dict:
     """What SJR adds to the fact block (H6), and how often it believes something other than the latest report."""
     sizes: dict[str, list[int]] = {"latest-wins": [], "sjr": []}
     cut = {"latest-wins": 0, "sjr": 0}
@@ -155,10 +188,10 @@ def fact_blocks(items: list[dict], states: dict) -> dict:
         if not keys:
             continue
         for arm in sizes:
-            size = len(render(state, keys, arm, now))
+            size = len(render(state, keys, arm, now, mode))
             sizes[arm].append(size)
             cut[arm] += size > BUDGET // 4
-        memory = build_memory({k: state[k] for k in keys})
+        memory = build_memory(state, keys, mode, now)
         facts += len(keys)
         different += sum(memory.belief("user", k, now)[0] != state[k][-1][1] for k in keys)
     plain, ours = sum(sizes["latest-wins"]), sum(sizes["sjr"])
@@ -198,12 +231,14 @@ def run(a) -> None:
     def answer(job):
         item, arm = job
         today = longmemeval._date(longmemeval.parse_date(item["question_date"]))
-        text = context(item, arm, states.get(item["question_id"]))
+        log: list[dict] = []
+        text = context(item, arm, states.get(item["question_id"]), a.rate_mode, log)
         reply = reader(longmemeval.READER, f"Today is {today}.\n\n{text}\n\nQuestion: {item['question']}").strip()
         verdict = judge("", prompt_of(item["question_type"], item["question"], item["answer"], reply,
                                       abstention="_abs" in item["question_id"]))
-        return {"question_id": item["question_id"], "type": item["question_type"], "arm": arm,
-                "hypothesis": reply, "correct": "yes" in verdict.lower()}
+        row = {"question_id": item["question_id"], "type": item["question_type"], "arm": arm,
+               "hypothesis": reply, "correct": "yes" in verdict.lower()}
+        return {**row, "rates": rate_rows(log)} if arm == "sjr" else row
 
     rows = []
     for arm in arms:
@@ -213,12 +248,15 @@ def run(a) -> None:
         print(f"{arm}: {sum(done) / len(done):.3f} on {len(done)}; spent ${meter.spent:.2f}", flush=True)
 
     name = f"e4_{a.split}" + (f"_{a.tag}" if a.tag else "")
+    if a.rate_mode != "model_estimated":
+        name += f"_{a.rate_mode}"
     with open(os.path.join(ROOT, "results", name + ".jsonl"), "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     meta = {"split": a.split, "questions": len(items), "reader": reader.client.model, "judge": JUDGE_MODEL,
-            "extractor": extractor.client.model, "extract_effort": a.extract_effort, "budget_chars": BUDGET}
+            "extractor": extractor.client.model, "extract_effort": a.extract_effort, "budget_chars": BUDGET,
+            "rate_mode": a.rate_mode}
     if states:
-        meta["fact_block"] = fact_blocks(items, states)
+        meta["fact_block"] = fact_blocks(items, states, a.rate_mode)
     summary = summarise(rows, meta)
     with open(os.path.join(ROOT, "results", name + ".json"), "w") as fh:
         json.dump(summary, fh, indent=1)
@@ -282,6 +320,7 @@ def main() -> None:
     ap.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     ap.add_argument("--reader", help="model for answering (default: CEM_LLM_MODEL)")
     ap.add_argument("--extract-effort", default="low")
+    ap.add_argument("--rate-mode", choices=RATE_MODES, default="model_estimated")
     ap.add_argument("--tag", default="")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=40)

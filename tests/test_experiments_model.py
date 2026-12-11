@@ -38,6 +38,19 @@ class TestLongMemEvalArms(unittest.TestCase):
         self.assertIn("likely still current", ours)
         self.assertNotIn("likely", plain)
 
+    def test_each_rate_mode_logs_where_the_rate_came_from(self):
+        for mode, source in (("model_estimated", "model"), ("history_learned", "pooled"), ("fixed", "default")):
+            log = []
+            e4.render(self.STATE, ["home_city"], "sjr", 500.0, mode, log)
+            self.assertEqual([(e["relation"], e["source"]) for e in log], [("home_city", source)], mode)
+
+    def test_history_learned_rates_pool_over_keys_that_are_not_shown(self):
+        log, busier = [], []
+        e4.render(self.STATE, ["home_city"], "sjr", 500.0, "history_learned", log)
+        changes = [(float(day), f"dog{day}", 30.0) for day in range(11, 40)]
+        e4.render({**self.STATE, "dog_name": changes}, ["home_city"], "sjr", 500.0, "history_learned", busier)
+        self.assertGreater(busier[0]["rate"], log[0]["rate"])
+
     def test_split_is_fixed_and_disjoint(self):
         items = [{"question_id": f"q{i}", "question_type": "a" if i % 2 else "b"} for i in range(500)]
         dev = {i["question_id"] for i in e4.split(items, "dev")}
