@@ -135,16 +135,23 @@ def _marginal(system, slot: int, t: float) -> list[float]:
     return system.marginal(slot, t)
 
 
+def decode_parameters(saved: dict) -> dict:
+    """Fitted parameters as the JSON summary stores them, back into what `systems_for` takes."""
+    return {k: (tuple(v[0]), tuple(tuple(x) for x in v[1])) for k, v in saved.items()}
+
+
 def run_world(job: tuple) -> dict:
-    name, condition = job
+    """One world and condition over `seeds` (default the test seeds), fitting parameters unless `saved` are given."""
+    name, condition, *rest = job
+    seeds = rest[0] if rest else TEST_SEEDS
     base = WORLDS[name]
-    params = None
-    if condition != "oracle parameters":
+    params = decode_parameters(rest[1]) if len(rest) > 1 and rest[1] else None
+    if condition != "oracle parameters" and params is None:
         params = {"coupled HMM": fit(base, hmm_score, True), "SJR": fit(base, sjr_score, True),
                   "independent filters": fit(base, sjr_score, False)}
     world = World(**{**base.__dict__, "late": 0.3 if condition.endswith("late") else 0.0})
     rows, seconds = [], {s: [0.0, 0, 0.0, 0] for s in SYSTEMS}
-    for seed in TEST_SEEDS:
+    for seed in seeds:
         run = episode(world, seed)
         systems = systems_for(world, condition, params)
         pending = list(run.reports)
