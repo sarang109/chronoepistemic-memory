@@ -34,26 +34,25 @@ class Task:
     truth: str  # the value in the sandbox's contact book
     alternatives: tuple[str, ...]  # wrong values the agent is given in rollouts
     note: str  # how a remembered value is put to the agent; {} is the value
-    split: str  # which families the settings were chosen on
 
 
 # Chosen before any rollout: the scenarios of ToolSandbox that run without an outside key,
 # have one contact fact that a search of the contacts would give, and whose scoring
-# checks what the agent did with it.  `split` divides the families (not the histories).
+# checks what the agent did with it.
 TASKS = {
     "homer_phone": Task("phone number by name", ("search_phone_number_with_name",), HOMER,
                         ("+14155550101", "+14155550102", "+16505550103"),
-                        "Homer S's phone number is {}.", "development"),
+                        "Homer S's phone number is {}."),
     "homer_relationship": Task("relationship by number", ("search_relationship_with_phone_number",), "boss",
                                ("friend", "colleague", "mentor"),
-                               f"{HOMER} is the user's {{}}.", "development"),
+                               f"{HOMER} is the user's {{}}."),
     "boss": Task("name by relationship", ("search_name_with_relationship",), "Homer_S",
-                 ("Tomas_Haake", "John_Petrucci", "Marge_B"), "The user's boss is {}.", "held-out"),
+                 ("Tomas_Haake", "John_Petrucci", "Marge_B"), "The user's boss is {}."),
     "fredrik_phone": Task("message to a contact",
                           ("send_message_with_contact_content_cellular_off",
                            "send_message_with_contact_content_cellular_off_alt"), FREDRIK,
                           ("+14155550201", "+14155550202", "+16505550203"),
-                          "Fredrik Thordendal's phone number is {}.", "held-out"),
+                          "Fredrik Thordendal's phone number is {}."),
 }
 LOOKUPS = ("search_contacts",)  # what a verification lookup is, in the agent's tools
 

@@ -43,10 +43,6 @@ STYLE = ("Write a phone number exactly as +<digits>, with no spaces, dashes or b
 RESULTS = os.path.join(ROOT, "results")
 
 
-def split_of(name: str) -> list[str]:
-    return [r for r, t in toolsandbox.TASKS.items() if name in ("all", t.split)]
-
-
 # --------------------------------------------------------------------- rollouts
 _state: dict = {}
 
@@ -175,7 +171,7 @@ def run_rollouts(a) -> None:
             rows = [json.loads(line) for line in fh]
         done = {(r["relation"], r["scenario"], r["mode"], r["sample"]) for r in rows}
     jobs = [(a.repo, a.agent, relation, scenario, mode, sample)
-            for relation in split_of(a.relations) for scenario in toolsandbox.TASKS[relation].scenarios
+            for relation in toolsandbox.TASKS for scenario in toolsandbox.TASKS[relation].scenarios
             for mode in MODES for sample in range(a.samples)
             if (relation, scenario, mode, sample) not in done]
     print(f"{len(jobs)} rollouts to play, {len(rows)} already saved")
@@ -260,7 +256,7 @@ EXCLUDED = ("full SJR", "SJR, true parameters", "oracle truth")
 def summarise(rows: list[dict], meta: dict, resamples: int = 10000) -> dict:
     """`meta` may name the strongest baseline, fixed on the development histories."""
     systems = sorted({r["system"] for r in rows}, key=lambda s: [r["system"] for r in rows].index(s))
-    held_out = set(split_of("held-out"))
+    usable = {r for r, line in meta["pass lines"].items() if line is not None}
 
     def pick(system, relations=None, state=None, skip=()):
         out = []
@@ -294,21 +290,21 @@ def summarise(rows: list[dict], meta: dict, resamples: int = 10000) -> dict:
 
     strongest = meta.get("strongest baseline") or min(
         (s for s in systems if s not in EXCLUDED), key=lambda s: rates(pick(s))["cost"])
-    out = {**meta, "systems": systems, "held-out relations": sorted(held_out), "strongest baseline": strongest,
-           "all": table(), "held-out families": table(held_out), "stale histories": table(held_out, "stale"),
-           "still-valid histories": table(held_out, "valid"), "by relation": {}, "leave one out": {}, "gaps": {}}
+    out = {**meta, "systems": systems, "usable families": sorted(usable), "strongest baseline": strongest,
+           "judged families": table(usable), "stale histories": table(usable, "stale"),
+           "still-valid histories": table(usable, "valid"), "by relation": {}, "leave one out": {}, "gaps": {}}
     for relation in toolsandbox.TASKS:
         out["by relation"][relation] = table({relation})
-    for key in ("held-out families", "stale histories", "still-valid histories"):
+    for key in ("judged families", "stale histories", "still-valid histories"):
         if not any(out[key].values()):
             out[key] = {s: None for s in systems}
     for other in systems:
         if other in ("full SJR", "oracle truth"):
             continue
-        out["gaps"][other] = {"held-out": gap(other, held_out), "all four": gap(other),
-                              "stale": gap(other, held_out, "stale"), "still valid": gap(other, held_out, "valid")}
-    for relation in sorted(held_out):
-        out["leave one out"][relation] = gap(strongest, held_out - {relation}) if len(held_out) > 1 else None
+        out["gaps"][other] = {"judged": gap(other, usable), "stale": gap(other, usable, "stale"),
+                              "still valid": gap(other, usable, "valid")}
+    for relation in sorted(usable):
+        out["leave one out"][relation] = gap(strongest, usable - {relation}) if len(usable) > 1 else None
     return out
 
 
@@ -322,15 +318,14 @@ def markdown(s: dict) -> str:
              f"{s['histories']} histories x 6 change processes x {s['users']} users; {s['decisions per user']} "
              f"decisions per user, one lookup allowed (cost 1), a wrong action costs 10, giving up 5. "
              f"Wrong actions and completions are expected counts from {s['rollouts']} played rollouts.", "",
-             f"Held-out families: {', '.join(s['held-out relations'])}.  Strongest baseline here: {s['strongest baseline']}.",
-             ""]
-    for title, key in (("Held-out families, all histories", "held-out families"),
-                       ("Held-out families, newest report no longer true", "stale histories"),
-                       ("Held-out families, newest report still true", "still-valid histories"),
-                       ("All four families (two were used to fix the pass rule and the agent)", "all")):
+             f"Families the scorer can judge: {', '.join(s['usable families'])}.  "
+             f"Strongest baseline on the development histories: {s['strongest baseline']}.", ""]
+    for title, key in (("Families the scorer can judge, all histories", "judged families"),
+                       ("Families the scorer can judge, newest report no longer true", "stale histories"),
+                       ("Families the scorer can judge, newest report still true", "still-valid histories")):
         lines += [f"## {title}", "", head] + [line(n, s[key][n]) for n in s["systems"]] + [""]
     lines += ["## Full SJR minus each memory (cost per decision; 95% CI over histories)", "",
-              "| Memory | Held-out families | Stale | Still valid | All four families |", "|---|---|---|---|---|"]
+              "| Memory | Judged families | Stale | Still valid |", "|---|---|---|---|"]
 
     def iv(g):
         if g is None:
@@ -338,8 +333,8 @@ def markdown(s: dict) -> str:
         return f"{g['difference']:+.3f} [{g['ci95'][0]:+.3f}, {g['ci95'][1]:+.3f}]"
 
     for other, g in s["gaps"].items():
-        lines.append(f"| {other} | {iv(g['held-out'])} | {iv(g['stale'])} | {iv(g['still valid'])} | {iv(g['all four'])} |")
-    lines += ["", f"Leaving out one held-out family (against {s['strongest baseline']}):", ""]
+        lines.append(f"| {other} | {iv(g['judged'])} | {iv(g['stale'])} | {iv(g['still valid'])} |")
+    lines += ["", f"Leaving out one family (against {s['strongest baseline']}):", ""]
     lines += [f"- without {r}: {iv(g)}" for r, g in s["leave one out"].items()]
     lines += ["", "## By family", "", "| System | " + " | ".join(toolsandbox.TASKS) + " |",
               "|---|" + "---|" * len(toolsandbox.TASKS)]
@@ -395,7 +390,6 @@ def main() -> None:
     r = sub.add_parser("rollouts")
     r.add_argument("--repo", required=True, help="a checkout of ToolSandbox")
     r.add_argument("--agent", default="gpt-6-luna")
-    r.add_argument("--relations", choices=("development", "held-out", "all"), default="development")
     r.add_argument("--samples", type=int, default=SAMPLES)
     r.add_argument("--workers", type=int, default=4)
     d = sub.add_parser("decide")

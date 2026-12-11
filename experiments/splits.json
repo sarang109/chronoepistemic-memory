@@ -721,14 +721,6 @@
    617,
    618,
    619
-  ],
-  "development families": [
-   "homer_phone",
-   "homer_relationship"
-  ],
-  "held-out families": [
-   "boss",
-   "fredrik_phone"
   ]
  }
 }

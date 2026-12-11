@@ -1,0 +1,42 @@
+{
+ "written": "2026-12-11T18:51:11+00:00",
+ "commit": "37f376bac9bdcf1a3c06878285e31ab4bccffe04",
+ "uncommitted changes outside results": true,
+ "python": "3.14.7",
+ "config": {
+  "step": "decide",
+  "agent": "gpt-6-luna",
+  "split": "development",
+  "users": 10,
+  "workers": 7,
+  "summarise": false,
+  "out": "results"
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {
+  "agent": "gpt-6-luna",
+  "user simulator": "gpt-6-luna"
+ },
+ "datasets": {},
+ "prompts": {},
+ "seeds": {
+  "development": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ],
+  "scored": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ }
+}
