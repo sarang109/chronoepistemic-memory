@@ -102,11 +102,11 @@ def slot_scores(system, episode, stream: list, fits) -> list[tuple[float, bool]]
     """(probability, right) for every value the system would have used, asking nothing."""
     out, next_fit = [], fits.every
     for e in stream:
-        while e["t"] >= next_fit:
+        while e["at"] >= next_fit:
             system.refit(fits.at(next_fit), next_fit)
             next_fit += fits.every
         if e["type"] == "report":
-            system.report(e["user"], e["relation"], e["value"], e["source"], e["t"])
+            system.report(e["user"], e["relation"], e["value"], e["source"], e["t"], e["at"])
         elif e["type"] == "decision":
             for relation in e["task"].get("relations", []):
                 item = system.slot(e["user"], relation, e["t"])
@@ -138,12 +138,12 @@ def tune_survival(episodes: list, streams: list, tuned: dict) -> dict:
     return {"fusion": fusion, "calibration": calibration, "development cost by fusion": compared}
 
 
-def tune(seeds: list[int], users: int, table: dict | None) -> dict:
+def tune(seeds: list[int], users: int, table: dict | None, late: float = 0.0) -> dict:
     """Everything tuned, from the development seeds."""
     said: dict[str, list] = {}
     follows: dict[str, list] = {}
     episodes = [world.generate(world.Config(process, seed, users)) for process in world.PROCESSES for seed in seeds]
-    streams = [world.records(episode, reader(table)) for episode in episodes]
+    streams = [world.records(episode, reader(table), late) for episode in episodes]
     for episode, stream in zip(episodes, streams):
         for e in stream:
             if e["type"] == "report":
@@ -232,9 +232,9 @@ def build(name: str, tuned: dict, episode) -> planners.Planner:
 
 def episode_rows(job: tuple) -> list[list]:
     """Every system at every setting on one episode."""
-    process, seed, users, table, tuned = job
+    process, seed, users, table, tuned, late = job
     episode = world.generate(world.Config(process, seed, users))
-    stream = world.records(episode, reader(table))
+    stream = world.records(episode, reader(table), late)
     fits = world.Fits(stream, knowledge_of(tuned))
     out = []
     for name in SYSTEMS:
@@ -379,8 +379,10 @@ def markdown(s: dict) -> str:
 
 def run(a) -> None:
     frozen = splits()
-    seeds = frozen["confirmation seeds" if a.split == "confirmation" else "development seeds"]
-    extra = "".join([f"_{a.model.replace(':', '-')}" if a.model else "", f"_sample{a.sample}" if a.sample else ""])
+    late = world.LATE_SHARE if a.arrival == "late" else 0.0
+    held_out = "late arrival confirmation seeds" if late else "confirmation seeds"
+    seeds = frozen[held_out if a.split == "confirmation" else "development seeds"]
+    extra = "".join(["_late" if late else "", f"_{a.model.replace(':', '-')}" if a.model else "", f"_sample{a.sample}" if a.sample else ""])
     name = os.path.join(a.out, f"e10_decisions_{a.extraction}" + ("" if a.split == "confirmation" else "_dev") + extra)
     if a.summarise:
         with open(name + ".json") as fh:
@@ -393,12 +395,14 @@ def run(a) -> None:
             from experiments import modelling
             meter = modelling.meter()
         table, extraction = sentence_table(a.extraction, sorted({*dev, *seeds}), a.users, meter, a.model, a.sample)
-        tuned = tune(dev, a.users, table)
-        jobs = [(process, seed, a.users, table, tuned) for process in world.PROCESSES for seed in seeds]
+        tuned = tune(dev, a.users, table, late)
+        jobs = [(process, seed, a.users, table, tuned, late) for process in world.PROCESSES for seed in seeds]
         with ProcessPoolExecutor(max_workers=a.workers) as pool:
             rows = [row for part in pool.map(episode_rows, jobs) for row in part]
         save_rows(name + ".csv.gz", rows)
-        meta = {"extraction": a.extraction, "split": a.split, "seeds": seeds, "users": a.users, **extraction,
+        meta = {"extraction": a.extraction, "arrival": a.arrival, "late share": late,
+                "mean delay in days": world.LATE_DAYS if late else 0.0,
+                "split": a.split, "seeds": seeds, "users": a.users, **extraction,
                 "tuned on development seeds": tuned}
         manifest.write(name + ".manifest.json", vars(a), models={"extractor": extraction.get("model")},
                        prompts={"extract": PROMPT} if a.extraction == "model" else {},
@@ -415,6 +419,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--extraction", choices=("oracle", "rules", "model"), default="oracle")
     ap.add_argument("--split", choices=("development", "confirmation"), default="confirmation")
+    ap.add_argument("--arrival", choices=("as-said", "late"), default="as-said",
+                    help="late: a share of reports arrives after the day it was said")
     ap.add_argument("--users", type=int, default=10)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--summarise", action="store_true", help="rebuild the tables from the saved rows")

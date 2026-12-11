@@ -13,6 +13,11 @@ constant-rate process the slot filter assumes.  Every system is judged by the
 same rule (`cem.policy`): ask when the expected loss after the answer, plus the
 cost of asking, is below the loss of deciding now.
 
+A memory normally hears of things on the day they are said.  With `late`, a
+share of reports and purchases arrives afterwards, still dated the day it was
+said, so a change can be heard of after later news about it or about the facts
+that depend on it.
+
 The verifier is the one `cem.verifier` describes, over the same domain size the
 systems assume.  A system prices a question by giving a copy of itself each
 answer it might get, as likely as its own belief makes that answer.
@@ -65,6 +70,7 @@ PHRASES = {  # the last phrasing of each is one a pattern extractor is unlikely 
 }
 CONCLUSION_PREMISES = ("employer", "current_project")  # a stored conclusion holds while either does
 CLOSED = ("purchase", "conclusion")  # claims a check can only answer with yes or no
+LATE_SHARE, LATE_DAYS = 0.25, 60.0     # the late-arrival condition: share delayed, mean delay
 
 
 @dataclass
@@ -226,27 +232,36 @@ def extraction_with(extractor=None) -> Callable[[dict], tuple[str, str] | None]:
     return read
 
 
-def records(episode: Episode, extraction) -> list[dict]:
-    """The episode as a memory receives it."""
-    out = []
-    latest: dict[tuple[str, str], str] = {}
+def records(episode: Episode, extraction, late: float = 0.0) -> list[dict]:
+    """The episode as a memory receives it, in order of arrival: "at" is the day
+    a record arrives and "t" the day it was said.  `late` is the share of reports
+    and purchases that arrive afterwards."""
+    rng = random.Random(f"late/{episode.config.process}/{episode.config.seed}")
+    arriving = []
     for e in episode.events:
+        delayed = e["type"] in ("report", "purchase") and rng.random() < late
+        arriving.append((e["t"] + (rng.expovariate(1 / LATE_DAYS) if delayed else 0.0), e))
+    out = []
+    latest: dict[tuple[str, str], tuple[float, str]] = {}
+    for at, e in sorted(arriving, key=lambda pair: pair[0]):  # stable: ties keep the order they were said in
         if e["type"] in ("report", "purchase"):
             found = extraction(e)
             if found is None:
                 continue
             relation, value = found
             if relation == "purchase":
-                out.append({"t": e["t"], "type": "purchase", "user": e["user"], "item": value, "source": e["source"]})
-            else:
-                latest[(e["user"], relation)] = value
-                out.append({"t": e["t"], "type": "report", "user": e["user"], "relation": relation, "value": value,
+                out.append({"t": e["t"], "at": at, "type": "purchase", "user": e["user"], "item": value,
                             "source": e["source"]})
+                continue
+            if e["t"] >= latest.get((e["user"], relation), (0.0, ""))[0]:
+                latest[(e["user"], relation)] = (e["t"], value)
+            out.append({"t": e["t"], "at": at, "type": "report", "user": e["user"], "relation": relation,
+                        "value": value, "source": e["source"]})
         elif e["type"] == "conclude":
-            premises = [(r, latest[(e["user"], r)]) for r in CONCLUSION_PREMISES if (e["user"], r) in latest]
-            out.append({**e, "premises": premises})
+            premises = [(r, latest[(e["user"], r)][1]) for r in CONCLUSION_PREMISES if (e["user"], r) in latest]
+            out.append({**e, "at": at, "premises": premises})
         else:
-            out.append(e)
+            out.append({**e, "at": at})
     return out
 
 
@@ -261,9 +276,9 @@ class Fits:
     def at(self, day: float) -> dict:
         if day not in self._at:
             slots: dict[tuple[str, str], list] = {}
-            for e in self.stream:
-                if e["type"] == "report" and e["t"] < day:
-                    slots.setdefault((e["user"], e["relation"]), []).append((e["t"], e["value"], e["source"]))
+            heard = [e for e in self.stream if e["type"] == "report" and e["at"] < day]
+            for e in sorted(heard, key=lambda e: e["t"]):
+                slots.setdefault((e["user"], e["relation"]), []).append((e["t"], e["value"], e["source"]))
             sequences: dict[str, list] = {}
             for (_, relation), rows in slots.items():
                 sequences.setdefault(relation, []).append(
@@ -366,14 +381,14 @@ def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, cost
     premises: dict[str, list] = {}
     next_fit = fits.every
     for e in stream:
-        t = e["t"]
-        while t >= next_fit:
+        t, now = e["t"], e["at"]
+        while now >= next_fit:
             system.refit(fits.at(next_fit), next_fit)
             next_fit += fits.every
         if e["type"] == "report":
-            system.report(e["user"], e["relation"], e["value"], e["source"], t)
+            system.report(e["user"], e["relation"], e["value"], e["source"], t, now)
         elif e["type"] == "purchase":
-            system.purchase(e["user"], e["item"], e["source"], t)
+            system.purchase(e["user"], e["item"], e["source"], t, now)
         elif e["type"] == "conclude":
             premises[e["ident"]] = e["premises"]
             if e["premises"]:

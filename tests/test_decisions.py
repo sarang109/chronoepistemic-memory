@@ -213,6 +213,54 @@ class TestOneVerifierChannel(unittest.TestCase):
             self.assertEqual(after.slot("u", "manager", 40).value, "Ines", s.name)
 
 
+class TestLateArrival(unittest.TestCase):
+    def setUp(self):
+        self.episode = world.generate(world.Config("memoryless", 3, users=4))
+
+    def test_the_same_records_arrive_some_of_them_late(self):
+        on_time = world.records(self.episode, world.oracle_extraction)
+        late = world.records(self.episode, world.oracle_extraction, world.LATE_SHARE)
+        self.assertTrue(all(e["at"] == e["t"] for e in on_time))
+
+        def said(stream):
+            return sorted((e["t"], e["type"], e["user"], e.get("value", e.get("item", ""))) for e in stream
+                          if e["type"] in ("report", "purchase"))
+
+        self.assertEqual(said(late), said(on_time))
+        self.assertEqual([e["at"] for e in late], sorted(e["at"] for e in late))
+        reports = [e for e in late if e["type"] in ("report", "purchase")]
+        self.assertTrue(all(e["at"] >= e["t"] for e in reports))
+        self.assertAlmostEqual(sum(e["at"] > e["t"] for e in reports) / len(reports), world.LATE_SHARE, delta=0.04)
+        self.assertTrue(all(e["at"] == e["t"] for e in late if e["type"] in ("decision", "conclude")))
+
+    def test_a_conclusion_rests_on_what_had_arrived(self):
+        late = world.records(self.episode, world.oracle_extraction, 0.6)
+        for i, e in enumerate(late):
+            if e["type"] == "conclude":
+                for relation, value in e["premises"]:
+                    heard = [r for r in late[:i] if r["type"] == "report" and r["user"] == e["user"]
+                             and r["relation"] == relation]
+                    self.assertEqual(value, max(heard, key=lambda r: r["t"])["value"])
+
+    def test_every_memory_reads_a_late_report_as_of_the_day_it_was_said(self):
+        know = knowledge()
+        for s in (planners.LatestWins(know), planners.Survival(know, "exponential"), planners.Filtering(know, "x")):
+            s.report("u", "home_city", "Oslo", "user_direct", 100)
+            s.report("u", "home_city", "Lima", "user_direct", 10, heard=120)
+            self.assertEqual(s.slot("u", "home_city", 130).value, "Oslo", s.name)
+
+    def test_a_change_heard_of_late_still_doubts_the_dependent_fact(self):
+        for s in (planners.DoubtFlags(knowledge(), 0.9, 0.2), planners.Survival(knowledge(), "exponential", flags=True),
+                  planners.Filtering(knowledge(), "x")):
+            s.report("u", "employer", "Acme", "user_direct", 0)
+            s.report("u", "manager", "Dana", "user_direct", 1)
+            s.report("u", "employer", "Globex", "user_direct", 20)
+            s.report("u", "manager", "Ines", "user_direct", 21)
+            sure = s.slot("u", "manager", 40).p
+            s.report("u", "employer", "Initech", "user_direct", 30, heard=35)
+            self.assertLess(s.slot("u", "manager", 40).p, sure / 3, s.name)
+
+
 class TestPlay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -253,8 +301,8 @@ class TestPlay(unittest.TestCase):
                          [b["kaplan-meier"]["*"](d) for d in (10, 100, 500)])
 
     def test_tables_come_from_the_saved_rows(self):
-        rows = bench.episode_rows(("memoryless", 1, 2, None, self.tuned))
-        rows += bench.episode_rows(("periodic", 1, 2, None, self.tuned))
+        rows = bench.episode_rows(("memoryless", 1, 2, None, self.tuned, 0.0))
+        rows += bench.episode_rows(("periodic", 1, 2, None, self.tuned, 0.0))
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "rows.csv.gz")
             bench.save_rows(path, rows)

@@ -54,10 +54,11 @@ class Planner:
         self.know = knowledge
         self.rho = {**knowledge.reliability, VERIFIED: knowledge.verifier}
 
-    # records
-    def report(self, user: str, relation: str, value: str, source: str, t: float) -> None: ...
+    # records: `t` is the day something was said, `heard` the day it arrives if later
+    def report(self, user: str, relation: str, value: str, source: str, t: float, heard: float | None = None) -> None:
+        ...
 
-    def purchase(self, user: str, item: str, source: str, t: float) -> None: ...
+    def purchase(self, user: str, item: str, source: str, t: float, heard: float | None = None) -> None: ...
 
     def conclude(self, ident: str, user: str, premises: Sequence[tuple[str, str]], t: float) -> None:
         """A conclusion that holds if any one of the (relation, value) premises does."""
@@ -116,11 +117,11 @@ class Reports(Planner):
         self.items: dict[tuple[str, str], list[tuple[float, str, bool]]] = {}  # (day, source, happened)
         self.notes: dict[str, tuple[float, bool | None]] = {}                 # (day, checked answer)
 
-    def report(self, user, relation, value, source, t):
-        self.slots.setdefault((user, relation), []).append((t, value, source))
+    def report(self, user, relation, value, source, t, heard=None):  # kept in the order things were said
+        bisect.insort(self.slots.setdefault((user, relation), []), (t, value, source), key=lambda row: row[0])
 
-    def purchase(self, user, item, source, t):
-        self.items.setdefault((user, item), []).append((t, source, True))
+    def purchase(self, user, item, source, t, heard=None):
+        bisect.insort(self.items.setdefault((user, item), []), (t, source, True), key=lambda row: row[0])
 
     def conclude(self, ident, user, premises, t):
         self.notes[ident] = (t, None)
@@ -493,11 +494,11 @@ class Filtering(Planner):
         f = self.memory.filters.get((user, relation))
         return t if self.decay != "none" or f is None else min(t, f.t)
 
-    def report(self, user, relation, value, source, t):
-        self.memory.observe(user, relation, value, source, t)
+    def report(self, user, relation, value, source, t, heard=None):
+        self.memory.observe(user, relation, value, source, t, recorded_at=heard)
 
-    def purchase(self, user, item, source, t):
-        self.memory.observe(user, "purchase", item, source, t, kind="event")
+    def purchase(self, user, item, source, t, heard=None):
+        self.memory.observe(user, "purchase", item, source, t, recorded_at=heard, kind="event")
 
     def refit(self, fits, t):
         if self.decay in ("learned", "none"):
