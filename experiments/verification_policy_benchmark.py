@@ -101,7 +101,7 @@ def expected_loss(system, task, user, t, costs: Costs, asked: frozenset, no_answ
     return best, first
 
 
-def make_policies(key: dict):
+def make_policies(key: dict, library_choose):
     rng_for = lambda user, t: random.Random(f"{key['episode']}/{user}/{t}")  # noqa: E731
 
     def none(*_a, **_k):
@@ -129,7 +129,7 @@ def make_policies(key: dict):
         return expected_loss(system, task, user, t, costs, frozen, no_answer, key["budget"] - len(asked))[1]
 
     return {"no verification": none, "random": random_policy, "lowest confidence": lowest, "entropy": entropy_policy,
-            "greedy VOI": world.choose, "exhaustive VOI": exhaustive}
+            "greedy VOI": library_choose, "exhaustive VOI": exhaustive}
 
 
 def episode_rows(job: tuple) -> list[list]:
@@ -143,7 +143,7 @@ def episode_rows(job: tuple) -> list[list]:
         for error in ERROR_COSTS:
             for budget in BUDGETS:
                 for name in POLICIES:
-                    policies = make_policies({"episode": f"{process}/{seed}", "budget": budget})
+                    policies = make_policies({"episode": f"{process}/{seed}", "budget": budget}, original)
                     world.choose = policies[name]
                     system = e10.build(e10.OURS, tuned, episode)
                     totals = world.play(episode, stream, system, fits, e10.costs_at(error), budget if name != "no verification"
