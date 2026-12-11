@@ -487,7 +487,8 @@ class Filtering(Planner):
     evidence about a slot.  dependencies: follow implications between facts and
     keep conclusions in the justification graph."""
 
-    def __init__(self, knowledge: Knowledge, name: str, decay: str | dict = "learned", dependencies: bool = True):
+    def __init__(self, knowledge: Knowledge, name: str, decay: str | dict = "learned", dependencies: bool = True,
+                 shock_mode: str = "map"):
         super().__init__(knowledge)
         self.name, self.decay, self.tracking = name, decay, dependencies
         implications: dict[str, list] = {}
@@ -496,7 +497,7 @@ class Filtering(Planner):
                 implications.setdefault(parent, []).append((child, q))
         rates = dict(decay) if isinstance(decay, dict) else {}
         self.memory = ChronoEpistemicMemory(domain_size=DOMAIN, default_rate=DEFAULT_RATE, rates=rates,
-                                            implications=implications)
+                                            implications=implications, shock_mode=shock_mode)
         for source, rho in self.rho.items():
             self.memory.reliability.fix(source, rho)
         self.notes: dict[str, tuple[float, bool | None]] = {}  # conclusions, when not tracked
