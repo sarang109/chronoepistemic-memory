@@ -1,0 +1,48 @@
+{
+ "written": "2026-12-11T03:24:30+00:00",
+ "commit": "6c7df618ca1ca566777dbd48cfc0de793630a229",
+ "uncommitted changes outside results": false,
+ "python": "3.14.7",
+ "config": {
+  "limit": 300
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {
+  "model": "gpt-6-luna",
+  "stronger model": "gpt-6.1-terra"
+ },
+ "datasets": {
+  "spells": {
+   "name": "real_spells.json.gz",
+   "sha256": "346f2ce21055b49b66e27848e8c7965921200b8bb7bf65b46d8a7603fa409dca"
+  }
+ },
+ "prompts": {
+  "system": "You estimate probabilities. Reply with a single number between 0 and 1 and nothing else.",
+  "questions": {
+   "wikidata: head_coach_of_football_club": "who the head coach of one particular football club is",
+   "wikidata: chief_executive_of_company": "who the chief executive officer of one particular company is",
+   "wikidata: head_of_government_of_city": "who the head of government of one particular city is",
+   "pypi: latest version": "which version of one particular popular Python package on PyPI is the latest",
+   "npm: latest version": "which version of one particular popular npm package is the latest",
+   "repository: dependency constraint": "the version constraint of one particular dependency in the package.json of a popular open-source JavaScript project"
+  }
+ },
+ "seeds": {
+  "queries": 0,
+  "residuals": 1
+ },
+ "calls by stage": {
+  "other": {
+   "calls": 216,
+   "from cache": 216,
+   "prompt_tokens": 18924,
+   "completion_tokens": 19355,
+   "usd at list price": 0.034221100000000004
+  }
+ }
+}

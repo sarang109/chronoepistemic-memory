@@ -1,0 +1,38 @@
+{
+ "written": "2026-12-11T03:25:58+00:00",
+ "commit": "6c7df618ca1ca566777dbd48cfc0de793630a229",
+ "uncommitted changes outside results": false,
+ "python": "3.14.7",
+ "config": {
+  "users": 30,
+  "seeds": 5,
+  "shapes": [
+   1.0,
+   0.5
+  ],
+  "strong_seeds": 1
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {
+  "model": "gpt-6-luna",
+  "stronger model": "gpt-6.1-terra"
+ },
+ "datasets": {},
+ "prompts": {
+  "__main__.NUMBER": "You estimate probabilities. Reply with a single number between 0 and 1 and nothing else."
+ },
+ "seeds": "0..4",
+ "calls by stage": {
+  "other": {
+   "calls": 22853,
+   "from cache": 22853,
+   "prompt_tokens": 4899396,
+   "completion_tokens": 5604640,
+   "usd at list price": 4.545645499999961
+  }
+ }
+}

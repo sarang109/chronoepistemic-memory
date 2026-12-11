@@ -1396,7 +1396,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.014758125000000002,
+    "milliseconds": 0.013659999999999999,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1416,7 +1416,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.015835138888888888,
+    "milliseconds": 0.014937291666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1436,7 +1436,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.013243194444444445,
+    "milliseconds": 0.012911319444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1456,7 +1456,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.020081944444444444,
+    "milliseconds": 0.020121111111111114,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1476,7 +1476,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.020045555555555556,
+    "milliseconds": 0.01979701388888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1496,7 +1496,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.01943159722222222,
+    "milliseconds": 0.018738958333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -1516,7 +1516,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.02372611111111111,
+    "milliseconds": 0.024652499999999997,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -1536,7 +1536,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.028328888888888893,
+    "milliseconds": 0.02760638888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -1556,7 +1556,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.02354340277777778,
+    "milliseconds": 0.021838749999999997,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -1576,7 +1576,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.07495118055555555,
+    "milliseconds": 0.07350284722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -1596,7 +1596,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.08224180555555556,
+    "milliseconds": 0.07348118055555557,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -1607,7 +1607,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.0765775,
+    "milliseconds": 0.07945319444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -1627,7 +1627,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.01347875,
+    "milliseconds": 0.012001597222222223,
     "decisions": 14400
    }
   },
@@ -1640,7 +1640,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.014310833333333335,
+    "milliseconds": 0.011337499999999999,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1660,7 +1660,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.014616458333333334,
+    "milliseconds": 0.014365000000000001,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1680,7 +1680,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.012728125,
+    "milliseconds": 0.013549305555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1700,7 +1700,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.019093611111111113,
+    "milliseconds": 0.017818541666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1720,7 +1720,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.017736805555555558,
+    "milliseconds": 0.020396666666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1740,7 +1740,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.017630416666666666,
+    "milliseconds": 0.01778465277777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -1760,7 +1760,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.023121805555555555,
+    "milliseconds": 0.021579444444444446,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -1780,7 +1780,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.024933680555555556,
+    "milliseconds": 0.02805180555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -1800,7 +1800,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.02504416666666667,
+    "milliseconds": 0.020840833333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -1820,7 +1820,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.07860506944444444,
+    "milliseconds": 0.0753236111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -1840,7 +1840,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.08270131944444443,
+    "milliseconds": 0.08197520833333333,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -1851,7 +1851,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.08292701388888889,
+    "milliseconds": 0.08141659722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -1871,7 +1871,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.013054444444444445,
+    "milliseconds": 0.01323375,
     "decisions": 14400
    }
   },
@@ -1884,7 +1884,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.013625069444444443,
+    "milliseconds": 0.011551388888888887,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1904,7 +1904,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.014938888888888889,
+    "milliseconds": 0.01560326388888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1924,7 +1924,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.011840694444444444,
+    "milliseconds": 0.01233125,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1944,7 +1944,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.01992861111111111,
+    "milliseconds": 0.01834923611111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1964,7 +1964,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.02025888888888889,
+    "milliseconds": 0.019272152777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1984,7 +1984,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.020582638888888886,
+    "milliseconds": 0.017518194444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -2004,7 +2004,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.02356208333333333,
+    "milliseconds": 0.02325451388888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -2024,7 +2024,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.025026944444444442,
+    "milliseconds": 0.027693472222222223,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -2044,7 +2044,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.022205416666666665,
+    "milliseconds": 0.02352013888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -2064,7 +2064,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.08018326388888888,
+    "milliseconds": 0.08037097222222223,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -2084,7 +2084,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.08998715277777776,
+    "milliseconds": 0.08155541666666667,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2095,7 +2095,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.0787445138888889,
+    "milliseconds": 0.07362736111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -2115,7 +2115,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.014637708333333332,
+    "milliseconds": 0.012655,
     "decisions": 14400
    }
   },
@@ -2128,7 +2128,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5262152777777778,
-    "milliseconds": 0.016179791666666665,
+    "milliseconds": 0.015706458333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4871527777777778,
@@ -2148,7 +2148,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.4802083333333333,
-    "milliseconds": 0.013948055555555556,
+    "milliseconds": 0.01352777777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.44114583333333335,
@@ -2168,7 +2168,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.4887152777777777,
-    "milliseconds": 0.012365277777777777,
+    "milliseconds": 0.012630069444444446,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4496527777777778,
@@ -2188,7 +2188,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2262152777777777,
-    "milliseconds": 0.018845208333333332,
+    "milliseconds": 0.017538680555555554,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18715277777777778,
@@ -2208,7 +2208,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2269097222222223,
-    "milliseconds": 0.02019340277777778,
+    "milliseconds": 0.017368263888888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18784722222222222,
@@ -2228,7 +2228,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2326388888888888,
-    "milliseconds": 0.02033013888888889,
+    "milliseconds": 0.01948229166666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1935763888888889,
@@ -2248,7 +2248,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2135416666666667,
-    "milliseconds": 0.023180486111111114,
+    "milliseconds": 0.02248138888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17447916666666666,
@@ -2268,7 +2268,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.081423611111111,
-    "milliseconds": 0.029231388888888887,
+    "milliseconds": 0.027111111111111114,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.042361111111111106,
@@ -2288,7 +2288,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.1902777777777778,
-    "milliseconds": 0.025196319444444445,
+    "milliseconds": 0.020087083333333335,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.15121527777777777,
@@ -2308,7 +2308,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0454861111111111,
-    "milliseconds": 0.08348854166666667,
+    "milliseconds": 0.07877645833333334,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.006423611111111103,
@@ -2328,7 +2328,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0390625,
-    "milliseconds": 0.08050715277777777,
+    "milliseconds": 0.07948736111111111,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2339,7 +2339,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0234375,
-    "milliseconds": 0.0823076388888889,
+    "milliseconds": 0.07548784722222221,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.015625,
@@ -2359,7 +2359,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.013145833333333332,
+    "milliseconds": 0.012247708333333333,
     "decisions": 14400
    }
   },
@@ -2372,7 +2372,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5261111111111112,
-    "milliseconds": 0.012859930555555555,
+    "milliseconds": 0.013037083333333335,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6446875,
@@ -2392,7 +2392,7 @@
     "unnecessary": 0.050902777777777776,
     "repaired": 0.04236111111111111,
     "cost": 1.4112847222222222,
-    "milliseconds": 0.01855604166666667,
+    "milliseconds": 0.015550277777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.5298611111111111,
@@ -2412,7 +2412,7 @@
     "unnecessary": 0.22416666666666665,
     "repaired": 0.09618055555555556,
     "cost": 1.3216666666666668,
-    "milliseconds": 0.0201225,
+    "milliseconds": 0.019910208333333332,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.44024305555555554,
@@ -2432,7 +2432,7 @@
     "unnecessary": 0.17833333333333334,
     "repaired": 0.08548611111111111,
     "cost": 1.0803819444444445,
-    "milliseconds": 0.026301180555555553,
+    "milliseconds": 0.028499861111111108,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.19895833333333332,
@@ -2452,7 +2452,7 @@
     "unnecessary": 0.19277777777777777,
     "repaired": 0.09152777777777778,
     "cost": 1.0780208333333334,
-    "milliseconds": 0.026592847222222223,
+    "milliseconds": 0.027944375,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1965972222222222,
@@ -2472,7 +2472,7 @@
     "unnecessary": 0.15854166666666666,
     "repaired": 0.07708333333333334,
     "cost": 1.1009375,
-    "milliseconds": 0.027285972222222222,
+    "milliseconds": 0.027369097222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.21951388888888887,
@@ -2492,7 +2492,7 @@
     "unnecessary": 0.16055555555555556,
     "repaired": 0.08451388888888889,
     "cost": 1.0617708333333333,
-    "milliseconds": 0.03393770833333333,
+    "milliseconds": 0.031280972222222224,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18034722222222221,
@@ -2512,7 +2512,7 @@
     "unnecessary": 0.14506944444444445,
     "repaired": 0.08451388888888889,
     "cost": 0.9492708333333333,
-    "milliseconds": 0.03539930555555556,
+    "milliseconds": 0.032734791666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06784722222222221,
@@ -2532,7 +2532,7 @@
     "unnecessary": 0.18125,
     "repaired": 0.08951388888888889,
     "cost": 1.0182291666666667,
-    "milliseconds": 0.03446013888888889,
+    "milliseconds": 0.03336402777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.13680555555555554,
@@ -2552,7 +2552,7 @@
     "unnecessary": 0.07555555555555556,
     "repaired": 0.06409722222222222,
     "cost": 0.9114583333333334,
-    "milliseconds": 0.08912333333333333,
+    "milliseconds": 0.08667187500000001,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.030034722222222216,
@@ -2572,7 +2572,7 @@
     "unnecessary": 0.1684027777777778,
     "repaired": 0.093125,
     "cost": 0.8814236111111111,
-    "milliseconds": 0.09551201388888889,
+    "milliseconds": 0.09276027777777777,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2583,7 +2583,7 @@
     "unnecessary": 0.1275,
     "repaired": 0.08583333333333333,
     "cost": 0.8581597222222223,
-    "milliseconds": 0.09224444444444443,
+    "milliseconds": 0.08775034722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.023263888888888893,
@@ -2603,7 +2603,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.012662569444444445,
+    "milliseconds": 0.01220263888888889,
     "decisions": 14400
    }
   },
@@ -2616,7 +2616,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5261111111111112,
-    "milliseconds": 0.013235625,
+    "milliseconds": 0.013509513888888887,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6479861111111112,
@@ -2636,7 +2636,7 @@
     "unnecessary": 0.050902777777777776,
     "repaired": 0.04236111111111111,
     "cost": 1.4112847222222222,
-    "milliseconds": 0.018090555555555558,
+    "milliseconds": 0.017190416666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.5331597222222223,
@@ -2656,7 +2656,7 @@
     "unnecessary": 0.25125,
     "repaired": 0.10493055555555555,
     "cost": 1.3172916666666667,
-    "milliseconds": 0.02132027777777778,
+    "milliseconds": 0.020788958333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4391666666666667,
@@ -2676,7 +2676,7 @@
     "unnecessary": 0.18194444444444444,
     "repaired": 0.08618055555555555,
     "cost": 1.0806944444444444,
-    "milliseconds": 0.02748520833333333,
+    "milliseconds": 0.027410902777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.20256944444444444,
@@ -2696,7 +2696,7 @@
     "unnecessary": 0.1996527777777778,
     "repaired": 0.09451388888888888,
     "cost": 1.071388888888889,
-    "milliseconds": 0.029512708333333335,
+    "milliseconds": 0.028410833333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.19326388888888887,
@@ -2716,7 +2716,7 @@
     "unnecessary": 0.1620138888888889,
     "repaired": 0.07819444444444444,
     "cost": 1.0978819444444445,
-    "milliseconds": 0.026091597222222224,
+    "milliseconds": 0.026341319444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.21975694444444444,
@@ -2736,7 +2736,7 @@
     "unnecessary": 0.16791666666666666,
     "repaired": 0.08666666666666667,
     "cost": 1.0586458333333333,
-    "milliseconds": 0.03153506944444444,
+    "milliseconds": 0.03311027777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18052083333333335,
@@ -2756,7 +2756,7 @@
     "unnecessary": 0.15243055555555557,
     "repaired": 0.08666666666666667,
     "cost": 0.9463194444444445,
-    "milliseconds": 0.037824583333333335,
+    "milliseconds": 0.03692256944444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06819444444444446,
@@ -2776,7 +2776,7 @@
     "unnecessary": 0.18805555555555556,
     "repaired": 0.09208333333333334,
     "cost": 1.0160763888888888,
-    "milliseconds": 0.034489652777777775,
+    "milliseconds": 0.03320097222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1379513888888889,
@@ -2796,7 +2796,7 @@
     "unnecessary": 0.07888888888888888,
     "repaired": 0.06493055555555556,
     "cost": 0.9092708333333334,
-    "milliseconds": 0.08967090277777777,
+    "milliseconds": 0.08173083333333334,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.031145833333333338,
@@ -2816,7 +2816,7 @@
     "unnecessary": 0.17708333333333334,
     "repaired": 0.09569444444444444,
     "cost": 0.878125,
-    "milliseconds": 0.09526493055555556,
+    "milliseconds": 0.08873548611111111,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2827,7 +2827,7 @@
     "unnecessary": 0.1326388888888889,
     "repaired": 0.08777777777777777,
     "cost": 0.8532638888888889,
-    "milliseconds": 0.09145194444444443,
+    "milliseconds": 0.08963437499999999,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.024861111111111105,
@@ -2847,7 +2847,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.011762291666666667,
+    "milliseconds": 0.013730277777777779,
     "decisions": 14400
    }
   },
@@ -2860,7 +2860,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0524305555555555,
-    "milliseconds": 0.012885902777777777,
+    "milliseconds": 0.01313222222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.9743055555555556,
@@ -2880,7 +2880,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.9604166666666667,
-    "milliseconds": 0.014905069444444443,
+    "milliseconds": 0.013194791666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8822916666666667,
@@ -2900,7 +2900,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.9774305555555554,
-    "milliseconds": 0.013888402777777777,
+    "milliseconds": 0.014225277777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8993055555555556,
@@ -2920,7 +2920,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4524305555555554,
-    "milliseconds": 0.019599027777777778,
+    "milliseconds": 0.021152986111111112,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.37430555555555556,
@@ -2940,7 +2940,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4538194444444446,
-    "milliseconds": 0.01960416666666667,
+    "milliseconds": 0.01970513888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.37569444444444444,
@@ -2960,7 +2960,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4652777777777777,
-    "milliseconds": 0.019983125,
+    "milliseconds": 0.02039527777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.3871527777777778,
@@ -2980,7 +2980,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4270833333333335,
-    "milliseconds": 0.024097361111111108,
+    "milliseconds": 0.021610347222222225,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.3489583333333333,
@@ -3000,7 +3000,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.162847222222222,
-    "milliseconds": 0.03138208333333334,
+    "milliseconds": 0.026747152777777776,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.08472222222222221,
@@ -3020,7 +3020,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.3805555555555555,
-    "milliseconds": 0.021206597222222224,
+    "milliseconds": 0.021123402777777776,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.30243055555555554,
@@ -3040,7 +3040,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0909722222222222,
-    "milliseconds": 0.08112402777777777,
+    "milliseconds": 0.07932680555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.012847222222222206,
@@ -3060,7 +3060,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.078125,
-    "milliseconds": 0.08227437500000001,
+    "milliseconds": 0.07651868055555555,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3071,7 +3071,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.046875,
-    "milliseconds": 0.0798401388888889,
+    "milliseconds": 0.07913791666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.03125,
@@ -3091,7 +3091,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.012177361111111113,
+    "milliseconds": 0.012453402777777777,
     "decisions": 14400
    }
   },
@@ -3104,7 +3104,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0521527777777777,
-    "milliseconds": 0.012597222222222223,
+    "milliseconds": 0.014639166666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.593888888888889,
@@ -3124,7 +3124,7 @@
     "unnecessary": 0.5589583333333333,
     "repaired": 0.15840277777777778,
     "cost": 2.3385416666666665,
-    "milliseconds": 0.031215833333333335,
+    "milliseconds": 0.03174590277777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8802777777777778,
@@ -3144,7 +3144,7 @@
     "unnecessary": 0.6306944444444444,
     "repaired": 0.16916666666666666,
     "cost": 2.093888888888889,
-    "milliseconds": 0.03377743055555556,
+    "milliseconds": 0.02790597222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.635625,
@@ -3164,7 +3164,7 @@
     "unnecessary": 0.4290277777777778,
     "repaired": 0.12541666666666668,
     "cost": 1.6777777777777778,
-    "milliseconds": 0.036587916666666664,
+    "milliseconds": 0.03316458333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.2195138888888889,
@@ -3184,7 +3184,7 @@
     "unnecessary": 0.4386805555555556,
     "repaired": 0.12756944444444446,
     "cost": 1.669513888888889,
-    "milliseconds": 0.03481979166666666,
+    "milliseconds": 0.037516944444444436,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.21125000000000002,
@@ -3204,7 +3204,7 @@
     "unnecessary": 0.45493055555555556,
     "repaired": 0.1275,
     "cost": 1.7114583333333333,
-    "milliseconds": 0.03866576388888889,
+    "milliseconds": 0.03880409722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.25319444444444444,
@@ -3224,7 +3224,7 @@
     "unnecessary": 0.44090277777777775,
     "repaired": 0.12631944444444446,
     "cost": 1.668263888888889,
-    "milliseconds": 0.04239569444444444,
+    "milliseconds": 0.03990902777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.21,
@@ -3244,7 +3244,7 @@
     "unnecessary": 0.38784722222222223,
     "repaired": 0.12631944444444446,
     "cost": 1.5620138888888888,
-    "milliseconds": 0.047326458333333335,
+    "milliseconds": 0.043252986111111114,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.10375000000000001,
@@ -3264,7 +3264,7 @@
     "unnecessary": 0.40458333333333335,
     "repaired": 0.12034722222222222,
     "cost": 1.5846527777777777,
-    "milliseconds": 0.04392993055555556,
+    "milliseconds": 0.04942763888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1263888888888889,
@@ -3284,7 +3284,7 @@
     "unnecessary": 0.1363888888888889,
     "repaired": 0.07604166666666666,
     "cost": 1.5997222222222223,
-    "milliseconds": 0.0984482638888889,
+    "milliseconds": 0.09464569444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.14145833333333335,
@@ -3304,7 +3304,7 @@
     "unnecessary": 0.34680555555555553,
     "repaired": 0.11881944444444445,
     "cost": 1.4582638888888888,
-    "milliseconds": 0.10400159722222221,
+    "milliseconds": 0.10835645833333334,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3315,7 +3315,7 @@
     "unnecessary": 0.2865972222222222,
     "repaired": 0.113125,
     "cost": 1.4239583333333334,
-    "milliseconds": 0.10112416666666667,
+    "milliseconds": 0.09507125000000001,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.03430555555555555,
@@ -3335,7 +3335,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.011784583333333333,
+    "milliseconds": 0.012346527777777777,
     "decisions": 14400
    }
   },
@@ -3348,7 +3348,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0521527777777777,
-    "milliseconds": 0.011665763888888889,
+    "milliseconds": 0.013875833333333332,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.6258333333333332,
@@ -3368,7 +3368,7 @@
     "unnecessary": 0.6846527777777778,
     "repaired": 0.2011111111111111,
     "cost": 2.1015277777777777,
-    "milliseconds": 0.03336243055555555,
+    "milliseconds": 0.03481951388888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6752083333333334,
@@ -3388,7 +3388,7 @@
     "unnecessary": 0.8188194444444444,
     "repaired": 0.2073611111111111,
     "cost": 2.0,
-    "milliseconds": 0.033328194444444445,
+    "milliseconds": 0.03425916666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.5736805555555555,
@@ -3408,7 +3408,7 @@
     "unnecessary": 0.4920833333333333,
     "repaired": 0.14,
     "cost": 1.6202083333333333,
-    "milliseconds": 0.035372916666666664,
+    "milliseconds": 0.036460069444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.19388888888888892,
@@ -3428,7 +3428,7 @@
     "unnecessary": 0.5093055555555556,
     "repaired": 0.143125,
     "cost": 1.6079861111111111,
-    "milliseconds": 0.039953333333333334,
+    "milliseconds": 0.040883055555555554,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18166666666666664,
@@ -3448,7 +3448,7 @@
     "unnecessary": 0.5259027777777778,
     "repaired": 0.14354166666666668,
     "cost": 1.6444444444444444,
-    "milliseconds": 0.041690416666666674,
+    "milliseconds": 0.04225145833333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.218125,
@@ -3468,7 +3468,7 @@
     "unnecessary": 0.5083333333333333,
     "repaired": 0.14083333333333334,
     "cost": 1.6179861111111111,
-    "milliseconds": 0.04797381944444444,
+    "milliseconds": 0.04443145833333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.19166666666666668,
@@ -3488,7 +3488,7 @@
     "unnecessary": 0.4552083333333333,
     "repaired": 0.14083333333333334,
     "cost": 1.51125,
-    "milliseconds": 0.04894249999999999,
+    "milliseconds": 0.04479923611111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.08493055555555555,
@@ -3508,7 +3508,7 @@
     "unnecessary": 0.4597222222222222,
     "repaired": 0.13368055555555555,
     "cost": 1.53,
-    "milliseconds": 0.05075305555555556,
+    "milliseconds": 0.049610347222222226,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.10368055555555555,
@@ -3528,7 +3528,7 @@
     "unnecessary": 0.14430555555555555,
     "repaired": 0.08013888888888888,
     "cost": 1.5758333333333334,
-    "milliseconds": 0.09280875,
+    "milliseconds": 0.08898256944444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1495138888888889,
@@ -3548,7 +3548,7 @@
     "unnecessary": 0.4018055555555556,
     "repaired": 0.1304861111111111,
     "cost": 1.4263194444444445,
-    "milliseconds": 0.10921430555555554,
+    "milliseconds": 0.10654777777777778,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3559,7 +3559,7 @@
     "unnecessary": 0.32666666666666666,
     "repaired": 0.1238888888888889,
     "cost": 1.374375,
-    "milliseconds": 0.09894381944444444,
+    "milliseconds": 0.10453555555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.051944444444444446,
@@ -3579,7 +3579,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.012015,
+    "milliseconds": 0.01243513888888889,
     "decisions": 14400
    }
   },
@@ -3592,7 +3592,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104861111111111,
-    "milliseconds": 0.013702152777777778,
+    "milliseconds": 0.011492569444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.9486111111111113,
@@ -3612,7 +3612,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 5.920833333333333,
-    "milliseconds": 0.01680013888888889,
+    "milliseconds": 0.015283819444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7645833333333334,
@@ -3632,7 +3632,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 5.954861111111111,
-    "milliseconds": 0.012631805555555556,
+    "milliseconds": 0.011809513888888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7986111111111112,
@@ -3652,7 +3652,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.904861111111111,
-    "milliseconds": 0.01966604166666667,
+    "milliseconds": 0.017680069444444446,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7486111111111111,
@@ -3672,7 +3672,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.907638888888889,
-    "milliseconds": 0.021144166666666665,
+    "milliseconds": 0.019666805555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7513888888888889,
@@ -3692,7 +3692,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.930555555555555,
-    "milliseconds": 0.022416805555555554,
+    "milliseconds": 0.020890416666666668,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7743055555555556,
@@ -3712,7 +3712,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.854166666666667,
-    "milliseconds": 0.023797083333333333,
+    "milliseconds": 0.022139791666666665,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6979166666666666,
@@ -3732,7 +3732,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.325694444444444,
-    "milliseconds": 0.025893055555555558,
+    "milliseconds": 0.025937708333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.16944444444444443,
@@ -3752,7 +3752,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.761111111111111,
-    "milliseconds": 0.023784999999999997,
+    "milliseconds": 0.023284027777777775,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6048611111111111,
@@ -3772,7 +3772,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.1819444444444445,
-    "milliseconds": 0.08832312499999999,
+    "milliseconds": 0.07714034722222224,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.025694444444444412,
@@ -3792,7 +3792,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.15625,
-    "milliseconds": 0.08475736111111112,
+    "milliseconds": 0.0785563888888889,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3803,7 +3803,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.09375,
-    "milliseconds": 0.08120465277777777,
+    "milliseconds": 0.07600118055555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.0625,
@@ -3823,7 +3823,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.012558333333333333,
+    "milliseconds": 0.013332916666666667,
     "decisions": 14400
    }
   },
@@ -3836,7 +3836,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104236111111111,
-    "milliseconds": 0.011796458333333334,
+    "milliseconds": 0.01167388888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -3.657638888888889,
@@ -3856,7 +3856,7 @@
     "unnecessary": 0.6053472222222223,
     "repaired": 0.15840277777777778,
     "cost": 3.5809027777777778,
-    "milliseconds": 0.033021805555555554,
+    "milliseconds": 0.03212930555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.1343055555555557,
@@ -3876,7 +3876,7 @@
     "unnecessary": 0.6306944444444444,
     "repaired": 0.16916666666666666,
     "cost": 3.3463194444444446,
-    "milliseconds": 0.03184923611111111,
+    "milliseconds": 0.028290694444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8997222222222222,
@@ -3896,7 +3896,7 @@
     "unnecessary": 0.5681944444444444,
     "repaired": 0.13944444444444445,
     "cost": 2.6963194444444443,
-    "milliseconds": 0.04387715277777778,
+    "milliseconds": 0.03521715277777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.24972222222222223,
@@ -3916,7 +3916,7 @@
     "unnecessary": 0.5818055555555556,
     "repaired": 0.14118055555555556,
     "cost": 2.7042361111111113,
-    "milliseconds": 0.03766208333333333,
+    "milliseconds": 0.03938013888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.25763888888888886,
@@ -3936,7 +3936,7 @@
     "unnecessary": 0.5820138888888889,
     "repaired": 0.14027777777777778,
     "cost": 2.754097222222222,
-    "milliseconds": 0.03971583333333333,
+    "milliseconds": 0.037977361111111115,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.30750000000000005,
@@ -3956,7 +3956,7 @@
     "unnecessary": 0.55,
     "repaired": 0.13756944444444444,
     "cost": 2.709791666666667,
-    "milliseconds": 0.04251125,
+    "milliseconds": 0.04465104166666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.26319444444444445,
@@ -3976,7 +3976,7 @@
     "unnecessary": 0.5023611111111111,
     "repaired": 0.13756944444444444,
     "cost": 2.6000694444444443,
-    "milliseconds": 0.04876354166666667,
+    "milliseconds": 0.05027402777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1534722222222222,
@@ -3996,7 +3996,7 @@
     "unnecessary": 0.534375,
     "repaired": 0.13159722222222223,
     "cost": 2.593125,
-    "milliseconds": 0.054800416666666664,
+    "milliseconds": 0.048542499999999995,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.14652777777777776,
@@ -4016,7 +4016,7 @@
     "unnecessary": 0.16416666666666666,
     "repaired": 0.08361111111111111,
     "cost": 2.8653472222222223,
-    "milliseconds": 0.09645291666666667,
+    "milliseconds": 0.0914167361111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.41875,
@@ -4036,7 +4036,7 @@
     "unnecessary": 0.47625,
     "repaired": 0.12895833333333334,
     "cost": 2.446597222222222,
-    "milliseconds": 0.11985465277777779,
+    "milliseconds": 0.11514819444444445,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -4047,7 +4047,7 @@
     "unnecessary": 0.4192361111111111,
     "repaired": 0.12520833333333334,
     "cost": 2.403125,
-    "milliseconds": 0.11062152777777778,
+    "milliseconds": 0.11202645833333334,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.04347222222222224,
@@ -4067,7 +4067,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.012784930555555555,
+    "milliseconds": 0.013804444444444444,
     "decisions": 14400
    }
   },
@@ -4080,7 +4080,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104236111111111,
-    "milliseconds": 0.012470763888888887,
+    "milliseconds": 0.013341111111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -3.7969444444444442,
@@ -4100,7 +4100,7 @@
     "unnecessary": 0.7310416666666667,
     "repaired": 0.2011111111111111,
     "cost": 2.9369444444444444,
-    "milliseconds": 0.03561458333333334,
+    "milliseconds": 0.035679791666666676,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6296527777777778,
@@ -4120,7 +4120,7 @@
     "unnecessary": 0.8222222222222222,
     "repaired": 0.20798611111111112,
     "cost": 2.93375,
-    "milliseconds": 0.03707958333333333,
+    "milliseconds": 0.03430944444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6264583333333333,
@@ -4140,7 +4140,7 @@
     "unnecessary": 0.6933333333333334,
     "repaired": 0.16069444444444445,
     "cost": 2.4676388888888887,
-    "milliseconds": 0.04158409722222223,
+    "milliseconds": 0.04668493055555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.16034722222222222,
@@ -4160,7 +4160,7 @@
     "unnecessary": 0.7160416666666667,
     "repaired": 0.1638888888888889,
     "cost": 2.466388888888889,
-    "milliseconds": 0.042593541666666665,
+    "milliseconds": 0.04192381944444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1590972222222222,
@@ -4180,7 +4180,7 @@
     "unnecessary": 0.7104861111111112,
     "repaired": 0.16277777777777777,
     "cost": 2.516388888888889,
-    "milliseconds": 0.04574486111111111,
+    "milliseconds": 0.04782409722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.20909722222222224,
@@ -4200,7 +4200,7 @@
     "unnecessary": 0.663125,
     "repaired": 0.1570138888888889,
     "cost": 2.5150694444444444,
-    "milliseconds": 0.05105875,
+    "milliseconds": 0.04790020833333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.20777777777777776,
@@ -4220,7 +4220,7 @@
     "unnecessary": 0.6154166666666666,
     "repaired": 0.1570138888888889,
     "cost": 2.4045833333333335,
-    "milliseconds": 0.052781249999999995,
+    "milliseconds": 0.051709791666666664,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.09729166666666665,
@@ -4240,7 +4240,7 @@
     "unnecessary": 0.6435416666666667,
     "repaired": 0.1517361111111111,
     "cost": 2.386041666666667,
-    "milliseconds": 0.05950375,
+    "milliseconds": 0.05469951388888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07874999999999997,
@@ -4260,7 +4260,7 @@
     "unnecessary": 0.17618055555555556,
     "repaired": 0.08958333333333333,
     "cost": 2.781736111111111,
-    "milliseconds": 0.09921270833333333,
+    "milliseconds": 0.09542076388888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4744444444444444,
@@ -4280,7 +4280,7 @@
     "unnecessary": 0.585,
     "repaired": 0.14645833333333333,
     "cost": 2.3072916666666665,
-    "milliseconds": 0.122851875,
+    "milliseconds": 0.11681569444444444,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -4291,7 +4291,7 @@
     "unnecessary": 0.5107638888888889,
     "repaired": 0.14145833333333332,
     "cost": 2.2524305555555557,
-    "milliseconds": 0.12046944444444445,
+    "milliseconds": 0.11767527777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.05486111111111113,
@@ -4311,7 +4311,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.012424513888888888,
+    "milliseconds": 0.014313402777777777,
     "decisions": 14400
    }
   },
@@ -4324,7 +4324,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.262152777777779,
-    "milliseconds": 0.011967152777777778,
+    "milliseconds": 0.012359791666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.871527777777778,
@@ -4344,7 +4344,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 14.802083333333334,
-    "milliseconds": 0.015493472222222221,
+    "milliseconds": 0.014887847222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.411458333333333,
@@ -4364,7 +4364,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 14.887152777777779,
-    "milliseconds": 0.015018888888888889,
+    "milliseconds": 0.014705416666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.496527777777778,
@@ -4384,7 +4384,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.262152777777779,
-    "milliseconds": 0.019731180555555557,
+    "milliseconds": 0.01970159722222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.871527777777778,
@@ -4404,7 +4404,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.269097222222221,
-    "milliseconds": 0.019830208333333335,
+    "milliseconds": 0.017924375,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.8784722222222223,
@@ -4424,7 +4424,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.32638888888889,
-    "milliseconds": 0.0208525,
+    "milliseconds": 0.020153888888888884,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.9357638888888888,
@@ -4444,7 +4444,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.135416666666666,
-    "milliseconds": 0.02465423611111111,
+    "milliseconds": 0.022860138888888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7447916666666667,
@@ -4464,7 +4464,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.81423611111111,
-    "milliseconds": 0.02827486111111111,
+    "milliseconds": 0.027611319444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4236111111111112,
@@ -4484,7 +4484,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 11.902777777777779,
-    "milliseconds": 0.022123263888888887,
+    "milliseconds": 0.019765833333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.512152777777778,
@@ -4504,7 +4504,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.45486111111111,
-    "milliseconds": 0.08433249999999999,
+    "milliseconds": 0.075085625,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0642361111111112,
@@ -4524,7 +4524,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.390625,
-    "milliseconds": 0.08352222222222222,
+    "milliseconds": 0.07435784722222223,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -4535,7 +4535,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.234375,
-    "milliseconds": 0.0779225,
+    "milliseconds": 0.0789665277777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.15624999999999994,
@@ -4555,7 +4555,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.01299173611111111,
+    "milliseconds": 0.012594166666666667,
     "decisions": 14400
    }
   },
@@ -4568,7 +4568,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.260486111111112,
-    "milliseconds": 0.012373055555555556,
+    "milliseconds": 0.014486111111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -10.002152777777779,
@@ -4588,7 +4588,7 @@
     "unnecessary": 0.6130555555555556,
     "repaired": 0.16305555555555556,
     "cost": 7.742916666666667,
-    "milliseconds": 0.03453583333333333,
+    "milliseconds": 0.03214111111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -2.484583333333333,
@@ -4608,7 +4608,7 @@
     "unnecessary": 0.6392361111111111,
     "repaired": 0.17729166666666665,
     "cost": 6.997430555555556,
-    "milliseconds": 0.030368125,
+    "milliseconds": 0.030145416666666668,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7390972222222223,
@@ -4628,7 +4628,7 @@
     "unnecessary": 0.6698611111111111,
     "repaired": 0.14625,
     "cost": 5.618125,
-    "milliseconds": 0.043266388888888896,
+    "milliseconds": 0.040839930555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.35979166666666657,
@@ -4648,7 +4648,7 @@
     "unnecessary": 0.6571527777777778,
     "repaired": 0.14548611111111112,
     "cost": 5.6154166666666665,
-    "milliseconds": 0.04396861111111111,
+    "milliseconds": 0.04036041666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.3570833333333333,
@@ -4668,7 +4668,7 @@
     "unnecessary": 0.6303472222222222,
     "repaired": 0.14277777777777778,
     "cost": 5.731805555555556,
-    "milliseconds": 0.04445930555555555,
+    "milliseconds": 0.042208888888888886,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.47347222222222224,
@@ -4688,7 +4688,7 @@
     "unnecessary": 0.6254861111111111,
     "repaired": 0.14319444444444446,
     "cost": 5.600555555555555,
-    "milliseconds": 0.048983680555555555,
+    "milliseconds": 0.045429166666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.34222222222222226,
@@ -4708,7 +4708,7 @@
     "unnecessary": 0.580625,
     "repaired": 0.14319444444444446,
     "cost": 5.457847222222222,
-    "milliseconds": 0.049363333333333335,
+    "milliseconds": 0.051341250000000005,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.19951388888888888,
@@ -4728,7 +4728,7 @@
     "unnecessary": 0.6383333333333333,
     "repaired": 0.1376388888888889,
     "cost": 5.483125,
-    "milliseconds": 0.056683055555555556,
+    "milliseconds": 0.053389375,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.22479166666666664,
@@ -4748,7 +4748,7 @@
     "unnecessary": 0.20298611111111112,
     "repaired": 0.09152777777777778,
     "cost": 6.485763888888889,
-    "milliseconds": 0.10140604166666667,
+    "milliseconds": 0.09652368055555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.2274305555555556,
@@ -4768,7 +4768,7 @@
     "unnecessary": 0.586875,
     "repaired": 0.135,
     "cost": 5.258333333333334,
-    "milliseconds": 0.12864833333333334,
+    "milliseconds": 0.12234756944444444,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -4779,7 +4779,7 @@
     "unnecessary": 0.5511805555555556,
     "repaired": 0.13368055555555555,
     "cost": 5.183194444444444,
-    "milliseconds": 0.12238131944444444,
+    "milliseconds": 0.11956868055555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.07513888888888892,
@@ -4799,7 +4799,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.013676041666666666,
+    "milliseconds": 0.01274875,
     "decisions": 14400
    }
   },
@@ -4812,7 +4812,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.260486111111112,
-    "milliseconds": 0.013976388888888889,
+    "milliseconds": 0.012893680555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -10.544375,
@@ -4832,7 +4832,7 @@
     "unnecessary": 0.7463888888888889,
     "repaired": 0.21097222222222223,
     "cost": 5.623888888888889,
-    "milliseconds": 0.03814270833333333,
+    "milliseconds": 0.037599097222222225,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.9077777777777778,
@@ -4852,7 +4852,7 @@
     "unnecessary": 0.845625,
     "repaired": 0.22159722222222222,
     "cost": 5.391736111111111,
-    "milliseconds": 0.03466166666666667,
+    "milliseconds": 0.033892569444444444,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.675625,
@@ -4872,7 +4872,7 @@
     "unnecessary": 0.8568055555555556,
     "repaired": 0.1723611111111111,
     "cost": 4.794513888888889,
-    "milliseconds": 0.04783888888888889,
+    "milliseconds": 0.04476597222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0784027777777778,
@@ -4892,7 +4892,7 @@
     "unnecessary": 0.8370833333333333,
     "repaired": 0.17208333333333334,
     "cost": 4.7884722222222225,
-    "milliseconds": 0.049332569444444446,
+    "milliseconds": 0.04552368055555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07236111111111117,
@@ -4912,7 +4912,7 @@
     "unnecessary": 0.7829166666666667,
     "repaired": 0.16708333333333333,
     "cost": 4.939652777777778,
-    "milliseconds": 0.052716041666666665,
+    "milliseconds": 0.04683152777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.22354166666666672,
@@ -4932,7 +4932,7 @@
     "unnecessary": 0.7777777777777778,
     "repaired": 0.16666666666666666,
     "cost": 4.881944444444445,
-    "milliseconds": 0.052711944444444436,
+    "milliseconds": 0.052664583333333334,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.16583333333333333,
@@ -4952,7 +4952,7 @@
     "unnecessary": 0.7329861111111111,
     "repaired": 0.16666666666666666,
     "cost": 4.732291666666667,
-    "milliseconds": 0.05727673611111111,
+    "milliseconds": 0.05593027777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016180555555555528,
@@ -4972,7 +4972,7 @@
     "unnecessary": 0.8053472222222222,
     "repaired": 0.16118055555555555,
     "cost": 4.76375,
-    "milliseconds": 0.06163319444444445,
+    "milliseconds": 0.06358229166666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.04763888888888892,
@@ -4992,7 +4992,7 @@
     "unnecessary": 0.2229861111111111,
     "repaired": 0.09944444444444445,
     "cost": 6.164791666666667,
-    "milliseconds": 0.10499125000000001,
+    "milliseconds": 0.09665673611111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.4486805555555555,
@@ -5012,7 +5012,7 @@
     "unnecessary": 0.7528472222222222,
     "repaired": 0.15541666666666668,
     "cost": 4.716111111111111,
-    "milliseconds": 0.13805263888888888,
+    "milliseconds": 0.1298836111111111,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -5023,7 +5023,7 @@
     "unnecessary": 0.7041666666666667,
     "repaired": 0.15375,
     "cost": 4.639583333333333,
-    "milliseconds": 0.12758666666666668,
+    "milliseconds": 0.12498166666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.07652777777777776,
@@ -5043,7 +5043,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.013047499999999998,
+    "milliseconds": 0.013213125000000001,
     "decisions": 14400
    }
   }
