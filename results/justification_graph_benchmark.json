@@ -1,0 +1,2454 @@
+{
+ "per setting": 100,
+ "scenarios": {
+  "shared premises": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 1200,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 37.2,
+     "cost": 0.9957606255333333,
+     "regret": 0.0,
+     "wrong act": 0.0013260625533333334,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 1200,
+     "mean absolute error": 0.07431850977583333,
+     "mean signed error": 0.07431850977583333,
+     "median microseconds": 29.7,
+     "cost": 1.0892964918416668,
+     "regret": 0.09353586630833333,
+     "wrong act": 0.013762982517500001,
+     "flip": 0.030833333333333334,
+     "first minus this": {
+      "difference": -0.09353586630833333,
+      "ci95": [
+       -0.12720200374166665,
+       -0.06341815534166667
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "independent aggregation": {
+     "instances": 1200,
+     "mean absolute error": 0.14328218426083333,
+     "mean signed error": 0.14328218426083333,
+     "median microseconds": 10.200000000000001,
+     "cost": 1.134041964475,
+     "regret": 0.13828133894166666,
+     "wrong act": 0.0214041964475,
+     "flip": 0.0625,
+     "first minus this": {
+      "difference": -0.13828133894166666,
+      "ci95": [
+       -0.17461791618333333,
+       -0.10334519924999999
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 1200,
+     "mean absolute error": 0.3649250366433333,
+     "mean signed error": 0.141934828165,
+     "median microseconds": 3.3000000000000003,
+     "cost": 2.915132657375,
+     "regret": 1.9193720318416667,
+     "wrong act": 0.25342993240416667,
+     "flip": 0.6016666666666667,
+     "first minus this": {
+      "difference": -1.9193720318416667,
+      "ci95": [
+       -2.0294504487416667,
+       -1.8029893976333335
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 1200,
+     "mean absolute error": 0.5115241750866666,
+     "mean signed error": 0.5115241750866666,
+     "median microseconds": 2.6,
+     "cost": 5.022190469158334,
+     "regret": 4.026429843625,
+     "wrong act": 0.49963571358250003,
+     "flip": 0.9566666666666667,
+     "first minus this": {
+      "difference": -4.026429843625,
+      "ci95": [
+       -4.143207498258334,
+       -3.900080321291667
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 1200,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 37.2,
+     "cost": 4.207852383575,
+     "regret": 0.0,
+     "wrong act": 0.1432852383575,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 1200,
+     "mean absolute error": 0.07431850977583333,
+     "mean signed error": 0.07431850977583333,
+     "median microseconds": 29.7,
+     "cost": 4.430746413833333,
+     "regret": 0.22289403025833332,
+     "wrong act": 0.22932464138333336,
+     "flip": 0.1275,
+     "first minus this": {
+      "difference": -0.22289403025833332,
+      "ci95": [
+       -0.26090109768333336,
+       -0.18586441477500001
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "independent aggregation": {
+     "instances": 1200,
+     "mean absolute error": 0.14328218426083333,
+     "mean signed error": 0.14328218426083333,
+     "median microseconds": 10.200000000000001,
+     "cost": 4.5858338462749995,
+     "regret": 0.3779814627,
+     "wrong act": 0.3206667179608333,
+     "flip": 0.2791666666666667,
+     "first minus this": {
+      "difference": -0.3779814627,
+      "ci95": [
+       -0.4189420909,
+       -0.334644843375
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 1200,
+     "mean absolute error": 0.3649250366433333,
+     "mean signed error": 0.141934828165,
+     "median microseconds": 3.3000000000000003,
+     "cost": 4.438465990708333,
+     "regret": 0.23061360713333334,
+     "wrong act": 0.25342993240416667,
+     "flip": 0.2225,
+     "first minus this": {
+      "difference": -0.23061360713333334,
+      "ci95": [
+       -0.26204626225000005,
+       -0.20027073530833334
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 1200,
+     "mean absolute error": 0.5115241750866666,
+     "mean signed error": 0.5115241750866666,
+     "median microseconds": 2.6,
+     "cost": 5.227681614983333,
+     "regret": 1.0198292314083333,
+     "wrong act": 0.5227681614983334,
+     "flip": 0.555,
+     "first minus this": {
+      "difference": -1.0198292314083333,
+      "ci95": [
+       -1.0852768863333333,
+       -0.9516741152333332
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  },
+  "independent alternatives": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 34.1,
+     "cost": 0.8670475337166667,
+     "regret": 0.0,
+     "wrong act": 0.011371420038333331,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 30.7,
+     "cost": 0.8670475337166667,
+     "regret": 0.0,
+     "wrong act": 0.011371420038333331,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 13.5,
+     "cost": 0.8670475337166667,
+     "regret": 0.0,
+     "wrong act": 0.011371420038333331,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 600,
+     "mean absolute error": 0.25051941778,
+     "mean signed error": 0.13140144595,
+     "median microseconds": 4.1,
+     "cost": 2.027937651983333,
+     "regret": 1.1608901182666667,
+     "wrong act": 0.190960431865,
+     "flip": 0.635,
+     "first minus this": {
+      "difference": -1.1608901182666667,
+      "ci95": [
+       -1.2756807086666666,
+       -1.0538151780333334
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 600,
+     "mean absolute error": 0.24721595216666667,
+     "mean signed error": 0.24721595216666667,
+     "median microseconds": 3.1,
+     "cost": 2.497347792833333,
+     "regret": 1.6303002591166667,
+     "wrong act": 0.24973477928333335,
+     "flip": 0.7533333333333333,
+     "first minus this": {
+      "difference": -1.6303002591166667,
+      "ci95": [
+       -1.7600699316666668,
+       -1.5066829903666668
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 34.1,
+     "cost": 2.41130131245,
+     "regret": 0.0,
+     "wrong act": 0.18696346457833332,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 30.7,
+     "cost": 2.41130131245,
+     "regret": 0.0,
+     "wrong act": 0.18696346457833332,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 600,
+     "mean absolute error": 1.6666666195301142e-12,
+     "mean signed error": 1.6666666195301142e-12,
+     "median microseconds": 13.5,
+     "cost": 2.41130131245,
+     "regret": 0.0,
+     "wrong act": 0.18696346457833332,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 600,
+     "mean absolute error": 0.25051941778,
+     "mean signed error": 0.13140144595,
+     "median microseconds": 4.1,
+     "cost": 2.501270985316667,
+     "regret": 0.08996967286666667,
+     "wrong act": 0.190960431865,
+     "flip": 0.09666666666666666,
+     "first minus this": {
+      "difference": -0.08996967286666667,
+      "ci95": [
+       -0.11903728656666668,
+       -0.06294032175
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 600,
+     "mean absolute error": 0.24721595216666667,
+     "mean signed error": 0.24721595216666667,
+     "median microseconds": 3.1,
+     "cost": 2.497347792833333,
+     "regret": 0.08604648038333335,
+     "wrong act": 0.24973477928333335,
+     "flip": 0.10833333333333334,
+     "first minus this": {
+      "difference": -0.08604648038333335,
+      "ci95": [
+       -0.11303279183333333,
+       -0.061975781949999996
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  },
+  "nested conclusions": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 400,
+     "mean absolute error": 4.99999999736822e-12,
+     "mean signed error": 1.3877787807814457e-19,
+     "median microseconds": 56.5,
+     "cost": 0.8471361483,
+     "regret": 0.0,
+     "wrong act": 0.02021361483,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 400,
+     "mean absolute error": 4.99999999736822e-12,
+     "mean signed error": 1.3877787807814457e-19,
+     "median microseconds": 51.199999999999996,
+     "cost": 0.8471361483,
+     "regret": 0.0,
+     "wrong act": 0.02021361483,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 400,
+     "mean absolute error": 0.014948710012499998,
+     "mean signed error": -0.014948710007499998,
+     "median microseconds": 22.900000000000002,
+     "cost": 0.85087376595,
+     "regret": 0.003737617650000002,
+     "wrong act": 0.015837376595,
+     "flip": 0.0475,
+     "first minus this": {
+      "difference": -0.003737617650000002,
+      "ci95": [
+       -0.005960908150000006,
+       -0.001838141450000002
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 400,
+     "mean absolute error": 0.1814142040025,
+     "mean signed error": 0.0834791489025,
+     "median microseconds": 6.0,
+     "cost": 1.406966764525,
+     "regret": 0.5598306162250001,
+     "wrong act": 0.1324466764525,
+     "flip": 0.5625,
+     "first minus this": {
+      "difference": -0.5598306162250001,
+      "ci95": [
+       -0.6349699649,
+       -0.49056017142499997
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 400,
+     "mean absolute error": 0.1523400894675,
+     "mean signed error": 0.1523400894675,
+     "median microseconds": 4.300000000000001,
+     "cost": 1.5686201665,
+     "regret": 0.7214840182000001,
+     "wrong act": 0.15436201665000002,
+     "flip": 0.62,
+     "first minus this": {
+      "difference": -0.7214840182000001,
+      "ci95": [
+       -0.81545592335,
+       -0.6362976189
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 400,
+     "mean absolute error": 4.99999999736822e-12,
+     "mean signed error": 1.3877787807814457e-19,
+     "median microseconds": 56.5,
+     "cost": 1.65909914205,
+     "regret": 0.0,
+     "wrong act": 0.162159914205,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 400,
+     "mean absolute error": 4.99999999736822e-12,
+     "mean signed error": 1.3877787807814457e-19,
+     "median microseconds": 51.199999999999996,
+     "cost": 1.65909914205,
+     "regret": 0.0,
+     "wrong act": 0.162159914205,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 400,
+     "mean absolute error": 0.014948710012499998,
+     "mean signed error": -0.014948710007499998,
+     "median microseconds": 22.900000000000002,
+     "cost": 1.65909914205,
+     "regret": 0.0,
+     "wrong act": 0.162159914205,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 400,
+     "mean absolute error": 0.1814142040025,
+     "mean signed error": 0.0834791489025,
+     "median microseconds": 6.0,
+     "cost": 1.7369667645249998,
+     "regret": 0.07786762247499998,
+     "wrong act": 0.1324466764525,
+     "flip": 0.075,
+     "first minus this": {
+      "difference": -0.07786762247499998,
+      "ci95": [
+       -0.10891052162499998,
+       -0.05183065177499999
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 400,
+     "mean absolute error": 0.1523400894675,
+     "mean signed error": 0.1523400894675,
+     "median microseconds": 4.300000000000001,
+     "cost": 1.659791489025,
+     "regret": 0.0006923469749999999,
+     "wrong act": 0.16597914890249998,
+     "flip": 0.0075,
+     "first minus this": {
+      "difference": -0.0006923469749999999,
+      "ci95": [
+       -0.001787333674999998,
+       0.0
+      ],
+      "p": 0.10294852573713144
+     }
+    }
+   }
+  },
+  "mutually exclusive premises": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 300,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 38.099999999999994,
+     "cost": 0.9997183333333334,
+     "regret": 0.0,
+     "wrong act": 0.00030516666666666675,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 300,
+     "mean absolute error": 0.03738959737666667,
+     "mean signed error": -0.03738959737666667,
+     "median microseconds": 32.199999999999996,
+     "cost": 0.9997183333333334,
+     "regret": 0.0,
+     "wrong act": 0.00030516666666666675,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 300,
+     "mean absolute error": 0.06890277899333333,
+     "mean signed error": -0.05594262117333333,
+     "median microseconds": 11.8,
+     "cost": 1.0,
+     "regret": 0.000281666666666666,
+     "wrong act": 0.0,
+     "flip": 0.0033333333333333335,
+     "first minus this": {
+      "difference": -0.000281666666666666,
+      "ci95": [
+       -0.000844999999999998,
+       0.0
+      ],
+      "p": 0.7466266866566716
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 300,
+     "mean absolute error": 0.45835025,
+     "mean signed error": -0.14425811,
+     "median microseconds": 3.5999999999999996,
+     "cost": 2.083794033333333,
+     "regret": 1.0840757,
+     "wrong act": 0.15704607,
+     "flip": 0.48333333333333334,
+     "first minus this": {
+      "difference": -1.0840757,
+      "ci95": [
+       -1.2292876000000001,
+       -0.9346881
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 300,
+     "mean absolute error": 0.35701706625333335,
+     "mean signed error": 0.35701706625333335,
+     "median microseconds": 2.8,
+     "cost": 3.6907522333333334,
+     "regret": 2.6910339,
+     "wrong act": 0.3690752233333333,
+     "flip": 0.9966666666666667,
+     "first minus this": {
+      "difference": -2.6910339,
+      "ci95": [
+       -2.8420663333333334,
+       -2.554480466666667
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 300,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 38.099999999999994,
+     "cost": 3.5880998,
+     "regret": 0.0,
+     "wrong act": 0.27714331333333336,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 300,
+     "mean absolute error": 0.03738959737666667,
+     "mean signed error": -0.03738959737666667,
+     "median microseconds": 32.199999999999996,
+     "cost": 3.6471704333333332,
+     "regret": 0.05907063333333333,
+     "wrong act": 0.2330503766666667,
+     "flip": 0.1,
+     "first minus this": {
+      "difference": -0.05907063333333333,
+      "ci95": [
+       -0.0806862,
+       -0.038351566666666684
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "independent aggregation": {
+     "instances": 300,
+     "mean absolute error": 0.06890277899333333,
+     "mean signed error": -0.05594262117333333,
+     "median microseconds": 11.8,
+     "cost": 3.657937366666667,
+     "regret": 0.06983756666666666,
+     "wrong act": 0.24579373666666668,
+     "flip": 0.15,
+     "first minus this": {
+      "difference": -0.06983756666666666,
+      "ci95": [
+       -0.09178196666666665,
+       -0.048679099999999996
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 300,
+     "mean absolute error": 0.45835025,
+     "mean signed error": -0.14425811,
+     "median microseconds": 3.5999999999999996,
+     "cost": 4.137127366666667,
+     "regret": 0.5490275666666666,
+     "wrong act": 0.15704607,
+     "flip": 0.38333333333333336,
+     "first minus this": {
+      "difference": -0.5490275666666666,
+      "ci95": [
+       -0.6568395666666667,
+       -0.44663423333333335
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 300,
+     "mean absolute error": 0.35701706625333335,
+     "mean signed error": 0.35701706625333335,
+     "median microseconds": 2.8,
+     "cost": 3.6907522333333334,
+     "regret": 0.10265243333333333,
+     "wrong act": 0.3690752233333333,
+     "flip": 0.16333333333333333,
+     "first minus this": {
+      "difference": -0.10265243333333333,
+      "ci95": [
+       -0.13459586666666665,
+       -0.0721618666666667
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  },
+  "cascading dependencies": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 1000,
+     "mean absolute error": 9.999999828202987e-12,
+     "mean signed error": 1.1102230246251566e-19,
+     "median microseconds": 33.800000000000004,
+     "cost": 0.98640968148,
+     "regret": 0.0,
+     "wrong act": 0.004840968148,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 1000,
+     "mean absolute error": 9.999999828202987e-12,
+     "mean signed error": 1.1102230246251566e-19,
+     "median microseconds": 30.2,
+     "cost": 0.98640968148,
+     "regret": 0.0,
+     "wrong act": 0.004840968148,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 1000,
+     "mean absolute error": 0.027756161675999997,
+     "mean signed error": 0.027756161675999997,
+     "median microseconds": 12.2,
+     "cost": 1.00032789144,
+     "regret": 0.013918209959999999,
+     "wrong act": 0.010132789144,
+     "flip": 0.039,
+     "first minus this": {
+      "difference": -0.013918209959999999,
+      "ci95": [
+       -0.019485196179999994,
+       -0.009124969430000001
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 1000,
+     "mean absolute error": 0.328179391716,
+     "mean signed error": 0.328179391716,
+     "median microseconds": 3.5,
+     "cost": 3.28179391716,
+     "regret": 2.2953842356800003,
+     "wrong act": 0.328179391716,
+     "flip": 0.938,
+     "first minus this": {
+      "difference": -2.2953842356800003,
+      "ci95": [
+       -2.3763415071,
+       -2.21182688698
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 1000,
+     "mean absolute error": 0.17288326471600002,
+     "mean signed error": 0.17288326471600002,
+     "median microseconds": 2.9000000000000004,
+     "cost": 1.57814485182,
+     "regret": 0.59173517034,
+     "wrong act": 0.100114485182,
+     "flip": 0.361,
+     "first minus this": {
+      "difference": -0.59173517034,
+      "ci95": [
+       -0.6525639062999999,
+       -0.5318667067999999
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 1000,
+     "mean absolute error": 9.999999828202987e-12,
+     "mean signed error": 1.1102230246251566e-19,
+     "median microseconds": 33.800000000000004,
+     "cost": 3.22036655088,
+     "regret": 0.0,
+     "wrong act": 0.26953665508799995,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 1000,
+     "mean absolute error": 9.999999828202987e-12,
+     "mean signed error": 1.1102230246251566e-19,
+     "median microseconds": 30.2,
+     "cost": 3.22036655088,
+     "regret": 0.0,
+     "wrong act": 0.26953665508799995,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 1000,
+     "mean absolute error": 0.027756161675999997,
+     "mean signed error": 0.027756161675999997,
+     "median microseconds": 12.2,
+     "cost": 3.2208526739899996,
+     "regret": 0.0004861231100000003,
+     "wrong act": 0.27158526739899996,
+     "flip": 0.004,
+     "first minus this": {
+      "difference": -0.0004861231100000003,
+      "ci95": [
+       -0.0011160814299999986,
+       -4.533233000000081e-05
+      ],
+      "p": 0.04897551224387806
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 1000,
+     "mean absolute error": 0.328179391716,
+     "mean signed error": 0.328179391716,
+     "median microseconds": 3.5,
+     "cost": 3.28179391716,
+     "regret": 0.06142736628,
+     "wrong act": 0.328179391716,
+     "flip": 0.105,
+     "first minus this": {
+      "difference": -0.06142736628,
+      "ci95": [
+       -0.07480232002,
+       -0.04871177928000001
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 1000,
+     "mean absolute error": 0.17288326471600002,
+     "mean signed error": 0.17288326471600002,
+     "median microseconds": 2.9000000000000004,
+     "cost": 3.28179391716,
+     "regret": 0.06142736628,
+     "wrong act": 0.328179391716,
+     "flip": 0.105,
+     "first minus this": {
+      "difference": -0.06142736628,
+      "ci95": [
+       -0.07480232002,
+       -0.04871177928000001
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  },
+  "redundant support": {
+   "with a check": {
+    "SJR joint inference": {
+     "instances": 600,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 43.0,
+     "cost": 0.8515088445166666,
+     "regret": 0.0,
+     "wrong act": 0.015150884451666666,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 600,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 39.400000000000006,
+     "cost": 0.8515088445166666,
+     "regret": 0.0,
+     "wrong act": 0.015150884451666666,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 600,
+     "mean absolute error": 0.011136956366666666,
+     "mean signed error": 0.011136956366666666,
+     "median microseconds": 16.0,
+     "cost": 0.8641071555000001,
+     "regret": 0.012598310983333331,
+     "wrong act": 0.02124404888333333,
+     "flip": 0.04833333333333333,
+     "first minus this": {
+      "difference": -0.012598310983333331,
+      "ci95": [
+       -0.0183969431,
+       -0.007336826349999998
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 600,
+     "mean absolute error": 0.21498127845999998,
+     "mean signed error": 0.13606327069666665,
+     "median microseconds": 4.5,
+     "cost": 1.8452227457833332,
+     "regret": 0.9937139012666667,
+     "wrong act": 0.17552227457833333,
+     "flip": 0.61,
+     "first minus this": {
+      "difference": -0.9937139012666667,
+      "ci95": [
+       -1.1018095485666668,
+       -0.8915913981166667
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 600,
+     "mean absolute error": 0.22318046753,
+     "mean signed error": 0.22318046753,
+     "median microseconds": 3.5,
+     "cost": 2.2500972788833336,
+     "regret": 1.3985884343666668,
+     "wrong act": 0.22484306122166667,
+     "flip": 0.6983333333333334,
+     "first minus this": {
+      "difference": -1.3985884343666668,
+      "ci95": [
+       -1.53220870725,
+       -1.2732745106666665
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR joint inference": {
+     "instances": 600,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 43.0,
+     "cost": 2.1585225196333333,
+     "regret": 0.0,
+     "wrong act": 0.15668558529666665,
+     "flip": 0.0
+    },
+    "SJR, 4 worlds": {
+     "instances": 600,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 39.400000000000006,
+     "cost": 2.1585225196333333,
+     "regret": 0.0,
+     "wrong act": 0.15668558529666665,
+     "flip": 0.0,
+     "first minus this": {
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     }
+    },
+    "independent aggregation": {
+     "instances": 600,
+     "mean absolute error": 0.011136956366666666,
+     "mean signed error": 0.011136956366666666,
+     "median microseconds": 16.0,
+     "cost": 2.158768444666667,
+     "regret": 0.00024592503333333254,
+     "wrong act": 0.15754351113333334,
+     "flip": 0.0016666666666666668,
+     "first minus this": {
+      "difference": -0.00024592503333333254,
+      "ci95": [
+       -0.0007377750999999977,
+       0.0
+      ],
+      "p": 0.7576211894052973
+     }
+    },
+    "latest-value invalidation": {
+     "instances": 600,
+     "mean absolute error": 0.21498127845999998,
+     "mean signed error": 0.13606327069666665,
+     "median microseconds": 4.5,
+     "cost": 2.2052227457833333,
+     "regret": 0.04670022615,
+     "wrong act": 0.17552227457833333,
+     "flip": 0.07166666666666667,
+     "first minus this": {
+      "difference": -0.04670022615,
+      "ci95": [
+       -0.06586746403333332,
+       -0.03070108863333334
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 600,
+     "mean absolute error": 0.22318046753,
+     "mean signed error": 0.22318046753,
+     "median microseconds": 3.5,
+     "cost": 2.2606327069666667,
+     "regret": 0.10211018733333332,
+     "wrong act": 0.22606327069666668,
+     "flip": 0.11833333333333333,
+     "first minus this": {
+      "difference": -0.10211018733333332,
+      "ci95": [
+       -0.1340895312,
+       -0.075199966
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  },
+  "delayed evidence": {
+   "with a check": {
+    "SJR (replays late reports)": {
+     "instances": 200,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 188.0,
+     "cost": 1.0,
+     "regret": 0.0,
+     "wrong act": 0.0,
+     "flip": 0.0
+    },
+    "no retroactive revision": {
+     "instances": 200,
+     "mean absolute error": 0.27501025937999996,
+     "mean signed error": 0.27268086685,
+     "median microseconds": 173.5,
+     "cost": 1.5141061498,
+     "regret": 0.5141061498,
+     "wrong act": 0.06591061498,
+     "flip": 0.145,
+     "first minus this": {
+      "difference": -0.5141061498,
+      "ci95": [
+       -0.7051755090999999,
+       -0.3390598823
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "independent aggregation": {
+     "instances": 200,
+     "mean absolute error": 0.03988802206,
+     "mean signed error": 0.03988802206,
+     "median microseconds": 6.8,
+     "cost": 1.0029291786,
+     "regret": 0.0029291785999999973,
+     "wrong act": 0.0007929178599999998,
+     "flip": 0.005,
+     "first minus this": {
+      "difference": -0.0029291785999999973,
+      "ci95": [
+       -0.008787535799999992,
+       0.0
+      ],
+      "p": 0.7076461769115442
+     }
+    },
+    "latest report to arrive": {
+     "instances": 200,
+     "mean absolute error": 0.63578325976,
+     "mean signed error": 0.63578325976,
+     "median microseconds": 1.7999999999999998,
+     "cost": 6.3578325976,
+     "regret": 5.3578325976,
+     "wrong act": 0.63578325976,
+     "flip": 1.0,
+     "first minus this": {
+      "difference": -5.3578325976,
+      "ci95": [
+       -5.6581092187,
+       -5.0595842042
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 200,
+     "mean absolute error": 0.501145875845,
+     "mean signed error": 0.501145875845,
+     "median microseconds": 5.699999999999999,
+     "cost": 2.8701938864,
+     "regret": 1.8701938863999998,
+     "wrong act": 0.23501938864,
+     "flip": 0.48,
+     "first minus this": {
+      "difference": -1.8701938863999998,
+      "ci95": [
+       -2.18879356255,
+       -1.56386317835
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   },
+   "no check": {
+    "SJR (replays late reports)": {
+     "instances": 200,
+     "mean absolute error": 0.0,
+     "mean signed error": 0.0,
+     "median microseconds": 188.0,
+     "cost": 4.6694953126500005,
+     "regret": 0.0,
+     "wrong act": 0.116949531265,
+     "flip": 0.0
+    },
+    "no retroactive revision": {
+     "instances": 200,
+     "mean absolute error": 0.27501025937999996,
+     "mean signed error": 0.27268086685,
+     "median microseconds": 173.5,
+     "cost": 5.4896515441,
+     "regret": 0.82015623145,
+     "wrong act": 0.41646515441,
+     "flip": 0.435,
+     "first minus this": {
+      "difference": -0.82015623145,
+      "ci95": [
+       -0.99341800245,
+       -0.66092794
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "independent aggregation": {
+     "instances": 200,
+     "mean absolute error": 0.03988802206,
+     "mean signed error": 0.03988802206,
+     "median microseconds": 6.8,
+     "cost": 4.7026280401000005,
+     "regret": 0.03313272745,
+     "wrong act": 0.15276280401,
+     "flip": 0.065,
+     "first minus this": {
+      "difference": -0.03313272745,
+      "ci95": [
+       -0.05565797255000002,
+       -0.014524120900000001
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "latest report to arrive": {
+     "instances": 200,
+     "mean absolute error": 0.63578325976,
+     "mean signed error": 0.63578325976,
+     "median microseconds": 1.7999999999999998,
+     "cost": 6.3578325976,
+     "regret": 1.68833728495,
+     "wrong act": 0.63578325976,
+     "flip": 0.7,
+     "first minus this": {
+      "difference": -1.68833728495,
+      "ci95": [
+       -1.9288160374,
+       -1.45504492355
+      ],
+      "p": 0.0009995002498750624
+     }
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "instances": 200,
+     "mean absolute error": 0.501145875845,
+     "mean signed error": 0.501145875845,
+     "median microseconds": 5.699999999999999,
+     "cost": 6.23767832935,
+     "regret": 1.5681830167000002,
+     "wrong act": 0.611267832935,
+     "flip": 0.675,
+     "first minus this": {
+      "difference": -1.5681830167000002,
+      "ci95": [
+       -1.8009069449500001,
+       -1.3534465170999999
+      ],
+      "p": 0.0009995002498750624
+     }
+    }
+   }
+  }
+ },
+ "sweeps": {
+  "shared premises": {
+   "2,3,0": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.51665245196
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.51665245196
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.51665245196
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.40564208811999997,
+     "flip": 0.72,
+     "mean reference": 0.51665245196
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.48206538848999997,
+     "flip": 1.0,
+     "mean reference": 0.51665245196
+    }
+   },
+   "2,3,1": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.47364598026000004
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.47364598026000004
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.03372059619,
+     "flip": 0.01,
+     "mean reference": 0.47364598026000004
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.40065615014,
+     "flip": 0.63,
+     "mean reference": 0.47364598026000004
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.52235985416,
+     "flip": 1.0,
+     "mean reference": 0.47364598026000004
+    }
+   },
+   "2,3,2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.39007927045
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.39007927045
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.09485925121000001,
+     "flip": 0.03,
+     "mean reference": 0.39007927045
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.42066852683,
+     "flip": 0.56,
+     "mean reference": 0.39007927045
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.5979759717400001,
+     "flip": 1.0,
+     "mean reference": 0.39007927045
+    }
+   },
+   "2,3,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.28520365419
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.17891536943999997,
+     "flip": 0.03,
+     "mean reference": 0.28520365419
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.17891536943999997,
+     "flip": 0.03,
+     "mean reference": 0.28520365419
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.31191070065,
+     "flip": 0.31,
+     "mean reference": 0.28520365419
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.67367047,
+     "flip": 0.89,
+     "mean reference": 0.28520365419
+    }
+   },
+   "3,3,0": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.67644316058
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.67644316058
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.67644316058
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.3313780912,
+     "flip": 0.82,
+     "mean reference": 0.67644316058
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.32352792868999997,
+     "flip": 0.97,
+     "mean reference": 0.67644316058
+    }
+   },
+   "3,3,1": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.54914539589
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.54914539589
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0906288633,
+     "flip": 0.03,
+     "mean reference": 0.54914539589
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.37416771163,
+     "flip": 0.7,
+     "mean reference": 0.54914539589
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.45048752624000005,
+     "flip": 0.99,
+     "mean reference": 0.54914539589
+    }
+   },
+   "3,3,2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.40683585164
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.40683585164
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.20175677276,
+     "flip": 0.06,
+     "mean reference": 0.40683585164
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.38182679128,
+     "flip": 0.54,
+     "mean reference": 0.40683585164
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.58808697201,
+     "flip": 1.0,
+     "mean reference": 0.40683585164
+    }
+   },
+   "3,3,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.30003570892
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.30628578072,
+     "flip": 0.1,
+     "mean reference": 0.30003570892
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.30628578072,
+     "flip": 0.1,
+     "mean reference": 0.30003570892
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.35375415192,
+     "flip": 0.41,
+     "mean reference": 0.30003570892
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.66137642,
+     "flip": 0.9,
+     "mean reference": 0.30003570892
+    }
+   },
+   "4,3,0": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.76113403495
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.76113403495
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.76113403495
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.26529112495,
+     "flip": 0.75,
+     "mean reference": 0.76113403495
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.23886395556,
+     "flip": 0.87,
+     "mean reference": 0.76113403495
+    }
+   },
+   "4,3,1": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.60314199536
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.60314199536
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.13255900463,
+     "flip": 0.07,
+     "mean reference": 0.60314199536
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.34271085358000003,
+     "flip": 0.66,
+     "mean reference": 0.60314199536
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.39682341682,
+     "flip": 0.96,
+     "mean reference": 0.60314199536
+    }
+   },
+   "4,3,2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.43463981058
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.43463981058
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.27403960572999997,
+     "flip": 0.18,
+     "mean reference": 0.43463981058
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.38576567834000003,
+     "flip": 0.57,
+     "mean reference": 0.43463981058
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.56391412733,
+     "flip": 1.0,
+     "mean reference": 0.43463981058
+    }
+   },
+   "4,3,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.32982474724
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.40662096714999996,
+     "flip": 0.24,
+     "mean reference": 0.32982474724
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.40662096714999996,
+     "flip": 0.24,
+     "mean reference": 0.32982474724
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.40532857108000003,
+     "flip": 0.55,
+     "mean reference": 0.32982474724
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.63913807,
+     "flip": 0.9,
+     "mean reference": 0.32982474724
+    }
+   }
+  },
+  "independent alternatives": {
+   "2,2": {
+    "SJR joint inference": {
+     "mean absolute error": 9.999999717180686e-12,
+     "flip": 0.0,
+     "mean reference": 0.69019210792
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 9.999999717180686e-12,
+     "flip": 0.0,
+     "mean reference": 0.69019210792
+    },
+    "independent aggregation": {
+     "mean absolute error": 9.999999717180686e-12,
+     "flip": 0.0,
+     "mean reference": 0.69019210792
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.3093896057,
+     "flip": 0.81,
+     "mean reference": 0.69019210792
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.29706267427,
+     "flip": 0.96,
+     "mean reference": 0.69019210792
+    }
+   },
+   "2,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52503112047
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52503112047
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52503112047
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.42286089814999994,
+     "flip": 0.71,
+     "mean reference": 0.52503112047
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.47383722921,
+     "flip": 1.0,
+     "mean reference": 0.52503112047
+    }
+   },
+   "3,2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83646347283
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83646347283
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83646347283
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.19031138312999998,
+     "flip": 0.62,
+     "mean reference": 0.83646347283
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.16235805828,
+     "flip": 0.69,
+     "mean reference": 0.83646347283
+    }
+   },
+   "3,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6648297854899999
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6648297854899999
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6648297854899999
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.34013932513,
+     "flip": 0.85,
+     "mean reference": 0.6648297854899999
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.33512769022,
+     "flip": 0.99,
+     "mean reference": 0.6648297854899999
+    }
+   },
+   "5,2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95197272802
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95197272802
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95197272802
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.05470700312,
+     "flip": 0.12,
+     "mean reference": 0.95197272802
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.04801229727,
+     "flip": 0.13,
+     "mean reference": 0.95197272802
+    }
+   },
+   "5,3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83310210957
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83310210957
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.83310210957
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.18570829145,
+     "flip": 0.7,
+     "mean reference": 0.83310210957
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.16689776375,
+     "flip": 0.75,
+     "mean reference": 0.83310210957
+    }
+   }
+  },
+  "nested conclusions": {
+   "1": {
+    "SJR joint inference": {
+     "mean absolute error": 1.999999998947288e-11,
+     "flip": 0.0,
+     "mean reference": 0.7811381721499999
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 1.999999998947288e-11,
+     "flip": 0.0,
+     "mean reference": 0.7811381721499999
+    },
+    "independent aggregation": {
+     "mean absolute error": 1.999999998947288e-11,
+     "flip": 0.0,
+     "mean reference": 0.7811381721499999
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.23767473107,
+     "flip": 0.64,
+     "mean reference": 0.7811381721499999
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.1804572968,
+     "flip": 0.7,
+     "mean reference": 0.7811381721499999
+    }
+   },
+   "2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.8445030779299999
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.8445030779299999
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.014835664980000001,
+     "flip": 0.07,
+     "mean reference": 0.8445030779299999
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.17138072235,
+     "flip": 0.56,
+     "mean reference": 0.8445030779299999
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.14500000718,
+     "flip": 0.61,
+     "mean reference": 0.8445030779299999
+    }
+   },
+   "3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.85166427653
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.85166427653
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.02212711232999999,
+     "flip": 0.06,
+     "mean reference": 0.85166427653
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.16077724351,
+     "flip": 0.54,
+     "mean reference": 0.85166427653
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.14419919723000002,
+     "flip": 0.6,
+     "mean reference": 0.85166427653
+    }
+   },
+   "4": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.85877787778
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.85877787778
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.02283206272,
+     "flip": 0.06,
+     "mean reference": 0.85877787778
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.15582411908,
+     "flip": 0.51,
+     "mean reference": 0.85877787778
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.13970385666000001,
+     "flip": 0.57,
+     "mean reference": 0.85877787778
+    }
+   }
+  },
+  "mutually exclusive premises": {
+   "2": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6133420900000001
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6133420900000001
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.03698457871000001,
+     "flip": 0.0,
+     "mean reference": 0.6133420900000001
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.37174518999999995,
+     "flip": 0.64,
+     "mean reference": 0.6133420900000001
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.36195319063,
+     "flip": 1.0,
+     "mean reference": 0.6133420900000001
+    }
+   },
+   "3": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.65015192
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.65015192
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.07672459807,
+     "flip": 0.01,
+     "mean reference": 0.65015192
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.46995054,
+     "flip": 0.53,
+     "mean reference": 0.65015192
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.34137259407000003,
+     "flip": 0.99,
+     "mean reference": 0.65015192
+    }
+   },
+   "4": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.62928032
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.11216879213,
+     "flip": 0.0,
+     "mean reference": 0.62928032
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0929991602,
+     "flip": 0.0,
+     "mean reference": 0.62928032
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.53335502,
+     "flip": 0.28,
+     "mean reference": 0.62928032
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.36772541406000003,
+     "flip": 1.0,
+     "mean reference": 0.62928032
+    }
+   }
+  },
+  "cascading dependencies": {
+   "1,0.95,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.757435
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.757435
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.757435
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.242565,
+     "flip": 0.86,
+     "mean reference": 0.757435
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.039865000000000005,
+     "flip": 0.1,
+     "mean reference": 0.757435
+    }
+   },
+   "1,0.95,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.741
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.741
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.741
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.259,
+     "flip": 0.84,
+     "mean reference": 0.741
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.03900000000000001,
+     "flip": 0.06,
+     "mean reference": 0.741
+    }
+   },
+   "2,0.95,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.7089318
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.7089318
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.7089318
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.2910682,
+     "flip": 1.0,
+     "mean reference": 0.7089318
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.07658820000000001,
+     "flip": 0.23,
+     "mean reference": 0.7089318
+    }
+   },
+   "2,0.95,True": {
+    "SJR joint inference": {
+     "mean absolute error": 6.99999980202648e-11,
+     "flip": 0.0,
+     "mean reference": 0.76002148104
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 6.99999980202648e-11,
+     "flip": 0.0,
+     "mean reference": 0.76002148104
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.08214050243000001,
+     "flip": 0.19,
+     "mean reference": 0.76002148104
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.23997851896,
+     "flip": 0.86,
+     "mean reference": 0.76002148104
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.16023916895999998,
+     "flip": 0.54,
+     "mean reference": 0.76002148104
+    }
+   },
+   "4,0.95,False": {
+    "SJR joint inference": {
+     "mean absolute error": 3.000000026176508e-11,
+     "flip": 0.0,
+     "mean reference": 0.63196725422
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 3.000000026176508e-11,
+     "flip": 0.0,
+     "mean reference": 0.63196725422
+    },
+    "independent aggregation": {
+     "mean absolute error": 3.000000026176508e-11,
+     "flip": 0.0,
+     "mean reference": 0.63196725422
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.36803274578,
+     "flip": 1.0,
+     "mean reference": 0.63196725422
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.14392274578,
+     "flip": 0.17,
+     "mean reference": 0.63196725422
+    }
+   },
+   "4,0.95,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.7416565187999999
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.7416565187999999
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.07637758028999998,
+     "flip": 0.1,
+     "mean reference": 0.7416565187999999
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.2583434812,
+     "flip": 0.89,
+     "mean reference": 0.7416565187999999
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.1905806312,
+     "flip": 0.62,
+     "mean reference": 0.7416565187999999
+    }
+   },
+   "8,0.95,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52580713124
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52580713124
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.52580713124
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.47419286876,
+     "flip": 1.0,
+     "mean reference": 0.52580713124
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.26676286876,
+     "flip": 0.25,
+     "mean reference": 0.52580713124
+    }
+   },
+   "8,0.95,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6912207698999999
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.6912207698999999
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.058782205149999996,
+     "flip": 0.06,
+     "mean reference": 0.6912207698999999
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.3087792301,
+     "flip": 0.96,
+     "mean reference": 0.6912207698999999
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.2339772001,
+     "flip": 0.66,
+     "mean reference": 0.6912207698999999
+    }
+   },
+   "10,0.95,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.47995351786999996
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.47995351786999996
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.47995351786999996
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.52004648213,
+     "flip": 1.0,
+     "mean reference": 0.47995351786999996
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.32165648213,
+     "flip": 0.22,
+     "mean reference": 0.47995351786999996
+    }
+   },
+   "10,0.95,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.68021260977
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.68021260977
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.06026132886,
+     "flip": 0.04,
+     "mean reference": 0.68021260977
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.31978739022999997,
+     "flip": 0.97,
+     "mean reference": 0.68021260977
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.25624035023,
+     "flip": 0.76,
+     "mean reference": 0.68021260977
+    }
+   }
+  },
+  "redundant support": {
+   "2,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.65018218907
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.65018218907
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.65018218907
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.33229469717,
+     "flip": 0.84,
+     "mean reference": 0.65018218907
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.33822428492999995,
+     "flip": 0.98,
+     "mean reference": 0.65018218907
+    }
+   },
+   "2,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.5168994895
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.5168994895
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.5168994895
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.41227357116,
+     "flip": 0.71,
+     "mean reference": 0.5168994895
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.47761409052,
+     "flip": 1.0,
+     "mean reference": 0.5168994895
+    }
+   },
+   "4,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.88671182544
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.88671182544
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.88671182544
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.11751599496,
+     "flip": 0.56,
+     "mean reference": 0.88671182544
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.11320908078999999,
+     "flip": 0.57,
+     "mean reference": 0.88671182544
+    }
+   },
+   "4,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.77231678133
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.77231678133
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.027726452949999994,
+     "flip": 0.11,
+     "mean reference": 0.77231678133
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.23828406745,
+     "flip": 0.83,
+     "mean reference": 0.77231678133
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.22755549799,
+     "flip": 0.89,
+     "mean reference": 0.77231678133
+    }
+   },
+   "6,False": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95395941071
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95395941071
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.95395941071
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.046040589289999996,
+     "flip": 0.11,
+     "mean reference": 0.95395941071
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.04603883768,
+     "flip": 0.11,
+     "mean reference": 0.95395941071
+    }
+   },
+   "6,True": {
+    "SJR joint inference": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.86355067977
+    },
+    "SJR, 4 worlds": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.86355067977
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.03909528525,
+     "flip": 0.18,
+     "mean reference": 0.86355067977
+    },
+    "latest-value invalidation": {
+     "mean absolute error": 0.14347875073000002,
+     "flip": 0.61,
+     "mean reference": 0.86355067977
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.13644101327,
+     "flip": 0.64,
+     "mean reference": 0.86355067977
+    }
+   }
+  },
+  "delayed evidence": {
+   "three slots": {
+    "SJR (replays late reports)": {
+     "mean absolute error": 0.0,
+     "flip": 0.0,
+     "mean reference": 0.36421674024
+    },
+    "no retroactive revision": {
+     "mean absolute error": 0.27501025937999996,
+     "flip": 0.145,
+     "mean reference": 0.36421674024
+    },
+    "independent aggregation": {
+     "mean absolute error": 0.03988802206,
+     "flip": 0.005,
+     "mean reference": 0.36421674024
+    },
+    "latest report to arrive": {
+     "mean absolute error": 0.63578325976,
+     "flip": 1.0,
+     "mean reference": 0.36421674024
+    },
+    "linked Kaplan-Meier (flat links)": {
+     "mean absolute error": 0.501145875845,
+     "flip": 0.48,
+     "mean reference": 0.36421674024
+    }
+   }
+  }
+ },
+ "reference": {
+  "shared premises": {
+   "enumeration": 1200
+  },
+  "independent alternatives": {
+   "enumeration": 600
+  },
+  "nested conclusions": {
+   "enumeration": 400
+  },
+  "mutually exclusive premises": {
+   "enumeration": 300
+  },
+  "cascading dependencies": {
+   "enumeration": 1000
+  },
+  "redundant support": {
+   "enumeration": 600
+  },
+  "delayed evidence": {
+   "memory fed in the order said": 200
+  }
+ },
+ "runtime by variables": {
+  "2": {
+   "SJR microseconds": 11.5,
+   "enumeration microseconds": 8.5,
+   "instances": 200
+  },
+  "3": {
+   "SJR microseconds": 35.5,
+   "enumeration microseconds": 23.3,
+   "instances": 500
+  },
+  "4": {
+   "SJR microseconds": 32.0,
+   "enumeration microseconds": 39.199999999999996,
+   "instances": 300
+  },
+  "5": {
+   "SJR microseconds": 26.8,
+   "enumeration microseconds": 81.0,
+   "instances": 600
+  },
+  "6": {
+   "SJR microseconds": 26.599999999999998,
+   "enumeration microseconds": 154.6,
+   "instances": 500
+  },
+  "7": {
+   "SJR microseconds": 34.7,
+   "enumeration microseconds": 399.1,
+   "instances": 200
+  },
+  "8": {
+   "SJR microseconds": 28.099999999999998,
+   "enumeration microseconds": 557.6999999999999,
+   "instances": 100
+  },
+  "9": {
+   "SJR microseconds": 40.2,
+   "enumeration microseconds": 1421.6000000000001,
+   "instances": 500
+  },
+  "10": {
+   "SJR microseconds": 37.5,
+   "enumeration microseconds": 2814.7,
+   "instances": 100
+  },
+  "11": {
+   "SJR microseconds": 52.9,
+   "enumeration microseconds": 12023.7,
+   "instances": 200
+  },
+  "12": {
+   "SJR microseconds": 41.0,
+   "enumeration microseconds": 11635.400000000001,
+   "instances": 200
+  },
+  "13": {
+   "SJR microseconds": 61.8,
+   "enumeration microseconds": 38018.1,
+   "instances": 300
+  },
+  "15": {
+   "SJR microseconds": 74.7,
+   "enumeration microseconds": 104682.3,
+   "instances": 100
+  },
+  "17": {
+   "SJR microseconds": 116.39999999999999,
+   "enumeration microseconds": 778434.7000000001,
+   "instances": 100
+  },
+  "18": {
+   "SJR microseconds": 96.10000000000001,
+   "enumeration microseconds": 770169.2999999999,
+   "instances": 200
+  }
+ },
+ "fell back to the independence approximation, 4 worlds": {
+  "shared premises": 300,
+  "independent alternatives": 0,
+  "nested conclusions": 0,
+  "mutually exclusive premises": 100,
+  "cascading dependencies": 0,
+  "redundant support": 0,
+  "delayed evidence": 0
+ }
+}

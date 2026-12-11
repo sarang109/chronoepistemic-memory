@@ -1,0 +1,21 @@
+{
+ "written": "2026-12-11T20:25:20+00:00",
+ "commit": "a602a3397b35c5b5e62e3437f468df51bab19a30",
+ "uncommitted changes outside results": false,
+ "python": "3.14.7",
+ "config": {
+  "summarise": false,
+  "out": "results"
+ },
+ "context budget": {
+  "unit": "chars",
+  "limit": 16000,
+  "counted with": "characters"
+ },
+ "models": {},
+ "datasets": {},
+ "prompts": {},
+ "seeds": {
+  "instances per setting": 100
+ }
+}
