@@ -15,6 +15,10 @@ A source may also *deny* a value ("I no longer live in Seattle").  It answers
 the yes/no question "is X = v?" correctly with probability rho_s, so the
 likelihood of the denial is 1 - rho_s if X = v and rho_s otherwise.
 
+An answer to a check is a different observation (see `cem.verifier`): a "no" from
+a verifier that would otherwise have named the value says only that it has some
+other value in mind.  `likelihoods` holds all of these.
+
 This single model contains the two most common production heuristics as limits
 (Theorem 1):
   * rho -> 1            : last-write-wins (supersession)
@@ -45,6 +49,19 @@ def check_probability(p: float, what: str) -> float:
     if not 0.0 <= p <= 1.0:
         raise ValueError(f"{what} must be in [0, 1]")
     return p
+
+
+def likelihoods(rho: float, domain: int, negated: bool = False, question: str | None = None) -> tuple[float, float]:
+    """(P(report | X = v), P(report | X = u != v)) for a report about value v.
+
+    question: None for a report a source volunteers; "open" for the answer to a
+    check that could have named another value; "closed" for a yes/no check."""
+    wrong = (1.0 - rho) / (domain - 1)
+    if question == "closed":
+        return (1.0 - rho, rho) if negated else (rho, 1.0 - rho)
+    if negated:
+        return (1.0 - rho, 1.0 - wrong) if question == "open" else (1.0 - rho, rho)
+    return rho, wrong
 
 
 class SlotFilter:
@@ -98,13 +115,13 @@ class SlotFilter:
         self.r = 0.0 if self.full else (1.0 - q) * self.r + q / self.D
 
     # ----------------------------------------------------------- observation
-    def predictive(self, v, rho: float, negated: bool = False) -> float:
+    def predictive(self, v, rho: float, negated: bool = False, question: str | None = None) -> float:
         pv = self.p.get(v, self.r)
-        if negated:
-            return (1.0 - rho) * pv + rho * (1.0 - pv)
-        return rho * pv + (1.0 - rho) / (self.D - 1) * (1.0 - pv)
+        hit, miss = likelihoods(rho, self.D, negated, question)
+        return hit * pv + miss * (1.0 - pv)
 
-    def observe(self, t: float, v, rho: float, lam: float, negated: bool = False) -> float:
+    def observe(self, t: float, v, rho: float, lam: float, negated: bool = False,
+                question: str | None = None) -> float:
         """Condition on a report; returns its predictive probability (for
         marginal-likelihood fitting of lam and rho)."""
         check_probability(rho, "reliability")
@@ -116,8 +133,8 @@ class SlotFilter:
             self.p[v] = self.r
             if self.full:
                 self.r = 0.0
-        lik = self.predictive(v, rho, negated)
-        hit, miss = (1.0 - rho, rho) if negated else (rho, (1.0 - rho) / (self.D - 1))
+        lik = self.predictive(v, rho, negated, question)
+        hit, miss = likelihoods(rho, self.D, negated, question)
         for u in self.p:
             self.p[u] *= hit if u == v else miss
         self.r *= miss

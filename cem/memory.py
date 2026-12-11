@@ -279,7 +279,10 @@ class ChronoEpistemicMemory:
         if weight <= 0:
             f.advance(o.t_event, self.rate(o.relation))
             return
-        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate")
+        question = None
+        if o.source == VERIFIED_SOURCE:  # an answer to a check, not a volunteered report
+            question = "open" if isinstance(f, (SlotFilter, PhaseTypeFilter)) else "closed"
+        f.observe(o.t_event, o.value, rho, self.rate(o.relation), negated=o.modality == "negate", question=question)
 
     def _apply(self, o: Observation) -> None:
         """Fold one recorded observation into the derived state."""
@@ -353,6 +356,29 @@ class ChronoEpistemicMemory:
         memory.reliability.fixed.update(self.reliability.fixed)
         memory.replay()
         return memory
+
+    def hypothetical(self, slot: Slot) -> ChronoEpistemicMemory:
+        """A throwaway copy to which records about `slot` can be added without
+        touching this memory, so that an answer can be priced with the very
+        update that would follow it.  What observing the slot cannot change is
+        shared with this memory."""
+        if self.refit_schedule is not None:  # any record can trigger a refit, which rewrites everything
+            return copy.deepcopy(self, {id(self.journal): Journal(), id(self.rematerialiser): self.rematerialiser,
+                                        id(self.erase_listeners): []})
+        twin = copy.copy(self)
+        twin.journal, twin.rate_log, twin._snapshots, twin._recorded = Journal(), None, {}, []
+        twin.ledger, twin.graph = self.ledger.fork(slot), self.graph.fork()
+        twin.reliability, twin._said = self.reliability.fork(), dict(self._said)
+        twin.filters, twin._events = dict(self.filters), dict(self._events)
+        twin._applied = defaultdict(list, self._applied)
+        for s in (slot, *((slot[0], relation) for relation, _ in self.implications.get(slot[1], ()))):
+            if s in twin.filters:
+                twin.filters[s] = copy.deepcopy(twin.filters[s])
+            if s in twin._applied:
+                twin._applied[s] = list(twin._applied[s])
+        if slot in twin._events:
+            twin._events[slot] = list(twin._events[slot])
+        return twin
 
     def _refit_if_due(self) -> bool:
         """Bring history-learned rates up to the latest refit boundary.  The fit
@@ -482,14 +508,36 @@ class ChronoEpistemicMemory:
                 return o.t_event
         raise KeyError(f"no event {event_id!r} of {subject}.{relation}")
 
-    def _summarise(self, records: list[Observation]) -> Event:
-        """One occurrence from its records.  A correction replaces what came
-        before it; later reports about it are weighed by source reliability."""
+    def _weigh(self, records: list[Observation]) -> tuple[list[Observation], SlotFilter]:
+        """The records of one occurrence that count, and what they say its value is."""
         start = max((i for i, o in enumerate(records) if o.correction), default=0)
         used = records[start:]
         f = SlotFilter(self.D)
         for i, o in enumerate(used):
-            f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate")
+            f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate",
+                      question="closed" if o.source == VERIFIED_SOURCE else None)
+        return used, f
+
+    def event_about(self, subject: str, relation: str, value, t: float) -> tuple[str, float, float] | None:
+        """The occurrence a check of `value` is about: of those some report gave
+        that value, the one most likely to have had it.  Returns its id, its day
+        and that probability, or None if no occurrence was ever given the value."""
+        grouped: dict[str, list[Observation]] = {}
+        for o in self._events.get((subject, relation), []):
+            grouped.setdefault(o.event_id, []).append(o)
+        best = None
+        for event_id, records in grouped.items():
+            if all(o.value != value for o in records):
+                continue
+            used, f = self._weigh(records)
+            if used[-1].t_event <= t and (best is None or f.prob(value) > best[2]):
+                best = (event_id, used[-1].t_event, f.prob(value))
+        return best
+
+    def _summarise(self, records: list[Observation]) -> Event:
+        """One occurrence from its records.  A correction replaces what came
+        before it; later reports about it are weighed by source reliability."""
+        used, f = self._weigh(records)
         said = [o.value for o in reversed(used) if o.modality != "negate"]
         value = max(said, key=f.prob) if said else used[-1].value  # best supported; ties go to the latest
         p = f.prob(value)
@@ -694,11 +742,13 @@ class ChronoEpistemicMemory:
 
     def infer(self, beliefs: Sequence[object], t: float | None = None, assume: Sequence[str] = (),
               exact_required: bool = False, override: dict[str, float] | None = None,
-              max_worlds: int = 4096) -> Inference:
+              max_worlds: int = 4096, substitute: dict[str, Premise] | None = None) -> Inference:
         """Joint probability that every belief holds at time t, with shared and
         mutually exclusive support handled, and whether that number is exact.
         `assume` lists proposition ids to take as true; `override` replaces the
-        probability of some propositions (used to price a verification)."""
+        probability of some propositions.  `substitute` maps a proposition id to
+        another (subject, relation, value) that every belief citing it is to rest
+        on instead: the same conclusions drawn again from other values."""
         t = self._now if t is None else t
         props = dict(self._props)
         ids = []
@@ -710,6 +760,10 @@ class ChronoEpistemicMemory:
                 nid = prop_id(b[0], b[1], freeze(b[2]))  # a proposition no derivation has cited
                 props[nid] = (b[0], b[1], freeze(b[2]))
             ids.append(nid)
+        rename = {}
+        for old, (s, r, v) in (substitute or {}).items():
+            rename[old] = new = prop_id(s, r, freeze(v))
+            props[new] = (s, r, freeze(v))
         assumed = set(assume)
         taken = {self._exclusive_group(p, props) for p in assumed}
         given = override or {}
@@ -728,7 +782,7 @@ class ChronoEpistemicMemory:
                 return self.prop_conf_of(*props[k], t)
             return self.prop_conf(k, t)
 
-        result = self.graph.joint(ids, conf, group, max_worlds, exact_required)
+        result = self.graph.joint(ids, conf, group, max_worlds, exact_required, rename)
         if result.exact and self._overlapping_ranges(ids, props):
             result = Inference(result.probability, False, "numeric ranges treated as independent", result.worlds,
                                max_worlds, result.shared_variables, result.impossible_justifications)

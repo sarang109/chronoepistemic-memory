@@ -18,7 +18,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 
-from .slot_filter import DomainExhausted, check_probability, check_rate
+from .slot_filter import DomainExhausted, check_probability, check_rate, likelihoods
 
 Matrix = list[list[float]]
 
@@ -200,7 +200,8 @@ class PhaseTypeFilter:
             self._sync()
             self.t = t
 
-    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False) -> float:
+    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False,
+                question: str | None = None) -> float:
         check_probability(rho, "reliability")
         rho = min(max(rho, 1e-12), 1.0 - 1e-12)
         if v not in self._m and self.full:
@@ -211,7 +212,7 @@ class PhaseTypeFilter:
             if self.full:
                 self._r = [0.0] * len(self._r)
         pv = sum(self._m[v])
-        hit, miss = (1.0 - rho, rho) if negated else (rho, (1.0 - rho) / (self.D - 1))
+        hit, miss = likelihoods(rho, self.D, negated, question)
         lik = hit * pv + miss * (1.0 - pv)
         for u, m in self._m.items():
             w = hit if u == v else miss

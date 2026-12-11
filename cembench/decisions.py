@@ -12,6 +12,10 @@ Facts change according to one of several processes, most of which are not the
 constant-rate process the slot filter assumes.  Every system is judged by the
 same rule (`cem.policy`): ask when the expected loss after the answer, plus the
 cost of asking, is below the loss of deciding now.
+
+The verifier is the one `cem.verifier` describes, over the same domain size the
+systems assume.  A system prices a question by giving a copy of itself each
+answer it might get, as likely as its own belief makes that answer.
 """
 from __future__ import annotations
 
@@ -27,8 +31,9 @@ from cem.extraction import RuleExtractor
 from cem.hazard import fit_rates
 from cem.ontology import normalise_relation
 from cem.policy import Costs, Outcome, terminal, value_of_asking
+from cem.verifier import ask_closed, ask_open, closed_answers, open_answers
 
-from .planners import DEFAULT_RATE, DOMAIN, Knowledge, Planner, survival_laws
+from .planners import DEFAULT_RATE, DOMAIN, Item, Knowledge, Planner, survival_laws
 
 PROCESSES = ("memoryless", "weibull", "periodic", "bursty", "reverting", "regime shift")
 FAMILIES = ("exponential", "weibull", "kaplan-meier")
@@ -59,6 +64,7 @@ PHRASES = {  # the last phrasing of each is one a pattern extractor is unlikely 
     "purchase": ("I bought a {}.", "I just purchased a {}.", "Treated myself to a {}."),
 }
 CONCLUSION_PREMISES = ("employer", "current_project")  # a stored conclusion holds while either does
+CLOSED = ("purchase", "conclusion")  # claims a check can only answer with yes or no
 
 
 @dataclass
@@ -291,41 +297,66 @@ def correct(episode: Episode, task: dict, items: list, premises: list, user: str
     return all(truth_of(episode, item, premises, t) for item in items)
 
 
-def verifier(episode: Episode, item, premises: list, t: float, error: float, no_answer: float):
+def domain_of(relation: str) -> list[str]:
+    """Every value the verifier can have in mind: the world's, filled up to the
+    domain size the systems are told with values that are never true."""
+    values = RELATIONS[relation][2].split()
+    return values + [f"unlisted-{i}" for i in range(DOMAIN - len(values))]
+
+
+def deny_share(item: Item) -> float:
+    """A premise of a conclusion is asked as yes or no; the value to act on is not."""
+    return 1.0 if item.fixed else 0.0
+
+
+def verifier(episode: Episode, item: Item, premises: list, t: float, error: float, no_answer: float):
     """The same question gets the same answer whichever system asks it."""
     rng = random.Random(f"{episode.config.process}/{episode.config.seed}/{item.user}/{item.relation}/"
                         f"{item.value if item.fixed else ''}/{t}")
     if rng.random() < no_answer:
         return None
-    wrong = rng.random() < error
-    right = truth_of(episode, item, premises, t)
-    if item.fixed:
-        return right != wrong
-    true = episode.value_at(item.user, item.relation, t)
-    if wrong:
-        true = rng.choice([v for v in RELATIONS[item.relation][2].split() if v != true])
-    return True if true == item.value else true
+    if item.relation in CLOSED:
+        return ask_closed(truth_of(episode, item, premises, t), 1.0 - error, rng)
+    return ask_open(episode.value_at(item.user, item.relation, t), item.value, domain_of(item.relation), 1.0 - error,
+                    deny_share(item), rng)
 
 
-def choose(system: Planner, items: list, t: float, costs: Costs, asked: set, rho: float, no_answer: float):
-    """(best terminal choice, index of the item worth asking about or None)."""
-    validity = system.validity(items, {}, t)
-    now = terminal(validity, None, costs)
+def answers_to(system: Planner, item: Item, t: float) -> list[tuple[object, float]]:
+    """The answers a check can get, as likely as the system's own belief makes them."""
+    rho = system.know.verifier
+    if item.relation in CLOSED:
+        return closed_answers(item.p, rho)
+    prob, values = system.values_of(item, t)
+    return open_answers(prob, item.value, values, DOMAIN, rho, deny_share(item))
+
+
+def validity_of(system: Planner, items: list, t: float) -> float:
+    """P(the plan is right); a plan with a value missing cannot be."""
+    return system.validity(items, t) if all(item.value is not None for item in items) else 0.0
+
+
+def choose(system: Planner, task: dict, user: str, t: float, items: list, costs: Costs, asked: set, no_answer: float):
+    """Index of the item worth asking about, or None."""
+    validity = validity_of(system, items, t)
+    loss = terminal(validity, None, costs).loss
     best, best_net = None, 1e-12
+    if loss <= costs.verify:  # no answer can save more than the loss there is
+        return best
     for i, item in enumerate(items):
         if (item.relation, item.value if item.fixed else None) in asked:
             continue
-        yes = rho * item.p + (1 - rho) * (1 - item.p)
-        confirmed = system.validity(items, {i: rho * item.p / yes if yes > 0 else 0.0}, t)
-        other = rho if not item.fixed else ((1 - rho) * item.p / (1 - yes) if yes < 1 else 0.0)
-        denied = system.validity(items, {i: other}, t)
-        outcomes = [Outcome("no answer", no_answer, validity, None),
-                    Outcome("confirm", (1 - no_answer) * yes, confirmed, None),
-                    Outcome("deny" if item.fixed else "replace", (1 - no_answer) * (1 - yes), denied, None)]
-        net = value_of_asking(now.loss, outcomes, costs, costs.verify)
+        outcomes = [Outcome("no answer", no_answer, validity, None)]
+        for answer, mass in answers_to(system, item, t):
+            if mass <= 0:
+                continue
+            after = system.fork(item)
+            after.verified(item, answer, t)
+            outcomes.append(Outcome("answer", (1 - no_answer) * mass,
+                                    validity_of(after, plan(after, task, user, t), t), None))
+        net = value_of_asking(loss, outcomes, costs, costs.verify)
         if net > best_net:
             best, best_net = i, net
-    return now, best
+    return best
 
 
 def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, costs: Costs, budget: int,
@@ -361,8 +392,10 @@ def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, cost
             while True:
                 items = plan(system, task, user, t)
                 first = first or [item.value for item in items]
-                now, i = choose(system, items, t, costs, asked, system.know.verifier, no_answer)
-                if i is None or len(asked) >= budget:
+                if len(asked) >= budget:
+                    break
+                i = choose(system, task, user, t, items, costs, asked, no_answer)
+                if i is None:
                     break
                 item = items[i]
                 asked.add((item.relation, item.value if item.fixed else None))
@@ -371,6 +404,7 @@ def play(episode: Episode, stream: list[dict], system: Planner, fits: Fits, cost
                 if answer is not None:
                     system.verified(item, answer, t)
             row["seconds"] += time.perf_counter() - started
+            now = terminal(system.validity(items, t), None, costs)
             action = now.action if all(item.value is not None for item in items) else "abstain"
             right = action == "act" and correct(episode, task, items, held, user, t)
             row["decisions"] += 1

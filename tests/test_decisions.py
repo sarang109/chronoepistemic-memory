@@ -1,10 +1,13 @@
+import collections
 import math
 import os
+import random
 import tempfile
 import unittest
 
 from cem.extraction import Candidate
 from cem.policy import Costs
+from cem.verifier import UNSEEN, ask_closed, ask_open, closed_answers, open_answers
 from cembench import decisions as world
 from cembench import planners
 from experiments import decision_benchmark as bench
@@ -141,10 +144,10 @@ class TestBaselines(unittest.TestCase):
         s.report("u", "current_project", "Atlas", "user_direct", 0)
         s.conclude("access", "u", [("employer", "Acme"), ("current_project", "Atlas")], 1)
         items = s.concluded("access", "u", 5)
-        self.assertGreater(s.validity(items, {}, 5), max(i.p for i in items))   # either premise is enough
+        self.assertGreater(s.validity(items, 5), max(i.p for i in items))   # either premise is enough
         for item in items:
             s.verified(item, False, 5)
-        self.assertLess(s.validity(s.concluded("access", "u", 5), {}, 5), 0.1)
+        self.assertLess(s.validity(s.concluded("access", "u", 5), 5), 0.1)
 
     def test_a_tracked_conclusion_is_repaired_through_its_premise(self):
         s = planners.Filtering(knowledge(), "x")
@@ -153,9 +156,61 @@ class TestBaselines(unittest.TestCase):
         s.conclude("access", "u", [("employer", "Acme"), ("current_project", "Atlas")], 1)
         items = s.concluded("access", "u", 400)
         self.assertEqual(sorted(i.relation for i in items), ["current_project", "employer"])
-        before = s.validity(items, {}, 400)
+        before = s.validity(items, 400)
         s.verified(items[0], True, 400)
-        self.assertGreater(s.validity(s.concluded("access", "u", 400), {}, 400), before)
+        self.assertGreater(s.validity(s.concluded("access", "u", 400), 400), before)
+
+
+class TestOneVerifierChannel(unittest.TestCase):
+    """The simulated verifier, the lookahead and the update describe the same thing."""
+
+    def system(self):
+        s = planners.Filtering(knowledge(), "x")
+        s.report("u", "employer", "Acme", "colleague", 0)
+        s.report("u", "employer", "Globex", "colleague", 3)
+        s.report("u", "current_project", "Atlas", "user_direct", 3)
+        s.purchase("u", "bike", "colleague", 3)
+        s.conclude("access", "u", [("employer", "Globex"), ("current_project", "Atlas")], 3)
+        return s
+
+    def test_the_simulated_verifier_answers_as_often_as_the_channel_says(self):
+        domain = world.domain_of("manager")
+        self.assertEqual(len(domain), planners.DOMAIN)
+        rng, n = random.Random(1), 60000
+        for believed, share in (("Dana", 0.0), ("Dana", 1.0), ("Ines", 0.0), (None, 0.0)):
+            counts = collections.Counter(ask_open("Dana", believed, domain, 0.9, share, rng) for _ in range(n))
+            expected = dict(open_answers(lambda v: float(v == "Dana"), believed, domain, len(domain), 0.9, share))
+            for answer, mass in expected.items():
+                if answer is not UNSEEN:
+                    self.assertAlmostEqual(counts[answer] / n, mass, delta=0.006, msg=(believed, share, answer))
+        yes = sum(ask_closed(False, 0.9, rng) for _ in range(n))
+        self.assertAlmostEqual(yes / n, dict(closed_answers(0.0, 0.9))[True], delta=0.006)
+
+    def test_the_expected_belief_after_asking_is_the_belief_before(self):
+        s = self.system()
+        slot = s.slot("u", "employer", 40)
+        premise = next(i for i in s.concluded("access", "u", 40) if i.relation == "employer")
+        for item in (slot, premise, s.bought("u", "bike", 40)):
+            total = mean = 0.0
+            for answer, mass in world.answers_to(s, item, 40):
+                if mass <= 0:
+                    continue
+                after = s.fork(item)
+                after.verified(item, answer, 40)
+                total += mass
+                mean += mass * after.memory.prop_conf_of("u", item.relation, item.value, 40)
+            self.assertAlmostEqual(total, 1.0, places=9)
+            self.assertAlmostEqual(mean, item.p, places=9, msg=item)
+
+    def test_pricing_an_answer_leaves_every_system_as_it_was(self):
+        for s in (self.system(), planners.Survival(knowledge(), "exponential", links=True),
+                  planners.LatestWins(knowledge())):
+            s.report("u", "manager", "Dana", "colleague", 5)
+            before = s.slot("u", "manager", 40)
+            after = s.fork(before)
+            after.verified(before, "Ines", 40)
+            self.assertEqual(s.slot("u", "manager", 40), before, s.name)
+            self.assertEqual(after.slot("u", "manager", 40).value, "Ines", s.name)
 
 
 class TestPlay(unittest.TestCase):

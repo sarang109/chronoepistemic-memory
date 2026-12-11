@@ -54,12 +54,15 @@ class SetFilter:
             self.p = {v: self._move(p, t - self.t) for v, p in self.p.items()}
         self.t = t
 
-    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False) -> float:
+    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False,
+                question: str | None = None) -> float:
         rho = _clamp_rho(rho)
         self.advance(t)
         p = self.p.get(v, self.law.prior)
         if negated:   # answer to "is v present?", correct with probability rho
             yes, no = 1 - rho, rho
+        elif question == "closed":  # "yes" to that question
+            yes, no = rho, 1 - rho
         else:         # a claim of v; false claims of one given element are rare
             yes, no = rho, min(1.0, (1 - rho) * self.law.prior / (1 - self.law.prior))
         lik = yes * p + no * (1 - p)
@@ -151,7 +154,8 @@ class NumericFilter:
         total = sum(c[0] for c in mix)
         return [(w / total, m, v) for w, m, v in mix]
 
-    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False) -> float:
+    def observe(self, t: float, v, rho: float, lam: float = 0.0, negated: bool = False,
+                question: str | None = None) -> float:
         rho, y, law = _clamp_rho(rho), float(v), self.law
         self.advance(t)
         if negated:  # "it is not about y": down-weight components near y

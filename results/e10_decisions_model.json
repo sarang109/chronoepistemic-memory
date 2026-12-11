@@ -1360,29 +1360,29 @@
   },
   "development cost by fusion": {
    "exponential survival": {
-    "newest": 1.6969444444444444,
-    "vote": 1.6680555555555556,
-    "guarded": 1.6388888888888888
+    "newest": 1.6827777777777777,
+    "vote": 1.75,
+    "guarded": 1.628611111111111
    },
    "Weibull survival": {
-    "newest": 1.6902777777777778,
-    "vote": 1.6905555555555556,
-    "guarded": 1.6477777777777778
+    "newest": 1.6769444444444443,
+    "vote": 1.7147222222222223,
+    "guarded": 1.633888888888889
    },
    "Kaplan-Meier survival": {
-    "newest": 1.7319444444444445,
-    "vote": 1.7008333333333334,
-    "guarded": 1.6375
+    "newest": 1.7177777777777778,
+    "vote": 1.7244444444444444,
+    "guarded": 1.6197222222222223
    },
    "Kaplan-Meier + doubt flags": {
-    "newest": 1.781388888888889,
-    "vote": 1.5952777777777778,
-    "guarded": 1.5925
+    "newest": 1.7744444444444445,
+    "vote": 1.6175,
+    "guarded": 1.5638888888888889
    },
    "Kaplan-Meier + premise links": {
-    "newest": 1.7294444444444443,
-    "vote": 1.5130555555555556,
-    "guarded": 1.501111111111111
+    "newest": 1.72,
+    "vote": 1.5344444444444445,
+    "guarded": 1.4738888888888888
    }
   }
  },
@@ -1396,7 +1396,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.013659999999999999,
+    "milliseconds": 0.001877638888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1416,7 +1416,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.014937291666666666,
+    "milliseconds": 0.0037780555555555558,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1436,7 +1436,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.012911319444444444,
+    "milliseconds": 0.0014720833333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1456,7 +1456,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.020121111111111114,
+    "milliseconds": 0.006794861111111112,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1476,7 +1476,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.01979701388888889,
+    "milliseconds": 0.006379166666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1496,7 +1496,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.018738958333333333,
+    "milliseconds": 0.0067354166666666665,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -1516,7 +1516,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.024652499999999997,
+    "milliseconds": 0.010367291666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -1536,7 +1536,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.02760638888888889,
+    "milliseconds": 0.012680069444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -1556,7 +1556,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.021838749999999997,
+    "milliseconds": 0.007028958333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -1576,7 +1576,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.07350284722222222,
+    "milliseconds": 0.007495347222222223,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -1596,7 +1596,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.07348118055555557,
+    "milliseconds": 0.007859236111111112,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -1607,7 +1607,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.07945319444444444,
+    "milliseconds": 0.007654305555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -1627,7 +1627,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.012001597222222223,
+    "milliseconds": 0.0019266666666666666,
     "decisions": 14400
    }
   },
@@ -1640,7 +1640,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.011337499999999999,
+    "milliseconds": 0.0032482638888888886,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1660,7 +1660,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.014365000000000001,
+    "milliseconds": 0.005739930555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1680,7 +1680,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.013549305555555556,
+    "milliseconds": 0.0038886805555555554,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1700,7 +1700,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.017818541666666667,
+    "milliseconds": 0.008377430555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1720,7 +1720,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.020396666666666667,
+    "milliseconds": 0.009466875000000001,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1740,7 +1740,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.01778465277777778,
+    "milliseconds": 0.008449513888888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -1760,7 +1760,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.021579444444444446,
+    "milliseconds": 0.012719444444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -1780,7 +1780,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.02805180555555556,
+    "milliseconds": 0.014650555555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -1800,7 +1800,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.020840833333333333,
+    "milliseconds": 0.009916388888888888,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -1820,7 +1820,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.0753236111111111,
+    "milliseconds": 0.023129930555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -1840,7 +1840,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.08197520833333333,
+    "milliseconds": 0.024838194444444444,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -1851,7 +1851,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.08141659722222222,
+    "milliseconds": 0.024754027777777774,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -1871,7 +1871,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.01323375,
+    "milliseconds": 0.004693055555555555,
     "decisions": 14400
    }
   },
@@ -1884,7 +1884,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.6104861111111111,
-    "milliseconds": 0.011551388888888887,
+    "milliseconds": 0.002953958333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1948611111111111,
@@ -1904,7 +1904,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5920833333333333,
-    "milliseconds": 0.01560326388888889,
+    "milliseconds": 0.005062777777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17645833333333333,
@@ -1924,7 +1924,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.5954861111111112,
-    "milliseconds": 0.01233125,
+    "milliseconds": 0.0035909027777777775,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1798611111111111,
@@ -1944,7 +1944,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4904861111111111,
-    "milliseconds": 0.01834923611111111,
+    "milliseconds": 0.00887388888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07486111111111111,
@@ -1964,7 +1964,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4907638888888889,
-    "milliseconds": 0.019272152777777777,
+    "milliseconds": 0.00917111111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0751388888888889,
@@ -1984,7 +1984,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4930555555555556,
-    "milliseconds": 0.017518194444444444,
+    "milliseconds": 0.008503541666666668,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.07743055555555554,
@@ -2004,7 +2004,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.48541666666666666,
-    "milliseconds": 0.02325451388888889,
+    "milliseconds": 0.012336041666666665,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06979166666666667,
@@ -2024,7 +2024,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.43256944444444445,
-    "milliseconds": 0.027693472222222223,
+    "milliseconds": 0.015334930555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.016944444444444446,
@@ -2044,7 +2044,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4761111111111111,
-    "milliseconds": 0.02352013888888889,
+    "milliseconds": 0.01011888888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.060486111111111115,
@@ -2064,7 +2064,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4181944444444444,
-    "milliseconds": 0.08037097222222223,
+    "milliseconds": 0.024283680555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0025694444444444445,
@@ -2084,7 +2084,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.415625,
-    "milliseconds": 0.08155541666666667,
+    "milliseconds": 0.028816319444444446,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2095,7 +2095,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.409375,
-    "milliseconds": 0.07362736111111111,
+    "milliseconds": 0.022527083333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.00625,
@@ -2115,7 +2115,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.08097222222222222,
-    "milliseconds": 0.012655,
+    "milliseconds": 0.002974652777777778,
     "decisions": 14400
    }
   },
@@ -2128,7 +2128,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5262152777777778,
-    "milliseconds": 0.015706458333333333,
+    "milliseconds": 0.0010091666666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4871527777777778,
@@ -2148,7 +2148,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.4802083333333333,
-    "milliseconds": 0.01352777777777778,
+    "milliseconds": 0.0029335416666666668,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.44114583333333335,
@@ -2168,7 +2168,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.4887152777777777,
-    "milliseconds": 0.012630069444444446,
+    "milliseconds": 0.0016309027777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4496527777777778,
@@ -2188,7 +2188,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2262152777777777,
-    "milliseconds": 0.017538680555555554,
+    "milliseconds": 0.005538472222222222,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18715277777777778,
@@ -2208,7 +2208,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2269097222222223,
-    "milliseconds": 0.017368263888888888,
+    "milliseconds": 0.006153055555555556,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.18784722222222222,
@@ -2228,7 +2228,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2326388888888888,
-    "milliseconds": 0.01948229166666667,
+    "milliseconds": 0.006506180555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.1935763888888889,
@@ -2248,7 +2248,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.2135416666666667,
-    "milliseconds": 0.02248138888888889,
+    "milliseconds": 0.01075465277777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.17447916666666666,
@@ -2268,7 +2268,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.081423611111111,
-    "milliseconds": 0.027111111111111114,
+    "milliseconds": 0.012519166666666665,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.042361111111111106,
@@ -2288,7 +2288,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.1902777777777778,
-    "milliseconds": 0.020087083333333335,
+    "milliseconds": 0.00706048611111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.15121527777777777,
@@ -2308,7 +2308,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0454861111111111,
-    "milliseconds": 0.07877645833333334,
+    "milliseconds": 0.007407916666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.006423611111111103,
@@ -2328,7 +2328,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0390625,
-    "milliseconds": 0.07948736111111111,
+    "milliseconds": 0.007319722222222222,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -2339,7 +2339,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.0234375,
-    "milliseconds": 0.07548784722222221,
+    "milliseconds": 0.007832152777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.015625,
@@ -2359,7 +2359,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.012247708333333333,
+    "milliseconds": 0.0011314583333333333,
     "decisions": 14400
    }
   },
@@ -2372,13 +2372,13 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5261111111111112,
-    "milliseconds": 0.013037083333333335,
+    "milliseconds": 0.0029297222222222224,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.6446875,
+     "difference": -0.6471180555555556,
      "ci95": [
-      -0.6769097222222222,
-      -0.6124305555555555
+      -0.6798263888888889,
+      -0.6150347222222223
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -2392,13 +2392,13 @@
     "unnecessary": 0.050902777777777776,
     "repaired": 0.04236111111111111,
     "cost": 1.4112847222222222,
-    "milliseconds": 0.015550277777777777,
+    "milliseconds": 0.0733,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.5298611111111111,
+     "difference": -0.5322916666666667,
      "ci95": [
-      -0.5590972222222222,
-      -0.5013541666666667
+      -0.5621527777777777,
+      -0.5033680555555555
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -2410,186 +2410,186 @@
     "abstained": 0.06986111111111111,
     "questions": 0.35291666666666666,
     "unnecessary": 0.22416666666666665,
-    "repaired": 0.09618055555555556,
+    "repaired": 0.09604166666666666,
     "cost": 1.3216666666666668,
-    "milliseconds": 0.019910208333333332,
+    "milliseconds": 0.050421319444444446,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.44024305555555554,
+     "difference": -0.4426736111111111,
      "ci95": [
-      -0.46684027777777776,
-      -0.4139583333333333
+      -0.4698611111111111,
+      -0.4156944444444444
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.109375,
-    "completed": 0.7890277777777778,
-    "abstained": 0.10159722222222223,
-    "questions": 0.2795138888888889,
-    "unnecessary": 0.17833333333333334,
-    "repaired": 0.08548611111111111,
-    "cost": 1.0803819444444445,
-    "milliseconds": 0.028499861111111108,
+    "incorrect": 0.10958333333333334,
+    "completed": 0.7909722222222222,
+    "abstained": 0.09944444444444445,
+    "questions": 0.28256944444444443,
+    "unnecessary": 0.17979166666666666,
+    "repaired": 0.08576388888888889,
+    "cost": 1.0790972222222222,
+    "milliseconds": 0.06952104166666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.19895833333333332,
+     "difference": -0.20010416666666667,
      "ci95": [
-      -0.21836805555555555,
-      -0.17944444444444443
+      -0.21888888888888888,
+      -0.18121527777777777
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.10895833333333334,
-    "completed": 0.7976388888888889,
-    "abstained": 0.09340277777777778,
-    "questions": 0.2997222222222222,
-    "unnecessary": 0.19277777777777777,
-    "repaired": 0.09152777777777778,
-    "cost": 1.0780208333333334,
-    "milliseconds": 0.027944375,
+    "incorrect": 0.10888888888888888,
+    "completed": 0.7999305555555556,
+    "abstained": 0.09118055555555556,
+    "questions": 0.3065277777777778,
+    "unnecessary": 0.19756944444444444,
+    "repaired": 0.0925,
+    "cost": 1.0789236111111111,
+    "milliseconds": 0.07778930555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1965972222222222,
+     "difference": -0.19993055555555553,
      "ci95": [
-      -0.21506944444444445,
-      -0.17802083333333332
+      -0.2182638888888889,
+      -0.1814236111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.12611111111111112,
-    "completed": 0.7863194444444445,
-    "abstained": 0.08756944444444445,
-    "questions": 0.25145833333333334,
-    "unnecessary": 0.15854166666666666,
-    "repaired": 0.07708333333333334,
-    "cost": 1.1009375,
-    "milliseconds": 0.027369097222222222,
+    "incorrect": 0.12979166666666667,
+    "completed": 0.7839583333333333,
+    "abstained": 0.08625,
+    "questions": 0.23555555555555555,
+    "unnecessary": 0.14590277777777777,
+    "repaired": 0.07256944444444445,
+    "cost": 1.100138888888889,
+    "milliseconds": 0.08199680555555557,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.21951388888888887,
+     "difference": -0.22114583333333335,
      "ci95": [
-      -0.240625,
-      -0.19854166666666667
+      -0.2423263888888889,
+      -0.19972222222222225
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.11527777777777778,
-    "completed": 0.7947916666666667,
-    "abstained": 0.08993055555555556,
-    "questions": 0.26055555555555554,
-    "unnecessary": 0.16055555555555556,
-    "repaired": 0.08451388888888889,
-    "cost": 1.0617708333333333,
-    "milliseconds": 0.031280972222222224,
+    "incorrect": 0.11826388888888889,
+    "completed": 0.791875,
+    "abstained": 0.08986111111111111,
+    "questions": 0.2420138888888889,
+    "unnecessary": 0.14458333333333334,
+    "repaired": 0.08083333333333333,
+    "cost": 1.057986111111111,
+    "milliseconds": 0.08738673611111113,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.18034722222222221,
+     "difference": -0.17899305555555553,
      "ci95": [
-      -0.20187499999999997,
-      -0.15965277777777775
+      -0.19965277777777776,
+      -0.1592708333333333
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.10041666666666667,
-    "completed": 0.8140972222222222,
-    "abstained": 0.08548611111111111,
-    "questions": 0.23347222222222222,
-    "unnecessary": 0.14506944444444445,
-    "repaired": 0.08451388888888889,
-    "cost": 0.9492708333333333,
-    "milliseconds": 0.032734791666666666,
+    "incorrect": 0.103125,
+    "completed": 0.8094444444444444,
+    "abstained": 0.08743055555555555,
+    "questions": 0.21263888888888888,
+    "unnecessary": 0.12805555555555556,
+    "repaired": 0.08083333333333333,
+    "cost": 0.9468402777777778,
+    "milliseconds": 0.10173791666666665,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.06784722222222221,
      "ci95": [
-      -0.0860763888888889,
-      -0.050138888888888886
+      -0.08604166666666666,
+      -0.0504861111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.09576388888888888,
-    "completed": 0.8031944444444444,
-    "abstained": 0.10104166666666667,
-    "questions": 0.28680555555555554,
-    "unnecessary": 0.18125,
-    "repaired": 0.08951388888888889,
-    "cost": 1.0182291666666667,
-    "milliseconds": 0.03336402777777778,
+    "incorrect": 0.09888888888888889,
+    "completed": 0.801875,
+    "abstained": 0.09923611111111111,
+    "questions": 0.276875,
+    "unnecessary": 0.17277777777777778,
+    "repaired": 0.08659722222222223,
+    "cost": 1.0194097222222223,
+    "milliseconds": 0.1923201388888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.13680555555555554,
+     "difference": -0.1404166666666667,
      "ci95": [
-      -0.14881944444444445,
-      -0.125
+      -0.15253472222222222,
+      -0.1284722222222222
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.11034722222222222,
-    "completed": 0.8032638888888889,
-    "abstained": 0.08638888888888889,
-    "questions": 0.14375,
-    "unnecessary": 0.07555555555555556,
-    "repaired": 0.06409722222222222,
-    "cost": 0.9114583333333334,
-    "milliseconds": 0.08667187500000001,
+    "incorrect": 0.11201388888888889,
+    "completed": 0.8026388888888889,
+    "abstained": 0.08534722222222223,
+    "questions": 0.1388888888888889,
+    "unnecessary": 0.07194444444444445,
+    "repaired": 0.06291666666666666,
+    "cost": 0.9123263888888888,
+    "milliseconds": 0.1841070138888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.030034722222222216,
+     "difference": -0.03333333333333333,
      "ci95": [
-      -0.04659722222222222,
-      -0.014062499999999983
+      -0.04975694444444445,
+      -0.01739583333333333
      ],
-     "p": 0.00039996000399960006,
+     "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.07048611111111111,
-    "completed": 0.8243055555555555,
-    "abstained": 0.10520833333333333,
-    "questions": 0.2659722222222222,
-    "unnecessary": 0.1684027777777778,
-    "repaired": 0.093125,
-    "cost": 0.8814236111111111,
-    "milliseconds": 0.09276027777777777,
+    "incorrect": 0.07305555555555555,
+    "completed": 0.8197916666666667,
+    "abstained": 0.10715277777777778,
+    "questions": 0.24583333333333332,
+    "unnecessary": 0.1517361111111111,
+    "repaired": 0.08923611111111111,
+    "cost": 0.8789930555555555,
+    "milliseconds": 0.2812179166666667,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.08027777777777778,
-    "completed": 0.824375,
-    "abstained": 0.09534722222222222,
-    "questions": 0.21840277777777778,
-    "unnecessary": 0.1275,
-    "repaired": 0.08583333333333333,
-    "cost": 0.8581597222222223,
-    "milliseconds": 0.08775034722222222,
+    "incorrect": 0.08319444444444445,
+    "completed": 0.8211805555555556,
+    "abstained": 0.095625,
+    "questions": 0.20118055555555556,
+    "unnecessary": 0.11409722222222222,
+    "repaired": 0.08180555555555556,
+    "cost": 0.8562152777777777,
+    "milliseconds": 0.26099493055555556,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.023263888888888893,
+     "difference": 0.022777777777777782,
      "ci95": [
-      0.011249999999999993,
-      0.03541666666666667
+      0.011319444444444444,
+      0.03409722222222224
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -2603,7 +2603,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.01220263888888889,
+    "milliseconds": 0.003970486111111111,
     "decisions": 14400
    }
   },
@@ -2616,13 +2616,13 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 1.5261111111111112,
-    "milliseconds": 0.013509513888888887,
+    "milliseconds": 0.002975763888888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.6479861111111112,
+     "difference": -0.6487499999999999,
      "ci95": [
-      -0.6807291666666667,
-      -0.6154861111111111
+      -0.6816319444444444,
+      -0.6163194444444444
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -2636,13 +2636,13 @@
     "unnecessary": 0.050902777777777776,
     "repaired": 0.04236111111111111,
     "cost": 1.4112847222222222,
-    "milliseconds": 0.017190416666666666,
+    "milliseconds": 0.07190520833333335,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.5331597222222223,
+     "difference": -0.5339236111111112,
      "ci95": [
-      -0.5624652777777778,
-      -0.5042708333333333
+      -0.5641666666666667,
+      -0.5046527777777778
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -2654,188 +2654,188 @@
     "abstained": 0.06986111111111111,
     "questions": 0.38881944444444444,
     "unnecessary": 0.25125,
-    "repaired": 0.10493055555555555,
+    "repaired": 0.10479166666666667,
     "cost": 1.3172916666666667,
-    "milliseconds": 0.020788958333333333,
+    "milliseconds": 0.04829312499999999,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.4391666666666667,
+     "difference": -0.43993055555555555,
      "ci95": [
-      -0.4659375,
-      -0.4124305555555556
+      -0.4673611111111111,
+      -0.4123611111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.10861111111111112,
-    "completed": 0.7898611111111111,
-    "abstained": 0.10152777777777777,
-    "questions": 0.28381944444444446,
-    "unnecessary": 0.18194444444444444,
-    "repaired": 0.08618055555555555,
-    "cost": 1.0806944444444444,
-    "milliseconds": 0.027410902777777777,
+    "incorrect": 0.10881944444444444,
+    "completed": 0.7918055555555555,
+    "abstained": 0.099375,
+    "questions": 0.28729166666666667,
+    "unnecessary": 0.18375,
+    "repaired": 0.08645833333333333,
+    "cost": 1.0798263888888888,
+    "milliseconds": 0.0718367361111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.20256944444444444,
+     "difference": -0.20246527777777776,
      "ci95": [
-      -0.2217013888888889,
-      -0.18319444444444447
+      -0.2212847222222222,
+      -0.18374999999999997
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.10569444444444444,
-    "completed": 0.8009722222222222,
-    "abstained": 0.09333333333333334,
-    "questions": 0.3095833333333333,
-    "unnecessary": 0.1996527777777778,
-    "repaired": 0.09451388888888888,
-    "cost": 1.071388888888889,
-    "milliseconds": 0.028410833333333333,
+    "incorrect": 0.1057638888888889,
+    "completed": 0.803125,
+    "abstained": 0.09111111111111111,
+    "questions": 0.3169444444444444,
+    "unnecessary": 0.2051388888888889,
+    "repaired": 0.09534722222222222,
+    "cost": 1.0735416666666666,
+    "milliseconds": 0.07783895833333333,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.19326388888888887,
+     "difference": -0.19618055555555555,
      "ci95": [
-      -0.2123263888888889,
-      -0.17427083333333335
+      -0.21493055555555554,
+      -0.1774652777777778
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.12458333333333334,
-    "completed": 0.7878472222222223,
-    "abstained": 0.08756944444444445,
-    "questions": 0.25604166666666667,
-    "unnecessary": 0.1620138888888889,
-    "repaired": 0.07819444444444444,
-    "cost": 1.0978819444444445,
-    "milliseconds": 0.026341319444444445,
+    "incorrect": 0.12909722222222222,
+    "completed": 0.7846527777777778,
+    "abstained": 0.08625,
+    "questions": 0.23729166666666668,
+    "unnecessary": 0.14715277777777777,
+    "repaired": 0.07305555555555555,
+    "cost": 1.0984027777777778,
+    "milliseconds": 0.08443125,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.21975694444444444,
+     "difference": -0.22104166666666666,
      "ci95": [
-      -0.24052083333333335,
-      -0.19930555555555557
+      -0.2423958333333333,
+      -0.19968750000000002
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.11284722222222222,
-    "completed": 0.7975,
-    "abstained": 0.08965277777777778,
-    "questions": 0.2702777777777778,
-    "unnecessary": 0.16791666666666666,
-    "repaired": 0.08666666666666667,
-    "cost": 1.0586458333333333,
-    "milliseconds": 0.03311027777777778,
+    "incorrect": 0.11673611111111111,
+    "completed": 0.7934027777777778,
+    "abstained": 0.08986111111111111,
+    "questions": 0.24770833333333334,
+    "unnecessary": 0.14895833333333333,
+    "repaired": 0.08201388888888889,
+    "cost": 1.0560416666666668,
+    "milliseconds": 0.09792270833333333,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.18052083333333335,
+     "difference": -0.17868055555555556,
      "ci95": [
-      -0.20149305555555555,
-      -0.1603125
+      -0.19874999999999998,
+      -0.1595486111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.09805555555555556,
-    "completed": 0.8168055555555556,
-    "abstained": 0.08513888888888889,
-    "questions": 0.24319444444444444,
-    "unnecessary": 0.15243055555555557,
-    "repaired": 0.08666666666666667,
-    "cost": 0.9463194444444445,
-    "milliseconds": 0.03692256944444444,
+    "incorrect": 0.10166666666666667,
+    "completed": 0.8109722222222222,
+    "abstained": 0.08736111111111111,
+    "questions": 0.2182638888888889,
+    "unnecessary": 0.13243055555555555,
+    "repaired": 0.08201388888888889,
+    "cost": 0.945,
+    "milliseconds": 0.10248236111111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.06819444444444446,
+     "difference": -0.06763888888888889,
      "ci95": [
-      -0.08583333333333336,
-      -0.05111111111111113
+      -0.08534722222222223,
+      -0.051006944444444445
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.09361111111111112,
-    "completed": 0.805625,
-    "abstained": 0.10076388888888889,
-    "questions": 0.2961111111111111,
-    "unnecessary": 0.18805555555555556,
-    "repaired": 0.09208333333333334,
-    "cost": 1.0160763888888888,
-    "milliseconds": 0.03320097222222222,
+    "incorrect": 0.09729166666666667,
+    "completed": 0.80375,
+    "abstained": 0.09895833333333333,
+    "questions": 0.28423611111111113,
+    "unnecessary": 0.17819444444444443,
+    "repaired": 0.08861111111111111,
+    "cost": 1.0180902777777778,
+    "milliseconds": 0.2031957638888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1379513888888889,
+     "difference": -0.14072916666666666,
      "ci95": [
-      -0.14968750000000003,
-      -0.12628472222222223
+      -0.15298611111111113,
+      -0.12857638888888887
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.10986111111111112,
-    "completed": 0.8053472222222222,
-    "abstained": 0.08479166666666667,
-    "questions": 0.14798611111111112,
-    "unnecessary": 0.07888888888888888,
-    "repaired": 0.06493055555555556,
-    "cost": 0.9092708333333334,
-    "milliseconds": 0.08173083333333334,
+    "incorrect": 0.11152777777777778,
+    "completed": 0.8034722222222223,
+    "abstained": 0.085,
+    "questions": 0.14083333333333334,
+    "unnecessary": 0.07319444444444445,
+    "repaired": 0.0636111111111111,
+    "cost": 0.9109722222222222,
+    "milliseconds": 0.18990930555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.031145833333333338,
+     "difference": -0.03361111111111112,
      "ci95": [
-      -0.04840277777777779,
-      -0.014513888888888897
+      -0.05034722222222223,
+      -0.01739583333333334
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.06861111111111111,
-    "completed": 0.8281944444444445,
-    "abstained": 0.10319444444444445,
-    "questions": 0.27708333333333335,
-    "unnecessary": 0.17708333333333334,
-    "repaired": 0.09569444444444444,
-    "cost": 0.878125,
-    "milliseconds": 0.08873548611111111,
+    "incorrect": 0.07201388888888889,
+    "completed": 0.8213194444444445,
+    "abstained": 0.10666666666666667,
+    "questions": 0.250625,
+    "unnecessary": 0.15527777777777776,
+    "repaired": 0.09055555555555556,
+    "cost": 0.8773611111111111,
+    "milliseconds": 0.300470625,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.07902777777777778,
-    "completed": 0.8279166666666666,
-    "abstained": 0.09305555555555556,
-    "questions": 0.2254861111111111,
-    "unnecessary": 0.1326388888888889,
-    "repaired": 0.08777777777777777,
-    "cost": 0.8532638888888889,
-    "milliseconds": 0.08963437499999999,
+    "incorrect": 0.0825,
+    "completed": 0.8220833333333334,
+    "abstained": 0.09541666666666666,
+    "questions": 0.20465277777777777,
+    "unnecessary": 0.11659722222222223,
+    "repaired": 0.08277777777777778,
+    "cost": 0.8556944444444444,
+    "milliseconds": 0.25800194444444446,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.024861111111111105,
+     "difference": 0.021666666666666667,
      "ci95": [
-      0.012395833333333321,
-      0.03743055555555554
+      0.009999999999999998,
+      0.03333333333333333
      ],
-     "p": 0.00019998000199980003,
+     "p": 0.00039996000399960006,
      "p_holm": 0.032996700329967
     }
    },
@@ -2847,7 +2847,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.20243055555555556,
-    "milliseconds": 0.013730277777777779,
+    "milliseconds": 0.004169444444444445,
     "decisions": 14400
    }
   },
@@ -2860,7 +2860,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0524305555555555,
-    "milliseconds": 0.01313222222222222,
+    "milliseconds": 0.0009895138888888887,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.9743055555555556,
@@ -2880,7 +2880,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.9604166666666667,
-    "milliseconds": 0.013194791666666667,
+    "milliseconds": 0.0030366666666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8822916666666667,
@@ -2900,7 +2900,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.9774305555555554,
-    "milliseconds": 0.014225277777777778,
+    "milliseconds": 0.0018625694444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.8993055555555556,
@@ -2920,7 +2920,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4524305555555554,
-    "milliseconds": 0.021152986111111112,
+    "milliseconds": 0.006655138888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.37430555555555556,
@@ -2940,7 +2940,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4538194444444446,
-    "milliseconds": 0.01970513888888889,
+    "milliseconds": 0.0062967361111111115,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.37569444444444444,
@@ -2960,7 +2960,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4652777777777777,
-    "milliseconds": 0.02039527777777778,
+    "milliseconds": 0.00811388888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.3871527777777778,
@@ -2980,7 +2980,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.4270833333333335,
-    "milliseconds": 0.021610347222222225,
+    "milliseconds": 0.010127291666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.3489583333333333,
@@ -3000,7 +3000,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.162847222222222,
-    "milliseconds": 0.026747152777777776,
+    "milliseconds": 0.012985902777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.08472222222222221,
@@ -3020,7 +3020,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.3805555555555555,
-    "milliseconds": 0.021123402777777776,
+    "milliseconds": 0.006623888888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.30243055555555554,
@@ -3040,7 +3040,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0909722222222222,
-    "milliseconds": 0.07932680555555556,
+    "milliseconds": 0.007378263888888889,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.012847222222222206,
@@ -3060,7 +3060,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.078125,
-    "milliseconds": 0.07651868055555555,
+    "milliseconds": 0.007297222222222222,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3071,7 +3071,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.046875,
-    "milliseconds": 0.07913791666666667,
+    "milliseconds": 0.0072588194444444445,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.03125,
@@ -3091,7 +3091,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.012453402777777777,
+    "milliseconds": 0.001329861111111111,
     "decisions": 14400
    }
   },
@@ -3104,33 +3104,33 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0521527777777777,
-    "milliseconds": 0.014639166666666667,
+    "milliseconds": 0.0037839583333333336,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.593888888888889,
+     "difference": -1.6056944444444445,
      "ci95": [
-      -1.6659722222222222,
-      -1.52375
+      -1.6766666666666667,
+      -1.5365972222222224
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "latest-wins + doubt flags": {
-    "incorrect": 0.1475,
-    "completed": 0.8252083333333333,
-    "abstained": 0.027291666666666665,
-    "questions": 0.7270833333333333,
-    "unnecessary": 0.5589583333333333,
-    "repaired": 0.15840277777777778,
-    "cost": 2.3385416666666665,
-    "milliseconds": 0.03174590277777778,
+    "incorrect": 0.14131944444444444,
+    "completed": 0.8315277777777778,
+    "abstained": 0.02715277777777778,
+    "questions": 0.7040277777777778,
+    "unnecessary": 0.5305555555555556,
+    "repaired": 0.16270833333333334,
+    "cost": 2.252986111111111,
+    "milliseconds": 0.08895604166666665,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.8802777777777778,
+     "difference": -0.8065277777777777,
      "ci95": [
-      -0.9295833333333333,
-      -0.831875
+      -0.8555555555555556,
+      -0.7587499999999999
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -3138,193 +3138,193 @@
    },
    "tuned expiry": {
     "incorrect": 0.0804861111111111,
-    "completed": 0.83,
-    "abstained": 0.08951388888888889,
-    "questions": 0.8414583333333333,
-    "unnecessary": 0.6306944444444444,
-    "repaired": 0.16916666666666666,
-    "cost": 2.093888888888889,
-    "milliseconds": 0.02790597222222222,
+    "completed": 0.8301388888888889,
+    "abstained": 0.089375,
+    "questions": 0.8305555555555556,
+    "unnecessary": 0.6197916666666666,
+    "repaired": 0.16909722222222223,
+    "cost": 2.082291666666667,
+    "milliseconds": 0.06934159722222222,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.635625,
+     "difference": -0.6358333333333334,
      "ci95": [
-      -0.67375,
-      -0.5972222222222222
+      -0.673611111111111,
+      -0.5984027777777778
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.06340277777777778,
-    "completed": 0.8492361111111111,
-    "abstained": 0.08736111111111111,
-    "questions": 0.6069444444444444,
-    "unnecessary": 0.4290277777777778,
-    "repaired": 0.12541666666666668,
-    "cost": 1.6777777777777778,
-    "milliseconds": 0.03316458333333333,
+    "incorrect": 0.06451388888888888,
+    "completed": 0.8493055555555555,
+    "abstained": 0.08618055555555555,
+    "questions": 0.5872916666666667,
+    "unnecessary": 0.41006944444444443,
+    "repaired": 0.12486111111111112,
+    "cost": 1.6633333333333333,
+    "milliseconds": 0.10017319444444443,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.2195138888888889,
+     "difference": -0.21687499999999998,
      "ci95": [
-      -0.2477777777777778,
-      -0.19159722222222222
+      -0.24708333333333332,
+      -0.1877083333333333
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.06131944444444445,
-    "completed": 0.8510416666666667,
-    "abstained": 0.08763888888888889,
-    "questions": 0.618125,
-    "unnecessary": 0.4386805555555556,
-    "repaired": 0.12756944444444446,
-    "cost": 1.669513888888889,
-    "milliseconds": 0.037516944444444436,
+    "incorrect": 0.06243055555555556,
+    "completed": 0.8509722222222222,
+    "abstained": 0.08659722222222223,
+    "questions": 0.5999305555555555,
+    "unnecessary": 0.42131944444444447,
+    "repaired": 0.126875,
+    "cost": 1.6572222222222222,
+    "milliseconds": 0.09710493055555557,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.21125000000000002,
+     "difference": -0.2107638888888889,
      "ci95": [
-      -0.24006944444444447,
-      -0.1829166666666667
+      -0.24076388888888892,
+      -0.18111111111111114
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.06472222222222222,
-    "completed": 0.8493055555555555,
-    "abstained": 0.08597222222222223,
-    "questions": 0.634375,
-    "unnecessary": 0.45493055555555556,
-    "repaired": 0.1275,
-    "cost": 1.7114583333333333,
-    "milliseconds": 0.03880409722222222,
+    "incorrect": 0.06625,
+    "completed": 0.8486805555555555,
+    "abstained": 0.08506944444444445,
+    "questions": 0.6124305555555556,
+    "unnecessary": 0.43409722222222225,
+    "repaired": 0.12625,
+    "cost": 1.7002777777777778,
+    "milliseconds": 0.09929076388888887,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.25319444444444444,
+     "difference": -0.25381944444444443,
      "ci95": [
-      -0.28652777777777777,
-      -0.21958333333333335
+      -0.28729166666666667,
+      -0.22006944444444446
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.059375,
-    "completed": 0.8495833333333334,
-    "abstained": 0.09104166666666667,
-    "questions": 0.6193055555555556,
-    "unnecessary": 0.44090277777777775,
-    "repaired": 0.12631944444444446,
-    "cost": 1.668263888888889,
-    "milliseconds": 0.03990902777777778,
+    "incorrect": 0.059444444444444446,
+    "completed": 0.8499305555555555,
+    "abstained": 0.090625,
+    "questions": 0.5923611111111111,
+    "unnecessary": 0.415,
+    "repaired": 0.12527777777777777,
+    "cost": 1.6399305555555554,
+    "milliseconds": 0.12809930555555554,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.21,
+     "difference": -0.19347222222222224,
      "ci95": [
-      -0.24006944444444445,
-      -0.17972222222222223
+      -0.22416666666666668,
+      -0.16291666666666668
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.056875,
-    "completed": 0.850625,
-    "abstained": 0.0925,
-    "questions": 0.5307638888888889,
-    "unnecessary": 0.38784722222222223,
-    "repaired": 0.12631944444444446,
-    "cost": 1.5620138888888888,
-    "milliseconds": 0.043252986111111114,
+    "incorrect": 0.056805555555555554,
+    "completed": 0.8509722222222222,
+    "abstained": 0.09222222222222222,
+    "questions": 0.5035416666666667,
+    "unnecessary": 0.361875,
+    "repaired": 0.12527777777777777,
+    "cost": 1.5327083333333333,
+    "milliseconds": 0.13522166666666666,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.10375000000000001,
+     "difference": -0.08625,
      "ci95": [
-      -0.13187500000000002,
-      -0.07555555555555557
+      -0.11493055555555554,
+      -0.05791666666666666
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.05298611111111111,
-    "completed": 0.8516666666666667,
-    "abstained": 0.09534722222222222,
-    "questions": 0.5780555555555555,
-    "unnecessary": 0.40458333333333335,
-    "repaired": 0.12034722222222222,
-    "cost": 1.5846527777777777,
-    "milliseconds": 0.04942763888888889,
+    "incorrect": 0.05576388888888889,
+    "completed": 0.8496527777777778,
+    "abstained": 0.09458333333333334,
+    "questions": 0.5483333333333333,
+    "unnecessary": 0.37819444444444444,
+    "repaired": 0.11666666666666667,
+    "cost": 1.5788888888888888,
+    "milliseconds": 0.2508946527777778,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1263888888888889,
+     "difference": -0.13243055555555555,
      "ci95": [
-      -0.1454166666666667,
-      -0.1070138888888889
+      -0.15131944444444442,
+      -0.11263888888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.08895833333333333,
-    "completed": 0.8152777777777778,
-    "abstained": 0.09576388888888888,
-    "questions": 0.23131944444444444,
-    "unnecessary": 0.1363888888888889,
-    "repaired": 0.07604166666666666,
-    "cost": 1.5997222222222223,
-    "milliseconds": 0.09464569444444444,
+    "incorrect": 0.09048611111111111,
+    "completed": 0.8146527777777778,
+    "abstained": 0.0948611111111111,
+    "questions": 0.22555555555555556,
+    "unnecessary": 0.13166666666666665,
+    "repaired": 0.07465277777777778,
+    "cost": 1.6047222222222222,
+    "milliseconds": 0.20974944444444446,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.14145833333333335,
+     "difference": -0.1582638888888889,
      "ci95": [
-      -0.18250000000000002,
-      -0.10180555555555554
+      -0.19652777777777777,
+      -0.12076388888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.043680555555555556,
-    "completed": 0.8489583333333334,
-    "abstained": 0.10736111111111112,
-    "questions": 0.48465277777777777,
-    "unnecessary": 0.34680555555555553,
-    "repaired": 0.11881944444444445,
-    "cost": 1.4582638888888888,
-    "milliseconds": 0.10835645833333334,
+    "incorrect": 0.04645833333333333,
+    "completed": 0.8472916666666667,
+    "abstained": 0.10625,
+    "questions": 0.450625,
+    "unnecessary": 0.3161805555555556,
+    "repaired": 0.11409722222222222,
+    "cost": 1.4464583333333334,
+    "milliseconds": 0.36114833333333335,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.04902777777777778,
-    "completed": 0.8483333333333334,
-    "abstained": 0.10263888888888889,
-    "questions": 0.4204861111111111,
-    "unnecessary": 0.2865972222222222,
-    "repaired": 0.113125,
-    "cost": 1.4239583333333334,
-    "milliseconds": 0.09507125000000001,
+    "incorrect": 0.05215277777777778,
+    "completed": 0.8467361111111111,
+    "abstained": 0.10111111111111111,
+    "questions": 0.3854861111111111,
+    "unnecessary": 0.255625,
+    "repaired": 0.10840277777777778,
+    "cost": 1.4125694444444445,
+    "milliseconds": 0.3342761805555556,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.03430555555555555,
+     "difference": 0.03388888888888888,
      "ci95": [
-      0.012986111111111117,
-      0.055972222222222194
+      0.011319444444444444,
+      0.056875
      ],
-     "p": 0.0021997800219978004,
-     "p_holm": 0.05059494050594941
+     "p": 0.003999600039996,
+     "p_holm": 0.07999200079992
     }
    },
    "oracle truth": {
@@ -3335,7 +3335,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.012346527777777777,
+    "milliseconds": 0.005024722222222223,
     "decisions": 14400
    }
   },
@@ -3348,33 +3348,33 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 3.0521527777777777,
-    "milliseconds": 0.013875833333333332,
+    "milliseconds": 0.002969861111111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.6258333333333332,
+     "difference": -1.6406944444444445,
      "ci95": [
-      -1.6993055555555554,
-      -1.5542361111111112
+      -1.7131944444444445,
+      -1.5705555555555555
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "latest-wins + doubt flags": {
-    "incorrect": 0.10680555555555556,
-    "completed": 0.8659027777777778,
-    "abstained": 0.027291666666666665,
-    "questions": 0.8970138888888889,
-    "unnecessary": 0.6846527777777778,
-    "repaired": 0.2011111111111111,
-    "cost": 2.1015277777777777,
-    "milliseconds": 0.03481951388888889,
+    "incorrect": 0.10708333333333334,
+    "completed": 0.8657638888888889,
+    "abstained": 0.02715277777777778,
+    "questions": 0.8738888888888889,
+    "unnecessary": 0.6626388888888889,
+    "repaired": 0.1996527777777778,
+    "cost": 2.080486111111111,
+    "milliseconds": 0.09883486111111112,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.6752083333333334,
+     "difference": -0.6690277777777778,
      "ci95": [
-      -0.7165277777777778,
-      -0.6356944444444445
+      -0.711111111111111,
+      -0.6282638888888888
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -3382,190 +3382,190 @@
    },
    "tuned expiry": {
     "incorrect": 0.04868055555555555,
-    "completed": 0.861875,
-    "abstained": 0.08944444444444444,
-    "questions": 1.0659722222222223,
-    "unnecessary": 0.8188194444444444,
-    "repaired": 0.2073611111111111,
-    "cost": 2.0,
-    "milliseconds": 0.03425916666666667,
+    "completed": 0.8620138888888889,
+    "abstained": 0.08930555555555555,
+    "questions": 1.0550694444444444,
+    "unnecessary": 0.8079166666666666,
+    "repaired": 0.20729166666666668,
+    "cost": 1.9884027777777777,
+    "milliseconds": 0.08319958333333334,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.5736805555555555,
+     "difference": -0.5769444444444445,
      "ci95": [
-      -0.6075694444444444,
-      -0.5394444444444445
+      -0.6131944444444444,
+      -0.5407638888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.050347222222222224,
-    "completed": 0.863125,
-    "abstained": 0.08652777777777777,
-    "questions": 0.6840972222222222,
-    "unnecessary": 0.4920833333333333,
-    "repaired": 0.14,
-    "cost": 1.6202083333333333,
-    "milliseconds": 0.036460069444444444,
+    "incorrect": 0.051597222222222225,
+    "completed": 0.8630555555555556,
+    "abstained": 0.08534722222222223,
+    "questions": 0.663125,
+    "unnecessary": 0.47194444444444444,
+    "repaired": 0.13923611111111112,
+    "cost": 1.6058333333333332,
+    "milliseconds": 0.11264604166666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.19388888888888892,
+     "difference": -0.194375,
      "ci95": [
-      -0.22055555555555556,
-      -0.16736111111111113
+      -0.22368055555555555,
+      -0.16576388888888888
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.04701388888888889,
-    "completed": 0.8661805555555555,
-    "abstained": 0.08680555555555555,
-    "questions": 0.7038194444444444,
-    "unnecessary": 0.5093055555555556,
-    "repaired": 0.143125,
-    "cost": 1.6079861111111111,
-    "milliseconds": 0.040883055555555554,
+    "incorrect": 0.048541666666666664,
+    "completed": 0.8656944444444444,
+    "abstained": 0.08576388888888889,
+    "questions": 0.6817361111111111,
+    "unnecessary": 0.4884722222222222,
+    "repaired": 0.14194444444444446,
+    "cost": 1.5959722222222221,
+    "milliseconds": 0.10960562500000001,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.18166666666666664,
+     "difference": -0.18451388888888892,
      "ci95": [
-      -0.20805555555555555,
-      -0.15499999999999997
+      -0.2126388888888889,
+      -0.15701388888888887
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.049444444444444444,
-    "completed": 0.8647222222222222,
-    "abstained": 0.08583333333333333,
-    "questions": 0.7208333333333333,
-    "unnecessary": 0.5259027777777778,
-    "repaired": 0.14354166666666668,
-    "cost": 1.6444444444444444,
-    "milliseconds": 0.04225145833333333,
+    "incorrect": 0.05125,
+    "completed": 0.8638194444444445,
+    "abstained": 0.08493055555555555,
+    "questions": 0.6954166666666667,
+    "unnecessary": 0.5021527777777778,
+    "repaired": 0.14166666666666666,
+    "cost": 1.6325694444444445,
+    "milliseconds": 0.11920909722222223,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.218125,
+     "difference": -0.22111111111111112,
      "ci95": [
-      -0.24708333333333332,
-      -0.18833333333333332
+      -0.2523611111111111,
+      -0.18881944444444443
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.04666666666666667,
-    "completed": 0.8631944444444445,
-    "abstained": 0.0901388888888889,
-    "questions": 0.700625,
-    "unnecessary": 0.5083333333333333,
-    "repaired": 0.14083333333333334,
-    "cost": 1.6179861111111111,
-    "milliseconds": 0.04443145833333333,
+    "incorrect": 0.04743055555555555,
+    "completed": 0.8623611111111111,
+    "abstained": 0.09020833333333333,
+    "questions": 0.6704861111111111,
+    "unnecessary": 0.4801388888888889,
+    "repaired": 0.13875,
+    "cost": 1.5958333333333334,
+    "milliseconds": 0.1411,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.19166666666666668,
+     "difference": -0.184375,
      "ci95": [
-      -0.2192361111111111,
-      -0.16375
+      -0.21409722222222222,
+      -0.154375
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.04416666666666667,
-    "completed": 0.8643055555555555,
-    "abstained": 0.09152777777777778,
-    "questions": 0.6119444444444444,
-    "unnecessary": 0.4552083333333333,
-    "repaired": 0.14083333333333334,
-    "cost": 1.51125,
-    "milliseconds": 0.04479923611111111,
+    "incorrect": 0.04465277777777778,
+    "completed": 0.8634027777777777,
+    "abstained": 0.09194444444444444,
+    "questions": 0.5815972222222222,
+    "unnecessary": 0.42694444444444446,
+    "repaired": 0.13875,
+    "cost": 1.4878472222222223,
+    "milliseconds": 0.14287256944444443,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.08493055555555555,
+     "difference": -0.0763888888888889,
      "ci95": [
-      -0.11006944444444446,
-      -0.059513888888888894
+      -0.10472222222222222,
+      -0.0482638888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.041041666666666664,
-    "completed": 0.8642361111111111,
-    "abstained": 0.09472222222222222,
-    "questions": 0.6459722222222222,
-    "unnecessary": 0.4597222222222222,
-    "repaired": 0.13368055555555555,
-    "cost": 1.53,
-    "milliseconds": 0.049610347222222226,
+    "incorrect": 0.04486111111111111,
+    "completed": 0.8611111111111112,
+    "abstained": 0.09402777777777778,
+    "questions": 0.6067361111111111,
+    "unnecessary": 0.42486111111111113,
+    "repaired": 0.12881944444444443,
+    "cost": 1.525486111111111,
+    "milliseconds": 0.2816343055555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.10368055555555555,
+     "difference": -0.1140277777777778,
      "ci95": [
-      -0.12166666666666666,
-      -0.08618055555555554
+      -0.13333333333333336,
+      -0.09444444444444447
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.08611111111111111,
-    "completed": 0.8196527777777778,
-    "abstained": 0.09423611111111112,
-    "questions": 0.24354166666666666,
-    "unnecessary": 0.14430555555555555,
-    "repaired": 0.08013888888888888,
-    "cost": 1.5758333333333334,
-    "milliseconds": 0.08898256944444445,
+    "incorrect": 0.08819444444444445,
+    "completed": 0.8180555555555555,
+    "abstained": 0.09375,
+    "questions": 0.23416666666666666,
+    "unnecessary": 0.13694444444444445,
+    "repaired": 0.07798611111111112,
+    "cost": 1.584861111111111,
+    "milliseconds": 0.21576562500000002,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1495138888888889,
+     "difference": -0.17340277777777777,
      "ci95": [
-      -0.19166666666666668,
-      -0.10881944444444444
+      -0.2132638888888889,
+      -0.1342361111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.035208333333333335,
-    "completed": 0.8600694444444444,
+    "incorrect": 0.03923611111111111,
+    "completed": 0.8560416666666667,
     "abstained": 0.10472222222222222,
-    "questions": 0.550625,
-    "unnecessary": 0.4018055555555556,
-    "repaired": 0.1304861111111111,
-    "cost": 1.4263194444444445,
-    "milliseconds": 0.10654777777777778,
+    "questions": 0.4954861111111111,
+    "unnecessary": 0.351875,
+    "repaired": 0.12375,
+    "cost": 1.4114583333333333,
+    "milliseconds": 0.3972060416666667,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.04027777777777778,
-    "completed": 0.8595833333333334,
-    "abstained": 0.10013888888888889,
-    "questions": 0.4709027777777778,
-    "unnecessary": 0.32666666666666666,
-    "repaired": 0.1238888888888889,
-    "cost": 1.374375,
-    "milliseconds": 0.10453555555555555,
+    "incorrect": 0.04472222222222222,
+    "completed": 0.8563194444444444,
+    "abstained": 0.09895833333333333,
+    "questions": 0.42020833333333335,
+    "unnecessary": 0.2815972222222222,
+    "repaired": 0.11736111111111111,
+    "cost": 1.3622222222222222,
+    "milliseconds": 0.3663311111111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.051944444444444446,
+     "difference": 0.04923611111111111,
      "ci95": [
-      0.034722222222222224,
-      0.06909722222222221
+      0.030208333333333344,
+      0.06875000000000002
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -3579,7 +3579,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.4048611111111111,
-    "milliseconds": 0.01243513888888889,
+    "milliseconds": 0.004580138888888889,
     "decisions": 14400
    }
   },
@@ -3592,7 +3592,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104861111111111,
-    "milliseconds": 0.011492569444444444,
+    "milliseconds": 0.000995,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.9486111111111113,
@@ -3612,7 +3612,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 5.920833333333333,
-    "milliseconds": 0.015283819444444445,
+    "milliseconds": 0.0026819444444444447,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7645833333333334,
@@ -3632,7 +3632,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 5.954861111111111,
-    "milliseconds": 0.011809513888888888,
+    "milliseconds": 0.0013866666666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7986111111111112,
@@ -3652,7 +3652,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.904861111111111,
-    "milliseconds": 0.017680069444444446,
+    "milliseconds": 0.006550624999999999,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7486111111111111,
@@ -3672,7 +3672,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.907638888888889,
-    "milliseconds": 0.019666805555555555,
+    "milliseconds": 0.0061892361111111115,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7513888888888889,
@@ -3692,7 +3692,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.930555555555555,
-    "milliseconds": 0.020890416666666668,
+    "milliseconds": 0.006925208333333334,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.7743055555555556,
@@ -3712,7 +3712,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.854166666666667,
-    "milliseconds": 0.022139791666666665,
+    "milliseconds": 0.012227916666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6979166666666666,
@@ -3732,7 +3732,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.325694444444444,
-    "milliseconds": 0.025937708333333333,
+    "milliseconds": 0.012679375,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.16944444444444443,
@@ -3752,7 +3752,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.761111111111111,
-    "milliseconds": 0.023284027777777775,
+    "milliseconds": 0.006959375,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.6048611111111111,
@@ -3772,7 +3772,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.1819444444444445,
-    "milliseconds": 0.07714034722222224,
+    "milliseconds": 0.008301041666666667,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.025694444444444412,
@@ -3792,7 +3792,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.15625,
-    "milliseconds": 0.0785563888888889,
+    "milliseconds": 0.008810138888888888,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -3803,7 +3803,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 4.09375,
-    "milliseconds": 0.07600118055555555,
+    "milliseconds": 0.007414166666666666,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.0625,
@@ -3823,7 +3823,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.013332916666666667,
+    "milliseconds": 0.0012310416666666667,
     "decisions": 14400
    }
   },
@@ -3836,33 +3836,33 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104236111111111,
-    "milliseconds": 0.01167388888888889,
+    "milliseconds": 0.0036465277777777776,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -3.657638888888889,
+     "difference": -3.682777777777778,
      "ci95": [
-      -3.8099305555555554,
-      -3.5064583333333332
+      -3.837638888888889,
+      -3.5309027777777775
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "latest-wins + doubt flags": {
-    "incorrect": 0.09763888888888889,
-    "completed": 0.8198611111111112,
+    "incorrect": 0.09097222222222222,
+    "completed": 0.8265277777777778,
     "abstained": 0.0825,
-    "questions": 0.803125,
-    "unnecessary": 0.6053472222222223,
-    "repaired": 0.15840277777777778,
-    "cost": 3.5809027777777778,
-    "milliseconds": 0.03212930555555556,
+    "questions": 0.8038888888888889,
+    "unnecessary": 0.5995833333333334,
+    "repaired": 0.16430555555555557,
+    "cost": 3.4483333333333333,
+    "milliseconds": 0.08406180555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.1343055555555557,
+     "difference": -1.026875,
      "ci95": [
-      -1.2274305555555556,
-      -1.044375
+      -1.1158333333333335,
+      -0.9401388888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -3874,189 +3874,189 @@
     "abstained": 0.08951388888888889,
     "questions": 0.8414583333333333,
     "unnecessary": 0.6306944444444444,
-    "repaired": 0.16916666666666666,
+    "repaired": 0.16909722222222223,
     "cost": 3.3463194444444446,
-    "milliseconds": 0.028290694444444445,
+    "milliseconds": 0.07064055555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.8997222222222222,
+     "difference": -0.9248611111111111,
      "ci95": [
-      -0.9752777777777778,
-      -0.8251388888888889
+      -1.0011805555555555,
+      -0.8507638888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.052083333333333336,
-    "completed": 0.8584027777777777,
-    "abstained": 0.08951388888888889,
-    "questions": 0.7595138888888889,
-    "unnecessary": 0.5681944444444444,
-    "repaired": 0.13944444444444445,
-    "cost": 2.6963194444444443,
-    "milliseconds": 0.03521715277777778,
+    "incorrect": 0.05284722222222222,
+    "completed": 0.8583333333333333,
+    "abstained": 0.08881944444444445,
+    "questions": 0.7518055555555555,
+    "unnecessary": 0.5609027777777778,
+    "repaired": 0.13895833333333332,
+    "cost": 2.6969444444444446,
+    "milliseconds": 0.11718159722222224,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.24972222222222223,
+     "difference": -0.27548611111111115,
      "ci95": [
-      -0.30430555555555555,
-      -0.19562500000000002
+      -0.32881944444444444,
+      -0.2210416666666667
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.05215277777777778,
-    "completed": 0.8591666666666666,
-    "abstained": 0.08868055555555555,
-    "questions": 0.774375,
-    "unnecessary": 0.5818055555555556,
-    "repaired": 0.14118055555555556,
-    "cost": 2.7042361111111113,
-    "milliseconds": 0.03938013888888889,
+    "incorrect": 0.05333333333333334,
+    "completed": 0.85875,
+    "abstained": 0.08791666666666667,
+    "questions": 0.754375,
+    "unnecessary": 0.5628472222222223,
+    "repaired": 0.13979166666666668,
+    "cost": 2.7002083333333333,
+    "milliseconds": 0.10937611111111112,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.25763888888888886,
+     "difference": -0.27874999999999994,
      "ci95": [
-      -0.31229166666666663,
-      -0.2021527777777777
+      -0.33493055555555556,
+      -0.22361111111111107
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.05493055555555556,
-    "completed": 0.856875,
-    "abstained": 0.08819444444444445,
-    "questions": 0.7735416666666667,
-    "unnecessary": 0.5820138888888889,
-    "repaired": 0.14027777777777778,
-    "cost": 2.754097222222222,
-    "milliseconds": 0.037977361111111115,
+    "incorrect": 0.058263888888888886,
+    "completed": 0.8542361111111111,
+    "abstained": 0.0875,
+    "questions": 0.7338194444444445,
+    "unnecessary": 0.5456944444444445,
+    "repaired": 0.13680555555555557,
+    "cost": 2.774097222222222,
+    "milliseconds": 0.11011631944444444,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.30750000000000005,
+     "difference": -0.3526388888888889,
      "ci95": [
-      -0.3722916666666667,
-      -0.24354166666666668
+      -0.41833333333333333,
+      -0.28708333333333336
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.05291666666666667,
-    "completed": 0.8558333333333333,
-    "abstained": 0.09125,
-    "questions": 0.7389583333333334,
-    "unnecessary": 0.55,
-    "repaired": 0.13756944444444444,
-    "cost": 2.709791666666667,
-    "milliseconds": 0.04465104166666666,
+    "incorrect": 0.05493055555555556,
+    "completed": 0.8547222222222223,
+    "abstained": 0.09034722222222222,
+    "questions": 0.6977777777777778,
+    "unnecessary": 0.51125,
+    "repaired": 0.13472222222222222,
+    "cost": 2.6998611111111113,
+    "milliseconds": 0.1314338888888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.26319444444444445,
+     "difference": -0.27840277777777783,
      "ci95": [
-      -0.3190972222222222,
-      -0.20666666666666664
+      -0.335625,
+      -0.22159722222222225
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.051180555555555556,
-    "completed": 0.8568055555555556,
-    "abstained": 0.0920138888888889,
-    "questions": 0.6563194444444445,
-    "unnecessary": 0.5023611111111111,
-    "repaired": 0.13756944444444444,
-    "cost": 2.6000694444444443,
-    "milliseconds": 0.05027402777777778,
+    "incorrect": 0.0525,
+    "completed": 0.8558333333333333,
+    "abstained": 0.09166666666666666,
+    "questions": 0.6182638888888888,
+    "unnecessary": 0.4666666666666667,
+    "repaired": 0.13472222222222222,
+    "cost": 2.5849305555555557,
+    "milliseconds": 0.15158979166666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1534722222222222,
+     "difference": -0.1634722222222222,
      "ci95": [
-      -0.20701388888888886,
-      -0.09951388888888886
+      -0.21513888888888888,
+      -0.11027777777777782
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.04631944444444445,
-    "completed": 0.8588888888888889,
-    "abstained": 0.09479166666666666,
-    "questions": 0.7188194444444445,
-    "unnecessary": 0.534375,
-    "repaired": 0.13159722222222223,
-    "cost": 2.593125,
-    "milliseconds": 0.048542499999999995,
+    "incorrect": 0.04847222222222222,
+    "completed": 0.8575694444444445,
+    "abstained": 0.09395833333333334,
+    "questions": 0.6721527777777778,
+    "unnecessary": 0.48944444444444446,
+    "repaired": 0.12909722222222222,
+    "cost": 2.5811805555555556,
+    "milliseconds": 0.2887472916666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.14652777777777776,
+     "difference": -0.15972222222222224,
      "ci95": [
-      -0.1854861111111111,
-      -0.10812500000000001
+      -0.1997916666666667,
+      -0.11847222222222224
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.08263888888888889,
-    "completed": 0.823125,
-    "abstained": 0.09423611111111112,
-    "questions": 0.27020833333333333,
-    "unnecessary": 0.16416666666666666,
-    "repaired": 0.08361111111111111,
-    "cost": 2.8653472222222223,
-    "milliseconds": 0.0914167361111111,
+    "incorrect": 0.08381944444444445,
+    "completed": 0.8225,
+    "abstained": 0.09368055555555556,
+    "questions": 0.265625,
+    "unnecessary": 0.1597222222222222,
+    "repaired": 0.08270833333333333,
+    "cost": 2.8788194444444444,
+    "milliseconds": 0.23121708333333332,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.41875,
+     "difference": -0.45736111111111116,
      "ci95": [
-      -0.5034722222222222,
-      -0.33624999999999994
+      -0.5418055555555555,
+      -0.3770138888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.038125,
-    "completed": 0.8561111111111112,
-    "abstained": 0.1057638888888889,
-    "questions": 0.6264583333333333,
-    "unnecessary": 0.47625,
-    "repaired": 0.12895833333333334,
-    "cost": 2.446597222222222,
-    "milliseconds": 0.11514819444444445,
+    "incorrect": 0.04020833333333333,
+    "completed": 0.8558333333333333,
+    "abstained": 0.10395833333333333,
+    "questions": 0.5777083333333334,
+    "unnecessary": 0.42854166666666665,
+    "repaired": 0.12597222222222224,
+    "cost": 2.4214583333333333,
+    "milliseconds": 0.42773819444444444,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.04083333333333333,
-    "completed": 0.8572222222222222,
-    "abstained": 0.10194444444444445,
-    "questions": 0.5670138888888889,
-    "unnecessary": 0.4192361111111111,
-    "repaired": 0.12520833333333334,
-    "cost": 2.403125,
-    "milliseconds": 0.11202645833333334,
+    "incorrect": 0.043125,
+    "completed": 0.8563194444444444,
+    "abstained": 0.10055555555555555,
+    "questions": 0.5113194444444444,
+    "unnecessary": 0.3661111111111111,
+    "repaired": 0.12069444444444444,
+    "cost": 2.379375,
+    "milliseconds": 0.3982673611111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.04347222222222224,
+     "difference": 0.04208333333333333,
      "ci95": [
-      0.011944444444444442,
-      0.07597222222222226
+      0.007152777777777734,
+      0.07659722222222222
      ],
-     "p": 0.0059994000599940004,
-     "p_holm": 0.1217878212178782
+     "p": 0.0207979202079792,
+     "p_holm": 0.2495750424957504
     }
    },
    "oracle truth": {
@@ -4067,7 +4067,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.013804444444444444,
+    "milliseconds": 0.004373819444444444,
     "decisions": 14400
    }
   },
@@ -4080,13 +4080,13 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 6.104236111111111,
-    "milliseconds": 0.013341111111111111,
+    "milliseconds": 0.002987777777777778,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -3.7969444444444442,
+     "difference": -3.844444444444444,
      "ci95": [
-      -3.9586805555555555,
-      -3.638472222222222
+      -4.0067361111111115,
+      -3.687708333333333
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -4098,15 +4098,15 @@
     "abstained": 0.0825,
     "questions": 0.9730555555555556,
     "unnecessary": 0.7310416666666667,
-    "repaired": 0.2011111111111111,
+    "repaired": 0.20104166666666667,
     "cost": 2.9369444444444444,
-    "milliseconds": 0.035679791666666676,
+    "milliseconds": 0.09846798611111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.6296527777777778,
+     "difference": -0.6771527777777778,
      "ci95": [
-      -0.6887500000000001,
-      -0.5689583333333333
+      -0.7376388888888888,
+      -0.6165972222222222
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -4118,189 +4118,189 @@
     "abstained": 0.08944444444444444,
     "questions": 1.0698611111111112,
     "unnecessary": 0.8222222222222222,
-    "repaired": 0.20798611111111112,
+    "repaired": 0.20791666666666667,
     "cost": 2.93375,
-    "milliseconds": 0.03430944444444444,
+    "milliseconds": 0.08467166666666666,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.6264583333333333,
+     "difference": -0.6739583333333333,
      "ci95": [
-      -0.6784027777777778,
-      -0.5721527777777777
+      -0.7274305555555556,
+      -0.6185416666666667
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.03388888888888889,
-    "completed": 0.8776388888888889,
-    "abstained": 0.08847222222222222,
-    "questions": 0.9051388888888889,
-    "unnecessary": 0.6933333333333334,
-    "repaired": 0.16069444444444445,
-    "cost": 2.4676388888888887,
-    "milliseconds": 0.04668493055555555,
+    "incorrect": 0.035,
+    "completed": 0.8772222222222222,
+    "abstained": 0.08777777777777777,
+    "questions": 0.8945138888888889,
+    "unnecessary": 0.6835416666666667,
+    "repaired": 0.15965277777777778,
+    "cost": 2.4722916666666666,
+    "milliseconds": 0.13654541666666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.16034722222222222,
+     "difference": -0.2125,
      "ci95": [
-      -0.20722222222222222,
-      -0.1129861111111111
+      -0.2600694444444444,
+      -0.1647916666666667
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.033125,
-    "completed": 0.8795138888888889,
-    "abstained": 0.08736111111111111,
-    "questions": 0.9302777777777778,
-    "unnecessary": 0.7160416666666667,
-    "repaired": 0.1638888888888889,
-    "cost": 2.466388888888889,
-    "milliseconds": 0.04192381944444444,
+    "incorrect": 0.034861111111111114,
+    "completed": 0.8785416666666667,
+    "abstained": 0.08659722222222223,
+    "questions": 0.9025,
+    "unnecessary": 0.6897222222222222,
+    "repaired": 0.16208333333333333,
+    "cost": 2.4656944444444444,
+    "milliseconds": 0.1436771527777778,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.1590972222222222,
+     "difference": -0.20590277777777777,
      "ci95": [
-      -0.20326388888888886,
-      -0.1148611111111111
+      -0.2504861111111111,
+      -0.16076388888888887
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.035833333333333335,
-    "completed": 0.8765277777777778,
-    "abstained": 0.08763888888888889,
-    "questions": 0.9233333333333333,
-    "unnecessary": 0.7104861111111112,
-    "repaired": 0.16277777777777777,
-    "cost": 2.516388888888889,
-    "milliseconds": 0.04782409722222222,
+    "incorrect": 0.04083333333333333,
+    "completed": 0.8721527777777778,
+    "abstained": 0.08701388888888889,
+    "questions": 0.8633333333333333,
+    "unnecessary": 0.6563888888888889,
+    "repaired": 0.15666666666666668,
+    "cost": 2.5501388888888887,
+    "milliseconds": 0.13064680555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.20909722222222224,
+     "difference": -0.29034722222222226,
      "ci95": [
-      -0.26145833333333335,
-      -0.15888888888888889
+      -0.3488888888888889,
+      -0.23333333333333334
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.037083333333333336,
-    "completed": 0.8726388888888889,
-    "abstained": 0.09027777777777778,
-    "questions": 0.870625,
-    "unnecessary": 0.663125,
-    "repaired": 0.1570138888888889,
-    "cost": 2.5150694444444444,
-    "milliseconds": 0.04790020833333333,
+    "incorrect": 0.04006944444444444,
+    "completed": 0.8702777777777778,
+    "abstained": 0.08965277777777778,
+    "questions": 0.8130555555555555,
+    "unnecessary": 0.6090972222222222,
+    "repaired": 0.15270833333333333,
+    "cost": 2.510972222222222,
+    "milliseconds": 0.15924930555555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.20777777777777776,
+     "difference": -0.2511805555555556,
      "ci95": [
-      -0.25798611111111114,
-      -0.15743055555555555
+      -0.3045833333333333,
+      -0.19770833333333335
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.035347222222222224,
-    "completed": 0.8736805555555556,
+    "incorrect": 0.03763888888888889,
+    "completed": 0.8713888888888889,
     "abstained": 0.09097222222222222,
-    "questions": 0.7879166666666667,
-    "unnecessary": 0.6154166666666666,
-    "repaired": 0.1570138888888889,
-    "cost": 2.4045833333333335,
-    "milliseconds": 0.051709791666666664,
+    "questions": 0.7334027777777777,
+    "unnecessary": 0.564375,
+    "repaired": 0.15270833333333333,
+    "cost": 2.3959027777777777,
+    "milliseconds": 0.1800057638888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.09729166666666665,
+     "difference": -0.1361111111111111,
      "ci95": [
-      -0.14395833333333335,
-      -0.05097222222222218
+      -0.1821527777777778,
+      -0.0892361111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.03,
-    "completed": 0.8761111111111111,
-    "abstained": 0.09388888888888888,
-    "questions": 0.8471527777777778,
-    "unnecessary": 0.6435416666666667,
-    "repaired": 0.1517361111111111,
-    "cost": 2.386041666666667,
-    "milliseconds": 0.05469951388888889,
+    "incorrect": 0.03256944444444444,
+    "completed": 0.8743055555555556,
+    "abstained": 0.093125,
+    "questions": 0.7793055555555556,
+    "unnecessary": 0.5782638888888889,
+    "repaired": 0.1486111111111111,
+    "cost": 2.3619444444444446,
+    "milliseconds": 0.3468158333333333,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.07874999999999997,
+     "difference": -0.10215277777777776,
      "ci95": [
-      -0.11208333333333333,
-      -0.04625000000000001
+      -0.1365972222222222,
+      -0.06847222222222218
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.07840277777777778,
-    "completed": 0.8290972222222223,
-    "abstained": 0.0925,
-    "questions": 0.28868055555555555,
-    "unnecessary": 0.17618055555555556,
-    "repaired": 0.08958333333333333,
-    "cost": 2.781736111111111,
-    "milliseconds": 0.09542076388888888,
+    "incorrect": 0.07944444444444444,
+    "completed": 0.8286111111111111,
+    "abstained": 0.09194444444444444,
+    "questions": 0.2824305555555556,
+    "unnecessary": 0.17006944444444444,
+    "repaired": 0.08847222222222222,
+    "cost": 2.790763888888889,
+    "milliseconds": 0.24700805555555558,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.4744444444444444,
+     "difference": -0.5309722222222222,
      "ci95": [
-      -0.5625694444444443,
-      -0.39055555555555554
+      -0.6190972222222222,
+      -0.4490972222222222
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.025902777777777778,
-    "completed": 0.8703472222222223,
-    "abstained": 0.10375,
-    "questions": 0.7517361111111112,
-    "unnecessary": 0.585,
-    "repaired": 0.14645833333333333,
-    "cost": 2.3072916666666665,
-    "milliseconds": 0.11681569444444444,
+    "incorrect": 0.028333333333333332,
+    "completed": 0.8689583333333334,
+    "abstained": 0.10270833333333333,
+    "questions": 0.6660416666666666,
+    "unnecessary": 0.5014583333333333,
+    "repaired": 0.14173611111111112,
+    "cost": 2.2597916666666666,
+    "milliseconds": 0.47634486111111113,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.029027777777777777,
-    "completed": 0.8711805555555555,
-    "abstained": 0.09979166666666667,
-    "questions": 0.6739583333333333,
-    "unnecessary": 0.5107638888888889,
-    "repaired": 0.14145833333333332,
-    "cost": 2.2524305555555557,
-    "milliseconds": 0.11767527777777777,
+    "incorrect": 0.03229166666666667,
+    "completed": 0.8692361111111111,
+    "abstained": 0.09847222222222222,
+    "questions": 0.5841666666666666,
+    "unnecessary": 0.42520833333333335,
+    "repaired": 0.1348611111111111,
+    "cost": 2.214722222222222,
+    "milliseconds": 0.445554375,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.05486111111111113,
+     "difference": 0.04506944444444446,
      "ci95": [
-      0.025208333333333364,
-      0.08402777777777783
+      0.01388888888888888,
+      0.07645833333333335
      ],
-     "p": 0.00039996000399960006,
-     "p_holm": 0.032996700329967
+     "p": 0.0025997400259974,
+     "p_holm": 0.054594540545945404
     }
    },
    "oracle truth": {
@@ -4311,7 +4311,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 0.8097222222222222,
-    "milliseconds": 0.014313402777777777,
+    "milliseconds": 0.004845416666666667,
     "decisions": 14400
    }
   },
@@ -4324,7 +4324,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.262152777777779,
-    "milliseconds": 0.012359791666666666,
+    "milliseconds": 0.0010889583333333335,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.871527777777778,
@@ -4344,7 +4344,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 14.802083333333334,
-    "milliseconds": 0.014887847222222222,
+    "milliseconds": 0.0029302083333333333,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.411458333333333,
@@ -4364,7 +4364,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 14.887152777777779,
-    "milliseconds": 0.014705416666666667,
+    "milliseconds": 0.0020375694444444443,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -4.496527777777778,
@@ -4384,7 +4384,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.262152777777779,
-    "milliseconds": 0.01970159722222222,
+    "milliseconds": 0.007114027777777778,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.871527777777778,
@@ -4404,7 +4404,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.269097222222221,
-    "milliseconds": 0.017924375,
+    "milliseconds": 0.007176527777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.8784722222222223,
@@ -4424,7 +4424,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.32638888888889,
-    "milliseconds": 0.020153888888888884,
+    "milliseconds": 0.008653680555555555,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.9357638888888888,
@@ -4444,7 +4444,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 12.135416666666666,
-    "milliseconds": 0.022860138888888888,
+    "milliseconds": 0.010239722222222221,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.7447916666666667,
@@ -4464,7 +4464,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.81423611111111,
-    "milliseconds": 0.027611319444444445,
+    "milliseconds": 0.012875069444444446,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.4236111111111112,
@@ -4484,7 +4484,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 11.902777777777779,
-    "milliseconds": 0.019765833333333333,
+    "milliseconds": 0.006453611111111111,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -1.512152777777778,
@@ -4504,7 +4504,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.45486111111111,
-    "milliseconds": 0.075085625,
+    "milliseconds": 0.007026527777777777,
     "decisions": 14400,
     "SJR minus this": {
      "difference": -0.0642361111111112,
@@ -4524,7 +4524,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.390625,
-    "milliseconds": 0.07435784722222223,
+    "milliseconds": 0.007961458333333333,
     "decisions": 14400
    },
    "SJR, true parameters": {
@@ -4535,7 +4535,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 10.234375,
-    "milliseconds": 0.0789665277777778,
+    "milliseconds": 0.007002291666666668,
     "decisions": 14400,
     "SJR minus this": {
      "difference": 0.15624999999999994,
@@ -4555,7 +4555,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.012594166666666667,
+    "milliseconds": 0.0012896527777777778,
     "decisions": 14400
    }
   },
@@ -4568,33 +4568,33 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.260486111111112,
-    "milliseconds": 0.014486111111111111,
+    "milliseconds": 0.0030250694444444444,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -10.002152777777779,
+     "difference": -10.086458333333333,
      "ci95": [
-      -10.39263888888889,
-      -9.613125
+      -10.47,
+      -9.703888888888889
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "latest-wins + doubt flags": {
-    "incorrect": 0.10347222222222222,
-    "completed": 0.8263888888888888,
+    "incorrect": 0.09680555555555556,
+    "completed": 0.8330555555555555,
     "abstained": 0.07013888888888889,
-    "questions": 0.8158333333333333,
-    "unnecessary": 0.6130555555555556,
-    "repaired": 0.16305555555555556,
-    "cost": 7.742916666666667,
-    "milliseconds": 0.03214111111111111,
+    "questions": 0.8165972222222222,
+    "unnecessary": 0.6072916666666667,
+    "repaired": 0.16895833333333332,
+    "cost": 7.410347222222223,
+    "milliseconds": 0.08903520833333334,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -2.484583333333333,
+     "difference": -2.2363194444444447,
      "ci95": [
-      -2.7231944444444447,
-      -2.2504166666666667
+      -2.461805555555556,
+      -2.015625
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -4606,189 +4606,189 @@
     "abstained": 0.07333333333333333,
     "questions": 0.8585416666666666,
     "unnecessary": 0.6392361111111111,
-    "repaired": 0.17729166666666665,
+    "repaired": 0.17722222222222223,
     "cost": 6.997430555555556,
-    "milliseconds": 0.030145416666666668,
+    "milliseconds": 0.0736586111111111,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.7390972222222223,
+     "difference": -1.8234027777777777,
      "ci95": [
-      -1.9313888888888888,
-      -1.5513888888888887
+      -2.012361111111111,
+      -1.6377083333333333
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.050277777777777775,
-    "completed": 0.8602083333333334,
-    "abstained": 0.08951388888888889,
-    "questions": 0.8663888888888889,
-    "unnecessary": 0.6698611111111111,
-    "repaired": 0.14625,
-    "cost": 5.618125,
-    "milliseconds": 0.040839930555555556,
+    "incorrect": 0.050555555555555555,
+    "completed": 0.86,
+    "abstained": 0.08944444444444444,
+    "questions": 0.8583333333333333,
+    "unnecessary": 0.6620138888888889,
+    "repaired": 0.14597222222222223,
+    "cost": 5.622222222222222,
+    "milliseconds": 0.11829993055555556,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.35979166666666657,
+     "difference": -0.44819444444444445,
      "ci95": [
-      -0.4775694444444444,
-      -0.24451388888888884
+      -0.5777083333333334,
+      -0.3185416666666666
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.050694444444444445,
-    "completed": 0.8602083333333334,
-    "abstained": 0.08909722222222222,
-    "questions": 0.8532638888888889,
-    "unnecessary": 0.6571527777777778,
-    "repaired": 0.14548611111111112,
-    "cost": 5.6154166666666665,
-    "milliseconds": 0.04036041666666666,
+    "incorrect": 0.051111111111111114,
+    "completed": 0.86,
+    "abstained": 0.08888888888888889,
+    "questions": 0.8416666666666667,
+    "unnecessary": 0.6457638888888889,
+    "repaired": 0.1451388888888889,
+    "cost": 5.6194444444444445,
+    "milliseconds": 0.12023388888888889,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.3570833333333333,
+     "difference": -0.4454166666666666,
      "ci95": [
-      -0.48041666666666666,
-      -0.23694444444444446
+      -0.5780555555555555,
+      -0.3155555555555555
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.05381944444444445,
-    "completed": 0.8575,
+    "incorrect": 0.05423611111111111,
+    "completed": 0.8570833333333333,
     "abstained": 0.08868055555555555,
-    "questions": 0.8238194444444444,
-    "unnecessary": 0.6303472222222222,
-    "repaired": 0.14277777777777778,
-    "cost": 5.731805555555556,
-    "milliseconds": 0.042208888888888886,
+    "questions": 0.8076388888888889,
+    "unnecessary": 0.6147222222222222,
+    "repaired": 0.14194444444444446,
+    "cost": 5.736458333333333,
+    "milliseconds": 0.11853756944444445,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.47347222222222224,
+     "difference": -0.5624305555555555,
      "ci95": [
-      -0.6192361111111111,
-      -0.32756944444444447
+      -0.7091666666666666,
+      -0.4155555555555555
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.04986111111111111,
-    "completed": 0.8586111111111111,
-    "abstained": 0.09152777777777778,
-    "questions": 0.8193055555555555,
-    "unnecessary": 0.6254861111111111,
-    "repaired": 0.14319444444444446,
-    "cost": 5.600555555555555,
-    "milliseconds": 0.045429166666666666,
+    "incorrect": 0.050208333333333334,
+    "completed": 0.8585416666666666,
+    "abstained": 0.09125,
+    "questions": 0.7969444444444445,
+    "unnecessary": 0.6036805555555556,
+    "repaired": 0.14222222222222222,
+    "cost": 5.588611111111111,
+    "milliseconds": 0.13796097222222223,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.34222222222222226,
+     "difference": -0.41458333333333336,
      "ci95": [
-      -0.4765972222222222,
-      -0.2071527777777778
+      -0.5477777777777778,
+      -0.2847222222222222
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.04833333333333333,
-    "completed": 0.8596527777777778,
-    "abstained": 0.0920138888888889,
-    "questions": 0.7408333333333333,
-    "unnecessary": 0.580625,
-    "repaired": 0.14319444444444446,
-    "cost": 5.457847222222222,
-    "milliseconds": 0.051341250000000005,
+    "incorrect": 0.04875,
+    "completed": 0.8599305555555555,
+    "abstained": 0.09131944444444444,
+    "questions": 0.7202777777777778,
+    "unnecessary": 0.5572222222222222,
+    "repaired": 0.14222222222222222,
+    "cost": 5.440763888888889,
+    "milliseconds": 0.1574172222222222,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.19951388888888888,
+     "difference": -0.2667361111111111,
      "ci95": [
-      -0.3295833333333334,
-      -0.07069444444444442
+      -0.3909027777777778,
+      -0.1445138888888889
      ],
-     "p": 0.0017998200179982,
-     "p_holm": 0.043195680431956804
+     "p": 0.00019998000199980003,
+     "p_holm": 0.032996700329967
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.04597222222222222,
-    "completed": 0.8597222222222223,
-    "abstained": 0.09430555555555556,
-    "questions": 0.826875,
-    "unnecessary": 0.6383333333333333,
-    "repaired": 0.1376388888888889,
-    "cost": 5.483125,
-    "milliseconds": 0.053389375,
+    "incorrect": 0.04625,
+    "completed": 0.8599305555555555,
+    "abstained": 0.09381944444444444,
+    "questions": 0.7654861111111111,
+    "unnecessary": 0.5781944444444445,
+    "repaired": 0.13506944444444444,
+    "cost": 5.423472222222222,
+    "milliseconds": 0.31903812499999995,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.22479166666666664,
+     "difference": -0.2494444444444444,
      "ci95": [
-      -0.3204166666666666,
-      -0.12895833333333334
+      -0.3465277777777777,
+      -0.15118055555555554
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.076875,
-    "completed": 0.8303472222222222,
-    "abstained": 0.09277777777777778,
-    "questions": 0.32256944444444446,
-    "unnecessary": 0.20298611111111112,
-    "repaired": 0.09152777777777778,
-    "cost": 6.485763888888889,
-    "milliseconds": 0.09652368055555556,
+    "incorrect": 0.07833333333333334,
+    "completed": 0.8291666666666667,
+    "abstained": 0.0925,
+    "questions": 0.31048611111111113,
+    "unnecessary": 0.1917361111111111,
+    "repaired": 0.09020833333333333,
+    "cost": 6.5396527777777775,
+    "milliseconds": 0.2663244444444444,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.2274305555555556,
+     "difference": -1.365625,
      "ci95": [
-      -1.4416666666666667,
-      -1.018888888888889
+      -1.5763194444444444,
+      -1.16125
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.038125,
-    "completed": 0.8577083333333333,
-    "abstained": 0.10416666666666667,
-    "questions": 0.7479166666666667,
-    "unnecessary": 0.586875,
-    "repaired": 0.135,
-    "cost": 5.258333333333334,
-    "milliseconds": 0.12234756944444444,
+    "incorrect": 0.03840277777777778,
+    "completed": 0.8590972222222222,
+    "abstained": 0.1025,
+    "questions": 0.6913888888888889,
+    "unnecessary": 0.5282638888888889,
+    "repaired": 0.1326388888888889,
+    "cost": 5.174027777777778,
+    "milliseconds": 0.4820636111111111,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.03916666666666667,
-    "completed": 0.8602777777777778,
-    "abstained": 0.10055555555555555,
-    "questions": 0.7109722222222222,
-    "unnecessary": 0.5511805555555556,
-    "repaired": 0.13368055555555555,
-    "cost": 5.183194444444444,
-    "milliseconds": 0.11956868055555556,
+    "incorrect": 0.03972222222222222,
+    "completed": 0.8605555555555555,
+    "abstained": 0.09972222222222223,
+    "questions": 0.6377083333333333,
+    "unnecessary": 0.4776388888888889,
+    "repaired": 0.12958333333333333,
+    "cost": 5.116875,
+    "milliseconds": 0.4521868055555555,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.07513888888888892,
+     "difference": 0.057152777777777795,
      "ci95": [
-      0.0038194444444444903,
-      0.14812500000000003
+      -0.016527777777777777,
+      0.13125000000000006
      ],
-     "p": 0.039196080391960805,
-     "p_holm": 0.47035296470352966
+     "p": 0.1331866813318668,
+     "p_holm": 1.0
     }
    },
    "oracle truth": {
@@ -4799,7 +4799,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.01274875,
+    "milliseconds": 0.004789375,
     "decisions": 14400
    }
   },
@@ -4812,13 +4812,13 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 15.260486111111112,
-    "milliseconds": 0.012893680555555556,
+    "milliseconds": 0.0034878472222222225,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -10.544375,
+     "difference": -10.656944444444443,
      "ci95": [
-      -10.960208333333334,
-      -10.127222222222223
+      -11.069861111111113,
+      -10.251111111111111
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
@@ -4830,209 +4830,209 @@
     "abstained": 0.06722222222222222,
     "questions": 0.9988888888888889,
     "unnecessary": 0.7463888888888889,
-    "repaired": 0.21097222222222223,
+    "repaired": 0.21090277777777777,
     "cost": 5.623888888888889,
-    "milliseconds": 0.037599097222222225,
+    "milliseconds": 0.11368777777777776,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.9077777777777778,
+     "difference": -1.0203472222222223,
      "ci95": [
-      -1.0616666666666668,
-      -0.7531944444444445
+      -1.1793055555555556,
+      -0.8618055555555556
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "tuned expiry": {
-    "incorrect": 0.050972222222222224,
-    "completed": 0.8795833333333334,
-    "abstained": 0.06944444444444445,
-    "questions": 1.107013888888889,
-    "unnecessary": 0.845625,
-    "repaired": 0.22159722222222222,
-    "cost": 5.391736111111111,
-    "milliseconds": 0.033892569444444444,
+    "incorrect": 0.050138888888888886,
+    "completed": 0.8788194444444445,
+    "abstained": 0.07104166666666667,
+    "questions": 1.1053472222222223,
+    "unnecessary": 0.8442361111111111,
+    "repaired": 0.22131944444444446,
+    "cost": 5.388333333333334,
+    "milliseconds": 0.08659097222222222,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.675625,
+     "difference": -0.7847916666666668,
      "ci95": [
-      -0.7902777777777777,
-      -0.5559722222222222
+      -0.9113888888888889,
+      -0.6549999999999999
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "exponential survival": {
-    "incorrect": 0.030347222222222223,
-    "completed": 0.8816666666666667,
-    "abstained": 0.08798611111111111,
-    "questions": 1.0775,
-    "unnecessary": 0.8568055555555556,
-    "repaired": 0.1723611111111111,
-    "cost": 4.794513888888889,
-    "milliseconds": 0.04476597222222222,
+    "incorrect": 0.030555555555555555,
+    "completed": 0.8815277777777778,
+    "abstained": 0.08791666666666667,
+    "questions": 1.0653472222222222,
+    "unnecessary": 0.8448611111111111,
+    "repaired": 0.17201388888888888,
+    "cost": 4.791041666666667,
+    "milliseconds": 0.15174687499999998,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.0784027777777778,
+     "difference": -0.18749999999999997,
      "ci95": [
-      -0.17027777777777778,
-      0.014791666666666658
+      -0.2960416666666666,
+      -0.07597222222222225
      ],
-     "p": 0.10218978102189781,
-     "p_holm": 1.0
+     "p": 0.0007999200079992001,
+     "p_holm": 0.032996700329967
     }
    },
    "Weibull survival": {
-    "incorrect": 0.03090277777777778,
+    "incorrect": 0.03111111111111111,
     "completed": 0.8816666666666667,
-    "abstained": 0.08743055555555555,
-    "questions": 1.0575694444444443,
-    "unnecessary": 0.8370833333333333,
-    "repaired": 0.17208333333333334,
-    "cost": 4.7884722222222225,
-    "milliseconds": 0.04552368055555556,
+    "abstained": 0.08722222222222223,
+    "questions": 1.0396527777777778,
+    "unnecessary": 0.819375,
+    "repaired": 0.17152777777777778,
+    "cost": 4.775763888888889,
+    "milliseconds": 0.15507020833333332,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.07236111111111117,
+     "difference": -0.17222222222222222,
      "ci95": [
-      -0.16229166666666675,
-      0.01881944444444439
+      -0.27652777777777776,
+      -0.06277777777777782
      ],
-     "p": 0.11958804119588042,
-     "p_holm": 1.0
+     "p": 0.001999800019998,
+     "p_holm": 0.043995600439956005
     }
    },
    "Kaplan-Meier survival": {
-    "incorrect": 0.034791666666666665,
-    "completed": 0.8771527777777778,
+    "incorrect": 0.035277777777777776,
+    "completed": 0.8766666666666667,
     "abstained": 0.08805555555555555,
-    "questions": 0.9986805555555556,
-    "unnecessary": 0.7829166666666667,
-    "repaired": 0.16708333333333333,
-    "cost": 4.939652777777778,
-    "milliseconds": 0.04683152777777778,
+    "questions": 0.9753472222222223,
+    "unnecessary": 0.7604861111111111,
+    "repaired": 0.16569444444444445,
+    "cost": 4.940625,
+    "milliseconds": 0.15020625,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.22354166666666672,
+     "difference": -0.33708333333333335,
      "ci95": [
-      -0.34381944444444457,
-      -0.10597222222222227
+      -0.46069444444444446,
+      -0.21194444444444446
      ],
-     "p": 0.00039996000399960006,
+     "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "incorrect": 0.0325,
-    "completed": 0.8769444444444444,
+    "incorrect": 0.03284722222222222,
+    "completed": 0.8765972222222222,
     "abstained": 0.09055555555555556,
-    "questions": 0.9930555555555556,
-    "unnecessary": 0.7777777777777778,
-    "repaired": 0.16666666666666666,
-    "cost": 4.881944444444445,
-    "milliseconds": 0.052664583333333334,
+    "questions": 0.9605555555555556,
+    "unnecessary": 0.7464583333333333,
+    "repaired": 0.16458333333333333,
+    "cost": 4.866805555555556,
+    "milliseconds": 0.18153534722222223,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.16583333333333333,
+     "difference": -0.26326388888888885,
      "ci95": [
-      -0.2750694444444444,
-      -0.054652777777777814
+      -0.3842361111111111,
+      -0.14069444444444443
      ],
-     "p": 0.004199580041995801,
-     "p_holm": 0.0923907609239076
+     "p": 0.00019998000199980003,
+     "p_holm": 0.032996700329967
     }
    },
    "Kaplan-Meier + premise links": {
-    "incorrect": 0.030972222222222224,
-    "completed": 0.8782638888888888,
-    "abstained": 0.0907638888888889,
-    "questions": 0.9145833333333333,
-    "unnecessary": 0.7329861111111111,
-    "repaired": 0.16666666666666666,
-    "cost": 4.732291666666667,
-    "milliseconds": 0.05593027777777777,
+    "incorrect": 0.03138888888888889,
+    "completed": 0.8783333333333333,
+    "abstained": 0.09027777777777778,
+    "questions": 0.8840277777777777,
+    "unnecessary": 0.7,
+    "repaired": 0.16458333333333333,
+    "cost": 4.710416666666666,
+    "milliseconds": 0.20035854166666667,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.016180555555555528,
+     "difference": -0.10687500000000003,
      "ci95": [
-      -0.1163194444444444,
-      0.08347222222222227
+      -0.2142361111111111,
+      0.0016666666666667088
      ],
-     "p": 0.7573242675732427,
-     "p_holm": 1.0
+     "p": 0.05319468053194681,
+     "p_holm": 0.5851414858514149
     }
    },
    "temporal Bayes, no dependencies": {
-    "incorrect": 0.02826388888888889,
-    "completed": 0.8783333333333333,
-    "abstained": 0.09340277777777778,
-    "questions": 1.015486111111111,
-    "unnecessary": 0.8053472222222222,
-    "repaired": 0.16118055555555555,
-    "cost": 4.76375,
-    "milliseconds": 0.06358229166666667,
+    "incorrect": 0.02861111111111111,
+    "completed": 0.8784722222222222,
+    "abstained": 0.09291666666666666,
+    "questions": 0.9195833333333333,
+    "unnecessary": 0.7118055555555556,
+    "repaired": 0.15666666666666668,
+    "cost": 4.673055555555556,
+    "milliseconds": 0.387120625,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -0.04763888888888892,
+     "difference": -0.0695138888888889,
      "ci95": [
-      -0.12673611111111116,
-      0.030694444444444406
+      -0.15243055555555557,
+      0.012361111111111146
      ],
-     "p": 0.23577642235776422,
-     "p_holm": 1.0
+     "p": 0.09579042095790422,
+     "p_holm": 0.9579042095790422
     }
    },
    "dependencies, no decay": {
-    "incorrect": 0.07097222222222223,
-    "completed": 0.8385416666666666,
-    "abstained": 0.09048611111111111,
-    "questions": 0.3540277777777778,
-    "unnecessary": 0.2229861111111111,
-    "repaired": 0.09944444444444445,
-    "cost": 6.164791666666667,
-    "milliseconds": 0.09665673611111111,
+    "incorrect": 0.07263888888888889,
+    "completed": 0.8372222222222222,
+    "abstained": 0.0901388888888889,
+    "questions": 0.33881944444444445,
+    "unnecessary": 0.2090972222222222,
+    "repaired": 0.09756944444444444,
+    "cost": 6.224236111111111,
+    "milliseconds": 0.28843763888888885,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": -1.4486805555555555,
+     "difference": -1.6206944444444447,
      "ci95": [
-      -1.6697916666666666,
-      -1.2343055555555555
+      -1.8388888888888888,
+      -1.4075
      ],
      "p": 0.00019998000199980003,
      "p_holm": 0.032996700329967
     }
    },
    "full SJR": {
-    "incorrect": 0.024444444444444446,
-    "completed": 0.8732638888888888,
-    "abstained": 0.10229166666666667,
-    "questions": 0.9365972222222222,
-    "unnecessary": 0.7528472222222222,
-    "repaired": 0.15541666666666668,
-    "cost": 4.716111111111111,
-    "milliseconds": 0.1298836111111111,
+    "incorrect": 0.024791666666666667,
+    "completed": 0.8740972222222222,
+    "abstained": 0.10111111111111111,
+    "questions": 0.8361805555555556,
+    "unnecessary": 0.6509027777777778,
+    "repaired": 0.1515277777777778,
+    "cost": 4.603541666666667,
+    "milliseconds": 0.5474573611111111,
     "decisions": 14400
    },
    "SJR, true parameters": {
-    "incorrect": 0.025277777777777777,
-    "completed": 0.8751388888888889,
-    "abstained": 0.09958333333333333,
-    "questions": 0.8861111111111111,
-    "unnecessary": 0.7041666666666667,
-    "repaired": 0.15375,
-    "cost": 4.639583333333333,
-    "milliseconds": 0.12498166666666667,
+    "incorrect": 0.026875,
+    "completed": 0.8747222222222222,
+    "abstained": 0.09840277777777778,
+    "questions": 0.7656944444444445,
+    "unnecessary": 0.5849305555555555,
+    "repaired": 0.1473611111111111,
+    "cost": 4.569513888888889,
+    "milliseconds": 0.5328670833333333,
     "decisions": 14400,
     "SJR minus this": {
-     "difference": 0.07652777777777776,
+     "difference": 0.03402777777777778,
      "ci95": [
-      0.022013888888888892,
-      0.13263888888888892
+      -0.03000000000000003,
+      0.09708333333333334
      ],
-     "p": 0.0057994200579942,
-     "p_holm": 0.1217878212178782
+     "p": 0.2997700229977002,
+     "p_holm": 1.0
     }
    },
    "oracle truth": {
@@ -5043,7 +5043,7 @@
     "unnecessary": 0.0,
     "repaired": 0.0,
     "cost": 2.0243055555555554,
-    "milliseconds": 0.013213125000000001,
+    "milliseconds": 0.005062291666666667,
     "decisions": 14400
    }
   }
@@ -5053,125 +5053,125 @@
    "latest-wins": {
     "cost": 2.9875,
     "SJR minus this": {
-     "difference": -1.5733333333333335,
+     "difference": -1.5850000000000002,
      "ci95": [
-      -1.73875,
-      -1.4108333333333334
+      -1.7533333333333334,
+      -1.4212500000000001
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.2308333333333334,
+    "cost": 2.1891666666666665,
     "SJR minus this": {
-     "difference": -0.8166666666666668,
+     "difference": -0.7866666666666667,
      "ci95": [
-      -0.9033333333333333,
-      -0.7204166666666667
+      -0.8875,
+      -0.685
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 2.0420833333333333,
+    "cost": 2.0279166666666666,
     "SJR minus this": {
-     "difference": -0.6279166666666667,
+     "difference": -0.6254166666666666,
      "ci95": [
-      -0.7166666666666667,
-      -0.5404166666666668
+      -0.7129166666666668,
+      -0.5404166666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.6316666666666666,
+    "cost": 1.6066666666666667,
     "SJR minus this": {
-     "difference": -0.21750000000000003,
+     "difference": -0.2041666666666667,
      "ci95": [
-      -0.30333333333333334,
-      -0.13708333333333336
+      -0.2979166666666667,
+      -0.11791666666666671
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.62625,
+    "cost": 1.6016666666666666,
     "SJR minus this": {
-     "difference": -0.21208333333333335,
+     "difference": -0.19916666666666671,
      "ci95": [
-      -0.29458333333333336,
-      -0.1291666666666667
+      -0.28916666666666674,
+      -0.11291666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.6875,
+    "cost": 1.6604166666666667,
     "SJR minus this": {
-     "difference": -0.2733333333333333,
+     "difference": -0.2579166666666667,
      "ci95": [
-      -0.3470833333333333,
-      -0.19333333333333336
+      -0.3425000000000001,
+      -0.1704166666666666
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.62625,
+    "cost": 1.5979166666666667,
     "SJR minus this": {
-     "difference": -0.21208333333333335,
+     "difference": -0.19541666666666668,
      "ci95": [
-      -0.2875,
-      -0.12958333333333338
+      -0.28125,
+      -0.10875000000000001
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.5254166666666666,
+    "cost": 1.49625,
     "SJR minus this": {
-     "difference": -0.11125000000000003,
+     "difference": -0.09375000000000003,
      "ci95": [
-      -0.18500000000000003,
-      -0.037500000000000006
+      -0.1770833333333334,
+      -0.015000000000000003
      ],
-     "p": 0.0029997000299970002
+     "p": 0.021397860213978603
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.5529166666666667,
+    "cost": 1.54375,
     "SJR minus this": {
-     "difference": -0.13875,
+     "difference": -0.14125000000000001,
      "ci95": [
-      -0.18375000000000005,
-      -0.0975
+      -0.18666666666666668,
+      -0.09708333333333334
      ],
      "p": 0.00019998000199980003
     }
    },
    "dependencies, no decay": {
-    "cost": 1.555,
+    "cost": 1.5591666666666666,
     "SJR minus this": {
-     "difference": -0.14083333333333337,
+     "difference": -0.15666666666666668,
      "ci95": [
-      -0.20583333333333337,
-      -0.075
+      -0.2195833333333334,
+      -0.09458333333333332
      ],
-     "p": 0.0005999400059994001
+     "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 1.4141666666666666
+    "cost": 1.4025
    },
    "SJR, true parameters": {
-    "cost": 1.415,
+    "cost": 1.4233333333333333,
     "SJR minus this": {
-     "difference": -0.0008333333333333526,
+     "difference": -0.02083333333333336,
      "ci95": [
-      -0.03625000000000002,
-      0.03541666666666661
+      -0.06000000000000002,
+      0.01666666666666663
      ],
-     "p": 0.9507049295070493
+     "p": 0.27957204279572045
     }
    },
    "oracle truth": {
@@ -5182,125 +5182,125 @@
    "latest-wins": {
     "cost": 3.0208333333333335,
     "SJR minus this": {
-     "difference": -1.5866666666666667,
+     "difference": -1.6004166666666666,
      "ci95": [
-      -1.8025000000000002,
-      -1.3841666666666668
+      -1.81875,
+      -1.3970833333333332
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.245,
+    "cost": 2.182916666666667,
     "SJR minus this": {
-     "difference": -0.8108333333333333,
+     "difference": -0.7625,
      "ci95": [
-      -0.9245833333333333,
-      -0.7049999999999998
+      -0.8862500000000001,
+      -0.655
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 2.055,
+    "cost": 2.044583333333333,
     "SJR minus this": {
-     "difference": -0.6208333333333333,
+     "difference": -0.6241666666666666,
      "ci95": [
-      -0.7108333333333333,
-      -0.53125
+      -0.72625,
+      -0.5225
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.6670833333333333,
+    "cost": 1.6604166666666667,
     "SJR minus this": {
-     "difference": -0.23291666666666666,
+     "difference": -0.24,
      "ci95": [
-      -0.3120833333333334,
-      -0.15791666666666665
+      -0.32625,
+      -0.15458333333333335
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.6466666666666667,
+    "cost": 1.635,
     "SJR minus this": {
-     "difference": -0.2125,
+     "difference": -0.21458333333333335,
      "ci95": [
-      -0.28791666666666665,
-      -0.13999999999999999
+      -0.2916666666666667,
+      -0.13916666666666663
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.6870833333333333,
+    "cost": 1.6770833333333333,
     "SJR minus this": {
-     "difference": -0.2529166666666666,
+     "difference": -0.25666666666666665,
      "ci95": [
-      -0.33499999999999996,
-      -0.17708333333333331
+      -0.34375,
+      -0.17583333333333329
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.6079166666666667,
+    "cost": 1.5816666666666668,
     "SJR minus this": {
-     "difference": -0.17375000000000002,
+     "difference": -0.16124999999999998,
      "ci95": [
-      -0.23791666666666672,
-      -0.11625
+      -0.23750000000000004,
+      -0.09333333333333331
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.4820833333333334,
+    "cost": 1.4558333333333333,
     "SJR minus this": {
-     "difference": -0.047916666666666684,
+     "difference": -0.03541666666666664,
      "ci95": [
-      -0.11750000000000002,
-      0.019583333333333352
+      -0.11249999999999996,
+      0.03791666666666672
      ],
-     "p": 0.1743825617438256
+     "p": 0.37196280371962803
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.5670833333333334,
+    "cost": 1.5541666666666667,
     "SJR minus this": {
-     "difference": -0.13291666666666666,
+     "difference": -0.13374999999999995,
      "ci95": [
-      -0.1833333333333333,
-      -0.0845833333333333
+      -0.18583333333333324,
+      -0.08416666666666663
      ],
      "p": 0.00019998000199980003
     }
    },
    "dependencies, no decay": {
-    "cost": 1.5158333333333334,
+    "cost": 1.51,
     "SJR minus this": {
-     "difference": -0.08166666666666664,
+     "difference": -0.0895833333333333,
      "ci95": [
-      -0.19708333333333328,
-      0.027083333333333338
+      -0.205,
+      0.019166666666666728
      ],
-     "p": 0.144985501449855
+     "p": 0.10878912108789121
     }
    },
    "full SJR": {
-    "cost": 1.4341666666666666
+    "cost": 1.4204166666666667
    },
    "SJR, true parameters": {
-    "cost": 1.3275,
+    "cost": 1.3141666666666667,
     "SJR minus this": {
-     "difference": 0.10666666666666666,
+     "difference": 0.10625000000000004,
      "ci95": [
-      0.054166666666666606,
-      0.16249999999999998
+      0.047083333333333366,
+      0.1654166666666667
      ],
-     "p": 0.00019998000199980003
+     "p": 0.0005999400059994001
     }
    },
    "oracle truth": {
@@ -5311,98 +5311,98 @@
    "latest-wins": {
     "cost": 3.191666666666667,
     "SJR minus this": {
-     "difference": -1.6345833333333335,
+     "difference": -1.6358333333333335,
      "ci95": [
-      -1.7641666666666667,
-      -1.5208333333333335
+      -1.7620833333333334,
+      -1.5241666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.5945833333333335,
+    "cost": 2.4883333333333333,
     "SJR minus this": {
-     "difference": -1.0375,
+     "difference": -0.9325000000000001,
      "ci95": [
-      -1.1241666666666668,
-      -0.9420833333333333
+      -1.0470833333333334,
+      -0.825
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 2.2270833333333333,
+    "cost": 2.2116666666666664,
     "SJR minus this": {
-     "difference": -0.67,
+     "difference": -0.6558333333333334,
      "ci95": [
-      -0.7708333333333334,
-      -0.5700000000000001
+      -0.7558333333333335,
+      -0.56
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.7545833333333334,
+    "cost": 1.7416666666666667,
     "SJR minus this": {
-     "difference": -0.1975,
+     "difference": -0.18583333333333335,
      "ci95": [
-      -0.2541666666666667,
-      -0.13999999999999999
+      -0.24916666666666662,
+      -0.12291666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.7970833333333334,
+    "cost": 1.7795833333333333,
     "SJR minus this": {
-     "difference": -0.24000000000000005,
+     "difference": -0.22374999999999998,
      "ci95": [
-      -0.3033333333333334,
-      -0.18208333333333337
+      -0.28833333333333333,
+      -0.16291666666666665
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.7620833333333332,
+    "cost": 1.7570833333333333,
     "SJR minus this": {
-     "difference": -0.20500000000000002,
+     "difference": -0.20125,
      "ci95": [
-      -0.2775,
-      -0.13625000000000004
+      -0.27458333333333335,
+      -0.12708333333333338
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.7508333333333332,
+    "cost": 1.7329166666666667,
     "SJR minus this": {
-     "difference": -0.19375,
+     "difference": -0.17708333333333337,
      "ci95": [
-      -0.26625000000000004,
-      -0.125
+      -0.24541666666666667,
+      -0.11208333333333335
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.6408333333333334,
+    "cost": 1.62,
     "SJR minus this": {
-     "difference": -0.08374999999999999,
+     "difference": -0.0641666666666667,
      "ci95": [
-      -0.15666666666666665,
-      -0.015833333333333345
+      -0.1329166666666667,
+      0.0008333333333332748
      ],
-     "p": 0.014798520147985201
+     "p": 0.053594640535946404
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.6758333333333333,
+    "cost": 1.6725,
     "SJR minus this": {
-     "difference": -0.11875,
+     "difference": -0.1166666666666667,
      "ci95": [
-      -0.15749999999999997,
-      -0.07833333333333334
+      -0.15458333333333335,
+      -0.07791666666666666
      ],
      "p": 0.00019998000199980003
     }
@@ -5410,26 +5410,26 @@
    "dependencies, no decay": {
     "cost": 1.695,
     "SJR minus this": {
-     "difference": -0.1379166666666667,
+     "difference": -0.13916666666666672,
      "ci95": [
-      -0.24375,
-      -0.039166666666666704
+      -0.2416666666666667,
+      -0.043750000000000046
      ],
-     "p": 0.0047995200479952005
+     "p": 0.0023997600239976003
     }
    },
    "full SJR": {
-    "cost": 1.5570833333333334
+    "cost": 1.5558333333333334
    },
    "SJR, true parameters": {
-    "cost": 1.5258333333333334,
+    "cost": 1.51375,
     "SJR minus this": {
-     "difference": 0.03124999999999999,
+     "difference": 0.04208333333333327,
      "ci95": [
-      -0.03666666666666668,
-      0.09374999999999999
+      -0.024583333333333457,
+      0.10874999999999999
      ],
-     "p": 0.3421657834216578
+     "p": 0.22317768223177684
     }
    },
    "oracle truth": {
@@ -5440,125 +5440,125 @@
    "latest-wins": {
     "cost": 2.941666666666667,
     "SJR minus this": {
-     "difference": -1.5808333333333333,
+     "difference": -1.6129166666666666,
      "ci95": [
-      -1.7366666666666668,
-      -1.4275
+      -1.76625,
+      -1.4616666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.2695833333333333,
+    "cost": 2.194166666666667,
     "SJR minus this": {
-     "difference": -0.9087500000000001,
+     "difference": -0.8654166666666667,
      "ci95": [
-      -1.0279166666666666,
-      -0.7849999999999999
+      -1.00125,
+      -0.72875
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 2.0441666666666665,
+    "cost": 2.035416666666667,
     "SJR minus this": {
-     "difference": -0.6833333333333333,
+     "difference": -0.7066666666666668,
      "ci95": [
-      -0.7750000000000001,
-      -0.5962500000000001
+      -0.7966666666666666,
+      -0.6216666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.57875,
+    "cost": 1.5691666666666666,
     "SJR minus this": {
-     "difference": -0.21791666666666668,
+     "difference": -0.24041666666666667,
      "ci95": [
-      -0.27291666666666664,
-      -0.16
+      -0.30208333333333337,
+      -0.17750000000000005
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.5483333333333333,
+    "cost": 1.5454166666666667,
     "SJR minus this": {
-     "difference": -0.1875,
+     "difference": -0.2166666666666667,
      "ci95": [
-      -0.24041666666666664,
-      -0.1358333333333333
+      -0.26833333333333337,
+      -0.16458333333333336
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.5854166666666667,
+    "cost": 1.5875,
     "SJR minus this": {
-     "difference": -0.2245833333333333,
+     "difference": -0.25875,
      "ci95": [
-      -0.29041666666666666,
-      -0.15291666666666665
+      -0.3254166666666667,
+      -0.18833333333333335
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.5808333333333333,
+    "cost": 1.555,
     "SJR minus this": {
-     "difference": -0.22000000000000003,
+     "difference": -0.22625,
      "ci95": [
-      -0.28875,
-      -0.15124999999999997
+      -0.2833333333333333,
+      -0.16541666666666668
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.4804166666666667,
+    "cost": 1.4479166666666667,
     "SJR minus this": {
-     "difference": -0.11958333333333333,
+     "difference": -0.11916666666666664,
      "ci95": [
-      -0.18333333333333335,
-      -0.05791666666666665
+      -0.17333333333333334,
+      -0.06374999999999999
      ],
-     "p": 0.00039996000399960006
+     "p": 0.00019998000199980003
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.4654166666666666,
+    "cost": 1.4583333333333333,
     "SJR minus this": {
-     "difference": -0.10458333333333333,
+     "difference": -0.12958333333333333,
      "ci95": [
-      -0.13666666666666666,
-      -0.07
+      -0.16125000000000003,
+      -0.09833333333333334
      ],
      "p": 0.00019998000199980003
     }
    },
    "dependencies, no decay": {
-    "cost": 1.4879166666666668,
+    "cost": 1.4866666666666666,
     "SJR minus this": {
-     "difference": -0.1270833333333333,
+     "difference": -0.15791666666666665,
      "ci95": [
-      -0.2295833333333333,
-      -0.029583333333333316
+      -0.24625,
+      -0.07083333333333333
      ],
-     "p": 0.008599140085991401
+     "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 1.3608333333333333
+    "cost": 1.32875
    },
    "SJR, true parameters": {
-    "cost": 1.3195833333333333,
+    "cost": 1.2816666666666667,
     "SJR minus this": {
-     "difference": 0.041250000000000016,
+     "difference": 0.047083333333333324,
      "ci95": [
-      -0.011666666666666641,
-      0.08916666666666671
+      0.004999999999999993,
+      0.08416666666666667
      ],
-     "p": 0.11918808119188082
+     "p": 0.030596940305969402
     }
    },
    "oracle truth": {
@@ -5569,125 +5569,125 @@
    "latest-wins": {
     "cost": 2.6958333333333333,
     "SJR minus this": {
-     "difference": -1.38625,
+     "difference": -1.395,
      "ci95": [
-      -1.56625,
-      -1.2191666666666667
+      -1.5620833333333333,
+      -1.2374999999999998
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.18,
+    "cost": 2.03375,
     "SJR minus this": {
-     "difference": -0.8704166666666667,
+     "difference": -0.7329166666666667,
      "ci95": [
-      -0.9904166666666667,
-      -0.7670833333333333
+      -0.82,
+      -0.6541666666666666
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 1.9658333333333333,
+    "cost": 1.9570833333333333,
     "SJR minus this": {
      "difference": -0.65625,
      "ci95": [
-      -0.72875,
-      -0.5804166666666666
+      -0.7158333333333333,
+      -0.5900000000000001
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.55875,
+    "cost": 1.5408333333333333,
     "SJR minus this": {
-     "difference": -0.24916666666666668,
+     "difference": -0.23999999999999994,
      "ci95": [
-      -0.3158333333333333,
-      -0.1791666666666667
+      -0.29458333333333325,
+      -0.18625000000000003
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.54625,
+    "cost": 1.5345833333333334,
     "SJR minus this": {
-     "difference": -0.23666666666666666,
+     "difference": -0.23375000000000004,
      "ci95": [
-      -0.29874999999999996,
-      -0.17583333333333334
+      -0.29333333333333333,
+      -0.17666666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.6379166666666667,
+    "cost": 1.6216666666666666,
     "SJR minus this": {
-     "difference": -0.3283333333333333,
+     "difference": -0.32083333333333336,
      "ci95": [
-      -0.4341666666666667,
-      -0.22541666666666665
+      -0.4166666666666667,
+      -0.225
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.5625,
+    "cost": 1.5308333333333333,
     "SJR minus this": {
-     "difference": -0.2529166666666666,
+     "difference": -0.23000000000000004,
      "ci95": [
-      -0.34791666666666665,
-      -0.1591666666666666
+      -0.31875000000000003,
+      -0.14291666666666672
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.43625,
+    "cost": 1.4095833333333334,
     "SJR minus this": {
-     "difference": -0.12666666666666668,
+     "difference": -0.10874999999999999,
      "ci95": [
-      -0.20333333333333337,
-      -0.050416666666666735
+      -0.17791666666666664,
+      -0.03791666666666667
      ],
-     "p": 0.00039996000399960006
+     "p": 0.0021997800219978004
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.4675,
+    "cost": 1.4733333333333334,
     "SJR minus this": {
-     "difference": -0.15791666666666665,
+     "difference": -0.1725,
      "ci95": [
-      -0.21958333333333332,
-      -0.09833333333333337
+      -0.23208333333333334,
+      -0.11499999999999999
      ],
      "p": 0.00019998000199980003
     }
    },
    "dependencies, no decay": {
-    "cost": 1.4454166666666666,
+    "cost": 1.4641666666666666,
     "SJR minus this": {
-     "difference": -0.13583333333333333,
+     "difference": -0.16333333333333336,
      "ci95": [
-      -0.22833333333333333,
-      -0.04416666666666669
+      -0.25125000000000003,
+      -0.07999999999999999
      ],
-     "p": 0.0025997400259974
+     "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 1.3095833333333333
+    "cost": 1.3008333333333333
    },
    "SJR, true parameters": {
-    "cost": 1.3095833333333333,
+    "cost": 1.2929166666666667,
     "SJR minus this": {
-     "difference": -2.2204460492503132e-17,
+     "difference": 0.00791666666666666,
      "ci95": [
-      -0.04166666666666667,
-      0.043749999999999956
+      -0.04791666666666666,
+      0.0629166666666666
      ],
-     "p": 0.9809019098090191
+     "p": 0.7785221477852214
     }
    },
    "oracle truth": {
@@ -5698,125 +5698,125 @@
    "latest-wins": {
     "cost": 3.475416666666667,
     "SJR minus this": {
-     "difference": -1.8016666666666665,
+     "difference": -1.8050000000000002,
      "ci95": [
-      -1.97125,
-      -1.62375
+      -1.9708333333333332,
+      -1.627916666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 2.51125,
+    "cost": 2.4295833333333334,
     "SJR minus this": {
-     "difference": -0.8375,
+     "difference": -0.7591666666666667,
      "ci95": [
-      -0.9816666666666667,
-      -0.6833333333333333
+      -0.88375,
+      -0.6291666666666667
      ],
      "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 2.2291666666666665,
+    "cost": 2.2170833333333335,
     "SJR minus this": {
-     "difference": -0.5554166666666667,
+     "difference": -0.5466666666666666,
      "ci95": [
-      -0.6629166666666666,
-      -0.4458333333333333
+      -0.6491666666666667,
+      -0.44333333333333325
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.8758333333333332,
+    "cost": 1.86125,
     "SJR minus this": {
-     "difference": -0.20208333333333334,
+     "difference": -0.19083333333333333,
      "ci95": [
-      -0.26208333333333333,
-      -0.13791666666666663
+      -0.2558333333333333,
+      -0.11958333333333337
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.8525,
+    "cost": 1.8470833333333334,
     "SJR minus this": {
-     "difference": -0.17875,
+     "difference": -0.17666666666666664,
      "ci95": [
-      -0.25916666666666666,
-      -0.09374999999999999
+      -0.26375,
+      -0.08333333333333334
      ],
-     "p": 0.00019998000199980003
+     "p": 0.00039996000399960006
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.90875,
+    "cost": 1.8979166666666667,
     "SJR minus this": {
-     "difference": -0.23500000000000004,
+     "difference": -0.22749999999999998,
      "ci95": [
-      -0.30000000000000004,
-      -0.16083333333333336
+      -0.29166666666666663,
+      -0.15333333333333335
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.88125,
+    "cost": 1.84125,
     "SJR minus this": {
-     "difference": -0.20750000000000002,
+     "difference": -0.17083333333333334,
      "ci95": [
-      -0.25999999999999995,
-      -0.15041666666666664
+      -0.23458333333333328,
+      -0.10500000000000002
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.8070833333333334,
+    "cost": 1.7666666666666666,
     "SJR minus this": {
-     "difference": -0.13333333333333336,
+     "difference": -0.09624999999999997,
      "ci95": [
-      -0.1754166666666667,
-      -0.08250000000000002
+      -0.15749999999999992,
+      -0.033750000000000016
      ],
-     "p": 0.00019998000199980003
+     "p": 0.0023997600239976003
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 1.7791666666666666,
+    "cost": 1.77125,
     "SJR minus this": {
-     "difference": -0.10541666666666667,
+     "difference": -0.10083333333333333,
      "ci95": [
-      -0.14750000000000002,
-      -0.052916666666666654
+      -0.14458333333333329,
+      -0.04583333333333338
      ],
-     "p": 0.00019998000199980003
+     "p": 0.0005999400059994001
     }
    },
    "dependencies, no decay": {
-    "cost": 1.8991666666666667,
+    "cost": 1.9133333333333333,
     "SJR minus this": {
-     "difference": -0.22541666666666668,
+     "difference": -0.24291666666666667,
      "ci95": [
-      -0.32458333333333333,
-      -0.1291666666666667
+      -0.32916666666666666,
+      -0.15583333333333332
      ],
      "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 1.67375
+    "cost": 1.6704166666666667
    },
    "SJR, true parameters": {
-    "cost": 1.64625,
+    "cost": 1.6495833333333334,
     "SJR minus this": {
-     "difference": 0.02749999999999999,
+     "difference": 0.02083333333333335,
      "ci95": [
-      -0.02124999999999997,
-      0.07583333333333334
+      -0.028749999999999963,
+      0.07208333333333336
      ],
-     "p": 0.2693730626937306
+     "p": 0.41255874412558746
     }
    },
    "oracle truth": {
@@ -5830,22 +5830,22 @@
     "cost": 2.268496586317403,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -1.4090200969411517,
+     "difference": -1.4141454560618583,
      "ci95": [
-      -1.5054678585569312,
-      -1.313005734848552
+      -1.5107277890623707,
+      -1.3178036721269832
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 1.2924620314894804,
+    "cost": 1.2899540197854256,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.4331697815075154,
+     "difference": -0.43512192422038193,
      "ci95": [
-      -0.47839236300213606,
-      -0.3883954480843037
+      -0.4828547677140701,
+      -0.3884702282885847
      ],
      "p": 0.00019998000199980003
     }
@@ -5854,112 +5854,112 @@
     "cost": 1.3399749198829594,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.4792518349242925,
+     "difference": -0.4843771940449988,
      "ci95": [
-      -0.5232619062630749,
-      -0.43490639262831815
+      -0.5294438837783733,
+      -0.43880219813774457
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 0.9846732618085551,
+    "cost": 0.9825832520551763,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.12612480205397947,
+     "difference": -0.12921295634890834,
      "ci95": [
-      -0.1601263058155238,
-      -0.09265998606119169
+      -0.16791315414715996,
+      -0.09026445431133172
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 0.9665598439459384,
+    "cost": 0.9672565138637313,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.10745680822851214,
+     "difference": -0.11329070305315268,
      "ci95": [
-      -0.14022630372227418,
-      -0.07538826068375355
+      -0.14843243376516982,
+      -0.07820221607910935
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.0253587850076633,
+    "cost": 1.0259161209418977,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.16614763237163546,
+     "difference": -0.17213413142026873,
      "ci95": [
-      -0.2007618999181475,
-      -0.1305042176654472
+      -0.21068655236991082,
+      -0.13272966491615618
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 0.9866239375783754,
+    "cost": 0.9857879336770238,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.12839128738674777,
+     "difference": -0.13248913426852843,
      "ci95": [
-      -0.16280224794373718,
-      -0.09409878842502137
+      -0.16929851407663266,
+      -0.09555372102905409
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 0.9856485996934652,
+    "cost": 0.9850912637592308,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.12738623273199962,
+     "difference": -0.13175543815719765,
      "ci95": [
-      -0.16171793351109687,
-      -0.09308795101850247
+      -0.16858199796199008,
+      -0.09478450656112843
      ],
      "p": 0.00019998000199980003
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 0.8725094050438902,
+    "cost": 0.8709767312247457,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.013662843827786443,
+     "difference": -0.016862827402664666,
      "ci95": [
-      -0.025315077045395613,
-      -0.0026735136424726317
+      -0.028639804015812356,
+      -0.005857648515165647
      ],
-     "p": 0.0163983601639836
+     "p": 0.0023997600239976003
     }
    },
    "dependencies, no decay": {
-    "cost": 0.9770098927128327,
+    "cost": 0.9792392364497701,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": -0.11663262203657258,
+     "difference": -0.12373205920855149,
      "ci95": [
-      -0.1696835777115929,
-      -0.06322220784191358
+      -0.17291307790743335,
+      -0.0738234802574345
      ],
      "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 0.8594120105893828,
+    "cost": 0.8548139891319493,
     "decisions": 7177
    },
    "SJR, true parameters": {
-    "cost": 0.8308485439598718,
+    "cost": 0.8158004737355441,
     "decisions": 7177,
     "SJR minus this": {
-     "difference": 0.02906859845520528,
+     "difference": 0.03983941596810522,
      "ci95": [
-      0.0024617865756631535,
-      0.05599773031239278
+      0.013529823122537355,
+      0.06673951451448176
      ],
-     "p": 0.0321967803219678
+     "p": 0.004199580041995801
     }
    },
    "oracle truth": {
@@ -5972,22 +5972,22 @@
     "cost": 4.458368142578669,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -2.2907372241286486,
+     "difference": -2.336411513718627,
      "ci95": [
-      -2.4588967637320627,
-      -2.1244841501035494
+      -2.5030937136037066,
+      -2.1718654592806326
      ],
      "p": 0.00019998000199980003
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 3.6393762183235867,
+    "cost": 3.3478139793929267,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -1.4879346730419085,
+     "difference": -1.2279348167176152,
      "ci95": [
-      -1.6460535547347062,
-      -1.3304489406303701
+      -1.369875462891332,
+      -1.085090892494677
      ],
      "p": 0.00019998000199980003
     }
@@ -5996,112 +5996,112 @@
     "cost": 3.1551099972152605,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -1.0042922710428073,
+     "difference": -1.0499665606327855,
      "ci95": [
-      -1.1263398596045577,
-      -0.8821922571526828
+      -1.1705715432129626,
+      -0.9282203575992267
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 2.3118908382066277,
+    "cost": 2.3071567808409914,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.17292694412985535,
+     "difference": -0.21407568023711496,
      "ci95": [
-      -0.2598254854632117,
-      -0.0864360163746683
+      -0.300957626590638,
+      -0.1271988057948195
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 2.314954051796157,
+    "cost": 2.3132832080200503,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.18189927131364225,
+     "difference": -0.2249370302592382,
      "ci95": [
-      -0.2740025887243566,
-      -0.09265213446963094
+      -0.31850279315114327,
+      -0.13519890158777978
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 2.365636313004734,
+    "cost": 2.3686995265942636,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.22177890314547533,
+     "difference": -0.27185516860227843,
      "ci95": [
-      -0.3184416296543269,
-      -0.12578296971350636
+      -0.3697203336647362,
+      -0.17359553326575558
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 2.2698412698412698,
+    "cost": 2.2069061542745754,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.1316031396037788,
+     "difference": -0.11554778341472963,
      "ci95": [
-      -0.22193491127247975,
-      -0.04402558597502882
+      -0.19909306951020034,
+      -0.03177643480709296
      ],
-     "p": 0.0037996200379962005
+     "p": 0.008399160083991601
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 2.2698412698412698,
+    "cost": 2.2069061542745754,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.1316031396037788,
+     "difference": -0.11554778341472963,
      "ci95": [
-      -0.22193491127247975,
-      -0.04402558597502882
+      -0.19909306951020034,
+      -0.03177643480709296
      ],
-     "p": 0.0037996200379962005
+     "p": 0.008399160083991601
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 2.1626287942077416,
+    "cost": 2.1450849345586187,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.021748994944916153,
+     "difference": -0.0458547548481343,
      "ci95": [
-      -0.07390626439743457,
-      0.032647661357768774
+      -0.0981342660871757,
+      0.010347066570426397
      ],
-     "p": 0.41235876412358763
+     "p": 0.10018998100189981
     }
    },
    "dependencies, no decay": {
-    "cost": 2.4611528822055138,
+    "cost": 2.4770258980785296,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": -0.31834220123572426,
+     "difference": -0.3802622966833677,
      "ci95": [
-      -0.4274185233668252,
-      -0.2084066779023153
+      -0.4882828815960632,
+      -0.27339070029617746
      ],
      "p": 0.00019998000199980003
     }
    },
    "full SJR": {
-    "cost": 2.1342244500139236,
+    "cost": 2.0924533556112506,
     "decisions": 3591
    },
    "SJR, true parameters": {
-    "cost": 2.062099693678641,
+    "cost": 2.0501253132832082,
     "decisions": 3591,
     "SJR minus this": {
-     "difference": 0.07751050132824461,
+     "difference": 0.041584648362655525,
      "ci95": [
-      0.020058782221832393,
-      0.13763200854358615
+      -0.022660849669237915,
+      0.10682180195535847
      ],
-     "p": 0.0071992800719928
+     "p": 0.20577942205779423
     }
    },
    "oracle truth": {
@@ -6114,10 +6114,10 @@
     "cost": 4.33659839715049,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -1.8446578786692593,
+     "difference": -1.8385981757016616,
      "ci95": [
-      -1.996254949493383,
-      -1.6940064504389782
+      -1.9902403552527166,
+      -1.6877767005121629
      ],
      "p": 0.00019998000199980003
     }
@@ -6126,10 +6126,10 @@
     "cost": 4.33659839715049,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -1.8446578786692593,
+     "difference": -1.8385981757016616,
      "ci95": [
-      -1.996254949493383,
-      -1.6940064504389782
+      -1.9902403552527166,
+      -1.6877767005121629
      ],
      "p": 0.00019998000199980003
     }
@@ -6138,112 +6138,112 @@
     "cost": 3.3904719501335707,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.9020191065008015,
+     "difference": -0.8959594035332038,
      "ci95": [
-      -0.9999492663858213,
-      -0.8063597564040508
+      -0.9941638181583485,
+      -0.8003202214050763
      ],
      "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 3.2061442564559215,
+    "cost": 3.2021371326803205,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.7303148566553396,
+     "difference": -0.7182261361121779,
      "ci95": [
-      -0.8033528029218903,
-      -0.6573574957384113
+      -0.7905265906661759,
+      -0.6454276074013278
      ],
      "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 3.2061442564559215,
+    "cost": 3.2021371326803205,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.7303148566553396,
+     "difference": -0.7182261361121779,
      "ci95": [
-      -0.8033528029218903,
-      -0.6573574957384113
+      -0.7905265906661759,
+      -0.6454276074013278
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 3.2061442564559215,
+    "cost": 3.2021371326803205,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.7303148566553396,
+     "difference": -0.7182261361121779,
      "ci95": [
-      -0.8033528029218903,
-      -0.6573574957384113
+      -0.7905265906661759,
+      -0.6454276074013278
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 3.2061442564559215,
+    "cost": 3.2021371326803205,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.7303148566553396,
+     "difference": -0.7182261361121779,
      "ci95": [
-      -0.8033528029218903,
-      -0.6573574957384113
+      -0.7905265906661759,
+      -0.6454276074013278
      ],
      "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 2.5280498664292073,
+    "cost": 2.516918967052538,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.04226980285888723,
+     "difference": -0.024493087684619483,
      "ci95": [
-      -0.07732665148062452,
-      -0.0072646579070867745
+      -0.06381850301273255,
+      0.015043161862678291
      ],
-     "p": 0.0173982601739826
+     "p": 0.23057694230576942
     }
    },
    "temporal Bayes, no dependencies": {
-    "cost": 3.2061442564559215,
+    "cost": 3.2021371326803205,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.7303148566553396,
+     "difference": -0.7182261361121779,
      "ci95": [
-      -0.8033528029218903,
-      -0.6573574957384113
+      -0.7905265906661759,
+      -0.6454276074013278
      ],
      "p": 0.00019998000199980003
     }
    },
    "dependencies, no decay": {
-    "cost": 2.491540516473731,
+    "cost": 2.4910952804986644,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": -0.010785408787144492,
+     "difference": -0.003718671917776036,
      "ci95": [
-      -0.0382058926667329,
-      0.015740561055116793
+      -0.032025021084758624,
+      0.024003511397953793
      ],
-     "p": 0.4487551244875512
+     "p": 0.8205179482051795
     }
    },
    "full SJR": {
-    "cost": 2.483081032947462,
+    "cost": 2.4888691006233303,
     "decisions": 2246
    },
    "SJR, true parameters": {
-    "cost": 2.4697239536954587,
+    "cost": 2.4639358860195903,
     "decisions": 2246,
     "SJR minus this": {
-     "difference": 0.012443373570461066,
+     "difference": 0.025022028406457623,
      "ci95": [
-      -0.00749826930062217,
-      0.032120398525795686
+      0.006356453465938214,
+      0.043947824366571846
      ],
-     "p": 0.2101789821017898
+     "p": 0.008599140085991401
     }
    },
    "oracle truth": {
@@ -6265,87 +6265,87 @@
     }
    },
    "latest-wins + doubt flags": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "tuned expiry": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "exponential survival": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "Weibull survival": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier survival": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + doubt flags": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "Kaplan-Meier + premise links": {
-    "cost": 1.147186147186147,
+    "cost": 1.0266955266955267,
     "decisions": 1386,
     "SJR minus this": {
-     "difference": 0.0,
+     "difference": 0.12203423754894344,
      "ci95": [
-      0.0,
-      0.0
+      0.10087745587745588,
+      0.145690649220061
      ],
-     "p": 1.0
+     "p": 0.00019998000199980003
     }
    },
    "temporal Bayes, no dependencies": {

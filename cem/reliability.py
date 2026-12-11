@@ -6,6 +6,7 @@ source grading itself.  Beta(a, b) prior keeps estimates sane for rare sources.
 """
 from __future__ import annotations
 
+import copy
 from collections import defaultdict
 
 
@@ -22,6 +23,12 @@ class SourceReliability:
         """Forget learned counts (pinned values are configuration and stay)."""
         self.agree.clear()
         self.total.clear()
+
+    def fork(self) -> SourceReliability:
+        """An independent copy of the track records."""
+        twin = copy.copy(self)
+        twin.agree, twin.total, twin.fixed = self.agree.copy(), self.total.copy(), self.fixed.copy()
+        return twin
 
     def fix(self, source: str, rho: float) -> None:
         """Pin a reliability (e.g. a verified tool API or an explicit user correction)."""
