@@ -1,31 +1,70 @@
-"""The reference checker, without the network."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
 
-from tools import check_refs
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-TEXT = """Prose mentioning arXiv:9999.00000 is ignored.
-- Packer, C. (2023). MemGPT: Towards LLMs as operating systems. arXiv:2310.08560.
-- Someone (2025). A completely different paper. arXiv:2501.13956.
-- Nobody (2026). Missing. arXiv:2601.00001.
-"""
-FEED = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2310.08560v2</id>
-<title>MemGPT: Towards LLMs as
- Operating Systems</title></entry></feed>"""
+import check_reproducibility as repro  # noqa: E402
+import check_submission as sub  # noqa: E402
 
 
-class TestReferenceCheck(unittest.TestCase):
-    def test_parses_the_feed(self):
-        self.assertEqual(check_refs.parse_titles(FEED), {"2310.08560": "MemGPT: Towards LLMs as Operating Systems"})
+class Reproducibility(unittest.TestCase):
+    def test_overlapping_seeds_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "splits.json")
+            with open(path, "w") as fh:
+                json.dump({"a": {"fitting seeds": [1, 2, 3], "test seeds": [3, 4]}, "b": {"development": [1], "test": [2]}}, fh)
+            problems = repro.check_splits(path)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("a:", problems[0])
 
-    def test_accepts_a_shortened_title(self):
-        title = "From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents"
-        self.assertTrue(check_refs.matches(title, "- From recall to forgetting (FAMA). arXiv:2604.20006.", 0.75))
-        self.assertFalse(check_refs.matches(title, "- Memory of memory. arXiv:2604.20006.", 0.75))
+    def test_the_frozen_splits_of_this_repository_are_disjoint(self):
+        self.assertEqual(repro.check_splits(os.path.join(ROOT, "experiments", "splits.json")), [])
 
-    def test_reports_wrong_and_missing(self):
-        titles = {**check_refs.parse_titles(FEED), "2501.13956": "Zep: A Temporal Knowledge Graph Architecture"}
-        problems = check_refs.check(TEXT, lambda ids: titles)
-        self.assertEqual([p.split(":")[0] for p in problems], ["2501.13956", "2601.00001"])
+    def test_a_table_needs_its_summary(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "x.csv.gz"), "wb").close()
+            failures, warnings = repro.check_results(d)
+            self.assertEqual(len(failures), 1)
+            self.assertEqual(len(warnings), 1)
+            open(os.path.join(d, "x.json"), "w").close()
+            with open(os.path.join(d, "x.manifest.json"), "w") as fh:
+                json.dump({"uncommitted changes outside results": True}, fh)
+            failures, warnings = repro.check_results(d)
+        self.assertEqual(failures, [])
+        self.assertEqual(len(warnings), 1)
+
+
+class Submission(unittest.TestCase):
+    def test_generic_identifiers_are_found(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "a.md")
+            with open(path, "w") as fh:
+                fh.write("write to someone@example.org\nsee github.com/someone/project\nat /Users/jo/work/\nfine line\n")
+            hits = sub.scan([path], d)
+        self.assertEqual(len(hits), 3)
+
+    def test_private_patterns_stay_out_of_the_repository(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, ".anonymity_patterns"), "w") as fh:
+                fh.write("# names\nJane Doe\n")
+            path = os.path.join(d, "a.md")
+            with open(path, "w") as fh:
+                fh.write("by jane doe\n")
+            self.assertEqual(len(sub.scan([path], d)), 1)
+        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", ".anonymity_patterns"], capture_output=True)
+        self.assertEqual(ignored.returncode, 0)
+
+    def test_pages_are_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            pdf = os.path.join(d, "p.pdf")
+            with open(pdf, "wb") as fh:
+                fh.write(b"%PDF /Type /Pages /Kids [] /Type /Page /Type/Page /Type /Page")
+            self.assertEqual(sub.pdf_pages(pdf), 3)
 
 
 if __name__ == "__main__":
