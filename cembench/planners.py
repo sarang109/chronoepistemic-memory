@@ -328,14 +328,20 @@ class Survival(Reports):
 
     links: also keep each conclusion's premises and judge it from the current
     estimates of them, treated as independent (a plain form of dependency tracking).
+
+    doubt (with flags): "net" doubts a fact if its parent's value now differs from
+    the one at the fact's last report; "any" if it has differed at any report since,
+    which also sees a change that was later reversed.
     """
     FUSIONS = ("newest", "vote", "guarded")
+    DOUBTS = ("net", "any")
 
     def __init__(self, knowledge: Knowledge, family: str, flags: bool = False, fusion: str = "guarded",
-                 calibration: Sequence[tuple[float, float]] = (), links: bool = False):
+                 calibration: Sequence[tuple[float, float]] = (), links: bool = False, doubt: str = "net"):
         super().__init__(knowledge)
-        if fusion not in self.FUSIONS:
-            raise ValueError(f"fusion must be one of {self.FUSIONS}")
+        if fusion not in self.FUSIONS or doubt not in self.DOUBTS:
+            raise ValueError(f"fusion must be one of {self.FUSIONS} and doubt one of {self.DOUBTS}")
+        self.doubt = doubt
         self.family, self.flags, self.fusion, self.calibration = family, flags, fusion, calibration
         self.links = links
         self.premises: dict[str, list[tuple[str, str]]] = {}
@@ -419,9 +425,15 @@ class Survival(Reports):
             said = self.slots.get((user, parent[0]), [])
             then = [row for row in said if row[0] <= rows[-1][0]]
             if then and len(said) > len(then):
+                before = self._pick(parent[0], then, rows[-1][0])[0]
                 now_value, now_p = self._pick(parent[0], said, t)
-                if now_value != self._pick(parent[0], then, rows[-1][0])[0]:
-                    p *= 1.0 - parent[1] * now_p
+                moved = now_p if now_value != before else 0.0
+                if self.doubt == "any":
+                    for i in range(len(then), len(said)):
+                        if said[i][1] != before:
+                            held_value, held_p = self._pick(parent[0], said[:i + 1], said[i][0])
+                            moved = max(moved, held_p if held_value != before else 0.0)
+                p *= 1.0 - parent[1] * moved
         return Item(user, relation, value, recalibrated(self.calibration, p))
 
     def note_probability(self, ident, t):

@@ -261,6 +261,47 @@ class TestLateArrival(unittest.TestCase):
             self.assertLess(s.slot("u", "manager", 40).p, sure / 3, s.name)
 
 
+class TestLateStays(unittest.TestCase):
+    def setUp(self):
+        self.episode = world.generate(world.Config("memoryless", 3, users=4, stays=True))
+        self.stream = world.records(self.episode, world.oracle_extraction)
+
+    def test_news_of_a_stay_arrives_after_the_return(self):
+        self.assertTrue(self.episode.stays)
+        for (user, relation), (start, end) in self.episode.stays.items():
+            before, during = (self.episode.value_at(user, relation, t) for t in (start - 0.01, start + 0.01))
+            self.assertNotEqual(during, before)
+            self.assertEqual(self.episode.value_at(user, relation, end + 0.01), before)
+            said = [e for e in self.stream if e["type"] == "report" and e["user"] == user and e["relation"] == relation]
+            stay = [e for e in said if start <= e["t"] < end]
+            self.assertTrue(stay and all(e["at"] >= end + world.HEARD_AFTER[0] for e in stay))
+            self.assertTrue(all(e["at"] == e["t"] for e in said if not start <= e["t"] < end))
+
+    def test_without_stays_the_world_is_unchanged(self):
+        plain = world.generate(world.Config("memoryless", 3, users=4))
+        self.assertEqual((plain.stays, [e for e in plain.events if "arrives" in e]), ({}, []))
+
+    def test_a_decision_is_counted_apart_only_while_the_fact_is_unmentioned_since_the_stay(self):
+        user = next(u for u, relation in self.episode.stays if relation == "employer")
+        end = self.episode.stays[(user, "employer")][1]
+        task = {"relations": ["manager"]}
+        heard = {(user, "employer", "stay"): True, (user, "manager"): end - 1}
+        self.assertTrue(world.after_a_stay(self.episode, task, user, end + 40, heard))
+        self.assertFalse(world.after_a_stay(self.episode, task, user, end + 40, {**heard, (user, "manager"): end + 1}))
+        self.assertFalse(world.after_a_stay(self.episode, task, user, end + 40, {(user, "manager"): end - 1}))
+
+    def test_only_a_flag_for_any_change_sees_a_stay_in_a_plain_store(self):
+        seen = {}
+        for doubt in planners.Survival.DOUBTS:
+            s = planners.Survival(knowledge(), "exponential", flags=True, doubt=doubt)
+            s.report("u", "employer", "Acme", "user_direct", 0)
+            s.report("u", "manager", "Dana", "user_direct", 1)
+            s.report("u", "employer", "Acme", "user_direct", 40)
+            s.report("u", "employer", "Globex", "user_direct", 20, heard=45)
+            seen[doubt] = s.slot("u", "manager", 50).p
+        self.assertLess(seen["any"], seen["net"] / 3)
+
+
 class TestPlay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -301,8 +342,8 @@ class TestPlay(unittest.TestCase):
                          [b["kaplan-meier"]["*"](d) for d in (10, 100, 500)])
 
     def test_tables_come_from_the_saved_rows(self):
-        rows = bench.episode_rows(("memoryless", 1, 2, None, self.tuned, 0.0))
-        rows += bench.episode_rows(("periodic", 1, 2, None, self.tuned, 0.0))
+        rows = bench.episode_rows(("memoryless", 1, 2, None, self.tuned, "as-said"))
+        rows += bench.episode_rows(("periodic", 1, 2, None, self.tuned, "as-said"))
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "rows.csv.gz")
             bench.save_rows(path, rows)

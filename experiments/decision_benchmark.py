@@ -42,6 +42,7 @@ LINKED = "Kaplan-Meier + premise links"  # with doubt flags: survival estimates 
 SURVIVAL = ("exponential survival", "Weibull survival", "Kaplan-Meier survival", "Kaplan-Meier + doubt flags",
             LINKED)
 KINDS = ("single", "pair", "conclusion", "history")
+ARRIVALS = ("as-said", "late", "late-stays")
 KEYS = ("decisions", "incorrect", "completed", "abstained", "questions", "unnecessary", "repaired", "cost", "seconds")
 SYSTEMS = ("latest-wins", "latest-wins + doubt flags", "tuned expiry", *SURVIVAL, "temporal Bayes, no dependencies",
            "dependencies, no decay", OURS, "SJR, true parameters", "oracle truth")
@@ -52,17 +53,21 @@ def splits() -> dict:
         return json.load(fh)["decision benchmark"]
 
 
+def late_share(arrival: str) -> float:
+    return world.LATE_SHARE if arrival == "late" else 0.0
+
+
 def reader(table: dict | None):
     """An extraction from a precomputed table of sentences; None reads the truth of what was said."""
     return world.oracle_extraction if table is None else lambda event: table[event["text"]]
 
 
 def sentence_table(mode: str, seeds: list[int], users: int, meter=None, model_name: str | None = None,
-                   sample: int = 0) -> tuple[dict | None, dict]:
+                   sample: int = 0, stays: bool = False) -> tuple[dict | None, dict]:
     if mode == "oracle":
         return None, {}
     texts = sorted({e["text"] for process in world.PROCESSES for seed in seeds
-                    for e in world.generate(world.Config(process, seed, users)).events if "text" in e})
+                    for e in world.generate(world.Config(process, seed, users, stays=stays)).events if "text" in e})
     meta: dict = {"distinct sentences": len(texts)}
     extractor = None
     if mode == "model":
@@ -115,35 +120,38 @@ def slot_scores(system, episode, stream: list, fits) -> list[tuple[float, bool]]
     return out
 
 
-def tune_survival(episodes: list, streams: list, tuned: dict) -> dict:
+def tune_survival(episodes: list, streams: list, tuned: dict, doubts: tuple[str, ...] = ("net",)) -> dict:
     """For each survival baseline, the way to combine reports (with its recalibration)
-    that costs least on development data at the headline setting."""
+    and, if it has flags, to raise them, that costs least on development data at
+    the headline setting."""
     error, budget = HEADLINE
     fits = [world.Fits(stream, knowledge_of(tuned)) for stream in streams]
-    fusion, calibration, compared = {}, {}, {}
+    fusion, calibration, compared, doubt = {}, {}, {}, {}
     for name in SURVIVAL:
         found = {}
-        for rule in planners.Survival.FUSIONS:
-            trial = {**tuned, "fusion": {name: rule}, "calibration": {name: []}}
+        flagged = name.endswith("flags") or name == LINKED
+        for rule, raised in [(r, d) for r in planners.Survival.FUSIONS for d in (doubts if flagged else ("net",))]:
+            trial = {**tuned, "fusion": {name: rule}, "calibration": {name: []}, "doubt": {name: raised}}
             points = planners.isotonic([pair for episode, stream, f in zip(episodes, streams, fits)
                                         for pair in slot_scores(build(name, trial, episode), episode, stream, f)])
             trial["calibration"] = {name: points}
             totals = [row for episode, stream, f in zip(episodes, streams, fits)
                       for row in world.play(episode, stream, build(name, trial, episode), f, costs_at(error), budget,
                                             VERIFIER_ERROR, NO_ANSWER).values()]
-            found[rule] = (sum(r["cost"] for r in totals) / sum(r["decisions"] for r in totals), points)
-        compared[name] = {rule: cost for rule, (cost, _) in found.items()}
-        fusion[name] = min(compared[name], key=compared[name].get)
-        calibration[name] = found[fusion[name]][1]
-    return {"fusion": fusion, "calibration": calibration, "development cost by fusion": compared}
+            key = rule if raised == "net" else f"{rule}, any change"
+            found[key] = (sum(r["cost"] for r in totals) / sum(r["decisions"] for r in totals), points, rule, raised)
+        compared[name] = {key: cost for key, (cost, *_) in found.items()}
+        _, calibration[name], fusion[name], doubt[name] = found[min(compared[name], key=compared[name].get)]
+    return {"fusion": fusion, "calibration": calibration, "doubt": doubt, "development cost by fusion": compared}
 
 
-def tune(seeds: list[int], users: int, table: dict | None, late: float = 0.0) -> dict:
+def tune(seeds: list[int], users: int, table: dict | None, arrival: str = "as-said") -> dict:
     """Everything tuned, from the development seeds."""
     said: dict[str, list] = {}
     follows: dict[str, list] = {}
-    episodes = [world.generate(world.Config(process, seed, users)) for process in world.PROCESSES for seed in seeds]
-    streams = [world.records(episode, reader(table), late) for episode in episodes]
+    episodes = [world.generate(world.Config(process, seed, users, stays=arrival == "late-stays"))
+                for process in world.PROCESSES for seed in seeds]
+    streams = [world.records(episode, reader(table), late_share(arrival)) for episode in episodes]
     for episode, stream in zip(episodes, streams):
         for e in stream:
             if e["type"] == "report":
@@ -196,7 +204,8 @@ def tune(seeds: list[int], users: int, table: dict | None, late: float = 0.0) ->
     tuned = {"reliability": reliability, "dependencies": dependencies, "conclusion curve": curve,
              "flag confidence": {"plain": stats.mean(flags[False]), "flagged": stats.mean(flags[True] or flags[False])},
              "expiry": expiry}
-    return {**tuned, **tune_survival(episodes, streams, tuned)}
+    doubts = ("net",) if arrival == "as-said" else planners.Survival.DOUBTS
+    return {**tuned, **tune_survival(episodes, streams, tuned, doubts)}
 
 
 def knowledge_of(tuned: dict) -> planners.Knowledge:
@@ -216,6 +225,7 @@ def build(name: str, tuned: dict, episode) -> planners.Planner:
         family = {"exponential": "exponential", "Weibull": "weibull", "Kaplan-Meier": "kaplan-meier"}[name.split()[0]]
         return planners.Survival(know, family, flags=name.endswith("flags") or name == LINKED,
                                  fusion=tuned["fusion"][name], links=name == LINKED,
+                                 doubt=tuned.get("doubt", {}).get(name, "net"),
                                  calibration=[tuple(point) for point in tuned["calibration"][name]])
     if name == "temporal Bayes, no dependencies":
         return planners.Filtering(know, name, dependencies=False)
@@ -232,9 +242,9 @@ def build(name: str, tuned: dict, episode) -> planners.Planner:
 
 def episode_rows(job: tuple) -> list[list]:
     """Every system at every setting on one episode."""
-    process, seed, users, table, tuned, late = job
-    episode = world.generate(world.Config(process, seed, users))
-    stream = world.records(episode, reader(table), late)
+    process, seed, users, table, tuned, arrival = job
+    episode = world.generate(world.Config(process, seed, users, stays=arrival == "late-stays"))
+    stream = world.records(episode, reader(table), late_share(arrival))
     fits = world.Fits(stream, knowledge_of(tuned))
     out = []
     for name in SYSTEMS:
@@ -309,7 +319,7 @@ def summarise(rows: list[dict], meta: dict, resamples: int = 10000) -> dict:
                     s: {"cost": rates(found[s])["cost"], **({"SJR minus this": gap(*HEADLINE, s, process)}
                                                             if s not in (OURS, "oracle truth") else {})}
                     for s in systems}
-        for kind in KINDS:
+        for kind in (*KINDS, world.AFTER_STAY):
             found = {s: [r for r in cells[(*HEADLINE, s)] if r["kind"] == kind] for s in systems}
             if any(found[OURS]):
                 out["by kind"][kind] = {
@@ -379,10 +389,11 @@ def markdown(s: dict) -> str:
 
 def run(a) -> None:
     frozen = splits()
-    late = world.LATE_SHARE if a.arrival == "late" else 0.0
-    held_out = "late arrival confirmation seeds" if late else "confirmation seeds"
+    held_out = {"as-said": "confirmation seeds", "late": "late arrival confirmation seeds",
+                "late-stays": "late stay confirmation seeds"}[a.arrival]
     seeds = frozen[held_out if a.split == "confirmation" else "development seeds"]
-    extra = "".join(["_late" if late else "", f"_{a.model.replace(':', '-')}" if a.model else "", f"_sample{a.sample}" if a.sample else ""])
+    extra = "".join(["" if a.arrival == "as-said" else "_" + a.arrival.replace("-", "_"),
+                     f"_{a.model.replace(':', '-')}" if a.model else "", f"_sample{a.sample}" if a.sample else ""])
     name = os.path.join(a.out, f"e10_decisions_{a.extraction}" + ("" if a.split == "confirmation" else "_dev") + extra)
     if a.summarise:
         with open(name + ".json") as fh:
@@ -394,14 +405,15 @@ def run(a) -> None:
         if a.extraction == "model":
             from experiments import modelling
             meter = modelling.meter()
-        table, extraction = sentence_table(a.extraction, sorted({*dev, *seeds}), a.users, meter, a.model, a.sample)
-        tuned = tune(dev, a.users, table, late)
-        jobs = [(process, seed, a.users, table, tuned, late) for process in world.PROCESSES for seed in seeds]
+        table, extraction = sentence_table(a.extraction, sorted({*dev, *seeds}), a.users, meter, a.model, a.sample,
+                                           a.arrival == "late-stays")
+        tuned = tune(dev, a.users, table, a.arrival)
+        jobs = [(process, seed, a.users, table, tuned, a.arrival) for process in world.PROCESSES for seed in seeds]
         with ProcessPoolExecutor(max_workers=a.workers) as pool:
             rows = [row for part in pool.map(episode_rows, jobs) for row in part]
         save_rows(name + ".csv.gz", rows)
-        meta = {"extraction": a.extraction, "arrival": a.arrival, "late share": late,
-                "mean delay in days": world.LATE_DAYS if late else 0.0,
+        meta = {"extraction": a.extraction, "arrival": a.arrival, "late share": late_share(a.arrival),
+                "mean delay in days": world.LATE_DAYS if late_share(a.arrival) else 0.0,
                 "split": a.split, "seeds": seeds, "users": a.users, **extraction,
                 "tuned on development seeds": tuned}
         manifest.write(name + ".manifest.json", vars(a), models={"extractor": extraction.get("model")},
@@ -419,8 +431,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--extraction", choices=("oracle", "rules", "model"), default="oracle")
     ap.add_argument("--split", choices=("development", "confirmation"), default="confirmation")
-    ap.add_argument("--arrival", choices=("as-said", "late"), default="as-said",
-                    help="late: a share of reports arrives after the day it was said")
+    ap.add_argument("--arrival", choices=ARRIVALS, default="as-said",
+                    help="late: a share of reports arrives afterwards; late-stays: temporary changes heard of late")
     ap.add_argument("--users", type=int, default=10)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--summarise", action="store_true", help="rebuild the tables from the saved rows")
