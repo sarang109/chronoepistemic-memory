@@ -270,6 +270,7 @@ make latency
 make hazards     # downloads public records into .cache/
 make bench       # ChronoRevise-Bench
 make e10         # decision benchmark; EXTRACTION=rules or model for the other two tables
+make tables      # rebuild result tables from their per-item rows; fails if one differs
 ```
 
 Other memory systems can be scored by subclassing `cembench.systems.System`, or from the JSON written by `python -m cembench generate --out episode.json`.
@@ -283,6 +284,14 @@ python -m cembench longmemeval --data longmemeval_s.json --system sjr --model --
 It compares plain retrieval (`--system retrieval`) with retrieval plus SJR beliefs under the same context budget. The four-arm study above, with the benchmark's own judge prompts, is `experiments/e4_longmemeval.py`.
 
 The model experiments (`make e1` to `make e4` and `make e6` to `make e8`; `make e5` needs no model) read `CEM_LLM_*`, cache every reply under `.cache/` and stop at the spending cap in `CEM_BUDGET_USD`. BEMULA, Memora and STALE run from your own clone of each benchmark; none of their datasets is included here; `results/` holds per-item scores, and for LongMemEval the model's answers.
+
+**Repeating and auditing a run.**
+
+- *Context budgets.* A new run gives the reader 4,000 tokens (counted with `tiktoken` if installed, otherwise estimated, and the output says which) and writes under a `_tokens` name. The tables above used 16,000 characters: add `--budget-unit chars` to reproduce them. Of the benchmarks, only STALE has been rerun with token budgets, and it comes out the same way (SJR 0.400, matched expiry 0.413; [table](results/e8_stale_tokens.md)).
+- *Manifests.* Each model experiment and the decision benchmark writes a `.manifest.json`: commit, dataset hashes, models, prompts, settings, seeds, and calls and cost by stage. Those next to the published tables were written by rerunning them from cached replies, not at the time of the first run.
+- *Splits* are fixed in [experiments/splits.json](experiments/splits.json); LongMemEval and STALE runs refuse to start if theirs differ.
+- *Other models and repeated runs.* `--model family:name` sends the reader to another chat-completions endpoint (`CEM_LLM_BASE_URL_FAMILY`, `CEM_LLM_API_KEY_FAMILY`, and a price in `experiments/prices.json`), and `--sample N` asks again. `experiments/summarise.py --repeats` compares such runs. These options are tested, but every result here comes from one provider and one run.
+- *Cost* of the model calls so far, by experiment and stage: [results/spend_by_stage.md](results/spend_by_stage.md).
 
 ## Layout
 
