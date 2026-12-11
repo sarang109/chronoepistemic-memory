@@ -694,11 +694,13 @@ class ChronoEpistemicMemory:
 
     def infer(self, beliefs: Sequence[object], t: float | None = None, assume: Sequence[str] = (),
               exact_required: bool = False, override: dict[str, float] | None = None,
-              max_worlds: int = 4096) -> Inference:
+              max_worlds: int = 4096, substitute: dict[str, Premise] | None = None) -> Inference:
         """Joint probability that every belief holds at time t, with shared and
         mutually exclusive support handled, and whether that number is exact.
         `assume` lists proposition ids to take as true; `override` replaces the
-        probability of some propositions (used to price a verification)."""
+        probability of some propositions.  `substitute` maps a proposition id to
+        another (subject, relation, value) that every belief citing it is to rest
+        on instead: the same conclusions drawn again from other values."""
         t = self._now if t is None else t
         props = dict(self._props)
         ids = []
@@ -710,6 +712,10 @@ class ChronoEpistemicMemory:
                 nid = prop_id(b[0], b[1], freeze(b[2]))  # a proposition no derivation has cited
                 props[nid] = (b[0], b[1], freeze(b[2]))
             ids.append(nid)
+        rename = {}
+        for old, (s, r, v) in (substitute or {}).items():
+            rename[old] = new = prop_id(s, r, freeze(v))
+            props[new] = (s, r, freeze(v))
         assumed = set(assume)
         taken = {self._exclusive_group(p, props) for p in assumed}
         given = override or {}
@@ -728,7 +734,7 @@ class ChronoEpistemicMemory:
                 return self.prop_conf_of(*props[k], t)
             return self.prop_conf(k, t)
 
-        result = self.graph.joint(ids, conf, group, max_worlds, exact_required)
+        result = self.graph.joint(ids, conf, group, max_worlds, exact_required, rename)
         if result.exact and self._overlapping_ranges(ids, props):
             result = Inference(result.probability, False, "numeric ranges treated as independent", result.worlds,
                                max_worlds, result.shared_variables, result.impossible_justifications)

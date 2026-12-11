@@ -42,7 +42,7 @@ def exhaustive(m, t, costs, rho, no_answer, deny_share):
         validity = state.infer(["plan"], t).probability
         value, p = state.belief("u", "x", t)
         # replanning with the believed value: that value, y as planned, and the inference's own 0.95
-        alternative = None if value == "a" else p * state.belief("u", "y", t)[1] * 0.95
+        alternative = None if value in ("a", None) else p * state.belief("u", "y", t)[1] * 0.95
         return terminal(validity, alternative, costs).loss
 
     total, mass = no_answer * best(m), no_answer
@@ -77,6 +77,42 @@ class TestAgainstExhaustiveCalculation(unittest.TestCase):
             priced = value_of_asking(now.loss, outcomes, costs, 1.0)
             self.assertAlmostEqual(priced, now.loss - 1.0 - expected, places=9,
                                    msg=f"{reports} t={t} rho={rho} pi={no_answer} d={deny_share}")
+
+
+def moved_on(justifications):
+    """x and y both said "a"; x has since been reported as "b" twice."""
+    m = ChronoEpistemicMemory(domain_size=D)
+    m.reliability.fix("user", 0.9)
+    for day, (relation, value) in enumerate([("x", "a"), ("y", "a"), ("x", "b"), ("x", "b")]):
+        m.observe("u", relation, value, "user", day)
+    for value in ("a", "b"):
+        justifications(m, value)
+    return m
+
+
+class TestReplanKeepsTheStructure(unittest.TestCase):
+    def test_alternative_supports_stay_alternatives(self):
+        def either(m, value):
+            if value == "a":
+                m.derive("c", "c", [([("u", "x", "a")], [], 1.0), ([("u", "y", "a")], [], 1.0)])
+
+        m = moved_on(either)
+        b, a = m.prop_conf_of("u", "x", "b", 3), m.prop_conf_of("u", "y", "a", 3)
+        d = before_act(m, ["c"], cost_error=20, cost_verify=1000, cost_replan=0, t=3)
+        self.assertEqual(d.action, "replan")  # multiplying the two supports would have said "act"
+        self.assertAlmostEqual(d.expected_loss, 20 * (1 - b) * (1 - a))
+        self.assertEqual(sorted(d.replan), [("u", "x", "b"), ("u", "y", "a")])
+
+    def test_a_replacement_the_structure_does_not_define_is_not_offered(self):
+        def two_values(m, value):
+            if value == "b":
+                m.derive("c", "c", [([("u", "x", "a")], [], 1.0), ([("u", "x", "b")], [], 1.0)])
+
+        m = moved_on(two_values)
+        for day in (4, 5):
+            m.observe("u", "x", "c", "user", day)
+        d = before_act(m, ["c"], cost_error=20, cost_verify=1000, cost_replan=0, t=5)
+        self.assertEqual((d.replan, d.action), (None, "abstain"))
 
 
 class TestActions(unittest.TestCase):

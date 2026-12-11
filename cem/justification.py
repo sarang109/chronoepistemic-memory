@@ -153,7 +153,7 @@ class JustificationGraph:
             stack.pop()
         return memo[nid]
 
-    def _possible(self, roots: list[str], group_of: Callable[[str], str]):
+    def _possible(self, roots: list[str], group_of: Callable[[str], str], justifications: Callable[[str], list]):
         """What can ever hold.  `needs[k]` is the set of base events that are true
         whenever k is, or None if k cannot hold at all: two members of one
         exclusive group would have to be true together.  Returns the
@@ -163,7 +163,7 @@ class JustificationGraph:
             k = stack.pop()
             if k not in seen:
                 seen.add(k)
-                stack.extend(p for prem, _ in self._justifications(k) for p in prem)
+                stack.extend(p for prem, _ in justifications(k) for p in prem)
 
         needs: dict[str, frozenset[str] | None] = {}
         live: dict[str, list] = {}
@@ -188,7 +188,7 @@ class JustificationGraph:
                 live[k] = []
                 continue
             kept, common = [], None
-            for prem, q in node.justifications:
+            for prem, q in justifications(k):
                 needed = together(prem) if q > 0 else None
                 if needed is None:
                     dropped += 1
@@ -201,7 +201,7 @@ class JustificationGraph:
 
     def joint(self, nids: Iterable[str], base_conf: Callable[[str], float],
               group_of: Callable[[str], str] | None = None, max_worlds: int = 4096,
-              exact_required: bool = False) -> Inference:
+              exact_required: bool = False, rename: dict[str, str] | None = None) -> Inference:
         """P(every node in `nids` holds) under possible-world semantics.
 
         Each base node is an event, each justification fires independently with
@@ -211,10 +211,19 @@ class JustificationGraph:
         once are enumerated; the rest of the graph is then a tree, where the
         product formula is exact (Theorem 11).  If more than `max_worlds`
         combinations would be needed the result is marked as an independence
-        approximation, or `InexactInference` is raised if `exact_required`."""
+        approximation, or `InexactInference` is raised if `exact_required`.
+
+        `rename` asks about the same structure resting on other base events:
+        every citation of a key is read as a citation of its value."""
         roots = list(nids)
         group_of = group_of or (lambda k: k)
-        live, together, dropped = self._possible(roots, group_of)
+        cited_by = self._justifications
+        if rename:
+            def cited_by(k: str) -> list:
+                return [(frozenset(rename.get(p, p) for p in prem), q) for prem, q in self._justifications(k)]
+
+            roots = [rename.get(r, r) for r in roots]
+        live, together, dropped = self._possible(roots, group_of, cited_by)
         if together(roots) is None:
             return Inference(0.0, True, "contradiction", max_worlds=max_worlds, impossible_justifications=dropped)
         of = live.__getitem__

@@ -14,8 +14,9 @@ value otherwise.
 
 Limits: the lookahead is one question.  Where only several answers together
 would change the decision, none looks worth asking on its own.  "Replan" means
-deriving the conclusion again from the values now most probable; its validity is
-their joint probability times the reliability of the inference.
+drawing the conclusions again from the values now most probable: the same
+justifications with the outdated values replaced, which assumes that the
+inference holds for the new value as it did for the old one.
 """
 from __future__ import annotations
 
@@ -127,7 +128,6 @@ class _Pricing:
         self.premises = _premises(memory, beliefs)
         self.inexact: str | None = None
         self.now = self._infer()
-        self.factor = self._infer(assume=list(self.premises))  # reliability of the inference itself
 
     def _infer(self, **kw):
         result = self.memory.infer(self.beliefs, self.t, exact_required=self.exact_required, **kw)
@@ -140,24 +140,33 @@ class _Pricing:
         return f if isinstance(f, (SlotFilter, PhaseTypeFilter)) and slot not in self.memory.event_slots() else None
 
     def alternative(self, changed: dict[str, float], filters: dict[Slot, object]):
-        """(validity, plan) of planning with the values now most probable, or None
-        if those are the values already planned with."""
+        """(validity, plan) of drawing the conclusions again from the values now
+        most probable: the same justifications, with each outdated value
+        replaced.  None if nothing would be replaced, or if no replacement is
+        defined: no value to name, or a slot the beliefs cite several values of."""
         by_slot: dict[Slot, list[str]] = {}
         for pid, (s, r, _) in self.premises.items():
             by_slot.setdefault((s, r), []).append(pid)
-        probability, plan, different = self.factor.probability, [], False
+        substitute, plan = {}, []
         for slot, pids in by_slot.items():
             f = filters.get(slot) or self.categorical(slot)
-            if f is None:
-                for pid in pids:
-                    probability *= changed.get(pid, self.memory.prop_conf_of(*self.premises[pid], self.t))
-                    plan.append(self.premises[pid])
+            planned = [self.premises[pid][2] for pid in pids]
+            value = None if f is None else f.map(max(self.t, f.t), self.memory.rate(slot[1]))[0]
+            if f is None or value in planned:
+                plan += [self.premises[pid] for pid in pids]
                 continue
-            value, p = f.map(max(self.t, f.t), self.memory.rate(slot[1]))
-            different |= value not in [self.premises[pid][2] for pid in pids]
-            probability *= p
+            if value is None or len(pids) > 1:
+                return None
+            substitute[pids[0]] = (*slot, value)
             plan.append((*slot, value))
-        return (probability, plan) if different else None
+        if not substitute:
+            return None
+        values = {}
+        for s, r, v in substitute.values():
+            f = filters.get((s, r))
+            if f is not None:  # a hypothetical answer: take the slot's probability from its filter
+                values[prop_id(s, r, v)] = f.prob(v, max(self.t, f.t), self.memory.rate(r))
+        return self._infer(override={**changed, **values}, substitute=substitute).probability, plan
 
     def _after(self, label: str, probability: float, changed: dict[str, float],
                filters: dict[Slot, object]) -> Outcome:
