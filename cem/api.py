@@ -12,7 +12,7 @@ import time
 from .ingest import Pipeline, agent_memory
 from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory, freeze
 from .ontology import aliases, kind_of, normalise_relation
-from .reconsider import rank_questions
+from .reconsider import before_act, rank_questions
 from .retrieval import Retriever
 from .store import Store, open_memory
 
@@ -165,12 +165,18 @@ class MemoryTools:
         t = self._t(t)
         resolved = [b if isinstance(b, str) else (b["subject"], self._relation(b["relation"]), freeze(b["value"]))
                     for b in beliefs]
-        validity = self.memory.validity(resolved, t)
-        questions = rank_questions(self.memory, resolved, cost_verify, t)
-        needed = (1.0 - validity) * cost_error > cost_verify
-        return {"validity": validity, "verify": needed,
+        decision = before_act(self.memory, resolved, cost_error, cost_verify, t=t)
+        needed = decision.action == "verify"
+        questions = []
+        if needed:  # the one worth asking now, then the other premises that could matter
+            first = decision.asked[0]
+            questions = [first] + [q for q in rank_questions(self.memory, resolved, cost_verify, t)
+                                   if (q.slot, q.value) != (first.slot, first.value)]
+        return {"validity": decision.validity, "verify": needed, "action": decision.action,
+                "exact": decision.exact, "method": decision.method,
+                "replan": [{"subject": s, "relation": r, "value": v} for s, r, v in decision.replan or []],
                 "questions": [{"subject": q.slot[0], "relation": q.slot[1], "value": q.value,
-                               "confidence": q.confidence, "gain": q.gain} for q in questions] if needed else []}
+                               "confidence": q.confidence, "gain": q.gain} for q in questions]}
 
     @_fresh
     def confirm(self, subject: str, relation: str, value, confirmed: bool = True, t=None) -> dict:
