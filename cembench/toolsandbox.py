@@ -163,6 +163,8 @@ def pass_lines(rollouts: list[dict], gap: float = 0.05) -> dict[str, float | Non
 
 
 KEYS = ("decisions", "incorrect", "completed", "abstained", "questions", "cost")
+# how many decisions ended in each kind of outcome, before any pass rate prices it (not in the saved tables)
+COUNTS = ("n_lookup", "n_truth", "n_alt")
 
 
 def play(episode: world.Episode, stream: list[dict], system, fits: world.Fits, costs: Costs, budget: int,
@@ -205,7 +207,7 @@ def play(episode: world.Episode, stream: list[dict], system, fits: world.Fits, c
             action = terminal(system.validity(items, t), None, costs).action
             if items[0].value is None:
                 action = "abstain"
-            row = totals.setdefault(f"{relation}|{state}", dict.fromkeys(KEYS, 0.0))
+            row = totals.setdefault(f"{relation}|{state}", dict.fromkeys(KEYS + COUNTS, 0.0))
             row["decisions"] += 1
             row["questions"] += len(asked)
             row["cost"] += costs.verify * len(asked)
@@ -215,7 +217,9 @@ def play(episode: world.Episode, stream: list[dict], system, fits: world.Fits, c
                 continue
             rates = table[relation]
             right = items[0].value == true_value
-            passes = rates["lookup" if asked and right else "truth" if right else "alt"]
+            mode = "lookup" if asked and right else "truth" if right else "alt"
+            row["n_" + mode] += 1
+            passes = rates[mode]
             row["completed"] += passes
             row["incorrect"] += 1 - passes
             row["cost"] += costs.error * (1 - passes)
