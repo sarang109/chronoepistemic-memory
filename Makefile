@@ -77,3 +77,42 @@ e7:
 # make e8 STALE=path/to/STALE STALE_DATA=T1_T2_400_FULL.json
 e8:
 	$(PY) experiments/e8_stale.py --data $(STALE_DATA) --repo $(STALE)
+
+# Local experiments of the second round: no model, no key.  Each writes results/<name>.{csv.gz,json,md,manifest.json}.
+.PHONY: theory graphs coupled-hmm robustness verification continuous-shock calibration scalability e11-uncertainty check-repro check-submission
+theory:
+	$(PY) experiments/theory_shared_premises.py
+
+graphs:
+	$(PY) experiments/justification_graph_benchmark.py
+
+coupled-hmm:
+	$(PY) experiments/coupled_hmm_baseline.py
+
+robustness:
+	$(PY) experiments/dependency_robustness.py
+
+verification:
+	$(PY) experiments/verification_policy_benchmark.py
+
+# development look: add --split development; the default scores the test seeds once
+continuous-shock:
+	$(PY) experiments/continuous_shock.py
+
+# needs results/coupled_hmm_baseline.* first (its fitted parameters and test rows)
+calibration:
+	$(PY) experiments/calibration_benchmark.py
+
+# QUICK=--quick for the small ranges used by the tests
+scalability:
+	$(PY) experiments/scalability_benchmark.py $(QUICK)
+
+e11-uncertainty:
+	CEM_BUDGET_USD=0 $(PY) experiments/e11_uncertainty.py counts
+
+check-repro:
+	$(PY) tools/check_reproducibility.py
+
+# make check-submission PAPER=path/to/paper.md PDF=path/to/paper.pdf
+check-submission:
+	$(PY) tools/check_submission.py --anonymity $(if $(PAPER),--paper $(PAPER)) $(if $(PDF),--pdf $(PDF))
