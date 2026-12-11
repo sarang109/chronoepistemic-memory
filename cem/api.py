@@ -11,7 +11,7 @@ import time
 
 from .ingest import Pipeline, agent_memory
 from .memory import VERIFIED_SOURCE, ChronoEpistemicMemory, freeze
-from .ontology import aliases, normalise_relation
+from .ontology import aliases, kind_of, normalise_relation
 from .reconsider import rank_questions
 from .retrieval import Retriever
 from .store import Store, open_memory
@@ -76,12 +76,16 @@ class MemoryTools:
     @staticmethod
     def _observation(o) -> dict:
         return {"obs_id": o.obs_id, "subject": o.subject, "relation": o.relation, "value": o.value,
-                "source": o.source, "modality": o.modality, "t": o.t_event}
+                "source": o.source, "modality": o.modality, "t": o.t_event, "kind": o.kind,
+                "event_id": o.event_id}
 
     @_fresh
-    def observe(self, subject: str, relation: str, value, source: str, modality: str = "assert", t=None) -> dict:
-        o = self.memory.observe(subject, self._relation(relation), self.pipeline.resolver.resolve(value)
-                                if isinstance(value, str) else value, source, self._t(t), modality=modality)
+    def observe(self, subject: str, relation: str, value, source: str, modality: str = "assert", t=None,
+                kind: str | None = None, event_id: str | None = None) -> dict:
+        relation = self._relation(relation)
+        o = self.memory.observe(subject, relation, self.pipeline.resolver.resolve(value)
+                                if isinstance(value, str) else value, source, self._t(t), modality=modality,
+                                kind=kind_of(relation) or kind, event_id=event_id)
         return self._observation(o)
 
     @_fresh

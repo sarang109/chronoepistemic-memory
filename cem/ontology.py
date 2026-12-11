@@ -10,7 +10,7 @@ import math
 import re
 from dataclasses import dataclass
 
-VERSION = "1.0"
+VERSION = "1.1"
 CUSTOM = re.compile(r"^custom:[a-z][a-z0-9_]{0,63}$")
 
 
@@ -20,10 +20,11 @@ class Relation:
     half_life_days: float
     synonyms: tuple[str, ...] = ()
     implies_stale: tuple[tuple[str, float], ...] = ()  # (relation, probability it changed too)
+    kind: str = "state"  # "event": occurrences accumulate and none replaces another, so no half-life
 
 
-def _r(name, half_life, synonyms="", implies=()):
-    return Relation(name, half_life, tuple(s.strip() for s in synonyms.split(",") if s.strip()), tuple(implies))
+def _r(name, half_life, synonyms="", implies=(), kind="state"):
+    return Relation(name, half_life, tuple(s.strip() for s in synonyms.split(",") if s.strip()), tuple(implies), kind)
 
 
 CORE = {r.name: r for r in [
@@ -47,6 +48,8 @@ CORE = {r.name: r for r in [
     _r("package_manager", 900, "package manager, install"),
     _r("runtime_version", 300, "node version, python version, runtime"),
     _r("deploy_target", 600, "deploys to, hosting, deployment"),
+    _r("purchase", math.inf, "bought, purchased, expense", kind="event"),
+    _r("attended", math.inf, "went to, took part in", kind="event"),
 ]}
 
 
@@ -64,8 +67,14 @@ def normalise_relation(name: str) -> str | None:
     return None
 
 
+def kind_of(relation: str) -> str | None:
+    """The kind of a core relation; None for custom ones, where the record says."""
+    known = CORE.get(relation)
+    return None if known is None else known.kind
+
+
 def default_rates() -> dict[str, float]:
-    return {r.name: math.log(2) / r.half_life_days for r in CORE.values()}
+    return {r.name: math.log(2) / r.half_life_days for r in CORE.values() if r.kind == "state"}
 
 
 def default_implications() -> dict[str, tuple[tuple[str, float], ...]]:

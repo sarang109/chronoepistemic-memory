@@ -5,7 +5,7 @@ from . import ontology
 from .canonicalize import Resolver
 from .extraction import Candidate, RuleExtractor
 from .ledger import Observation
-from .memory import ChronoEpistemicMemory
+from .memory import ChronoEpistemicMemory, KindConflict
 from .slot_filter import DomainExhausted
 
 
@@ -56,7 +56,8 @@ class Pipeline:
             try:
                 written.append(self.memory.observe(
                     c.subject, relation, self.resolver.resolve(c.value), source, t,
-                    modality=c.modality, text=c.source_span or None, confidence=c.confidence))
-            except DomainExhausted as error:
+                    modality=c.modality, text=c.source_span or None, confidence=c.confidence,
+                    kind=ontology.kind_of(relation) or c.kind))
+            except (DomainExhausted, KindConflict) as error:
                 self.rejected.append((c, str(error)))
         return written
