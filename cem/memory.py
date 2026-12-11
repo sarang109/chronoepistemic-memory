@@ -362,7 +362,8 @@ class ChronoEpistemicMemory:
         f = SlotFilter(self.D)
         for i, o in enumerate(used):
             f.observe(float(i), o.value, self.effective_rho(o), 0.0, negated=o.modality == "negate")
-        value = next((o.value for o in reversed(used) if o.modality != "negate"), used[-1].value)
+        said = [o.value for o in reversed(used) if o.modality != "negate"]
+        value = max(said, key=f.prob) if said else used[-1].value  # best supported; ties go to the latest
         p = f.prob(value)
         status = "occurred" if p >= self.graph.hi else "retracted" if p <= self.graph.lo else "uncertain"
         return Event(used[0].event_id, value, p, status, used[-1].t_event,

@@ -154,6 +154,6 @@ def parse_candidates(reply: str, text: str) -> list[Candidate]:
             confidence = confidence * 0.5  # the model could not point to its evidence
             span = ""
         kind = row.get("kind")
-        kind = "plan" if modality == "plan" else kind_of(relation) or (kind if kind in KINDS else "state")
+        kind = "plan" if "plan" in (modality, kind) else kind_of(relation) or (kind if kind in KINDS else "state")
         out.append(Candidate(subject.strip(), relation, value.strip(), modality, span.strip(), float(confidence), kind))
     return out

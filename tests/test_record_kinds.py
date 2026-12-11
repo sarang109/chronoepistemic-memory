@@ -82,6 +82,17 @@ class TestCorrectedEvents(unittest.TestCase):
             self.m.correct_event("u", "expense", "event:none", "x", "s")
 
 
+class TestConflictingEventReports(unittest.TestCase):
+    def test_the_better_supported_value_wins_over_the_latest_one(self):
+        m = ChronoEpistemicMemory()
+        m.set_reliability("receipt", 0.98)
+        m.set_reliability("rumour", 0.3)
+        first = m.observe("u", "purchase", "bike", "receipt", 1, kind="event")
+        m.observe("u", "purchase", "kayak", "rumour", 2, kind="event", event_id=first.event_id)
+        [event] = m.events("u", "purchase", 3)
+        self.assertEqual((event.value, event.status), ("bike", "occurred"))
+
+
 class TestPlans(unittest.TestCase):
     def test_a_plan_is_provenance_only(self):
         m = ChronoEpistemicMemory()
@@ -117,6 +128,21 @@ class TestExtraction(unittest.TestCase):
         reply = ('[{"subject": "user", "relation": "home_city", "value": "Oslo", "kind": "event"},'
                  ' {"subject": "user", "relation": "custom:workout", "value": "5k", "kind": "event"}]')
         self.assertEqual([c.kind for c in parse_candidates(reply, "x")], ["state", "event"])
+
+    def test_a_plan_is_not_turned_into_a_fact_by_a_core_relation(self):
+        reply = json.dumps([{"subject": "user", "relation": "employer", "value": "Acme", "kind": "plan",
+                             "modality": "assert", "source_span": "Acme"}])
+        [candidate] = parse_candidates(reply, "Acme from May")
+        self.assertEqual(candidate.kind, "plan")
+
+        class Fixed:
+            def extract(self, text):
+                return [candidate]
+
+        memory = agent_memory()
+        Pipeline(memory, Fixed()).ingest("Acme from May", "user", 1)
+        self.assertEqual(memory.prop_conf_of("user", "employer", "Acme", 1), 0.0)
+        self.assertEqual([o.modality for o in memory.ledger], ["plan"])
 
     def test_the_pipeline_keeps_both_purchases(self):
         p = Pipeline(agent_memory())

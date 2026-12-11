@@ -57,7 +57,7 @@ class Pipeline:
                 written.append(self.memory.observe(
                     c.subject, relation, self.resolver.resolve(c.value), source, t,
                     modality=c.modality, text=c.source_span or None, confidence=c.confidence,
-                    kind=ontology.kind_of(relation) or c.kind))
+                    kind=c.kind if c.kind == "plan" else ontology.kind_of(relation) or c.kind))
             except (DomainExhausted, KindConflict) as error:
                 self.rejected.append((c, str(error)))
         return written
